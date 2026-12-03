@@ -1,0 +1,119 @@
+schema: jwh-knowledge-sources/1
+publisher: Open Food Facts
+publisher_slug: 'off'
+license: 'Open Food Facts data (ODbL). Source: https://world.openfoodfacts.org — © Open Food Facts contributors,
+  https://www.opendatabase.opendatacommons.org/licenses/odbl/1.0/'
+license_class: open-license
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: off_6111035000430
+  title: sidi ali — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6111035000430.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6111035000430.json
+  extracted: knowledge/extracted/2026-11/off_6111035000430.txt
+- id: off_6111246721261
+  title: Fromage Blanc Nature — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6111246721261.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6111246721261.json
+  extracted: knowledge/extracted/2026-11/off_6111246721261.txt
+- id: off_6902083881085
+  title: 娃哈哈 AD 钙奶原味 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6902083881085.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6902083881085.json
+  extracted: knowledge/extracted/2026-11/off_6902083881085.txt
+- id: off_6902083881405
+  title: 娃哈哈 饮用纯净水 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6902083881405.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6902083881405.json
+  extracted: knowledge/extracted/2026-11/off_6902083881405.txt
+- id: off_6907992507095
+  title: 金典 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6907992507095.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6907992507095.json
+  extracted: knowledge/extracted/2026-11/off_6907992507095.txt
+- id: off_6921168509256
+  title: 农夫山泉 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6921168509256.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6921168509256.json
+  extracted: knowledge/extracted/2026-11/off_6921168509256.txt
+- id: off_6922255451427
+  title: 百岁山 饮用天然矿泉水 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6922255451427.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6922255451427.json
+  extracted: knowledge/extracted/2026-11/off_6922255451427.txt
+- id: off_6923644266066
+  title: 纯牛奶 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6923644266066.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6923644266066.json
+  extracted: knowledge/extracted/2026-11/off_6923644266066.txt
+- id: off_6928804010114
+  title: zero cocacola — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6928804010114.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6928804010114.json
+  extracted: knowledge/extracted/2026-11/off_6928804010114.txt
+- id: off_6928804011142
+  title: 可口可乐 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6928804011142.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6928804011142.json
+  extracted: knowledge/extracted/2026-11/off_6928804011142.txt
+- id: off_6937003117814
+  title: 6937003117814 — Open Food Facts product data (per 100 g)
+  url: https://world.openfoodfacts.org/api/v2/product/6937003117814.json?fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity,countries
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  raw: knowledge/raw/2026-11/off_6937003117814.json
+  extracted: knowledge/extracted/2026-11/off_6937003117814.txt
+- id: off_search_china_products
+  title: 'Open Food Facts — product search page 1: China with nutrition'
+  url: https://world.openfoodfacts.org/api/v2/search?countries_tags_en=china&fields=code,product_name_en,product_name,categories,nutriments,nova_group,quantity&page_size=50&page=1&nutriments_exists=1
+  evidence_class: reference-database
+  credibility_tier: 3
+  topics:
+  - food-composition
+  - diet
+  - china
+  raw: knowledge/raw/2026-11/off_search_china_products.json
+  extracted: knowledge/extracted/2026-11/off_search_china_products.txt

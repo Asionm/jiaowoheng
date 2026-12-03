@@ -1,0 +1,28 @@
+[[TOP]]
+1. BMC Public Health. 2023 Oct 19;23(1):2048. doi: 10.1186/s12889-023-16867-2.
+
+Sedentary behaviour and disease risk.
+
+Henson J(1), De Craemer M(2), Yates T(3).
+
+Author information:
+(1)NIHR Leicester Biomedical Research Centre, Diabetes Research Centre, College 
+of Life Sciences, University of Leicester, LE5 4PW, Leicester, UK. 
+jjh18@leicester.ac.uk.
+(2)Department of Rehabilitation Sciences, Ghent University, Ghent, Belgium.
+(3)NIHR Leicester Biomedical Research Centre, Diabetes Research Centre, College 
+of Life Sciences, University of Leicester, LE5 4PW, Leicester, UK.
+
+Sedentary behaviour has become the new reference of living, which has paralleled 
+the increase in the prevalence of multiple chronic diseases. Here, we highlight 
+the evidence to date and propose specific topics of interest for the Collection 
+at BMC Public Health, titled "Sedentary behaviour and disease risk".
+
+© 2023. BioMed Central Ltd., part of Springer Nature.
+
+DOI: 10.1186/s12889-023-16867-2
+PMCID: PMC10588158
+PMID: 37858149 [Indexed for MEDLINE]
+
+Conflict of interest statement: JH, MDC and TY are guest editors of the 
+Collection.

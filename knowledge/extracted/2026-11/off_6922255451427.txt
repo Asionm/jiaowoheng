@@ -1,0 +1,35 @@
+[[TOP]]
+--- record 1 ---
+code=6922255451427
+status=1
+status_verbose=product found
+product.categories=Unsweetened beverages, Natural mineral waters
+product.code=6922255451427
+product.countries=China
+product.nutrition_data=on
+product.nutrition_data_per=100ml
+product.nutrition_data_prepared_per=100g
+product.product_name=百岁山 饮用天然矿泉水
+product.product_quantity=570
+product.product_quantity_unit=ml
+product.quantity=1x 570ml
+product.nutriments.calcium=0.0006
+product.nutriments.calcium_100g=0.0006
+product.nutriments.calcium_unit=g
+product.nutriments.calcium_value=0.0006
+product.nutriments.magnesium=0.0005
+product.nutriments.magnesium_100g=0.0005
+product.nutriments.magnesium_unit=g
+product.nutriments.magnesium_value=0.0005
+product.nutriments.potassium=0.0005
+product.nutriments.potassium_100g=0.0005
+product.nutriments.potassium_unit=g
+product.nutriments.potassium_value=0.0005
+product.nutriments.salt=0.0015
+product.nutriments.salt_100g=0.0015
+product.nutriments.salt_unit=g
+product.nutriments.salt_value=0.0015
+product.nutriments.sodium=0.0006
+product.nutriments.sodium_100g=0.0006
+product.nutriments.sodium_unit=g
+product.nutriments.sodium_value=0.0006

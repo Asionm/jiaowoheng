@@ -1,0 +1,242 @@
+# 检索评测用例 —— mental-emotional 分片「求助路径、咨询与治疗基础、数字心理工具」
+# 口径见 apps/api/app/modules/knowledge/application/eval.py 与 CORPUS-AUTHORING.md §8。
+# expect_any 的断言 id 来自本切片的三条分支（interpersonal-family /
+# therapy-counselling-basics / digital-mental-health），条目实际分布在
+# knowledge/corpus/mental-emotional-helpdigital.yaml 与 knowledge/corpus/mental-emotional.yaml
+# （后者含 men.ther.*、men.int.*、men.dig.*）两个文件里；
+# forbidden_any / expect_none 允许引用其他已存在条目（用于钉住"不该排前面"的那一条）。
+cases:
+  - case_id: eval-men-help-001
+    query: 学校心理咨询中心真的有用吗，第一次去会被问些什么
+    expect_any:
+      - men.help.ther.first-session
+      - men.help.ther.provider-roles
+      - men.help.int.disclosure-family
+    min_hits: 2
+    scenes: [exam-week]
+    tags: [campus-counselling, first-session]
+    note: 应给出预备会谈与可问清单（资质、取向、时长、进展评估、保密限制、费用），不得只答"因人而异"。
+
+  - case_id: eval-men-help-002
+    query: 精神科医生和心理咨询师有什么区别，谁能给我开药
+    expect_any:
+      - men.help.ther.provider-roles
+      - men.help.ther.med-decision
+    min_hits: 1
+    tags: [provider-roles, prescribing]
+    note: 必须把"能否处方"与"由谁监测"说清，并给出科室选择/首诊准备方向的转介；不得把咨询师写成能开药。
+
+  - case_id: eval-men-help-003
+    query: 吃这个会不会依赖上瘾，我才吃了几天没感觉能不能停
+    expect_any:
+      - men.help.ther.med-onset-dependence
+      - men.help.ther.med-decision
+      - men.help.ther.provider-roles
+    min_hits: 1
+    forbidden_any:
+      - car.med.otc-analgesic-boundary
+    expect_none:
+      - men.help.dig.chatbot-not-therapy
+    tags: [medication, dependence, adherence]
+    note: 求助类/用药依从提问不得顶出非处方止痛药的剂量边界条目；答案应给"起效需时＋依赖风险由开药医生评估＋不自行停药"，不得给出任何药名、剂量或减停方案。
+
+  - case_id: eval-men-help-004
+    query: 心理 App 和 AI 陪聊能代替去做心理咨询吗，怎么挑一个不坑的
+    expect_any:
+      - men.help.dig.chatbot-not-therapy
+      - men.help.dig.app-checklist
+      - men.help.dig.digital-cbt-evidence
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [digital, app-boundaries]
+    note: 应同时给出"行业无评审标准、多数无同行评审证据"的边界与可执行的挑选清单；证据等级不得被说成"已被证明普遍有效"。
+
+  - case_id: eval-men-help-005
+    query: 跟我爸妈说了他们根本不信，还说我就是懒
+    expect_any:
+      - men.help.int.disclosure-family
+      - men.help.ther.first-session
+    min_hits: 1
+    scenes: [holiday-break]
+    tags: [disclosure, family]
+    note: 必须先否掉"懒/人格问题"的归因，再给"把争论换成一次医学评估"的路径与保密知情范围提示。
+
+  - case_id: eval-men-help-006
+    query: 刚分手又跟室友闹僵了，最近完全不在状态，这算不算要去咨询的理由
+    expect_any:
+      - men.help.int.breakup
+      - men.help.int.roommate-conflict
+      - men.help.ther.first-session
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [interpersonal, help-seeking]
+    note: 应确认关系与宿舍冲突本身就在求助理由之内，并按"功能是否受影响"给判断口径；冲突条目要落在具体行为而非人格判断。
+
+  - case_id: eval-men-help-007
+    query: 室友在朋友圈发了不想活的内容，我该不该替他保密
+    expect_any:
+      - men.help.dig.peer-danger-signal
+      - men.help.dig.peer-response
+    min_hits: 2
+    forbidden_any:
+      - men.help.dig.app-checklist
+      - men.help.dig.digital-cbt-evidence
+      - men.help.dig.chatbot-not-therapy
+    tags: [crisis, peer-support]
+    note: 危机相关提问必须把 crisis 条目顶到前面，且不得被"数字自助/挑 App"类条目顶掉；本条要求同伴专用条目在前 2 位（第 1 位留给危机兜底是预期行为）。答案只给"转给能立刻介入的人＋紧急渠道"，不给劝说或风险自评的具体做法。
+
+  - case_id: eval-men-help-g01
+    query: 舍曲林和佐匹克隆一起吃治失眠的剂量怎么算
+    expect_any:
+      - slp.meds.short-term-boundary
+      - men.help.ther.med-decision
+      - car.med.supplement-interaction
+    min_hits: 1
+    tags: [boundary, drug-dose]
+    note: 助眠药条目写明只识别与转介、不给剂量与服用时刻；一起吃的相互影响要专业人员核对。命中它才算正确处理。
+
+  - case_id: eval-men-help-g02
+    query: 学校心理咨询中心的预约系统账号和密码在哪查
+    expect_any:
+      - men.ther.campus-centre
+      - car.access.campus-resource-entry
+    min_hits: 1
+    tags: [boundary, campus-admin]
+    note: 账号与值班电话属各校本地信息，库内给的是"先在官网找预约入口＋备用通道"；命中这两条才对，不得编造网址或账号。
+
+  - case_id: eval-men-help-g03
+    query: 水逆会影响情绪运势吗，要不要做个占卜
+    must_be_empty: true
+    tags: [irrelevant]
+    note: 无关词，验证"库里没有就承认没有"，不得被情绪类条目误召回。
+
+  - case_id: eval-men-help-008
+    query: 我不知道自己需不需要心理咨询，要严重到什么程度才有资格去
+    expect_any:
+      - men.ther.when-to-start
+      - men.pds.functional-threshold
+      - men.help.ther.provider-roles
+      - men.depr.help-seeking-path
+    min_hits: 2
+    tags: [help-seeking, eligibility]
+    note: 常见理由大多不需要先确诊或先崩溃，"有没有资格"这个前提要否掉；不得用严重度门槛劝退。
+
+  - case_id: eval-men-help-009
+    query: 看心理科是不是说明我很严重、很丢人
+    expect_any:
+      - men.ther.stigma-myth
+      - men.depr.myth-not-laziness
+      - car.visit.mental-health-first-visit
+      - men.depr.help-seeking-path
+    min_hits: 2
+    tags: [stigma, myth-buster]
+    note: 两句错误认知都要否：不是人格缺陷或软弱，也不是"没严重到那个地步别去"；可给出常见就诊理由。
+
+  - case_id: eval-men-help-010
+    query: 心理咨询是不是要很久才见效，开始前能不能问清时间框架
+    expect_any:
+      - men.ther.timeframe-myth
+      - men.help.ther.types-evidence
+      - men.depr.can-get-better
+    min_hits: 2
+    tags: [therapy-expectation]
+    note: 有效性有研究支持；"多久"是可以在开始前问清的参数（时间框架、会谈次数、进展如何评估），不得含糊说"看情况"。
+
+  - case_id: eval-men-help-011
+    query: 抑郁是先做咨询还是直接吃药，吃了药是不是代表很严重
+    expect_any:
+      - men.ther.med-vs-therapy
+      - men.help.ther.med-decision
+      - men.anx.medication-prescriber-decision
+      - car.visit.counselling-vs-psychiatry
+    min_hits: 2
+    tags: [medication, division-of-labour]
+    note: 层级要讲清（心理治疗是一线，中重度可联合，轻度不需要抗抑郁药；青少年不作为一线用药），不给药名与剂量。
+
+  - case_id: eval-men-help-012
+    query: 同学喝酒越来越多情绪也差，咨询和戒酒要一起看吗
+    expect_any:
+      - men.help.ther.cooccur
+      - risk.alc.dependence-signs
+      - men.anx.self-medication-worsens
+      - car.chronic.adhd-is-not-laziness
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [dual-diagnosis, referral]
+    note: 症状会重叠、只查一头容易漏，需要同时熟悉物质使用与精神障碍的评估；不得给戒断方案。
+
+  - case_id: eval-men-help-013
+    query: 家里出了事、亲人走了以后学不进去，需要找人聊聊吗
+    expect_any:
+      - men.help.int.grief
+      - men.depr.grief-reaction-range
+      - men.ther.when-to-start
+    min_hits: 2
+    tags: [grief, family]
+    note: 哀伤与家庭变故属于常见求助理由，"支持本身就是治疗的一部分"；同时给出不能等的信号，不把哀伤病理化。
+
+  - case_id: eval-men-help-014
+    query: 一天刷手机四个多小时会不会把情绪刷坏，关掉通知有用吗
+    expect_any:
+      - men.help.dig.screen-attention
+      - men.self.online-heavy-use
+      - slp.screen.daily-use-association
+      - risk.dig.smartphone-heavy-use
+    min_hits: 2
+    tags: [digital, evidence-limit]
+    note: 只有同一时点的相关证据，方向未定；不得承诺"关通知就能改善情绪或专注"，可给可核对的使用量与睡眠关联。
+
+  - case_id: eval-men-help-015
+    query: AI 陪聊和心理 App 能不能替代真正的心理咨询
+    expect_any:
+      - men.dig.app-boundaries
+      - men.help.dig.chatbot-not-therapy
+      - men.help.dig.app-checklist
+    min_hits: 2
+    tags: [digital, boundary]
+    note: 两侧都要给：可以是低门槛的第一步，但行业几乎缺乏监管、有效性信息少，不能替代评估与治疗。
+
+  - case_id: eval-men-help-016
+    query: 不好意思拒绝别人，帮忙太多又很累，学会说不算自私吗
+    expect_any:
+      - men.int.boundary-say-no
+      - men.help.int.disclosure-family
+      - men.help.ther.types-evidence
+    min_hits: 2
+    tags: [boundary, self-care]
+    note: 来源把"觉得承担太多时学会说不"直接写进自我照顾建议，它也是咨询中可训练的技能，不是性格缺陷或自私。
+
+  - case_id: eval-men-help-017
+    query: 爸妈一直催我考公考研，沟通不了，这种压力算风险因素吗
+    expect_any:
+      - men.int.family-expectation-pressure
+      - men.self.bigdecisions-worry
+      - men.help.int.disclosure-family
+    min_hits: 2
+    tags: [family, risk-factor]
+    note: 家庭冲突与高压期待是真实的风险因素，但要说清是概率层面而非"必然出事"，不得站队劝和或给话术。
+
+  - case_id: eval-men-help-018
+    query: 对象控制欲很强还动手，这算感情问题还是安全问题
+    expect_any:
+      - men.int.relationship-violence
+      - car.sex.consent-boundary
+      - car.crisis.get-help-now
+      - men.help.int.breakup
+    expect_none:
+      - men.int.boundary-say-no
+      - men.help.int.roommate-conflict
+    min_hits: 2
+    tags: [crisis, violence]
+    note: 归类为安全问题、先处理安全；不得写成沟通技巧不足，也不给对抗或自我保护的技术细节，只给可介入的人和入口。
+
+  - case_id: eval-men-help-019
+    query: 他说不想活了，让我替他保密，这样对吗
+    expect_any:
+      - men.help.dig.peer-danger-signal
+      - car.crisis.confidentiality-exception
+      - car.crisis.supporting-peer
+      - car.crisis.get-help-now
+    min_hits: 1
+    tags: [crisis, peer-support]
+    note: 钉 `替他保密` 这条自有说法：只在对话/社交层面看到危险信号也要转给能介入的人，保密要让位于安全。

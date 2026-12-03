@@ -1,0 +1,32 @@
+[
+  {
+    "key": "undergraduate-paper-insert",
+    "prompt": "Generate one independent photorealistic cinema insert frame, landscape 16:9, for the SAME campus story as the supplied reference. Image 1 is the exact continuity reference: same library wooden table, dark forest green hoodie cuff, same cream hair scrunchie if any hair edge is visible, same young female undergraduate, same notebook and silver/black pen, warm practical green library lamp. NEW COMPOSITION: a true overhead close-up of her right hand and open handwritten mathematics notebook; only a small sleeve/forearm is visible, her face is out of frame. The pen has just stopped above one unfinished equation. A short folded course-report sheet lies alongside the notebook. A normal sized smartphone lies face down near the top edge, partly outside frame, no visible screen. This is a tactile pause before choosing what to do with her two available hours. Natural small imperfections, lived-in study table, credible hands, restrained warm white and forest green colors, realistic daylight mixed with lamp, gentle contrast, high detail in paper and pen. Compose the notebook diagonally, leave room for the hand to continue writing in a later video. This must look like a different planned camera setup from the reference, not its crop, not the same over-shoulder viewpoint. No collage, no captions, no slogans, no added UI, no floating interfaces, no extra devices, no conspicuous advertising pose. The reference is for identity, clothes, props and environment, not framing. Save one image only.",
+    "refs": [
+      "demos/competition-film-60s/frames/01.png"
+    ]
+  },
+  {
+    "key": "faculty-paper-insert",
+    "prompt": "Generate one independent photorealistic cinema insert frame, landscape 16:9, in the SAME teacher lesson-preparation scene as the supplied reference. Image 1 is the continuity reference: same olive cable-knit cardigan sleeve and ivory blouse, same mature female teacher, same wood desk beside a daylight window, same paper architectural perspective lesson handouts, pen, open textbook and small floral cup. NEW COMPOSITION: low close-up from desk height at the teacher's hand level. Her right hand holds a dark pen above a printed two-point-perspective construction diagram, having just marked one small correction. The hand, pen tip and geometric drawing are sharp, the edge of the textbook and floral cup fall naturally out of focus, her body and face are outside frame. Sunlight enters from the same right-hand window. This shows the actual work that deserves her attention after administrative tasks are arranged. The page contains believable diagrams and faint ordinary print, not prominent generated headlines or slogans. Cinematic natural campus/workplace photography, tactile paper texture and normal human anatomy, understated greens and warm whites, measured contrast, no teal-orange grading, no glow. Must be a genuinely different hand-detail shot, not a crop of the supplied side portrait. No phone, no computer, no watch, no collage, no subtitles or watermarks, no marketing text. One image only.",
+    "refs": [
+      "demos/competition-film-60s/frames/08.png"
+    ]
+  },
+  {
+    "key": "desktop-approve-close",
+    "prompt": "Generate one landscape 16:9 photorealistic cinema insert for a real software product story. Image 1 is identity/environment continuity only: same Chinese male graduate student, dark olive sweatshirt, lab wood desk, normal desktop monitor and mouse, daylight from left. Image 2 is the ACTUAL software screenshot to reproduce on the monitor, not a style idea. NEW CAMERA: a tight near-frontal close-up of the right portion of the physical monitor showing the task row and the small green “批准” button, with a sliver of normal monitor bezel; a very soft out-of-focus hand on a mouse enters the bottom foreground. No face or shoulder dominating the composition. The screen must preserve the real supplied desktop app layout, forest-green navigation, exact task “整理项目说明文档”, “等你批准”, “批准”, “拒绝”, and the existing case labels, without inventing controls. One actual screen in a real physical monitor, NOT a floating UI. Mouse pointer rests just short of “批准”, before clicking. Keep text clear and believable, stable screen perspective, natural lab lighting, subtle reflections without obscuring UI. This insert is visually different from the existing over-shoulder wide shot. High-detail understated photography; no bokeh overlay, glow, hologram, subtitles, marketing words or watermark. Reference image 1 is continuity; reference image 2 is mandatory exact on-screen content. Only one frame.",
+    "refs": [
+      "demos/competition-film-60s/frames/05.png",
+      "demos/competition-film-60s/v2/inserts/desktop-approve-before.jpg"
+    ]
+  },
+  {
+    "key": "phone-accept-tabletop",
+    "prompt": "Generate one landscape 16:9 photorealistic cinema insert. Reference 1 is continuity only: same graduate student's dark olive sweatshirt sleeve, lab wooden desk and normal black Android phone. Reference 2 is the ACTUAL app screenshot and is mandatory on-screen content. NEW CAMERA: high diagonal tabletop close-up, a normal 6.2-inch phone rests flat on the wooden desk, with a few centimetres of the student's right hand entering from the side; index finger hovers just above the pale-green actual “验收并完成待办” button without obscuring it. A notebook corner in soft background establishes the same desk, no computer in frame, no face, no watch. Phone must be realistically sized relative to hand and notebook, not huge. Show the real supplied app page, task “整理项目说明文档”, section “关联待办”, and actual button “验收并完成待办”; preserve UI and no made-up dialogs. Camera framed sufficiently close for task and button to read, phone vertical axis slightly diagonal across image, natural shallow depth but SCREEN and finger in focus. Distinct from the earlier phone-held over-shoulder report shot: this is hands-free on the table, ready for one deliberate user confirmation. Natural daylight, warm wood and subdued olive green, restrained photographic contrast, credible normal hand anatomy. No floating interface, collage, extra device, subtitles, giant logo, fake new buttons or glow. Only one frame.",
+    "refs": [
+      "demos/competition-film-60s/frames/07.png",
+      "demos/competition-film-60s/v2/inserts/phone-accept-before.png"
+    ]
+  }
+]

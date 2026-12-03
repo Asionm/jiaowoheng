@@ -1,0 +1,98 @@
+[[TOP]]
+1. PLoS Med. 2025 Jan 21;22(1):e1004510. doi: 10.1371/journal.pmed.1004510. 
+eCollection 2025 Jan.
+
+Effectiveness of app-based cognitive behavioral therapy for insomnia on 
+preventing major depressive disorder in youth with insomnia and subclinical 
+depression: A randomized clinical trial.
+
+Chen SJ(1)(2)(3), Que JY(4)(5), Chan NY(1), Shi L(4), Li SX(6)(7), Chan JWY(1), 
+Huang W(4), Chen CX(1), Tsang CC(1), Ho YL(1), Morin CM(2)(3), Zhang 
+JH(1)(8)(9), Lu L(4)(10)(11), Wing YK(1)(12).
+
+Author information:
+(1)Li Chiu Kong Family Sleep Assessment Unit, Department of Psychiatry, Faculty 
+of Medicine, The Chinese University of Hong Kong, Shatin, Hong Kong SAR, China.
+(2)École de psychologie, Université Laval, Québec City, Québec, Canada.
+(3)Centre d'étude des troubles du sommeil, Université Laval, Québec City, 
+Québec, Canada.
+(4)Peking University Sixth Hospital, Peking University Institute of Mental 
+Health, NHC Key Laboratory of Mental Health (Peking University), National 
+Clinical Research Center for Mental Disorders (Peking University Sixth 
+Hospital), Peking University, Beijing, China.
+(5)Xiamen Xianyue Hospital, Xianyue Hospital Affiliated with Xiamen Medical 
+College, Fujian Psychiatric Center, Fujian Clinical Research Center for Mental 
+Disorders, Xiamen, Fujian, China.
+(6)Department of Psychology, The University of Hong Kong, Shatin, Hong Kong SAR, 
+China.
+(7)The State Key Laboratory of Brain and Cognitive Sciences, The University of 
+Hong Kong, Shatin, Hong Kong SAR, China.
+(8)Center for Sleep and Circadian Medicine, The Affiliated Brain Hospital of 
+Guangzhou Medical University, Guangzhou, Guangdong, China.
+(9)Key Laboratory of Neurogenetics and Channelopathies of Guangdong Province and 
+The Ministry of Education of China, Guangzhou Medical University, Guangzhou, 
+China.
+(10)National Institute on Drug Dependence and Beijing Key Laboratory of Drug 
+Dependence, Peking University, Beijing, China.
+(11)Peking-Tsinghua Center for Life Sciences and International Data 
+Group/McGovern Institute for Brain Research, Peking University, Beijing, China.
+(12)Faculty of Medicine, Li Ka Shing Institute of Health Sciences, The Chinese 
+University of Hong Kong, Shatin, Hong Kong SAR, China.
+
+BACKGROUND: Increasing evidence suggests that insomnia plays an important role 
+in the development of depression, supporting insomnia intervention as a 
+promising approach to prevent depression in youth. This randomized controlled 
+trial evaluated the effectiveness of app-based cognitive behavioral therapy for 
+insomnia (CBT-I) in preventing future onset of major depressive disorder (MDD) 
+in youth.
+METHODS AND FINDINGS: This was a randomized, assessor-blind, parallel 
+group-controlled trial in Chinese youth (aged 15-25 years) with insomnia 
+disorder and subclinical depressive symptoms. Participants were randomly 
+assigned (1:1) to 6-week app-based CBT-I or 6-week app-based health education 
+(HE) delivered through smartphones. Online assessments and telephone clinical 
+interviews were conducted at baseline, post-intervention, 6- and 12-month 
+follow-ups. The primary outcome was time to onset of MDD. The secondary outcomes 
+included depressive symptoms and insomnia at both symptom and disorder levels. 
+Between September 9, 2019, and November 25, 2022, 708 participants (407 females 
+[57%]; mean age, 22.1 years [SD = 1.9]) were randomly allocated to app-based 
+CBT-I group (n = 354) or app-based HE group (n = 354). Thirty-seven participants 
+(10%) in the intervention group and 62 participants (18%) in the control group 
+developed new-onset MDD throughout the 12-month follow-up, with a hazard ratio 
+of 0.58 (95% confidence interval 0.38-0.87; p = 0.008). The number needed to 
+treat to prevent MDD at 1 year was 10.9 (6.8-26.6). The app-based CBT-I group 
+has higher remission rates of insomnia disorder than the controls at 
+post-intervention (52% versus 28%; relative risk 1.83 [1.49-2.24]; p < 0.001) 
+and throughout 12-month follow-up. In addition, the CBT-I group reported a 
+greater decrease in depressive (adjusted difference -1.0 [-1.6 to -0.5]; Cohen's 
+d = 0.53; p < 0.001) and insomnia symptoms (-2.0 [-2.7 to -1.3], d = 0.78; p < 
+0.001) than the controls at post-intervention and throughout 6-month follow-up. 
+Insomnia was a mediator of intervention effects on depression. No adverse events 
+related to the interventions were reported.
+CONCLUSIONS: App-based CBT-I is effective in preventing future onset of major 
+depression and improving insomnia outcomes among youth with insomnia and 
+subclinical depression. These findings highlight the importance of targeting 
+insomnia to prevent the onset of MDD and emphasize the need for wider 
+dissemination of digital CBT-I to promote sleep and mental health in the youth 
+population.
+TRIAL REGISTRATION: ClinicalTrials.Gov (NCT04069247).
+
+Copyright: © 2025 Chen et al. This is an open access article distributed under 
+the terms of the Creative Commons Attribution License, which permits 
+unrestricted use, distribution, and reproduction in any medium, provided the 
+original author and source are credited.
+
+DOI: 10.1371/journal.pmed.1004510
+PMCID: PMC11750088
+PMID: 39836656 [Indexed for MEDLINE]
+
+Conflict of interest statement: I have read the journal’s policy and the authors 
+of this manuscript have the following competing interests: YKW received personal 
+fees from Eisai Co, Ltd, for delivering a lecture and Consultation, and 
+sponsorship from Lundbeck HK Ltd and Aculys Pharma, Inc outside the submitted 
+work. CMM received research support from Idorsia, Eisai and Lallemand Health 
+Solutions, personal fees from Idorsia, Eisai and Haleon, and received royalties 
+from Mapi Research Trust outside the submitted work. JHZ provided consultancy 
+for BestCare & SuMian BioTech Co, Ltd. JWYC received personal fee from Eisai 
+Co., Ltd and travel support from Lundbeck HK limited for overseas conference 
+outside the submitted work. The other authors have declared that no competing 
+interests exist (SJC, QJY, NYC, LS, SXL, WZH, CXC, CCT, YLH, and LL).

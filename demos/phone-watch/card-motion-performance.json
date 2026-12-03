@@ -1,0 +1,81 @@
+{
+  "method": "Four identical 220px mouse drags in the same Flutter Web phone preview. Metrics are clipped from first pointerdown to last pointerup; source trace is Chrome CDP. Both trimmed input windows contain 35 pointermove dispatches. No Android frame-rate claim.",
+  "baseline_commit": "998f27b",
+  "candidate_commit": "d77a073",
+  "runs": {
+    "before": {
+      "window_ms": 2185.83,
+      "pointer_downs": 4,
+      "pointer_moves": 35,
+      "events": {
+        "Layout": {
+          "count": 42,
+          "sum_ms": 8.978,
+          "p95_ms": 0.261,
+          "max_ms": 3.35
+        },
+        "Paint": {
+          "count": 70,
+          "sum_ms": 7.816,
+          "p95_ms": 0.153,
+          "max_ms": 0.335
+        },
+        "PrePaint": {
+          "count": 238,
+          "sum_ms": 6.489,
+          "p95_ms": 0.1,
+          "max_ms": 0.167
+        },
+        "RasterTask": {
+          "count": 120,
+          "sum_ms": 2.051,
+          "p95_ms": 0.041,
+          "max_ms": 0.092
+        },
+        "main_dart_js": {
+          "count": 224,
+          "sum_ms": 504.128,
+          "p95_ms": 7.607,
+          "max_ms": 21.163
+        }
+      }
+    },
+    "after": {
+      "window_ms": 2003.275,
+      "pointer_downs": 4,
+      "pointer_moves": 35,
+      "events": {
+        "Layout": {
+          "count": 14,
+          "sum_ms": 1.934,
+          "p95_ms": 0.249,
+          "max_ms": 0.249
+        },
+        "Paint": {
+          "count": 20,
+          "sum_ms": 2.262,
+          "p95_ms": 0.242,
+          "max_ms": 0.242
+        },
+        "PrePaint": {
+          "count": 184,
+          "sum_ms": 4.84,
+          "p95_ms": 0.086,
+          "max_ms": 0.197
+        },
+        "RasterTask": {
+          "count": 25,
+          "sum_ms": 0.846,
+          "p95_ms": 0.075,
+          "max_ms": 0.096
+        },
+        "main_dart_js": {
+          "count": 202,
+          "sum_ms": 282.369,
+          "p95_ms": 4.565,
+          "max_ms": 8.526
+        }
+      }
+    }
+  }
+}

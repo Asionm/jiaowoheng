@@ -1,0 +1,253 @@
+[
+  {
+    "id": "01",
+    "start": 0,
+    "end": 5,
+    "who": "小许 · 本科生",
+    "title": "今晚只有两小时",
+    "voice": "明天交报告，周五考试。我今晚，只有两小时。",
+    "scene": "图书馆，中近景。同一位深绿连帽衫、米色发圈的女大学生，摊开线代习题和报告笔记，停笔想了一下。不开着电脑，没有发光的悬浮界面。",
+    "motion": "相机从桌上的习题缓慢移到她停住的笔和侧脸；她轻轻呼气，拿起手机。只完成拿起这个动作，不翻页、不变出新物体。",
+    "overlay": "小许 / 本科生\n今晚，只有两小时",
+    "refs": ["campus-undergraduate.png"],
+    "visual": "Create a new single cinematic live-action-looking still, not a collage. Same female undergraduate as reference 1: dark green hoodie, dark hair tied with a beige scrunchie, ordinary Chinese university library. Medium close side view with open mathematics exercises, hand-written report notes, a pen paused over paper. A normal 6.1-inch Android phone lies screen-down nearby. No open laptop and no visible software display in this establishing shot. She looks mildly stuck, not distressed or posing. Early evening warm desk lamp, real worn paper, natural skin. Leave lower 15 percent quiet for subtitles added later.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 01.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-undergraduate.png): 人物、服装与生活场景连续性参考\nScene: Create a new single cinematic live-action-looking still, not a collage. Same female undergraduate as reference 1: dark green hoodie, dark hair tied with a beige scrunchie, ordinary Chinese university library. Medium close side view with open mathematics exercises, hand-written report notes, a pen paused over paper. A normal 6.1-inch Android phone lies screen-down nearby. No open laptop and no visible software display in this establishing shot. She looks mildly stuck, not distressed or posing. Early evening warm desk lamp, real worn paper, natural skin. Leave lower 15 percent quiet for subtitles added later.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-undergraduate.png"
+    ],
+    "frame": "frames/01.png",
+    "video_prompt": "镜头 01｜今晚只有两小时｜5 秒｜16:9\n\n以 01.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：相机从桌上的习题缓慢移到她停住的笔和侧脸；她轻轻呼气，拿起手机。只完成拿起这个动作，不翻页、不变出新物体。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：明天交报告，周五考试。我今晚，只有两小时。\n后期字幕/标注（不要烘焙进生成视频）：小许 / 本科生\n今晚，只有两小时\n"
+  },
+  {
+    "id": "02",
+    "start": 5,
+    "end": 10,
+    "who": "小许 · 本科生",
+    "title": "把空档和任务一起说清楚",
+    "voice": "我把时间和要做的事，一起告诉交我衡。",
+    "scene": "同一张图书馆书桌，越肩手部特写。手机显示实际的两小时安排对话和报告保存候选，桌上的习题延续上镜。",
+    "motion": "缓慢推近手机约 5%；右手食指轻点一次候选卡的“添加待办”位置，随后停住。画面在点击处切走，屏幕不自动变成另一页。",
+    "overlay": "先说清楚，再确认保存",
+    "refs": ["campus-undergraduate.png", "undergraduate-agent-plan.png"],
+    "visual": "Same woman and library desk as reference 1, tighter over-shoulder shot from her right, both hands holding a normally sized Android phone, one index finger hovering near the save-candidate button, not covering the text. Reference 2 is the exact app screen to insert inside the physical phone display, preserving its cream-green design, Chinese chat, 20:00–20:30, 20:30–21:10, 21:10–21:30 schedule, report candidate and bottom tabs. Screen must occupy roughly 55 percent of image height, frontal enough to read, perspective believable, no extra floating UI or enlarged phone. Show notebook edge and green sleeve, shallow natural background. No laptop visible.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 02.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-undergraduate.png): 人物、服装与生活场景连续性参考; Image 2 (undergraduate-agent-plan.png): 必须放进设备屏幕的实际软件截图\nScene: Same woman and library desk as reference 1, tighter over-shoulder shot from her right, both hands holding a normally sized Android phone, one index finger hovering near the save-candidate button, not covering the text. Reference 2 is the exact app screen to insert inside the physical phone display, preserving its cream-green design, Chinese chat, 20:00–20:30, 20:30–21:10, 21:10–21:30 schedule, report candidate and bottom tabs. Screen must occupy roughly 55 percent of image height, frontal enough to read, perspective believable, no extra floating UI or enlarged phone. Show notebook edge and green sleeve, shallow natural background. No laptop visible.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-undergraduate.png",
+      "demos\\landing-scroll\\assets\\undergraduate-agent-plan.png"
+    ],
+    "frame": "frames/02.png",
+    "video_prompt": "镜头 02｜把空档和任务一起说清楚｜5 秒｜16:9\n\n以 02.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：缓慢推近手机约 5%；右手食指轻点一次候选卡的“添加待办”位置，随后停住。画面在点击处切走，屏幕不自动变成另一页。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：我把时间和要做的事，一起告诉交我衡。\n后期字幕/标注（不要烘焙进生成视频）：先说清楚，再确认保存\n"
+  },
+  {
+    "id": "03",
+    "start": 10,
+    "end": 15,
+    "who": "小许 · 本科生",
+    "title": "做完一件，看清剩下什么",
+    "voice": "先补报告，再做题。出门前，看一眼还剩什么。",
+    "scene": "图书馆门口，手表戴在小许左手腕上。屏幕只剩线代习题和小组展示，右手拿着合上的笔记本。",
+    "motion": "她站定后抬左腕看一眼，右手的笔记本保持不变；相机轻微跟随抬腕。不要在走路时低头操作，也不要让手表离开手腕。",
+    "overlay": "报告已完成\n剩下的，接着做",
+    "refs": ["campus-undergraduate.png", "undergraduate-watch-course.png"],
+    "visual": "Same undergraduate from reference 1, dark green hoodie and beige hair scrunchie, leaving a university library at blue-hour dusk. Close over-shoulder wrist detail, she is standing still just outside the entrance. A small black rectangular smartwatch is properly fastened on her LEFT wrist with a continuous normal black strap around the wrist; her right hand naturally carries a closed notebook. Reference 2 is the exact watch app screen on the worn watch, showing the two remaining study tasks. The watch is realistically about 4 cm, phone is fully put away, no computer. Watch and sleeve in focus, library entrance softly blurred, no oversized watch, no floating device, no giant screen.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 03.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-undergraduate.png): 人物、服装与生活场景连续性参考; Image 2 (undergraduate-watch-course.png): 必须放进设备屏幕的实际软件截图\nScene: Same undergraduate from reference 1, dark green hoodie and beige hair scrunchie, leaving a university library at blue-hour dusk. Close over-shoulder wrist detail, she is standing still just outside the entrance. A small black rectangular smartwatch is properly fastened on her LEFT wrist with a continuous normal black strap around the wrist; her right hand naturally carries a closed notebook. Reference 2 is the exact watch app screen on the worn watch, showing the two remaining study tasks. The watch is realistically about 4 cm, phone is fully put away, no computer. Watch and sleeve in focus, library entrance softly blurred, no oversized watch, no floating device, no giant screen.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-undergraduate.png",
+      "demos\\landing-scroll\\assets\\undergraduate-watch-course.png"
+    ],
+    "frame": "frames/03.png",
+    "video_prompt": "镜头 03｜做完一件，看清剩下什么｜5 秒｜16:9\n\n以 03.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：她站定后抬左腕看一眼，右手的笔记本保持不变；相机轻微跟随抬腕。不要在走路时低头操作，也不要让手表离开手腕。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：先补报告，再做题。出门前，看一眼还剩什么。\n后期字幕/标注（不要烘焙进生成视频）：报告已完成\n剩下的，接着做\n"
+  },
+  {
+    "id": "04",
+    "start": 15,
+    "end": 20,
+    "who": "小林 · 研究生",
+    "title": "校园路上先接住想法",
+    "voice": "组会刚结束，我想起项目说明还没补。",
+    "scene": "校园林荫路，小林停在路边，正常握持手机。“整理项目说明文档”的待办详情可见，不出现办公室或电脑。",
+    "motion": "从后侧轻轻推进，小林在路边停稳后看手机，拇指移到桌面执行入口附近。屏幕保持同一项任务，不做手机到电脑变形转场。",
+    "overlay": "小林 / 研究生\n先把要求留在任务里",
+    "refs": ["campus-research-walking-v2.png", "research-task-brief.png"],
+    "visual": "Same male postgraduate as reference 1, short tousled black hair, thin black glasses, dark olive sweatshirt, beige trousers and black backpack. He has stopped at the edge of the same tree-lined red-brick Chinese university path. Medium close over-the-right-shoulder view, head shoulder and his right hand naturally holding a normal 6.1-inch Android phone approximately 14.7 by 7 cm. Reference 2 is the exact app screen on the phone, preserving the task 整理项目说明文档 and desktop execution entry. Phone only 20–25 percent of frame height, realistic hand-to-phone proportion. Campus trees and red brick behind, no office, no laptop, no desktop computer. Bright soft late-afternoon daylight.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 04.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-research-walking-v2.png): 人物、服装与生活场景连续性参考; Image 2 (research-task-brief.png): 必须放进设备屏幕的实际软件截图\nScene: Same male postgraduate as reference 1, short tousled black hair, thin black glasses, dark olive sweatshirt, beige trousers and black backpack. He has stopped at the edge of the same tree-lined red-brick Chinese university path. Medium close over-the-right-shoulder view, head shoulder and his right hand naturally holding a normal 6.1-inch Android phone approximately 14.7 by 7 cm. Reference 2 is the exact app screen on the phone, preserving the task 整理项目说明文档 and desktop execution entry. Phone only 20–25 percent of frame height, realistic hand-to-phone proportion. Campus trees and red brick behind, no office, no laptop, no desktop computer. Bright soft late-afternoon daylight.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-research-walking-v2.png",
+      "demos\\landing-scroll\\assets\\research-task-brief.png"
+    ],
+    "frame": "frames/04.png",
+    "video_prompt": "镜头 04｜校园路上先接住想法｜5 秒｜16:9\n\n以 04.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：从后侧轻轻推进，小林在路边停稳后看手机，拇指移到桌面执行入口附近。屏幕保持同一项任务，不做手机到电脑变形转场。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：组会刚结束，我想起项目说明还没补。\n后期字幕/标注（不要烘焙进生成视频）：小林 / 研究生\n先把要求留在任务里\n"
+  },
+  {
+    "id": "05",
+    "start": 20,
+    "end": 26,
+    "who": "小林 · 研究生",
+    "title": "回到本机，核对后继续",
+    "voice": "路上先记下来。回到电脑，确认后再开始。",
+    "scene": "实验室的普通办公桌，越肩看单台显示器。信风显示同一个文档任务和 experiment-notes 目录，小林的手在鼠标上。",
+    "motion": "固定越肩机位，仅轻微推近显示器；鼠标朝“任务”导航移动一次，屏幕保持待确认状态。批准操作放在剪辑说明中，不凭空生成不存在的批准按钮。",
+    "overlay": "同一项任务 / 本机确认后执行",
+    "refs": ["campus-research-walking-v2.png", "research-desktop-approval.png"],
+    "visual": "Same male postgraduate as reference 1, glasses and dark olive sweatshirt, now seated at a modest university research office desk, backpack on chair. Over-shoulder medium close shot, one normal 24-inch desktop monitor and mouse, no phone or watch visible. Reference 2 is the exact complete Windows 信风 interface inside monitor screen, task 整理项目说明文档 in waiting state and D:/research/experiment-notes directory; preserve actual interface and local example labels, do not invent extra approval buttons, progress numbers or code windows. His hand rests on mouse. Monitor readable about 55 percent of frame width, subtle everyday cables and notebook, no futuristic lab props. Natural window lighting, consistent warm/olive palette.",
+    "duration": 6,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 05.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-research-walking-v2.png): 人物、服装与生活场景连续性参考; Image 2 (research-desktop-approval.png): 必须放进设备屏幕的实际软件截图\nScene: Same male postgraduate as reference 1, glasses and dark olive sweatshirt, now seated at a modest university research office desk, backpack on chair. Over-shoulder medium close shot, one normal 24-inch desktop monitor and mouse, no phone or watch visible. Reference 2 is the exact complete Windows 信风 interface inside monitor screen, task 整理项目说明文档 in waiting state and D:/research/experiment-notes directory; preserve actual interface and local example labels, do not invent extra approval buttons, progress numbers or code windows. His hand rests on mouse. Monitor readable about 55 percent of frame width, subtle everyday cables and notebook, no futuristic lab props. Natural window lighting, consistent warm/olive palette.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-research-walking-v2.png",
+      "demos\\landing-scroll\\assets\\research-desktop-approval.png"
+    ],
+    "frame": "frames/05.png",
+    "video_prompt": "镜头 05｜回到本机，核对后继续｜6 秒｜16:9\n\n以 05.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：固定越肩机位，仅轻微推近显示器；鼠标朝“任务”导航移动一次，屏幕保持待确认状态。批准操作放在剪辑说明中，不凭空生成不存在的批准按钮。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：路上先记下来。回到电脑，确认后再开始。\n后期字幕/标注（不要烘焙进生成视频）：同一项任务 / 本机确认后执行\n"
+  },
+  {
+    "id": "06",
+    "start": 26,
+    "end": 30,
+    "who": "小林 · 研究生",
+    "title": "出门后，抬腕核对待办",
+    "voice": "出去取材料，抬腕还能看到这件事。",
+    "scene": "回到校园室外，小林站定抬左腕。表上仍然只有同一项说明文档待办，不能显示未实现的进度或报告。",
+    "motion": "只做轻微抬腕和自然呼吸，镜头横移不超过 3%。表盘内容完全锁定，不弹窗、不滚动、不变成任务完成。",
+    "overlay": "手机收起，也能看一眼待办",
+    "refs": [
+      "campus-research-walking-v2.png",
+      "research-watch-document.png",
+      "campus-research-watch-document.png"
+    ],
+    "visual": "Use reference 1 for same male postgraduate dark olive sleeve and backpack identity; reference 3 for an outdoor wrist-view photographic composition, but create a new wide frame. He is standing still beside a campus path, close-up of his LEFT wrist with a normal black rectangular smartwatch correctly fastened around it, natural human wrist anatomy, only one visible screen. Reference 2 is the exact watch interface: the same pending task 整理项目说明文档, not any study-group task; no progress bars, report or notifications. Phone in pocket, no computer outdoors. Watch about 4 cm, sleeve and fingers in correct proportions, soft trees and red-brick bokeh, realistic skin and strap.",
+    "duration": 4,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 06.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-research-walking-v2.png): 人物、服装与生活场景连续性参考; Image 2 (research-watch-document.png): 必须放进设备屏幕的实际软件截图; Image 3 (campus-research-watch-document.png): 正确戴表方式与户外构图参考\nScene: Use reference 1 for same male postgraduate dark olive sleeve and backpack identity; reference 3 for an outdoor wrist-view photographic composition, but create a new wide frame. He is standing still beside a campus path, close-up of his LEFT wrist with a normal black rectangular smartwatch correctly fastened around it, natural human wrist anatomy, only one visible screen. Reference 2 is the exact watch interface: the same pending task 整理项目说明文档, not any study-group task; no progress bars, report or notifications. Phone in pocket, no computer outdoors. Watch about 4 cm, sleeve and fingers in correct proportions, soft trees and red-brick bokeh, realistic skin and strap.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-research-walking-v2.png",
+      "demos\\landing-scroll\\assets\\research-watch-document.png",
+      "demos\\landing-scroll\\assets\\campus-research-watch-document.png"
+    ],
+    "frame": "frames/06.png",
+    "video_prompt": "镜头 06｜出门后，抬腕核对待办｜4 秒｜16:9\n\n以 06.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：只做轻微抬腕和自然呼吸，镜头横移不超过 3%。表盘内容完全锁定，不弹窗、不滚动、不变成任务完成。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：出去取材料，抬腕还能看到这件事。\n后期字幕/标注（不要烘焙进生成视频）：手机收起，也能看一眼待办\n"
+  },
+  {
+    "id": "07",
+    "start": 30,
+    "end": 36,
+    "who": "小林 · 研究生",
+    "title": "看过具体改动，再完成",
+    "voice": "报告和改动都在原任务里。看过了，我再划掉。",
+    "scene": "回到室内，手机交付物页展开 README 改动；Python 环境、启动命令和三个目录说明可见。不是空白报告。",
+    "motion": "极慢推近手机 4%；拇指停在边缘，屏幕保持可读。不要让视频模型续写文字。前 3 秒展示改动，后 3 秒在后期可用原始报告截图切入。",
+    "overlay": "安装步骤 / 启动命令 / 目录说明",
+    "refs": ["campus-research-walking-v2.png", "research-readme-changes.png"],
+    "visual": "Same male postgraduate from reference 1, dark olive sleeve. Tight over-shoulder hands close-up at a research-office desk, one normal Android phone held steadily nearly frontal, screen occupies about 65 percent of frame height. Reference 2 is the exact app delivery/diff screen to map into the phone: README.md, Python environment, requirements install, start command and data/raw, src, reports directories. Preserve all actual cream-green interface and Chinese text, local sample labels. No laptop or monitor competing with phone, only blurred notebook/wood desk, right thumb rests on bezel and does not cover code. Avoid faux generic terminal, no glowing graphics, no new UI or extra icons.",
+    "duration": 6,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 07.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-research-walking-v2.png): 人物、服装与生活场景连续性参考; Image 2 (research-readme-changes.png): 必须放进设备屏幕的实际软件截图\nScene: Same male postgraduate from reference 1, dark olive sleeve. Tight over-shoulder hands close-up at a research-office desk, one normal Android phone held steadily nearly frontal, screen occupies about 65 percent of frame height. Reference 2 is the exact app delivery/diff screen to map into the phone: README.md, Python environment, requirements install, start command and data/raw, src, reports directories. Preserve all actual cream-green interface and Chinese text, local sample labels. No laptop or monitor competing with phone, only blurred notebook/wood desk, right thumb rests on bezel and does not cover code. Avoid faux generic terminal, no glowing graphics, no new UI or extra icons.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-research-walking-v2.png",
+      "demos\\landing-scroll\\assets\\research-readme-changes.png"
+    ],
+    "frame": "frames/07.png",
+    "video_prompt": "镜头 07｜看过具体改动，再完成｜6 秒｜16:9\n\n以 07.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：极慢推近手机 4%；拇指停在边缘，屏幕保持可读。不要让视频模型续写文字。前 3 秒展示改动，后 3 秒在后期可用原始报告截图切入。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：报告和改动都在原任务里。看过了，我再划掉。\n后期字幕/标注（不要烘焙进生成视频）：安装步骤 / 启动命令 / 目录说明\n"
+  },
+  {
+    "id": "08",
+    "start": 36,
+    "end": 40,
+    "who": "陈老师 · 教职工",
+    "title": "备课时，还有临时的事",
+    "voice": "课还没备完，临时的事又来了。",
+    "scene": "陈老师侧面阅读纸质讲义，在纸本上记下一项临时事务。保留书本、杯子、窗边书桌，不放电脑屏幕。",
+    "motion": "同一侧面机位，翻过一张纸，在笔记本上记一笔；她继续看回讲义。不要对镜头说话或突然出现电脑。",
+    "overlay": "陈老师 / 教职工",
+    "refs": ["campus-faculty-lesson.png"],
+    "visual": "Same Chinese female university lecturer as reference 1, early 40s, dark hair in a loose low bun, olive knitted cardigan over ivory blouse, same warm wood desk with paper handouts about perspective, open reference book, handwritten lesson notebook, floral ceramic mug and window with trees. Natural side-view medium shot, she pauses reading a paper and jots a short note on paper. No computer, no laptop, no lit phone screen. Quiet ordinary lesson preparation, no glamorous office, no staged smile. Keep normal realistic face and hands, soft daylight and real paper texture.",
+    "duration": 4,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 08.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-faculty-lesson.png): 人物、服装与生活场景连续性参考\nScene: Same Chinese female university lecturer as reference 1, early 40s, dark hair in a loose low bun, olive knitted cardigan over ivory blouse, same warm wood desk with paper handouts about perspective, open reference book, handwritten lesson notebook, floral ceramic mug and window with trees. Natural side-view medium shot, she pauses reading a paper and jots a short note on paper. No computer, no laptop, no lit phone screen. Quiet ordinary lesson preparation, no glamorous office, no staged smile. Keep normal realistic face and hands, soft daylight and real paper texture.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-faculty-lesson.png"
+    ],
+    "frame": "frames/08.png",
+    "video_prompt": "镜头 08｜备课时，还有临时的事｜4 秒｜16:9\n\n以 08.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：同一侧面机位，翻过一张纸，在笔记本上记一笔；她继续看回讲义。不要对镜头说话或突然出现电脑。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：课还没备完，临时的事又来了。\n后期字幕/标注（不要烘焙进生成视频）：陈老师 / 教职工\n"
+  },
+  {
+    "id": "09",
+    "start": 40,
+    "end": 45,
+    "who": "陈老师 · 教职工",
+    "title": "把备课与事务分开记",
+    "voice": "先分别记好，眼前专心把课备好。",
+    "scene": "同一间办公室，桌面电脑 Web 日历清单特写。四项具体待办可辨：讲义、资料目录、教研讨论、周五材料。",
+    "motion": "侧后方缓慢推近显示器，陈老师用鼠标核对一项清单，屏幕不生成新任务。不做密集提示或连续弹窗。",
+    "overlay": "讲义 / 教研讨论 / 周五材料",
+    "refs": ["campus-faculty-lesson.png", "faculty-web-calendar.png"],
+    "visual": "Same lecturer olive cardigan and ivory blouse from reference 1 in same ordinary warm university office. New composition: over-shoulder view of one normal desktop monitor on a side portion of the desk, lecturer shoulder and mouse hand visible, paper teaching notes nearby. Reference 2 is the exact current Flutter Web calendar and four-task list inside monitor; preserve four actual task names 核对第二章讲义与课堂例题, 整理课程资料目录, 周五提交课程说明材料, 确认周四教研讨论时间. Monitor occupies about 60 percent width, relatively frontal to remain readable, phone put away, no watch visible, realistic proportions, natural window light. No invented school integrations, dashboards or notification bubbles.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 09.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-faculty-lesson.png): 人物、服装与生活场景连续性参考; Image 2 (faculty-web-calendar.png): 必须放进设备屏幕的实际软件截图\nScene: Same lecturer olive cardigan and ivory blouse from reference 1 in same ordinary warm university office. New composition: over-shoulder view of one normal desktop monitor on a side portion of the desk, lecturer shoulder and mouse hand visible, paper teaching notes nearby. Reference 2 is the exact current Flutter Web calendar and four-task list inside monitor; preserve four actual task names 核对第二章讲义与课堂例题, 整理课程资料目录, 周五提交课程说明材料, 确认周四教研讨论时间. Monitor occupies about 60 percent width, relatively frontal to remain readable, phone put away, no watch visible, realistic proportions, natural window light. No invented school integrations, dashboards or notification bubbles.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-faculty-lesson.png",
+      "demos\\landing-scroll\\assets\\faculty-web-calendar.png"
+    ],
+    "frame": "frames/09.png",
+    "video_prompt": "镜头 09｜把备课与事务分开记｜5 秒｜16:9\n\n以 09.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：侧后方缓慢推近显示器，陈老师用鼠标核对一项清单，屏幕不生成新任务。不做密集提示或连续弹窗。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：先分别记好，眼前专心把课备好。\n后期字幕/标注（不要烘焙进生成视频）：讲义 / 教研讨论 / 周五材料\n"
+  },
+  {
+    "id": "10",
+    "start": 45,
+    "end": 50,
+    "who": "陈老师 · 教职工",
+    "title": "交回来的，是具体文件目录",
+    "voice": "讲义、例题和作业，电脑帮我列出目录。",
+    "scene": "手机文件页特写，课程资料索引展开，真实列出透视基础、两点透视和空间构成。旁边是对应纸质材料。",
+    "motion": "镜头静稳，只有一次很小的视差移动；手指停在边框，不滚屏。文件文字保持逐字一致，不自动生成新文件。",
+    "overlay": "课程资料索引.md",
+    "refs": ["campus-faculty-lesson.png", "faculty-materials-index.png"],
+    "visual": "Same lecturer olive cardigan from reference 1; tight top-oblique view of her hands naturally holding one normal Android phone above her teaching desk, actual paper perspective drawings and an open notebook softly visible at edges. Reference 2 is the exact phone screen inside device: expanded 课程资料索引.md with lecture, classroom example and assignment file names. Phone display nearly frontal and about 65 percent frame height, entire device body proportional to ordinary adult hand. Preserve real app design, no generic generated document, no floating windows, no computer screen in this shot. Warm everyday natural texture, no glossy advertising look.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 10.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-faculty-lesson.png): 人物、服装与生活场景连续性参考; Image 2 (faculty-materials-index.png): 必须放进设备屏幕的实际软件截图\nScene: Same lecturer olive cardigan from reference 1; tight top-oblique view of her hands naturally holding one normal Android phone above her teaching desk, actual paper perspective drawings and an open notebook softly visible at edges. Reference 2 is the exact phone screen inside device: expanded 课程资料索引.md with lecture, classroom example and assignment file names. Phone display nearly frontal and about 65 percent frame height, entire device body proportional to ordinary adult hand. Preserve real app design, no generic generated document, no floating windows, no computer screen in this shot. Warm everyday natural texture, no glossy advertising look.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-faculty-lesson.png",
+      "demos\\landing-scroll\\assets\\faculty-materials-index.png"
+    ],
+    "frame": "frames/10.png",
+    "video_prompt": "镜头 10｜交回来的，是具体文件目录｜5 秒｜16:9\n\n以 10.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：镜头静稳，只有一次很小的视差移动；手指停在边框，不滚屏。文件文字保持逐字一致，不自动生成新文件。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：讲义、例题和作业，电脑帮我列出目录。\n后期字幕/标注（不要烘焙进生成视频）：课程资料索引.md\n"
+  },
+  {
+    "id": "11",
+    "start": 50,
+    "end": 55,
+    "who": "陈老师 · 教职工",
+    "title": "把注意力留给眼前这堂课",
+    "voice": "讲义核对完了，周五的材料还在清单里。",
+    "scene": "陈老师合上备课本，拿起讲义离开书桌，准备去上课。画面没有设备界面。",
+    "motion": "固定侧面中景，她收起笔、合上本子并拿起讲义，动作放松，不匆忙。最后半秒停留在被阳光照亮的书桌。",
+    "overlay": "把力气，留给真正在意的事",
+    "refs": ["campus-faculty-lesson.png"],
+    "visual": "Same lecturer, clothing, desk and office as reference 1. Slightly wider natural side-view, the lesson has been prepared: she gently closes a handwritten notebook and gathers paper lesson handouts before heading to class. Her hand position is ready to lift the papers, not waving them. Frame includes window trees and bookcase, daylight on wooden desk, ordinary floral mug. No computer, no phone screen, no watch, no composite of three people. Quiet relieved expression, not posing or looking at camera. Leave lower 15 percent calm for later subtitles.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 11.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: Image 1 (campus-faculty-lesson.png): 人物、服装与生活场景连续性参考\nScene: Same lecturer, clothing, desk and office as reference 1. Slightly wider natural side-view, the lesson has been prepared: she gently closes a handwritten notebook and gathers paper lesson handouts before heading to class. Her hand position is ready to lift the papers, not waving them. Frame includes window trees and bookcase, daylight on wooden desk, ordinary floral mug. No computer, no phone screen, no watch, no composite of three people. Quiet relieved expression, not posing or looking at camera. Leave lower 15 percent calm for later subtitles.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [
+      "demos\\landing-scroll\\assets\\campus-faculty-lesson.png"
+    ],
+    "frame": "frames/11.png",
+    "video_prompt": "镜头 11｜把注意力留给眼前这堂课｜5 秒｜16:9\n\n以 11.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：固定侧面中景，她收起笔、合上本子并拿起讲义，动作放松，不匆忙。最后半秒停留在被阳光照亮的书桌。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：讲义核对完了，周五的材料还在清单里。\n后期字幕/标注（不要烘焙进生成视频）：把力气，留给真正在意的事\n"
+  },
+  {
+    "id": "12",
+    "start": 55,
+    "end": 60,
+    "who": "片尾旁白",
+    "title": "交我衡",
+    "voice": "交我衡。比你多想一步，却不打扰你。",
+    "scene": "安静的校园窗边与木桌，画面中央留白。后期叠加正式品牌图形和主标语，底部窄行 openJiuwen 与比赛致谢。",
+    "motion": "仅极轻缓的日光变化和窗外树叶，镜头不变焦。正式 Logo、标语与致谢在后期叠加，整个片尾保持 5 秒。",
+    "overlay": "交我衡\n比你多想一步，却不打扰你。\n由 openJiuwen 强力驱动",
+    "refs": [],
+    "visual": "A quiet photorealistic wide end-card background for a Chinese university everyday-life product film: soft out-of-focus campus trees through a window at far edge, a subtle warm wood desk surface in the lower fifth, mostly calm warm ivory softly lit wall with very faint natural leaf shadows across the central 70 percent. Restrained forest-green and warm ivory color feeling matches real campus scenes. Generous clean negative space in the middle for an exact logo and Chinese slogan to be composited later. No people, no device, no UI, no lettering, no logo, no typography, no watermarks, no decorative tech graphics. Simple naturally filmed atmosphere, not a gradient poster.",
+    "duration": 5,
+    "image_prompt": "Use case: photorealistic-natural.\nAsset type: one production-ready storyboard keyframe for a 60-second campus product film, shot 12.\nOutput: a SINGLE full-frame cinematic landscape still, 16:9, preferably 1920x1080. No panel grid, no contact sheet, no storyboard borders or numbers.\nStyle: candid restrained live-action documentary, ordinary Chinese university life, believable hands, normal device sizes, soft natural lighting, green/ivory everyday palette. No futuristic visual effects, glamour models, stock-photo smiles or heavy teal-orange grading.\nReference roles: No image inputs; new background only.\nScene: A quiet photorealistic wide end-card background for a Chinese university everyday-life product film: soft out-of-focus campus trees through a window at far edge, a subtle warm wood desk surface in the lower fifth, mostly calm warm ivory softly lit wall with very faint natural leaf shadows across the central 70 percent. Restrained forest-green and warm ivory color feeling matches real campus scenes. Generous clean negative space in the middle for an exact logo and Chinese slogan to be composited later. No people, no device, no UI, no lettering, no logo, no typography, no watermarks, no decorative tech graphics. Simple naturally filmed atmosphere, not a gradient poster.\nUI rules: any screen uses only the supplied real software screenshot as its visual content; keep layout, Chinese labels and task identity. Never replace it with an invented app. Do not show more devices than requested. No screen hovering in the air. Do not put a watch on a stand. Do not add unsupported sensors or automatic school-system data.\nTypography: NO subtitles, captions, shot number, promotional copy or watermarks baked into this still. Existing text INSIDE the supplied software screenshot must remain. Reserve bottom 15 percent for subtitles added later.\n",
+    "reference_paths": [],
+    "frame": "frames/12.png",
+    "video_prompt": "镜头 12｜交我衡｜5 秒｜16:9\n\n以 12.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。\n\n动作与摄影：仅极轻缓的日光变化和窗外树叶，镜头不变焦。正式 Logo、标语与致谢在后期叠加，整个片尾保持 5 秒。\n\n不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。\n\n声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。\n后期旁白（不要生成人物口型）：交我衡。比你多想一步，却不打扰你。\n后期字幕/标注（不要烘焙进生成视频）：交我衡\n比你多想一步，却不打扰你。\n由 openJiuwen 强力驱动\n"
+  }
+]

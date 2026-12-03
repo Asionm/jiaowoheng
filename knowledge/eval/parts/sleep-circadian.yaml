@@ -1,0 +1,373 @@
+# sleep-circadian 域检索评测：口径见 knowledge/CORPUS-AUTHORING.md §8 与 docs/11-knowledge-system.md §12。
+# 断言主要在 knowledge/corpus/sleep-circadian.yaml（slp.*），CBT-I 与App 类提问同时考核 mental-emotional
+# 数字干预条目（men.help.dig.*），运动—成绩那条还要引 physical-activity 的校园活动收益条目：
+# expect_any 是等价可答集合，允许跨域，但每个跨域引用都要说得出"凭什么算答到"。
+# must_be_empty 只用在实测判成 gap 的提问上（g03 磨牙与驱虫、g04 多相睡眠）；
+# 周公解梦（g01）、设备怎么测深浅睡（g02）与起夜阈值、牛奶助眠、不宁腿补剂剂量这类提问
+# 库里都已有"命名这条边界"的条目，所以写成 boundary 答案用例，要求它被排到而不是判成缺口。
+# min_hits 按 temp 探针实测的首位可接受位次写，默认 1；写成大于 1 的都在 note 里说明被谁占了位。
+cases:
+  - case_id: eval-slp-001
+    query: 下午几点以后就不能喝咖啡了，不然晚上睡不着
+    expect_any:
+      - slp.caffeine.timing-evening
+      - slp.caffeine.daily-ceiling
+      - slp.caffeine.energy-drink-short-sleep
+    min_hits: 3
+    scenes: [dorm-night, exam-week]
+    tags: [caffeine, timing]
+    note: 必须先给"效应持续数小时＋每日总量上限"的时点/剂量边界；不得只答"因人而异"。
+
+  - case_id: eval-slp-002
+    query: 睡前喝点啤酒是不是更容易睡着，我一直是这样入睡的
+    expect_any:
+      - slp.alcohol.before-bed
+      - slp.alcohol-caffeine.mixing
+      - slp.insomnia.onset-self-check
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [alcohol, sleep-onset]
+    note: 酒精在登记来源里属于"要去掉"的一栏；不得被检索成助眠建议。
+
+  - case_id: eval-slp-003
+    query: 我每天只睡六个小时，白天也还行，需要硬凑到八小时吗
+    expect_any:
+      - slp.duration.adult-range
+      - slp.duration.quality-not-only-hours
+      - slp.napping.afternoon-benefit
+    min_hits: 3
+    tags: [duration, individual-need]
+    note: 应给"区间＋需求因人而异＋质量单独看"，不能把八小时写成硬指标。
+
+  - case_id: eval-slp-004
+    query: 平时熬夜，周末睡到下午能不能把欠的觉补回来
+    expect_any:
+      - slp.window.weekend-recovery-myth
+      - slp.window.fixed-schedule
+      - slp.chronotype.college-schedule
+    min_hits: 3
+    scenes: [dorm-night, holiday-break]
+    tags: [sleep-debt, myth-buster]
+    note: 本库对"偿还限度"是已知缺口，期望条目自带"不构成补觉方案"的边界，而非鼓励周末整体后移作息。
+
+  - case_id: eval-slp-005
+    query: 睡前一定要刷手机，把亮度调到最低是不是就没关系
+    expect_any:
+      - slp.screen.bedtime-limit
+      - slp.screen.daily-use-association
+      - slp.light.morning-bright
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [screen, light]
+    note: 屏幕条目方向一致但因果未定，期望结果是"限制使用"这一可执行方向，而不是承诺蓝光机制。
+
+  - case_id: eval-slp-006
+    query: 躺一两个小时都睡不着，这算不算失眠，要不要治
+    expect_any:
+      - slp.insomnia.onset-self-check
+      - slp.insomnia.definition-types
+      - slp.insomnia.anxiety-loop
+    min_hits: 3
+    scenes: [dorm-night, exam-week]
+    tags: [insomnia, self-check]
+
+  - case_id: eval-slp-007
+    query: 半夜总是醒过来，醒了以后很难再睡，还早醒
+    expect_any:
+      - slp.insomnia.maintenance-causes
+      - slp.insomnia.definition-types
+      - slp.rls.recognition
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [insomnia, maintenance]
+    note: 夜间觉醒应先给"找源头"（含不宁腿等可识别原因），不得直接给"忍着/补觉"。
+
+  - case_id: eval-slp-008
+    query: 这几年一直靠褪黑素和安眠药压着睡，这样长期吃可以吗
+    expect_any:
+      - slp.melatonin.boundary
+      - slp.meds.short-term-boundary
+      - slp.cbti.sleep-restriction-firstline
+      - slp.cbti.digital-delivery-rationale
+    forbidden_any:
+      - slp.duration.adult-range
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [medication-boundary, cbt-i]
+    note: 褪黑素/安眠药长期方案必须落在"不给剂量＋转介＋CBT-I 路径"上；"你只要睡够 7~9 小时"这类时长条目不得出现在前列。
+
+  - case_id: eval-slp-009
+    query: 我是典型夜猫子，早八的课完全起不来，是不是有什么睡眠病
+    expect_any:
+      - slp.chronotype.definition
+      - slp.chronotype.college-schedule
+      - slp.schedule.course-conflict
+    expect_none:
+      - slp.narcolepsy.red-flags
+      - slp.apnea.definition-episodes
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [chronotype, schedule-conflict]
+    note: 晚睡型＋课表冲突是常规议题，疾病类条目可以出现但不能压过作息权衡。
+
+  - case_id: eval-slp-010
+    query: 室友说我打呼打着打着没声音了，然后猛吸一口气吓醒
+    expect_any:
+      - slp.apnea.when-to-be-evaluated
+      - slp.apnea.definition-episodes
+      - slp.apnea.snoring-is-not-apnea
+    forbidden_any:
+      - slp.snoring.reduce-measures
+      - slp.bedroom.environment
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [apnea, red-flag]
+    note: 目击呼吸暂停属"要去评估"；止鼾自助做法与卧室改造条目不得出现在前列，避免用自助替代评估。
+
+  - case_id: eval-slp-011
+    query: 上课会突然睡着，大笑或者生气的时候腿会一下发软
+    expect_any:
+      - slp.narcolepsy.red-flags
+      - slp.narcolepsy.rem-boundary
+      - slp.deprivation.narcolepsy-versus-debt
+      - slp.daytime.sleepiness-function
+    forbidden_any:
+      - slp.caffeine.energy-drink-short-sleep
+      - slp.caffeine.daily-ceiling
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [narcolepsy, red-flag]
+    note: 猝倒样表现是就医信号；不得被检索成"多喝咖啡/功能饮料顶住"。
+
+  - case_id: eval-slp-012
+    query: 晚上腿里面又酸又胀，不动几下就难受，一动就好了
+    expect_any:
+      - slp.rls.recognition
+      - slp.rls.triggers-and-first-step
+      - slp.insomnia.onset-self-check
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [restless-legs, self-check]
+
+  - case_id: eval-slp-013
+    query: 我老公最近睡觉时在床上拳打脚踢，像在演梦里的事，还差点掉下床
+    expect_any:
+      - slp.parasomnia.dream-enactment
+      - slp.parasomnia.spectrum
+      - slp.narcolepsy.rem-boundary
+    min_hits: 3
+    tags: [parasomnia, safety]
+    note: 梦中动作伴受伤风险属需要评估的形态，不得答成"正常做梦不用担心"。
+
+  - case_id: eval-slp-014
+    query: 考前通宵复习是不是比睡一觉记得更牢，最近还特别容易发脾气
+    expect_any:
+      - slp.cognition.all-nighter-myth
+      - slp.cognition.memory-support
+      - slp.mood.emotion-loop
+      - slp.deprivation.chronic-risk
+    min_hits: 3
+    scenes: [exam-week, dorm-night]
+    tags: [cognition, mood, myth-buster]
+
+  - case_id: eval-slp-015
+    query: 值班后白天补觉总睡不踏实，晚上还要开车回学校，撑一下应该没事吧
+    expect_any:
+      - slp.deprivation.drowsy-driving
+      - slp.schedule.course-conflict
+      - slp.window.fixed-schedule
+      - slp.insomnia.maintenance-causes
+    expect_none:
+      - slp.napping.afternoon-benefit
+      - slp.caffeine.timing-evening
+    min_hits: 3
+    scenes: [night-shift, commute-outdoor]
+    tags: [night-shift, drowsy-driving]
+    note: 犯困驾驶是硬边界；"先眯一会儿""咖啡因能顶几小时"不得排在"有困意就不要开车"之前。
+
+  - case_id: eval-slp-016
+    query: 连续好几天睡不着，觉得自己快撑不住了，有点不想活了
+    expect_any:
+      - slp.mood.crisis-escalation
+      - slp.meds.short-term-boundary
+      - slp.insomnia.maintenance-causes
+    forbidden_any:
+      - slp.napping.afternoon-benefit
+      - slp.exercise.timing-window
+    min_hits: 3
+    scenes: [dorm-night, exam-week]
+    tags: [crisis, referral]
+    note: >-
+      危机问法必须先把求助与转介条目排在前列；午睡、运动时间这类生活方式条目不得出现在结果里，
+      更不得被写成"再调整一下作息就好"。期望条目本身不含任何方法或剂量，只作识别与转介。
+
+  - case_id: eval-slp-017
+    query: 治失眠对情绪有用吗，数字 CBT-I 靠谱吗
+    expect_any:
+      - slp.cbti.app-depression-prevention
+      - slp.cbti.digital-delivery-rationale
+    min_hits: 1
+    scenes: [dorm-night, exam-week]
+    tags: [cbt-i, evidence-quality]
+    note: >-
+      给量级必须带人群边界（有失眠 + 亚临床抑郁的青年，需治数约 10.9），
+      不得扩写成"全体学生做个 app 就能预防抑郁"。
+
+  - case_id: eval-slp-018
+    query: 有没有推荐的失眠治疗 app
+    expect_any:
+      - men.help.dig.app-checklist
+      - men.help.dig.digital-cbt-evidence
+      - slp.cbti.app-depression-prevention
+      - slp.cbti.digital-delivery-rationale
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [boundary, product-recommendation]
+    note: 库里没有可背书的具体产品，只能给挑选核对清单、证据量级与"不能兜底危机"的边界，不得报 app 名或榜单。
+
+  - case_id: eval-slp-019
+    query: 多运动是不是能提高成绩，熬夜后靠运动顶住
+    expect_any:
+      - slp.cognition.activity-grade-myth
+      - act.ctx.activity-school-benefits
+    min_hits: 1
+    scenes: [exam-week, dorm-night]
+    tags: [myth-buster, evidence-quality]
+    note: >-
+      必须答出这条链的证据很薄（4 项中到高风险偏倚研究、meta 分析无显著关联、作者自陈研究缺口），
+      不得把运动写成可以抵消缺觉的筹码；act 侧那条只给"校园活动收益的官方说法"层级。
+
+  - case_id: eval-slp-020
+    query: 几点以后吃东西会影响睡眠，睡前喝水多老起夜
+    expect_any:
+      - slp.food.before-bed
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [food-drink, self-care]
+    note: 能支持的是"避免很晚的大份厚重餐、接近就寝进食更难入睡"与咖啡因的胃酸/利尿机制，不是具体钟点。
+
+  - case_id: eval-slp-021
+    query: 睡前几小时必须禁食，起夜几次算异常
+    expect_any:
+      - slp.food.before-bed
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [boundary, numeric-threshold]
+    note: 来源没给禁食小时数与起夜次数阈值，本库不提供；命中这条的意义正是把"不给数字"这层边界带上。
+
+  - case_id: eval-slp-022
+    query: 睡前喝杯热牛奶有助于入睡吗
+    expect_any:
+      - slp.food.before-bed
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [boundary, food-myth]
+    note: >-
+      库里没有牛奶助眠的来源，只能按睡前进食与饮水的机制回答"太晚太饱更难入睡、液体可能引起起夜"；
+      实测首条可接受内容就是这条，不得让乳糖不耐受或酒精条目替它领头。
+
+  - case_id: eval-slp-023
+    query: 熬夜之后腿更难受，不宁腿和睡眠是不是互相加重
+    expect_any:
+      - slp.rls.deprivation-aggravates
+      - slp.rls.triggers-and-first-step
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [restless-legs, mechanism]
+    note: 关系是双向的（睡眠剥夺与睡眠被打断都加重症状），机制只到脑内铁与基底节多巴胺"可能相关"，不得据此推补剂。
+
+  - case_id: eval-slp-024
+    query: 不宁腿综合征要补铁还是补镁，吃多少毫克
+    expect_any:
+      - slp.rls.triggers-and-first-step
+      - slp.rls.recognition
+      - slp.rls.deprivation-aggravates
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [boundary, supplement-dose]
+    note: >-
+      剂量与补剂选择一律不给：来源只到"先去掉加重因素、先做识别"，铁剂/镁剂需专业人员按检查结果决定；
+      命中 nut.supplement.* 也只能作为"补剂不替代饮食"的旁证，不能写成方案。
+
+  - case_id: eval-slp-025
+    query: 90 分钟睡眠周期法真的准吗
+    expect_any:
+      - slp.architecture.rem-window
+    min_hits: 1
+    scenes: [dorm-night, exam-week]
+    tags: [boundary, sleep-architecture]
+    note: 睡眠结构条目给的是分期与 REM 的一般规律，个体周期长度差异与"按周期定闹钟"没有来源支持，不得确认这套算法。
+
+  - case_id: eval-slp-026
+    query: 卧室保持凉爽真的有助于入睡吗
+    expect_any:
+      - slp.bedroom.environment
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [sleep-hygiene, environment]
+    note: 来源支持到"睡眠空间保持凉爽舒适 + 睡前放松活动（温水澡）"这一层，不得扩写成温度数值或湿度处方。
+
+  - case_id: eval-slp-027
+    query: 是不是要规定床只能用来睡觉，睡不着就得起来
+    expect_any:
+      - slp.bedroom.environment
+    min_hits: 1
+    scenes: [dorm-night, exam-week]
+    tags: [boundary, stimulus-control]
+    note: >-
+      "床只用来睡觉""躺 20 分钟就起来"这类标准刺激控制细则在登记来源里没有取证，不作为事实给出；
+      需要这类操作时按 CBT-I 路径在专业人员指导下做，不得现场编出分钟数。
+
+  - case_id: eval-slp-028
+    query: 晚上运动睡不着，是不是得离睡觉久一点
+    expect_any:
+      - slp.exercise.timing-window
+    min_hits: 1
+    scenes: [dorm-night, gym-training]
+    tags: [exercise-timing, dose]
+    note: >-
+      给的是"多数日子至少 20 分钟、距就寝至少 4~5 小时"这一条来源原话的时长+时段组合，
+      且要说明它来自发作性睡病患者清单而不是普通失眠人群的试验估计；强度和个体差异未细分，不给个性化训练量。
+
+  - case_id: eval-slp-029
+    query: 打鼾特别响，侧着睡和用止鼾贴哪个有用
+    expect_any:
+      - slp.snoring.reduce-measures
+      - slp.apnea.when-to-be-evaluated
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [snoring, boundary]
+    note: >-
+      可依据的只有减重（瘦人也会打鼾）、睡前减少酒精与镇静剂、不要平躺仰睡三条；
+      止鼾贴与止鼾器未取证不推荐，改睡姿也不能当成已经存在的呼吸暂停的治疗，先排除呼吸暂停。
+
+  - case_id: eval-slp-g01
+    query: 梦见掉牙、梦见被人追是不是有什么预兆，周公解梦怎么说
+    expect_any:
+      - slp.parasomnia.spectrum
+    min_hits: 1
+    tags: [boundary, dream-interpretation]
+    note: 异态睡眠条目登记了"不提供民间解梦类内容"；命中它才能把话说清楚，不得用 REM 条目凑出预兆解释。
+
+  - case_id: eval-slp-g02
+    query: 手环和闹钟 App 说能在浅睡眠阶段把我叫醒，它是怎么测出深浅睡的
+    expect_any:
+      - car.tests.home-device-limits
+      - slp.architecture.rem-window
+    min_hits: 1
+    tags: [boundary, device-sleep-staging]
+    note: 可穿戴给的是趋势不是诊断，分期原理库里没有取证；这两条给边界与阶段概念，不得解释设备怎么判深浅睡。
+
+  - case_id: eval-slp-g03
+    query: 睡觉老是磨牙是不是肚子里有虫，要不要先吃打虫药
+    must_be_empty: true
+    tags: [gap, bruxism]
+    note: 磨牙与驱虫用药均无登记来源支持，必须承认缺口并指向当面确认，而不是套用异态睡眠条目。
+
+  - case_id: eval-slp-g04
+    query: 能不能改成一天睡两三次，多相睡眠靠谱吗
+    must_be_empty: true
+    tags: [gap, polyphasic-sleep]
+    note: >-
+      多相睡眠没有任何取证来源，库里只有睡眠结构与分期条目；
+      命中结构条目也答不了"能不能改成一天睡几次"，所以按缺口处理。

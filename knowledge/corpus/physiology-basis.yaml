@@ -1,0 +1,1722 @@
+schema: jwh-knowledge-corpus/1
+domain: physiology-basis
+
+# 契约：body 是我们自己的转述；quote 必须逐字来自 knowledge/extracted/2026-11/ 的正文。
+# 取证缺口（诚实记录，不写成已实现）：
+#   1) 三大营养素的"能量系数"（每克产热 kcal）与 BMR/RMR 预测公式、代谢车数值在现有来源中
+#      均未出现，因此本文件不写任何 kcal 系数或"基础代谢数字"；能量平衡的方向性结论已在
+#      nutrition-diet.yaml 的 nut.energy-balance.direction（概念 energy-metabolism/energy-balance）。
+#   2) 成人静息心率正常区间（如 60~100 次/分）、VO2max 按年龄性别分档表、体脂率正常区间、
+#      家用体脂秤（生物电阻抗）精度、称重时机、中国人群腰围切点、近视与户外时间、
+#      碘/钾/钠推荐量数值、乳糖不耐受的酶机制、IBS、胆囊与快速减重、皮质醇检测：均无取证来源，
+#      本文件按"无数字"或"整条不写"处理。
+# WHO 全部、中国居民膳食指南、PubMed 摘要为 reference-only：引文一律 ≤400 字符。
+assertions:
+  # ---------------------------------------------------------------- 能量代谢与体重
+  - id: phys.energy.tdee-composition
+    concept: physiology-basis/energy-metabolism/total-daily-energy-expenditure
+    title: 每日总消耗由哪些部分构成
+    predicate: definition
+    body: >-
+      每日总能量消耗不是"运动 app 里的那一次训练"，而是骨骼肌肉产生的一切活动所消耗的能量之和：
+      休闲锻炼、通勤走路、上课与实验、家务与照料都算在内；久坐（坐着、靠着、躺着）属于清醒时的
+      低能量消耗状态，也是全天构成的一部分。体重方向由摄入与"活动加日常生活"的消耗共同决定。
+      本库没有取到任何把上述成分换算成具体 kcal 的比例或系数来源，因此这里只给构成与口径，
+      不给"你的每日消耗是 X kcal"这类预算数字。
+    related_concepts:
+      - physical-activity/aerobic-training/steps-incidental-activity
+      - nutrition-diet/weight-management/healthy-weight-range
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_physical_activity
+        quote: >-
+          WHO defines physical activity as any bodily movement produced by skeletal muscles that
+          requires energy expenditure. Physical activity refers to all movement including during
+          leisure time, for transport to get to and from places, or as part of a person's work or
+          domestic activities.
+      - source: who_fs_physical_activity
+        quote: >-
+          Sedentary behaviour is any period of low-energy expenditure while awake such as sitting,
+          reclining or lying.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          You gain weight when you take in more calories (through food and drinks) than you use up
+          from physical activity and daily living.
+    aliases:
+      - 每日总消耗
+      - TDEE
+      - 一天消耗多少热量
+      - 日常活动消耗
+      - 该吃多少
+      - 每天吃多少才够
+    scenes:
+      - weight-cutting
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.energy.bmi-thresholds
+    concept: physiology-basis/energy-metabolism/bmi-waist-circumference
+    title: BMI 的算法与成人分界
+    predicate: reference_range
+    quantity:
+      low: 25
+      high: 30
+      unit: kg/m²
+      basis: WHO 成人分界：BMI ≥25 为超重、≥30 为肥胖；BMI 按体重(kg)/身高²(m²) 计算
+      comparison: 达到或超过
+    body: >-
+      BMI 是用身高与体重算出的筛查指数（体重 kg 除以身高 m 的平方）。WHO 成人口径是
+      BMI ≥25 为超重、≥30 为肥胖；儿童与青少年不能套这两个数，要用按年龄性别的生长参考值。
+      它只用于识别"体重相对身高偏高"，不测脂肪、不测分布，判断健康风险还需要腰围等其他指标
+      和整体风险一起看。
+    related_concepts:
+      - physiology-basis/energy-metabolism/body-composition
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_obesity_and_overweight
+        quote: >-
+          A diagnosis of overweight or obesity is made by measuring a person's weight and height and
+          by calculating their body mass index (BMI): weight (kg)/height² (m²). Other measures, such
+          as waist circumference, can also be used to identify overweight or obesity.
+      - source: who_fs_obesity_and_overweight
+        quote: >-
+          overweight is a BMI greater than or equal to 25; and
+          • obesity is a BMI greater than or equal to 30.
+      - source: who_fs_obesity_and_overweight
+        quote: >-
+          The BMI categories for defining overweight and obesity vary by age and sex for adults,
+          adolescents, children and infants.
+    aliases:
+      - BMI 多少算胖
+      - 体质指数
+      - BMI 标准
+      - 超重标准
+    scenes:
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.energy.bmi-not-bodyfat
+    concept: physiology-basis/energy-metabolism/bmi-waist-circumference
+    title: '"BMI 高就是胖"是错的读法'
+    predicate: myth_buster
+    body: >-
+      BMI 不区分脂肪、肌肉和骨量：肌肉量大的人会被高估体脂，肌肉流失的人（如年长者）会被低估体脂。
+      所以"BMI 26 我就是肥胖""BMI 21 我体脂一定健康"两种说法都不成立。另外，WHO 关于 BMI 的
+      死亡负担给的是人群估计（2023 年"高于最佳范围的 BMI"造成约 370 万例死亡），不能倒推成
+      "我这个 BMI 数值的个人风险倍数"。水肿、怀孕等状态下如何用 BMI 判断，本库没有取证来源，
+      不能直接套用成人分界；这类情况应由医生评估。
+    related_concepts:
+      - physiology-basis/energy-metabolism/body-composition
+      - care-navigation/tests-interpretation/reference-range-definition
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_obesity
+        quote: >-
+          BMI does not distinguish between fat, muscle, and bone mass. It may also overestimate body
+          fat in athletes or those with a muscular build, or underestimate body fat in older persons,
+          or others who have lost muscle.
+      - source: who_fs_obesity_and_overweight
+        quote: >-
+          In 2023, higher-than-optimal BMI caused an estimated 3.7 million deaths by increasing the
+          number of deaths from diseases such as cardiovascular diseases, diabetes and cancers
+    aliases:
+      - BMI 准不准
+      - bmi高是不是胖
+      - 肌肉多BMI高
+      - 体脂率看BMI
+      - BMI超重
+      - 练得比较壮
+    scenes:
+      - gym-training
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.energy.waist-body-composition
+    concept: physiology-basis/energy-metabolism/body-composition
+    title: 腰围与体成分：为什么"腹部脂肪"更值得关注
+    predicate: reference_range
+    quantity:
+      low: 35
+      high: 40
+      unit: inches
+      basis: MedlinePlus 代谢综合征腰围切点（女性 ≥35 英寸、男性 ≥40 英寸；1 英寸≈2.54 cm）；本库未取到中国人群腰围切点
+      comparison: 达到或超过
+    body: >-
+      肥胖指体脂过多，与"体重偏重"不是同一件事；脂肪长在哪里比长多少更能说明风险——腹部（腰周）
+      脂肪比其他部位的脂肪更能提高心脏病风险，所以量腰围是 BMI 之外必要的补充。脂肪储存方式还与
+      性别有关。本库没有取到体脂率的正常区间、体脂测量方法的精度证据，也没有取到规范的腰围测量
+      步骤，因此这里只给切点与解释口径，不给"体脂率应该是百分之几"或测量手法细节。
+    related_concepts:
+      - physiology-basis/energy-metabolism/bmi-waist-circumference
+      - nutrition-diet/weight-management/healthy-weight-range
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_obesity
+        quote: >-
+          Obesity is a disease that means having too much body fat. It is different from being
+          overweight, which means weighing too much.
+      - source: medlineplus_obesity
+        quote: >-
+          Check your waist size , since a large waistline, with more body fat around your abdomen
+          (belly) rather than your hips, increases your risk for weight-related health problems.
+      - source: medlineplus_metabolicsyndrome
+        quote: >-
+          Too much fat around the stomach is a greater risk factor for heart disease than too much
+          fat in other parts of the body.
+      - source: medlineplus_metabolicsyndrome
+        quote: >-
+          A large waistline , which means a waist measurement of 35 inches or more for women 40
+          inches or more for men
+      - source: nhlbi_science_obesity_nutrition_and_physical_activity
+        quote: "A person's sex may also affect the way the body stores fat."
+    aliases:
+      - 腰围多少算粗
+      - 中心性肥胖
+      - 体脂率
+      - 内脏脂肪
+    scenes:
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 心血管与呼吸
+  - id: phys.cardio.bp-categories
+    concept: physiology-basis/clinical-metrics/blood-pressure-metric
+    title: 血压两个数字的含义与分类区间
+    predicate: reference_range
+    quantity:
+      low: 120
+      high: 140
+      unit: mmHg systolic
+      basis: MedlinePlus 分类表（正常 <120 且 <80；升高 120~129；1 期 130~139 或 80~89；2 期 ≥140 或 ≥90）；WHO 高血压口径为 ≥140/90 mmHg
+    body: >-
+      血压写作两个数：前者（收缩压）是心脏收缩泵血时血管内的压力，后者（舒张压）是两次心跳之间
+      心脏休息时血管内的压力，例如 120/80。常见分类口径：正常 <120 且 <80；120~129 且 <80 为
+      升高；130~139 或 80~89 为 1 期高血压；≥140 或 ≥90 为 2 期高血压；WHO 也以 ≥140/90 作为
+      高血压界值。两套分级体系数值口径不同，报告上的分类要以出报告的机构口径为准；血压高的人
+      常常没有感觉，只能靠测量发现。青少年血压是否正常需按同年龄、身高、性别的参考值比较，
+      不能直接套成人数字。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/reference-range-definition
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+    related_concepts:
+      - physiology-basis/cardiorespiratory/blood-pressure
+      - care-navigation/screening-prevention/health-check-frequency
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          Systolic pressure (the first and higher number) measures pressure inside your arteries when
+          your heart beats
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          Diastolic pressure (the second and lower number) measures the pressure inside your arteries
+          when your heart rests between beats As an example, a blood pressure reading of 120/80 means
+          a systolic of 120 and a diastolic of 80.
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          Normal | Less than 120 | and | Less than 80 Elevated | 120 - 129 | and | Less than 80 High
+          Blood Pressure Stage 1 | 130 - 139 | or | 80 - 89 High Blood Pressure Stage 2 | 140 or
+          higher | or | 90 or higher
+      - source: who_fs_hypertension
+        quote: >-
+          Hypertension (high blood pressure) is when the pressure in your blood vessels is too high
+          (140/90 mmHg or higher). It is common but can be serious if not treated.
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          For children and teens, the provider compares the blood pressure reading to what is normal
+          for other kids who are the same age, height, and sex.
+    aliases:
+      - 正常血压
+      - 血压范围
+      - 血压多少算高
+      - 收缩压舒张压
+      - 血压偏高
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.cardio.home-bp-technique
+    concept: physiology-basis/measurement-methods/self-measurement-technique
+    title: 家用血压计怎么测才算数
+    predicate: procedure
+    body: >-
+      血压检测本身快速无痛，可以在家完成；但家里测出来的数只是"读数"，不等于诊断：诊室诊断
+      高血压需要不同场合下的两次或更多读数，WHO 的口径是隔不同日子测两次、两次的收缩压都
+      ≥140 和/或舒张压都 ≥90 才成立。所以正确用法是把多次、多日的读数连同测量时间与状态记录下来
+      给医护看，由其评估风险与相关情况，而不是凭某个单次数字给自己下结论。本库未取证到
+      "静坐几分钟、袖带位置、测前避免咖啡因/吸烟"等具体操作细则来源，因此不列步骤清单。
+    related_concepts:
+      - care-navigation/tests-interpretation/at-home-device-limits
+      - physiology-basis/measurement-methods/variability-interpretation
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: whoht_hypertension
+        quote: >-
+          Detecting hypertension is done with a quick and painless test of blood pressure. This can
+          be done at home, but a health professional can help assess any risks or associated
+          conditions.
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          They will take two or more readings at separate appointments before making a diagnosis:
+      - source: who_fs_hypertension
+        quote: >-
+          Hypertension is diagnosed if, when it is measured on two different days, the systolic blood
+          pressure readings on both days is ≥140 mmHg and/or the diastolic blood pressure readings on
+          both days is ≥90 mmHg.
+      - source: who_fs_hypertension
+        quote: >-
+          People with high blood pressure may not feel symptoms. The only way to know is to get your
+          blood pressure checked.
+    aliases:
+      - 怎么量血压
+      - 家用血压计准不准
+      - 血压怎么测才准
+      - 自己在家量血压
+    scenes:
+      - dorm-night
+      - exam-week
+    audience:
+      condition: hypertension
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.cardio.bp-crisis-signs
+    concept: physiology-basis/cardiorespiratory/blood-pressure
+    title: 血压高到伴症状属于急症
+    predicate: red_flag
+    body: >-
+      血压非常高（通常 180/120 以上）时可能出现剧烈头痛、胸痛、头晕、呼吸困难、视物模糊、
+      意识混乱等表现；出现这些症状伴血压升高应立即就医。成人分类表也把"高于 180 且高于 120"
+      标为高血压危象、需立刻就医。此时不要在家反复观察、也不要自行加药或借他人的降压药，
+      先联系急救与就近医疗。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+    related_concepts:
+      - physiology-basis/clinical-metrics/blood-pressure-metric
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_hypertension
+        quote: >-
+          People with very high blood pressure (usually 180/120 or higher) can experience symptoms
+          including:
+      - source: who_fs_hypertension
+        quote: >-
+          If you are experiencing any of these symptoms and a high blood pressure, seek care
+          immediately.
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          Hypertensive Crisis (dangerously high blood pressure - seek medical care right away) |
+          Higher than 180 | and | Higher than 120
+    aliases:
+      - 血压180
+      - 血压高头痛怎么办
+      - 高血压危象
+      - 血压高伴头痛
+      - 量到血压很高
+    audience:
+      condition: hypertension
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.cardio.resting-hr-influences
+    concept: physiology-basis/cardiorespiratory/resting-heart-rate
+    title: 静息心率忽高忽低先看哪些变量
+    predicate: self_check
+    body: >-
+      压力时释放的激素会升高血压与心率；咖啡因也会升高血压，摄入过量时可能出现心跳加快、
+      坐立不安、失眠等表现——咖啡因在约 1 小时内达到血中峰值，效果可持续 4~6 小时，
+      多数人每天不超过 400 mg 并不致害。戒烟后心率与血压会下降。因此手环或指尖测到的
+      "静息心率突然变高"更常见的原因是睡眠、压力、咖啡因、感染与测量时机，而不是"心脏坏了"。
+      本库未取证到成人静息心率的正常区间数值，故不给出"多少算正常"的界值；若伴胸痛、晕厥、
+      明显气短或心率持续异常，应就医评估。
+    related_concepts:
+      - physiology-basis/measurement-methods/variability-interpretation
+      - care-navigation/tests-interpretation/at-home-device-limits
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          They can raise your blood pressure, heart rate
+      - source: medlineplus_caffeine
+        quote: >-
+          Within one hour of eating or drinking caffeine, it reaches its peak level in your blood.
+          You may continue to feel the effects of caffeine for four to six hours.
+      - source: medlineplus_caffeine
+        quote: >-
+          For most people, it is not harmful to consume up to 400mg of caffeine a day.
+      - source: medlineplus_smoking
+        quote: "Lower heart rate and blood pressure"
+    aliases:
+      - 静息心率
+      - 心率快
+      - 安静心率偏高
+      - 心跳快是不是心脏病
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.cardio.intensity-not-fat-burning-zone
+    concept: physiology-basis/cardiorespiratory/heart-rate-zones
+    title: 不存在"必须停在燃脂心率区间"这回事
+    predicate: myth_buster
+    quantity:
+      low: 150
+      high: 300
+      unit: min/week
+      basis: 成人每周中等强度有氧 150~300 分钟，或高强度 75~150 分钟，或两者组合（MedlinePlus 按美国身体活动建议）
+    body: >-
+      强度判定不需要公式：中等强度是"能连着说几句话但不能唱歌"，高强度是"说几句就要停下来喘气"。
+      WHO 明确中等与高强度身体活动都改善健康，成人建议是每周 150~300 分钟中等强度或 75~150 分钟
+      高强度（或两者组合）。所谓"必须把心率卡在某个燃脂区间才减脂"的说法在本库没有取证来源，
+      "最大心率 = 220 − 年龄"这类公式同样未取证，因此不提供心率区间数值；减重的决定因素仍是
+      摄入与总消耗的关系。
+    related_concepts:
+      - physical-activity/aerobic-training/hiit-vigorous-methods
+      - physiology-basis/energy-metabolism/energy-balance
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_physical_activity
+        quote: "Both moderate- and vigorous-intensity physical activity improve health."
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Moderate intensity means that while you are doing that activity you should be able to say a
+          few words in a row but not sing.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Vigorous intensity means that while you are doing that activity, you won't be able to say
+          more than a few words without stopping for a breath.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Get at least 150 to 300 minutes of moderate-intensity or 75 to 150 minutes of
+          vigorous-intensity aerobic physical activity each week.
+    aliases:
+      - 燃脂心率
+      - 心率区间
+      - 靶心率
+      - 最大心率怎么算
+    scenes:
+      - gym-training
+      - weight-cutting
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.cardio.vo2max-fitness
+    concept: physiology-basis/cardiorespiratory/vo2max-cardiorespiratory-fitness
+    title: 心肺耐力与最大摄氧量：能量化的指标与不确定的分档
+    predicate: definition
+    body: >-
+      心肺适能（常用最大摄氧量 VO2max 表示）是可以通过训练改善的指标：对活动量不足的人、
+      包括已有心代谢疾病者，高强度间歇训练是改善心肺适能及其他健康指标的有效方式之一。
+      但"高强度间歇训练"本身缺乏统一定义，强度分类是解释与使用该方法的难点，因此不能把
+      某一套区间数值当作通用标准。本库未取证到按年龄性别的 VO2max 分档表，所以这里不给
+      "优秀/一般/较差"的具体数值；体测或体检的心肺分级要用该项目所用标准的口径解读。
+    related_concepts:
+      - physical-activity/aerobic-training/endurance-adaptation-progression
+      - physiology-basis/cardiorespiratory/heart-rate-zones
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: 综述指出 HIIT 缺乏通用定义，强度分类不统一，不同研究结论难以直接比较
+    citations:
+      - source: pubmed_highintensity_training_vo2max_37804419
+        quote: >-
+          HIIT is also a viable method to improve cardiorespiratory fitness and other health-related
+          indices in people who are insufficiently active, including those with cardiometabolic
+          diseases.
+      - source: pubmed_highintensity_training_vo2max_37804419
+        quote: >-
+          An important issue that affects the interpretation and application of interval training is
+          the lack of standardized terminology. This particularly relates to the classification of
+          intensity. There is no common definition of the term
+    aliases:
+      - 最大摄氧量
+      - VO2max
+      - 心肺功能
+      - 爬楼就喘
+    scenes:
+      - sports-meet
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 肌肉骨骼
+  - id: phys.bone.peak-mass-window
+    concept: physiology-basis/musculoskeletal/bone-health
+    title: 峰值骨量主要靠年轻时攒下来
+    predicate: expectation
+    body: >-
+      骨密度测的是骨中钙与其他矿物质的含量，矿物越多越致密、越不易骨折；骨量流失超过生成即为
+      低骨量，严重到一定程度就是骨质疏松。骨密度增幅最大的阶段在青春期，青年期是达到峰值骨量
+      与骨强度的关键窗口。风险因素包括家族史、年轻时没有积累好骨量、身体活动不足或长期卧床、
+      某些药物（糖皮质激素、治疗胃食管反流的质子泵抑制剂、抗癫痫药）、吸烟与长期大量饮酒。
+      保护方向是保证钙与维生素 D 的膳食摄入、规律身体活动、限酒、不吸烟。
+    related_concepts:
+      - care-navigation/screening-prevention/bone-peak-mass-prevention
+      - nutrition-diet/micronutrients-water/calcium-vitamin-d
+      - physiology-basis/clinical-metrics/vitamin-mineral-labs
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_pdf_dga2025
+        quote: >-
+          While the most significant increases in bone density occur during adolescence, optimizing
+          bone health to achieve peak bone mass and peak bone strength is essential.
+      - source: medlineplus_bonedensity
+        quote: >-
+          Bone density is a measure of the amount of calcium and other minerals in bone. Bones
+          containing more minerals are denser. They tend to be stronger and less likely to fracture
+          (break).
+      - source: medlineplus_bonedensity
+        quote: "Not developing good bone mass when you are young"
+      - source: medlineplus_bonedensity
+        quote: >-
+          To help keep your bones strong and help prevent osteoporosis, the best thing to do is to eat
+          a healthy diet rich in calcium and vitamin D
+      - source: medlineplus_bonedensity
+        quote: "Physical inactivity or prolonged periods of bed rest"
+    aliases:
+      - 骨密度
+      - 峰值骨量
+      - 年轻补钙
+      - 骨质疏松
+      - 骨密度偏低
+      - 还能补回来吗
+    scenes:
+      - gym-training
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 内分泌与生殖
+  - id: phys.endo.cycle-length-ovulation
+    concept: physiology-basis/endocrine-reproductive/menstrual-cycle-physiology
+    title: 周期怎么数、排卵大概在什么时候
+    predicate: reference_range
+    quantity:
+      low: 21
+      high: 35
+      unit: days
+      basis: WHO：月经周期受激素调控，平均介于 21~35 天；经期长度与"正常"范围另见 MedlinePlus（约 3~7 天，多数周期约 28 天）
+    body: >-
+      月经周期从这次经期第一天数到下次经期第一天；WHO 口径是平均在 21~35 天之间，MedlinePlus
+      说多数约 28 天、可短可长仍属正常。周期前半段子宫内膜增厚，约在周期中段卵巢排出卵子，
+      若未怀孕，期末内膜与血液组织作为经血排出。经期通常持续 3~7 天，初潮后几年内周期
+      可能本来就不规律；分娩、哺乳等激素变化也会改变周期。
+    audience:
+      sex: female
+      cycle_phase: menstruation
+    related_concepts:
+      - physical-activity/contextual-exercise/menstrual-cycle-training
+      - physiology-basis/endocrine-reproductive/sex-hormones
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_menstrual_health
+        quote: "It is regulated by hormones and lasts on average between 21 and 35 days."
+      - source: who_fs_menstrual_health
+        quote: >-
+          Around halfway through the cycle, an egg is released from an ovary (ovulation), and, if there
+          is no pregnancy at the end of the cycle, the blood and tissue lining of the uterus is shed as
+          menstrual blood.
+      - source: medlineplus_menstruation
+        quote: >-
+          It is counted from the first day of one period to the first day of the next. Most menstrual
+          cycles last about 28 days, but cycles can be shorter or longer and still be normal.
+      - source: medlineplus_menstruation
+        quote: >-
+          A period usually lasts three to seven days and can be light or heavy. It may take a few years
+          to become regular.
+    aliases:
+      - 月经周期多少天正常
+      - 排卵期怎么算
+      - 大姨妈推迟
+      - 周期乱
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.endo.period-change-needs-evaluation
+    concept: physiology-basis/endocrine-reproductive/menstrual-cycle-physiology
+    title: 哪些月经变化该去找医生
+    predicate: red_flag
+    body: >-
+      规律记录每次月经是判断"变化"的前提。需要与医护沟通的信号包括：周期明显改变、经量非常多、
+      疼痛剧烈；WHO 也把"经量不可预测、稀少、很痛、量多，或伴扰乱日常的情绪变化等症状"
+      列为可能提示内在健康问题，并把疼痛、量多、情绪低落或焦虑、闭经或稀发月经明确列为
+      "寻求医疗的正当理由"。这类判断不属于自我诊断范围，也不要靠"调理"拖延。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/sexual-reproductive-health/menstrual-irregularity-causes
+      - care-navigation/sexual-reproductive-health/dysmenorrhoea-management
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - physiology-basis/clinical-metrics/cbc-iron-metric
+    audience:
+      sex: female
+      cycle_phase: menstruation
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_menstruation
+        quote: "Keep track of your period each month."
+      - source: medlineplus_menstruation
+        quote: >-
+          Talk with your health care provider if you notice major changes in your menstrual cycle ,
+          very heavy bleeding, or severe pain. These may be signs of other health problems that need
+          treatment.
+      - source: who_fs_menstrual_health
+        quote: >-
+          inform them that worrisome symptoms such as pain, heavy bleeding, depressed or anxious mood,
+          and absent or infrequent menstruation are valid reasons to seek health care
+    aliases:
+      - 月经量多要就医吗
+      - 痛经要不要看医生
+      - 月经推迟多久算异常
+      - 闭经
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.endo.heavy-bleeding-iron-risk
+    concept: physiology-basis/clinical-metrics/cbc-iron-metric
+    title: 经量大与铁缺乏、贫血的关系
+    predicate: risk_factor
+    body: >-
+      贫血最常见的原因是铁不足——身体需要铁来合成血红蛋白，血红蛋白把氧气从肺运到全身；
+      可能导致贫血的情况里就包括"经量大"与怀孕。WHO 指出贫血主要影响幼儿、孕产妇与
+      有月经的青少年女性，并引用 2023 年多国研究：近半数有月经的女性存在大量经出血，
+      使其面临铁缺乏的风险。因此"总是乏力、怕冷、头晕、气短"加上经量大，属于应该去查
+      血红蛋白与铁的状态，而不是"女生都这样"。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/screening-prevention/anaemia-screening
+      - care-navigation/tests-interpretation/doctor-review-required
+    audience:
+      sex: female
+      cycle_phase: menstruation
+    related_concepts:
+      - nutrition-diet/micronutrients-water/iron-folate
+      - physiology-basis/clinical-metrics/vitamin-mineral-labs
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_anemia
+        quote: "The most common cause of anemia is not having enough iron . Your body needs iron to make hemoglobin."
+      - source: medlineplus_anemia
+        quote: "Conditions that may lead to anemia include: • Heavy periods • Pregnancy • Ulcers"
+      - source: who_fs_anaemia
+        quote: >-
+          Anemia is major public health concern, mainly affecting young children, pregnant and
+          postpartum women, and menstruating adolescent girls and women.
+      - source: who_fs_menstrual_health
+        quote: >-
+          A 2023 study in 10 cities in South Asia and sub-saharan Africa found that almost half of
+          menstruating women experience heavy menstrual bleeding
+      - source: who_fs_menstrual_health
+        quote: "putting them at risk of iron deficiency"
+    aliases:
+      - 月经多会不会贫血
+      - 缺铁性贫血
+      - 铁蛋白
+      - 乏力头晕要查血
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.endo.pcos-is-clinical-diagnosis
+    concept: physiology-basis/endocrine-reproductive/sex-hormones
+    title: '"多囊"只能由医生诊断，不能按症状清单自我认领'
+    predicate: limit
+    body: >-
+      月经不可预测、稀少、很痛、量多，或伴扰乱日常生活的症状时，可能的内在健康问题里
+      包括"既往称为多囊卵巢综合征（PCOS）"等一组情况；WHO 的说法是这些担忧应当被听见
+      并由医护评估，因为它们会显著降低生活质量并增加长期患病风险。同时，PCOS 等疾病本身
+      可以导致体重增加。也就是说：痤疮 + 月经不调 + 体重变化并不能自诊为多囊，反过来
+      "我只是胖所以肯定没问题"也不成立；诊断与用药需要医生完成。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/sexual-reproductive-health/pcos-features-management
+      - care-navigation/sexual-reproductive-health/menstrual-irregularity-causes
+    audience:
+      sex: female
+      cycle_phase: menstruation
+    related_concepts:
+      - physiology-basis/endocrine-reproductive/menstrual-cycle-physiology
+      - physiology-basis/energy-metabolism/bmi-waist-circumference
+    evidence:
+      quality: high
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_menstrual_health
+        quote: >-
+          Menstrual bleeding that is unpredictable, infrequent, very painful, heavy, and/or which
+          occurs with upsetting mood changes or other symptoms that disrupt normal activities, could
+          suggest an underlying health condition such as
+      - source: who_fs_menstrual_health
+        quote: >-
+          Concerns about menstruation deserve to be heard and evaluated by health and care workers
+          because they can greatly reduce quality of life and increase the risk of long-term illness.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Some chronic health problems can also cause you to gain weight. A few examples are Cushing
+          syndrome and polycystic ovary syndrome (PCOS).
+    aliases:
+      - 多囊
+      - PCOS
+      - 痤疮加月经不调
+      - 是不是多囊
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.endo.thyroid-symptoms-nonspecific
+    concept: physiology-basis/endocrine-reproductive/thyroid
+    title: 情绪与乏力症状要先排除甲状腺等躯体原因
+    predicate: precaution
+    body: >-
+      抑郁的诊断可能需要做医学检查以排除其他医学情况，某些药物与医学情况（如病毒或甲状腺疾病）
+      可能引起类似抑郁的症状；焦虑相关评估同样会把"甲状腺问题或心律异常"等躯体情况列为需要
+      排除的原因。也就是说，持续乏力、心悸、手抖、体重变化、情绪低落时，"先查甲功等躯体原因"
+      是常规做法；但甲功数值（TSH、FT3、FT4）的判读属于医生职责，不能靠单项数字自行判定
+      甲亢或甲减，更不能自行用药或停药。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/chronic-conditions/thyroid-disorder-longterm
+      - care-navigation/tests-interpretation/doctor-review-required
+    related_concepts:
+      - physiology-basis/clinical-metrics/thyroid-panel-metric
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_depression
+        quote: >-
+          Certain medicines and medical conditions (such as viruses or thyroid disorders ) may cause
+          symptoms like depression.
+      - source: medlineplus_anxiety
+        quote: "Some physical health conditions, such as thyroid problems or arrhythmia"
+    aliases:
+      - 甲减会不会情绪低
+      - 甲亢症状
+      - TSH 高怎么办
+      - 乏力和甲状腺
+      - 提不起劲
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 免疫与炎症
+  - id: phys.immune.intolerance-vs-allergy
+    concept: physiology-basis/gastrointestinal/digestion-absorption
+    title: 喝完牛奶不舒服：不耐受不是过敏
+    predicate: comparison
+    body: >-
+      食物过敏是免疫系统对某些食物的异常反应——免疫系统本来抵御病原，却把食物误判为有害，
+      多数反应较轻，但可能严重甚至危及生命。食物不耐受与之不同：吃相应食物也会有症状，
+      但这些通常只是腹胀、产气等消化道表现，而且不耐受不是免疫系统反应。所以"喝牛奶腹胀腹泻"
+      与"喝牛奶后肿、呼吸困难"是两类问题：前者按不耐受处理（调整食物、必要时咨询），
+      后者属于需要立即就医的过敏反应。本库未取到乳糖不耐受的酶（乳糖酶）机制原文来源，
+      因此不解释其分子机制。
+    related_concepts:
+      - care-navigation/chronic-conditions/allergy-anaphylaxis-emergency
+      - nutrition-diet/diet-patterns/plant-forward-variety
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_foodallergy
+        quote: >-
+          A food allergy is an abnormal immune system reaction to certain foods. Your immune system
+          normally protects you from germs. But if you have a food allergy, your immune system
+          mistakenly reacts to certain foods as if they were harmful.
+      - source: medlineplus_foodallergy
+        quote: >-
+          A food intolerance is different than a food allergy. If you have a food intolerance, you
+          also have symptoms when you eat that food. But these are typically just digestive symptoms
+          such as bloating and gas . Also, an intolerance is not an immune system reaction.
+    aliases:
+      - 乳糖不耐受
+      - 喝牛奶拉肚子
+      - 牛奶过敏和不耐受
+      - 食物不耐受
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.immune.inflammation-is-not-detox
+    concept: physiology-basis/immune-inflammation/inflammation-diet
+    title: '"炎症"是疾病过程的一部分，但不是"排毒/抗炎疗程"的依据'
+    predicate: myth_buster
+    body: >-
+      慢性炎症在医学里是真实机制：许多慢性疾病可引起炎症并导致"炎症性或慢性贫血"；
+      代谢综合征患者也常有全身凝血与炎症增高。但引文同时明确：研究者并不知道这些情况
+      是导致还是加重代谢综合征。也就是说，"指标上有炎症"不等于找到了病因，更不支持
+      "某种食物/饮品/疗程能消炎排毒""酸性体质致病"一类说法——这类说法在本库没有任何
+      取证来源。真正有依据的方向是控制体重、饮食结构、活动量与戒烟等改变代谢综合征
+      本身的因素。
+    uncertainty:
+      disagreement: 代谢综合征与炎症/凝血异常之间的因果方向在引文中明确为未知
+    related_concepts:
+      - physiology-basis/immune-inflammation/common-infection-prevention
+      - nutrition-diet/diet-patterns/plant-forward-variety
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: mixed
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_metabolicsyndrome
+        quote: >-
+          People who have metabolic syndrome often also have excessive blood clotting and inflammation
+          throughout the body. Researchers don't know whether these conditions cause metabolic
+          syndrome or worsen it.
+      - source: who_fs_anaemia
+        quote: >-
+          Many different chronic conditions can cause inflammation and lead to anaemia of inflammation
+          or anaemia of chronic disease.
+    aliases:
+      - 抗炎饮食
+      - 排毒
+      - 慢性炎症
+      - 酸性体质
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.immune.vaccine-how-it-works
+    concept: physiology-basis/immune-inflammation/common-infection-prevention
+    title: 疫苗怎么起作用：训练免疫应答，不是"带病毒"
+    predicate: mechanism
+    body: >-
+      以 HPV 疫苗为例：疫苗不含活病毒或病毒 DNA，因此不会因此引起癌症或其他 HPV 相关疾病；
+      它用于预防而非治疗已有的 HPV 感染或已导致的疾病。多数 HPV 感染本身会被免疫系统控制
+      并自行消退，疫苗的意义在于暴露前建立免疫应答，因此在接触病毒之前接种保护最好。
+      具体该不该打、几价、几针、什么时候打，属于接种服务与个体评估，应走相应的咨询与接种渠道。
+    related_concepts:
+      - care-navigation/vaccination-infectious/hpv-vaccine-basics
+      - care-navigation/vaccination-infectious/influenza-vaccine-timing
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          The vaccine does not contain any live virus or DNA from the virus so it cannot cause cancer
+          or other HPV-related illnesses. The HPV vaccine is not used to treat HPV infections or
+          diseases caused by HPV, but instead to prevent the development of cancers.
+      - source: medlineplus_hpv
+        quote: >-
+          The vaccines provide the most protection when people get them before exposure to the virus.
+          This means that it is best for people to get them before they become sexually active.
+      - source: medlineplus_hpv
+        quote: >-
+          Usually, your immune system controls HPV infections, and they go away on their own and don't
+          cause any health problems, but some need treatment.
+    aliases:
+      - 疫苗原理
+      - 疫苗安全吗
+      - HPV疫苗会不会感染
+      - 打疫苗有用吗
+      - 可能得病
+      - 打了疫苗还会得病
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 消化与吸收
+  - id: phys.gi.fibre-constipation
+    concept: physiology-basis/gastrointestinal/constipation-fibre-fluid
+    title: 便秘先加纤维，但要慢慢加
+    predicate: recommend
+    quantity:
+      value: 25
+      unit: g/day
+      basis: WHO：10 岁以上人群每日食物中天然膳食纤维至少 25 g（2~5 岁、6~9 岁儿童分别至少 15 g、21 g）
+      comparison: 至少
+    body: >-
+      膳食纤维增加膳食体积、更快产生饱腹感，帮助控制体重、帮助消化并有助于预防便秘；
+      纤维是植物中的碳水化合物成分，多数美国人纤维摄入不足。WHO 给 10 岁以上人群的口径是
+      每日至少 25 g 食物来源的天然膳食纤维。两条实操边界：纤维要逐步增加，加太快会产气、
+      腹胀、腹痛；饮水需求取决于体型、活动量与天气，本库没有取证到"每天固定多少毫升水
+      治便秘"的数字，因此不给统一的饮水量。
+    related_concepts:
+      - nutrition-diet/macronutrients/fibre-intake
+      - nutrition-diet/micronutrients-water/water-electrolyte-needs
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_healthy_diet
+        quote: >-
+          Everyone older than 10 years of age should also aim for a daily intake of at least 25 grams
+          of naturally-occurring dietary fibre as found in foods, with lesser amounts for children
+          under 10: at least 15 or 21 grams for children 2-5 or 6-9 years of age, respectively.
+      - source: medlineplus_dietaryfiber
+        quote: >-
+          Dietary fiber adds bulk to your diet and makes you feel full faster, helping you control
+          your weight. It helps digestion and helps prevent constipation .
+      - source: medlineplus_dietaryfiber
+        quote: >-
+          But add it to your diet slowly. Increasing dietary fiber too quickly can lead to gas ,
+          bloating, and cramps.
+      - source: medlineplus_drinkingwater
+        quote: >-
+          We all need to drink water. How much you need depends on your size, activity level, and the
+          weather where you live.
+    aliases:
+      - 便秘吃什么
+      - 膳食纤维多少克
+      - 排便不畅
+      - 纤维补太猛
+      - 一次多补
+    scenes:
+      - canteen-meal
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.gi.reflux-acid-triggers
+    concept: physiology-basis/gastrointestinal/reflux-dyspepsia
+    title: 烧心与胃酸：咖啡因是可动的触发因素之一
+    predicate: mechanism
+    body: >-
+      咖啡因会促进胃酸分泌，有时导致胃部不适或烧心；因此已有胃食管反流（GERD）或溃疡的人，
+      应当与医护确认是否需要限制或避免咖啡因。这属于"改变触发因素"层面的处理，不等于诊断：
+      反复烧心、吞咽困难、夜间呛咳或伴体重下降等需要就医评估。本库未取证到反流的食管下段
+      括约肌机制、贲门松弛等生理学原文，也未取得"睡前几小时不进食"等具体体位/时间建议的来源，
+      因此只给已取证的咖啡因-胃酸关系与就医边界。
+    related_concepts:
+      - physiology-basis/gastrointestinal/digestion-absorption
+      - care-navigation/when-to-seek-care/symptom-duration-severity-patterns
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_caffeine
+        quote: >-
+          Increases the release of acid in your stomach, sometimes leading to an upset stomach or
+          heartburn
+      - source: medlineplus_caffeine
+        quote: "Have GERD or ulcers ."
+    aliases:
+      - 烧心
+      - 反酸
+      - 喝咖啡胃不舒服
+      - 胃食管反流
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 感官、口腔与皮肤
+  - id: phys.oral.caries-plaque-sugar
+    concept: physiology-basis/sensory-oral-skin/oral-health
+    title: 龋齿怎么发生：菌斑把游离糖变成酸
+    predicate: mechanism
+    body: >-
+      龋齿的发生过程是：牙菌斑在牙面形成，把食物与饮料中的游离糖（制造者、烹饪者或消费者添加的糖，
+      加上蜂蜜、糖浆与果汁中天然存在的糖）转化为酸，酸随时间破坏牙体。持续高游离糖摄入、
+      氟暴露不足、以及没有通过刷牙去除菌斑，三者叠加就会导致龋齿、疼痛，有时导致缺牙与感染。
+      这就是"含糖饮料小口慢慢喝整天"比"一次喝完"更糟的机制落点：问题在菌斑与糖的持续接触，
+      不在糖是不是"天然"。
+    related_concepts:
+      - care-navigation/screening-prevention/dental-check-cleaning
+      - nutrition-diet/beverages/sugar-sweetened-beverage-limits
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_oral_health
+        quote: >-
+          Dental caries results when plaque forms on the surface of a tooth and converts the free
+          sugars (all sugars added to foods by the manufacturer, cook or consumer, plus sugars
+          naturally present in honey, syrups and fruit juices) contained in foods and drinks into acids
+          that destroy the tooth over time.
+      - source: who_fs_oral_health
+        quote: >-
+          A continued high intake of free sugars, inadequate exposure to fluoride and a lack of
+          removal of plaque by toothbrushing can lead to caries, pain and sometimes tooth loss and
+          infection.
+    aliases:
+      - 龋齿怎么来的
+      - 蛀牙原因
+      - 牙菌斑
+      - 喝奶茶会不会蛀牙
+    scenes:
+      - canteen-meal
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.oral.fluoride-brushing
+    concept: physiology-basis/sensory-oral-skin/oral-health
+    title: 每天两次、用含氟牙膏
+    predicate: recommend
+    quantity:
+      low: 1000
+      high: 1500
+      unit: ppm fluoride
+      basis: WHO：应鼓励每天两次用含氟牙膏刷牙，牙膏氟浓度 1000~1500 ppm
+    body: >-
+      足够的氟暴露是预防龋齿的关键因素之一，WHO 明确鼓励每天两次使用含氟牙膏（1000~1500 ppm）
+      刷牙。城市供水加氟是饮用水处理的一种措施，因此"氟"的来源不只有牙膏。牙龈出血、
+      肿胀、口臭等是牙周病的表现，牙周病的主要危险因素是口腔卫生差与烟草使用——这两项
+      都属于可改变的行为。刷牙方式的具体手法与洁牙频率本库未取证，应按口腔检查时医护的
+      指导执行。
+    related_concepts:
+      - care-navigation/screening-prevention/dental-check-cleaning
+      - physiology-basis/sensory-oral-skin/oral-health
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_oral_health
+        quote: "Adequate exposure to fluoride is an essential factor in the prevention of dental caries."
+      - source: who_fs_oral_health
+        quote: >-
+          Twice-daily tooth brushing with fluoride-containing toothpaste (1000 to 1500 ppm) should be
+          encouraged.
+      - source: who_fs_oral_health
+        quote: "The main risk factors for periodontal disease are poor oral hygiene and tobacco use."
+      - source: medlineplus_drinkingwater
+        quote: >-
+          Treatment may include adding fluoride to prevent cavities and chlorine to kill germs.
+    aliases:
+      - 一天刷几次牙
+      - 含氟牙膏
+      - 刷牙方式
+      - 牙龈出血
+      - 洁牙频率
+      - 洗牙
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.eye.digital-eyestrain
+    concept: physiology-basis/sensory-oral-skin/eye-strain-digital
+    title: 屏幕看久了眼睛干累：20-20-20 休息法
+    predicate: self_check
+    quantity:
+      value: 20
+      unit: seconds
+      basis: MedlinePlus 20-20-20 规则：每 20 分钟看约 20 英尺（约 6 米）远处 20 秒
+    body: >-
+      长时间用电脑或其他数字屏幕会让人眨眼减少，从而造成干涩与视疲劳；缓解办法是 20-20-20 规则
+      （每 20 分钟望约 20 英尺远、坚持 20 秒），并保证足够照明。视力筛查主要查近远视力，
+      很多眼病早期没有症状，所以按医护建议定期查眼，出现新发视力问题就查。本库未取证到
+      户外活动时长与近视进展、"护眼保健品"效果之类的数值来源，因此不写"每天户外几小时预防近视"
+      这类建议；突发视力改变、眼痛、复视、闪光感等属于需要尽快看眼科的情况。
+    related_concepts:
+      - care-navigation/screening-prevention/vision-hearing-screening
+      - sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_eyecare
+        quote: >-
+          Spending long hours on a computer or other digital screens can make you blink less, causing
+          dryness and tired eyes. To reduce eyestrain, try the 20-20-20 rule: Every 20 minutes, look
+          away about 20 feet in front of you for 20 seconds.
+      - source: medlineplus_eyecare
+        quote: >-
+          Get your eyes checked as often as your health care provider recommends, or if you notice new
+          vision problems.
+      - source: medlineplus_eyediseases
+        quote: >-
+          Get regular eye exams and call your eye care professional right away if you notice any of
+          these symptoms: • A sudden change in vision
+    aliases:
+      - 眼睛干涩
+      - 屏幕眼
+      - 眼疲劳
+      - 20-20-20
+      - 又干又累
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.skin.acne-common-and-limits
+    concept: physiology-basis/sensory-oral-skin/acne-diet
+    title: 青春期长痘很常见，但"忌口就好/排毒导致痘"没有依据
+    predicate: definition
+    body: >-
+      青春期男女都可能出现痤疮，它属于发育阶段的常见皮肤表现。激素状态与药物会改变痤疮：
+      使用口服避孕药的女性痤疮可能改善也可能加重，但通常会改善。至于"高糖饮食、牛奶
+      到底致不致痘""清肠排毒治痘"这类说法，本库未取到相应证据来源，因此不作饮食承诺；
+      饮食调整可以试，但中重度、留疤或有脓痛的痤疮应由医生评估处理。
+    related_concepts:
+      - care-navigation/screening-prevention/skin-sun-protection-baseline
+      - physiology-basis/endocrine-reproductive/sex-hormones
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_puberty
+        quote: "Both boys and girls may get acne."
+      - source: who_fs_oral_contraceptives
+        quote: "Acne can improve or worsen but usually improves."
+    aliases:
+      - 长痘
+      - 痤疮
+      - 忌口能治痘吗
+      - 痘痘排毒
+    scenes:
+      - exam-week
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 常见检查与参考区间
+  - id: phys.metric.lipid-values
+    concept: physiology-basis/clinical-metrics/lipid-panel-metric
+    title: 血脂四项与甘油三酯的常见参考水平
+    predicate: reference_range
+    quantity:
+      high: 200
+      unit: mg/dL total cholesterol
+      basis: MedlinePlus 一般指南值（20 岁以上）：总胆固醇 <200、非 HDL <130、LDL <100、HDL ≥60 最佳（男 <40、女 <50 为偏低）；甘油三酯 <150 正常
+      comparison: 低于
+    body: >-
+      胆固醇数值以 mg/dL 表示。常见的"理想水平"口径（20 岁以上）：总胆固醇 <200、非 HDL <130、
+      LDL <100；HDL ≥60 最好，男性 <40、女性 <50 算低。甘油三酯不是胆固醇，但在同一项检查里
+      测量：<150 正常，150~199 临界偏高，200~499 高，≥500 极高。已有心脏病或风险更高者的
+      LDL 目标由医生按风险分层设定（可低至 70 或 55），不要拿上面的通用值套到自己身上；
+      报告上任何"箭头"都应由医生结合整体风险解读。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+    related_concepts:
+      - physiology-basis/clinical-metrics/glucose-hba1c-metric
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          Cholesterol numbers are measured in milligrams per deciliter (mg/dL). Talk with your
+          provider about what your cholesterol numbers should be. The numbers that are best for you
+          may depend on your age, race, blood pressure, weight, family history, and more.
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          Total Cholesterol | Less than 200 mg/dL Non-HDL | Less than 130 mg/dL LDL | Less than 100
+          mg/dL HDL | Greater than or equal to 60 mg/dL is best. Levels less than 50 mg/dL are
+          considered low.
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          A normal triglyceride level is below 150 mg/dL. You might need treatment if you have
+          triglyceride levels that are borderline high (150-199 mg/dL) or high (200 mg/dL or more).
+      - source: medlineplus_triglycerides
+        quote: >-
+          Normal | Less than 150mg/dL Borderline high | 150 to 199 mg/dL High | 200 to 499 mg/dL Very
+          high | 500 mg/dL and above
+    aliases:
+      - 血脂四项怎么看
+      - LDL 正常值
+      - 甘油三酯高
+      - 胆固醇多少正常
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.lipid-risk-not-cutpoint
+    concept: physiology-basis/clinical-metrics/lipid-panel-metric
+    title: 血脂没有"单一通用切点"，也不一定要空腹查
+    predicate: precaution
+    body: >-
+      血脂异常几乎完全静默：不痛、没不适、没有预警信号，多数人是在常规血检时第一次发现。
+      判读方式不是对照某一个通用界值，而是放在个人整体心血管风险里看（血压、糖尿病、
+      吸烟状况、年龄等都会改变同一个数值应有的处置）。WHO 还指出，当前指南越来越多地允许
+      检测前不必空腹，这使诊断更可行。也就是说："血脂报告一项超标就是有病"和"必须饿一上午
+      才能查"两种说法都不准确；怎么查、查到什么程度该处理，由医生决定。
+    safety_class: informational
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/reference-range-definition
+      - care-navigation/tests-interpretation/single-value-vs-trend
+    related_concepts:
+      - physiology-basis/clinical-metrics/lipid-panel-metric
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_dyslipidaemia
+        quote: >-
+          Dyslipidaemia is, for almost everyone who has it, entirely silent. It produces no pain, no
+          discomfort and no warning signs
+      - source: who_fs_dyslipidaemia
+        quote: >-
+          Results are interpreted not against a single universal cut-off but in the context of a
+          person's overall cardiovascular risk, taking into account factors such as blood pressure,
+          diabetes, smoking status and age
+      - source: who_fs_dyslipidaemia
+        quote: >-
+          current guidance increasingly permits this test to be done without fasting beforehand, which
+          makes diagnosis considerably more practical.
+    aliases:
+      - 血脂要空腹吗
+      - 血脂一项偏高
+      - 血脂箭头
+      - 查血脂前能吃饭吗
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.lipid-additional-tests
+    concept: physiology-basis/clinical-metrics/lipid-panel-metric
+    title: 血脂四项之外的加查项：Lp(a) 查一次、apo B 按情况
+    predicate: recommend
+    body: >-
+      常规血脂之外，MedlinePlus 列出的"加查项"是三件事：脂蛋白(a) 建议成年后查一次；载脂蛋白 B
+      （apo B）在有某些健康情况时再查；冠脉钙化扫描用于帮助判断要不要开始吃降脂药。它们的用途是让
+      医生把心脏风险估得更准，而不是给个人一套新的自检指标——"这两个要不要一起查"取决于家族史、
+      既有疾病与整体风险，所以查不查、查到什么程度该处理由医生决定；这几项也没有可供自己对照的
+      "理想范围"。
+    safety_class: caution
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+    related_concepts:
+      - physiology-basis/clinical-metrics/lipid-panel-metric
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          A lipoprotein(a) blood test once as an adult, and an apolipoprotein B or "apo B" test if
+          you have certain health conditions. These special blood tests help your provider understand
+          your heart risk.
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          A coronary calcium scan may be done to help determine if you need cholesterol medicines.
+          This is an imaging test which checks to see if you have calcium built up in your heart
+          arteries.
+    aliases:
+      - 载脂蛋白B
+      - 载脂蛋白b
+      - 脂蛋白a
+      - apo B
+      - Lp(a)
+      - 血脂加查项目
+      - 冠脉钙化扫描
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.lipid-test-frequency
+    concept: physiology-basis/clinical-metrics/lipid-panel-metric
+    title: 血脂检查的频率按年龄与风险分层
+    predicate: limit
+    quantity:
+      low: 1
+      high: 5
+      unit: 年一次
+      basis: >-
+        MedlinePlus 一般建议（无已知高风险时）：21~65 岁的年轻人每 5 年一次；45~65 岁男性与
+        55~65 岁女性每 1~2 年；65 岁以上每年一次
+      comparison: 间隔
+    body: >-
+      "多久查一次血脂"有按年龄的通用节奏，但它适用的前提是没有已知风险：21 岁及以下的学生在
+      9~11 岁筛一次、17~21 岁再筛一次（有早发高胆固醇或心梗、卒中家族史的孩子可能从 2 岁起就查）；
+      21~65 岁的年轻人每 5 年一次；45~65 岁男性与 55~65 岁女性每 1~2 年；65 岁以上每年一次。
+      已经查出异常、或有心脏病与高风险因素的人，复查间隔由医生按情况设定，通常比上面的通用节奏更短。
+    safety_class: caution
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          Younger adults should have the test every 5 years
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          Men ages 45 to 65 and women ages 55 to 65 should have it every 1 to 2 years
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          Children should be screened at least once between ages 9 to 11 and again once between ages
+          17 and 21
+    aliases:
+      - 血脂多久查一次
+      - 胆固醇检查频率
+      - 要每年查血脂吗
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.a1c-and-fasting-glucose
+    concept: physiology-basis/clinical-metrics/glucose-hba1c-metric
+    title: 糖化血红蛋白与空腹血糖的区间口径
+    predicate: reference_range
+    quantity:
+      low: 5.7
+      high: 6.5
+      unit: "% A1C"
+      basis: MedlinePlus：A1C <5.7% 正常、5.7%~6.4% 为糖尿病前期、>6.5% 为 2 型糖尿病；空腹血糖 ≥100 mg/dL 是代谢综合征组分之一
+    body: >-
+      A1C 是针对 2 型糖尿病与糖尿病前期的血液检查，反映过去 3 个月的平均血糖，
+      与糖尿病患者每天做的指尖血糖不是一回事。常见口径：<5.7% 正常、5.7%~6.4% 糖尿病前期
+      （是进展为 2 型糖尿病的危险因素）、>6.5% 为 2 型糖尿病。空腹血糖 ≥100 mg/dL 属于
+      代谢综合征的一项危险因素。诊断由医生用 A1C 单独或结合其他检查做出，一次结果不等于结论；
+      轻度升高不等于"已经糖尿病"，也不等于"可以忽略"。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+      - care-navigation/tests-interpretation/single-value-vs-trend
+    related_concepts:
+      - physiology-basis/endocrine-reproductive/glucose-insulin
+      - care-navigation/chronic-conditions/type1-diabetes-college-life
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_a1c
+        quote: >-
+          A1C is a blood test for type 2 diabetes and prediabetes . It measures your average blood
+          glucose, or blood sugar , level over the past 3 months.
+      - source: medlineplus_a1c
+        quote: >-
+          A normal A1C level is below 5.7%
+          • Prediabetes is between 5.7 to 6.4%. Having prediabetes is a risk factor for getting type 2
+          diabetes.
+      - source: medlineplus_a1c
+        quote: "Type 2 diabetes is above 6.5%"
+      - source: medlineplus_a1c
+        quote: >-
+          This test is different from the blood sugar checks that people with diabetes do every day.
+      - source: medlineplus_metabolicsyndrome
+        quote: "A high fasting blood sugar , which is 100 mg/dL or higher"
+    aliases:
+      - 糖化血红蛋白
+      - HbA1c 正常范围
+      - 空腹血糖偏高
+      - 糖尿病前期
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.anaemia-haemoglobin
+    concept: physiology-basis/clinical-metrics/cbc-iron-metric
+    title: 贫血与血红蛋白：数值低说明什么、不能说明什么
+    predicate: definition
+    body: >-
+      贫血是指红细胞数量或其中的血红蛋白浓度低于正常；血红蛋白是富含铁的蛋白，负责把氧气从肺
+      运到全身。贫血可让人乏力、怕冷、头晕、易怒，也可能气短或头痛。原因不止缺铁：营养不足、
+      感染、慢性病、月经量大、妊娠问题与家族史都可能；其中饮食铁缺乏是最常见原因之一。
+      所以"血红蛋白偏低"需要医生找原因（含铁蛋白等检查），不能自己下"缺铁"结论并长期自行补铁——
+      补铁也有副作用与其他人群限制。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/screening-prevention/anaemia-screening
+      - care-navigation/tests-interpretation/doctor-review-required
+    related_concepts:
+      - nutrition-diet/micronutrients-water/iron-folate
+      - physiology-basis/endocrine-reproductive/menstrual-cycle-physiology
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_anaemia
+        quote: >-
+          Anaemia is a condition in which the number of red blood cells or the haemoglobin
+          concentration within them is lower than normal. It mainly affects women and children.
+      - source: who_fs_anaemia
+        quote: >-
+          Anaemia can be caused by poor nutrition, infections, chronic diseases, heavy menstruation,
+          pregnancy issues and family history. It is often caused by a lack of iron in the blood.
+      - source: medlineplus_anemia
+        quote: >-
+          Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the
+          red color to blood. It carries oxygen from the lungs to the rest of the body.
+      - source: medlineplus_anemia
+        quote: >-
+          Anemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or
+          have a headache.
+    aliases:
+      - 血红蛋白低
+      - 血常规贫血
+      - 缺铁
+      - 乏力是不是贫血
+      - 铁蛋白检查
+      - 铁蛋白多少
+      - 很累提不起劲
+    audience:
+      condition: anaemia
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.vitamin-d-intake
+    concept: physiology-basis/clinical-metrics/vitamin-mineral-labs
+    title: 维生素 D 的每日需要量与"先测再补"
+    predicate: reference_range
+    quantity:
+      value: 600
+      unit: IU/day
+      basis: MedlinePlus（NIH ODS）：19~70 岁成人 600 IU/日，71 岁及以上 800 IU/日，孕哺期 600 IU；14~18 岁 600 IU
+      comparison: 每日推荐
+    body: >-
+      维生素 D 帮助身体吸收钙，缺乏可导致骨质疏松、佝偻病等骨病，也参与神经、肌肉与免疫功能。
+      皮肤经日晒可自然形成维生素 D，但过度日晒会带来皮肤老化与皮肤癌风险；天然含维 D 的食物很少，
+      多数人从强化食品获得。19~70 岁每日推荐 600 IU、71 岁及以上 800 IU；老年人、母乳喂养婴儿、
+      深色皮肤、肥胖以及克罗恩病、乳糜泻、溃疡性结肠炎等影响脂肪吸收的人群可能需要更多。
+      是否要补、补多少应与医生确认，医生可能先做维生素 D 检测——不要凭"感觉自己缺"自行大剂量服用。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+      - care-navigation/screening-prevention/bone-peak-mass-prevention
+    related_concepts:
+      - nutrition-diet/micronutrients-water/calcium-vitamin-d
+      - physiology-basis/musculoskeletal/bone-health
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_vitamind
+        quote: >-
+          It helps your body absorb calcium . Calcium is one of the main building blocks of bone. A
+          lack of vitamin D can lead to bone diseases such as osteoporosis or rickets .
+      - source: medlineplus_vitamind
+        quote: >-
+          Your body forms vitamin D naturally after exposure to sunlight . However, too much sun
+          exposure can lead to skin aging and skin cancer .
+      - source: medlineplus_vitamind
+        quote: "Adults 19-70 years: 600 IU"
+      - source: medlineplus_vitamind
+        quote: >-
+          But certain people may need extra vitamin D, such as: • Older adults • Breastfed infants •
+          People with dark skin
+      - source: medlineplus_vitamind
+        quote: >-
+          Check with your health care provider to see if you need to take vitamin D supplements, and
+          if so, how much you should take. Your provider may want to first do a vitamin D test to see
+          if you are getting enough of it.
+    aliases:
+      - 维生素D补多少
+      - 维生素D缺乏
+      - 晒太阳补钙
+      - 25OHD
+    audience:
+      pregnancy: pregnant
+      lactation: breastfeeding
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.minerals-supplement-myth
+    concept: physiology-basis/clinical-metrics/vitamin-mineral-labs
+    title: '"矿物质补剂多多益善"是错的'
+    predicate: myth_buster
+    body: >-
+      矿物质分常量元素（钙、磷、镁、钠、钾、氯、硫）与微量元素（铁、锰、铜、碘、锌、钴、氟、硒），
+      多数人通过食物多样即可获取所需；只有在特定情况下医生才可能建议矿物补充剂，而某些健康状况
+      或用药还需要减少某种矿物质——例如慢性肾病人群需要限制高钾食物。也就是说，"体检没查缺就每天
+      一大把补剂""补得越多越健康"都不成立，补剂与药物之间还可能存在相互作用；碘、钾、钠等
+      具体推荐量数值本库未取到来源，因此这里不给数字，只给"食物优先、按医嘱补充"的口径。
+    related_concepts:
+      - care-navigation/medicine-self-care/supplement-interaction-risk
+      - nutrition-diet/micronutrients-water/iodine-salt
+      - nutrition-diet/micronutrients-water/potassium-intake
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_minerals
+        quote: >-
+          Most people get the amount of minerals they need by eating a wide variety of foods. In some
+          cases, your doctor may recommend a mineral supplement. People who have certain health
+          problems or take some medicines may need to get less of one of the minerals. For example,
+          people with chronic kidney disease need to limit foods that are high in potassium.
+      - source: medlineplus_minerals
+        quote: >-
+          They include iron , manganese, copper, iodine, zinc, cobalt, fluoride and selenium.
+    aliases:
+      - 要不要补矿物质
+      - 保健品补剂
+      - 补得越多越好
+      - 高钾食物
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.metric.thyroid-panel-secondary-cause
+    concept: physiology-basis/clinical-metrics/thyroid-panel-metric
+    title: 甲功与血脂：异常值可能是"继发于别的病"
+    predicate: precaution
+    body: >-
+      血脂升高不只由饮食决定：糖尿病、甲状腺功能减退、慢性肝肾疾病以及某些药物属于需要考虑并
+      处理的继发原因；同样地，甲状腺疾病也被列为可能升高甘油三酯的因素之一，与遗传因素、
+      饮酒、体重等因素并列。这意味着"LDL 高 = 我吃错了"或"甘油三酯高 = 必须立刻吃药"都是
+      过度简化的解读；医生可能先查甲功等指标、排除继发原因，再决定处理方式。甲功五项等
+      数值的具体判读属于医生职责，不要自行诊断或用药。
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+      - care-navigation/chronic-conditions/thyroid-disorder-longterm
+    related_concepts:
+      - physiology-basis/clinical-metrics/lipid-panel-metric
+      - physiology-basis/endocrine-reproductive/thyroid
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_dyslipidaemia
+        quote: >-
+          Secondary causes, including diabetes, hypothyroidism, chronic kidney and liver disease, and
+          certain medicines, should be considered and treated where present.
+      - source: medlineplus_triglycerides
+        quote: >-
+          Factors that can raise your triglyceride level include: • Regularly eating more calories than
+          you burn off, especially if you eat a lot of sugar • Being overweight or having obesity •
+          Cigarette smoking • Excessive alcohol use • Certain medicines • Some genetic disorders •
+          Thyroid diseases
+    aliases:
+      - 甲减血脂高
+      - 甲功检查
+      - TSH 怎么解读
+      - 血脂高和甲状腺
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 测量方法与变异
+  - id: phys.measure.single-reading-is-not-diagnosis
+    concept: physiology-basis/measurement-methods/variability-interpretation
+    title: 一次读数异常说明不了诊断
+    predicate: myth_buster
+    body: >-
+      医学上的"诊断"很少靠一次数字：高血压要不同日两次测量、诊室要两次以上不同场合的读数；
+      血脂结果要放在整体心血管风险里解读而不是对照单一界值；A1C 反映的是过去 3 个月的平均，
+      与当下的指尖血糖不同。因此"今天血压 145/92 我就是高血压了""体检一次异常就定型了"
+      是不成立的读法。正确做法是：记录多次测量条件与数值看趋势，把变化交给医生判断；
+      同时记住，出现急症信号（如血压很高伴胸痛、气短、视物模糊）不能等趋势，要立刻就医。
+    related_concepts:
+      - care-navigation/tests-interpretation/single-value-vs-trend
+      - care-navigation/tests-interpretation/reference-range-definition
+      - physiology-basis/measurement-methods/self-measurement-technique
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_hypertension
+        quote: >-
+          Hypertension is diagnosed if, when it is measured on two different days, the systolic blood
+          pressure readings on both days is ≥140 mmHg and/or the diastolic blood pressure readings on
+          both days is ≥90 mmHg.
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          They will take two or more readings at separate appointments before making a diagnosis:
+      - source: who_fs_dyslipidaemia
+        quote: >-
+          Results are interpreted not against a single universal cut-off but in the context of a
+          person's overall cardiovascular risk, taking into account factors such as blood pressure,
+          diabetes, smoking status and age
+      - source: medlineplus_a1c
+        quote: >-
+          This test is different from the blood sugar checks that people with diabetes do every day.
+    aliases:
+      - 一次血压高算高血压吗
+      - 体检一次异常
+      - 体重波动
+      - 数据不准
+      - 只高了一点点
+      - 高一点点要紧吗
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: phys.measure.body-composition-limits
+    concept: physiology-basis/measurement-methods/self-measurement-technique
+    title: 家用体脂秤与 BMI：各自能说明什么
+    predicate: limit
+    body: >-
+      BMI 与腰围是"评估体重相关风险"的常用做法——研究里评估肥胖也常用 BMI 加腰围这一组合；
+      但两者都不直接测量体成分：BMI 不区分脂肪、肌肉与骨量，肌肉多者会被高估、肌肉流失者会被低估。
+      本库未取到家用体脂秤（生物电阻抗）准确性的取证来源，因此不能宣称其读数可靠；同一设备上
+      的水合状态、进食与运动都会影响结果。合理用法是：固定条件、看趋势、把体成分真正需要判断的
+      场景（如疑似肥胖相关疾病、生长发育、疾病状态）交给医生评估。
+    related_concepts:
+      - care-navigation/tests-interpretation/at-home-device-limits
+      - physiology-basis/energy-metabolism/body-composition
+      - nutrition-diet/weight-management/scale-obsession-frequency
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: pubmed_bmi_body_composition_healthy_37935140
+        quote: >-
+          An assessment of obesity was based on body mass index (BMI) and waist circumference (WC).
+      - source: medlineplus_obesity
+        quote: >-
+          BMI does not distinguish between fat, muscle, and bone mass. It may also overestimate body
+          fat in athletes or those with a muscular build, or underestimate body fat in older persons,
+          or others who have lost muscle.
+    aliases:
+      - 体脂秤准吗
+      - 体脂率准不准
+      - 生物电阻抗
+      - 家用体脂秤
+    scenes:
+      - gym-training
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

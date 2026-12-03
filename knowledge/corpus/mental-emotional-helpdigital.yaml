@@ -1,0 +1,971 @@
+schema: jwh-knowledge-corpus/1
+domain: mental-emotional
+
+# 本文件是 mental-emotional 域的分片语料（chunk: helpdigital），覆盖三条分支：
+#   interpersonal-family / therapy-counselling-basics / digital-mental-health
+# 内容取向：求助路径、咨询与治疗基础、数字心理工具——即学生真实会问的那几句话。
+# 契约：body 是我们自己的中文转述，quote 必须逐字来自 knowledge/extracted/2026-11/ 的正文；
+# 每条引文都先用 scripts/find_quote.py --check 验证过。WHO 与 PubMed 为 reference-only，
+# 引文全部控制在 400 字符以内。用药与流派类条目一律 clinical + professional + 转介，
+# 不写具体药名、剂量与减停方案。
+assertions:
+  - id: men.help.ther.provider-roles
+    concept: mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    title: 精神科医生、心理咨询师与治疗师：背景不同，能不能开药也不同
+    predicate: comparison
+    body: >-
+      提供心理治疗的专业人员背景并不相同，官方列举的例子包括精神科医师、心理学专业人员、
+      医务社工、咨询师与精神科护士；治疗师的专业背景与专长各不相同，用的取向取决于其训练与
+      经验。对学生最有用的一条区分是“谁能动药”：这不需要猜，它本身就是预备会谈里该问的一项——
+      药物是否属于选项、这位治疗师能否开处方药。不知道找谁时的标准入口是先做初级保健
+      （校医院/社区医生）的初步心理筛查，由它转介到精神卫生专业人员（社工、心理师或精神科医师）。
+      对应到校内：心理咨询中心的老师与社会心理咨询做评估、咨询与转介，处方与药物监测要回到
+      有处方权的医疗机构执业医师；“想梳理关系与情绪”和“要不要吃药”是两条可以并行、但不能互相
+      替代的路径。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/visit-preparation/department-selection
+      - care-navigation/visit-preparation/mental-health-first-visit
+      - care-navigation/insurance-access/counselling-costs-options
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+      - mental-emotional/therapy-counselling-basics/medication-therapy-combination
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Many types of professionals offer psychotherapy. Examples include psychiatrists,
+          psychologists, social workers, counselors, and psychiatric nurses.
+      - source: nimh_psychotherapies
+        quote: >-
+          Therapists have different professional backgrounds and specialties.
+      - source: nimh_psychotherapies
+        quote: >-
+          Are medications an option? Is this therapist able to prescribe medications?
+      - source: nimh_find_help
+        quote: >-
+          A primary care provider can perform an initial mental health screening and refer you to a
+          mental health professional (such as a social worker, psychologist, or psychiatrist).
+    aliases:
+      - 精神科医生和心理咨询师有什么区别
+      - 心理医生能开药吗
+      - 咨询师和医生哪个好
+      - 谁可以开精神科药
+      - 心理治疗师是什么职业
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.ther.types-evidence
+    concept: mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    title: “哪个流派最权威”问错了：心理治疗没有药物式的官方审批
+    predicate: myth_buster
+    body: >-
+      把流派名字当成质量认证是最常见的错误认知。事实有两面：一面是心理治疗不存在像药品监管那样
+      的正式审批流程，很多疗法只是既有取向（例如认知行为治疗）的变体；另一面是这并不等于“都一样、
+      都随便选”——针对大量患者的研究已为许多疗法提供了有效性证据，这些循证疗法被证明能减轻抑郁、
+      焦虑与其他精神障碍的症状，而且治疗方式通常按具体障碍来定制，同一套做法不会对所有诊断通用。
+      所以该问的不是“这个流派先不先进”，而是“针对我这类问题你的做法有没有依据、你受过什么训练、
+      进展怎么评估、如果没改善怎么办”。对方只谈概念与新意、说不出依据与评估方式时，是需要追问的信号；
+      已经在做但合理时长内没起色，也可以和治疗师讨论换人或换取向。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/visit-preparation/second-opinion-when
+      - care-navigation/insurance-access/counselling-costs-options
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/how-therapy-changes-work
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+      - mental-emotional/psychological-scales/screen-negative-limitations
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          There is no formal approval process for psychotherapies like there is for medications by the
+          U.S. Food and Drug Administration.
+      - source: nimh_psychotherapies
+        quote: >-
+          However, for many therapies, research involving large numbers of patients has provided
+          evidence that the treatment is effective. These evidence-based therapies have been shown to
+          reduce symptoms of depression, anxiety, and other mental disorders.
+      - source: nimh_psychotherapies
+        quote: >-
+          Often, the type of treatment is tailored to the specific disorder.
+      - source: nimh_psychotherapies
+        quote: >-
+          If you have been in therapy for what feels like a reasonable amount of time and are not
+          getting better, talk to your therapist.
+    aliases:
+      - 哪种心理咨询流派好
+      - CBT是不是最有用
+      - 认知行为治疗和精神分析选哪个
+      - 咨询师头衔可信吗
+      - 心理咨询怎么选不踩坑
+      - 精神动力
+      - 不同流派
+      - 流派比较
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.ther.first-session
+    concept: mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    title: 第一次去做咨询会发生什么，以及你可以先问的那几件事
+    predicate: procedure
+    body: >-
+      “学校心理咨询中心有用吗”这个问题，在第一次正式会谈之前就能部分回答。官方建议是：找到一两位
+      候选咨询师后先做一次预备性会谈，用它弄清楚治疗会怎样推进、你自己是否觉得舒适，因为关系与信任
+      是必要的；这类预备会谈可以面对面、打电话或线上完成。推荐问的项目是具体的一串：资质与专长、
+      用什么取向及其依据与证据、有没有处理你这类问题或你这个年龄段的经验、治疗目标与是否建议一个
+      时长或次数、进展如何评估、如果没开始改善怎么办、以及会谈是否保密、如何保证保密、保密有哪些限制。
+      费用也属于可以直说的常规问题——官方明确要求在会谈前问清收费、能否使用保险、有没有按收入浮动的
+      价格。另一个有依据的顺序：开始心理治疗前先由医务人员做一次检查，可以排除躯体原因，因为情绪改变、
+      注意力问题有时来自其他医学状况。校内入口写在求助页上：学生可以通过学校的健康中心或同伴支持小组
+      获得心理健康服务与支持，先在校园网站上搜“心理健康”找到预约方式。
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/insurance-access/counselling-costs-options
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/psychological-distress-signs/privacy-confidentiality-limits
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+      - care-navigation/visit-preparation/mental-health-first-visit
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Once you have identified one or more possible therapists, a preliminary conversation can help
+          you understand how treatment will proceed and if you feel comfortable with the therapist.
+          Rapport and trust are essential.
+      - source: nimh_psychotherapies
+        quote: >-
+          These preliminary conversations may happen in person, by phone, or virtually.
+      - source: nimh_psychotherapies
+        quote: >-
+          What are the goals of therapy? Does the therapist recommend a specific time frame or number
+          of sessions? How will progress be assessed?
+      - source: nimh_psychotherapies
+        quote: >-
+          Are meetings confidential? How is confidentiality assured? Are there limits to confidentiality?
+      - source: nimh_psychotherapies
+        quote: >-
+          When talking with a prospective therapist, ask about treatment fees, whether the therapist
+          accepts insurance, and whether there is a sliding scale for fees according to income.
+      - source: nimh_psychotherapies
+        quote: >-
+          First being examined by a health care provider can help rule out a physical health issue.
+      - source: nimh_find_help
+        quote: >-
+          If you’re a student, you may have access to mental health services and support through your
+          school’s health center or peer support groups.
+    aliases:
+      - 学校心理咨询中心有用吗
+      - 第一次去做咨询会问什么
+      - 心理咨询第一次聊什么
+      - 咨询会不会告诉老师家长
+      - 学校心理中心怎么收费
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.ther.med-decision
+    concept: mental-emotional/therapy-counselling-basics/medication-therapy-combination
+    title: 要不要吃药、怎么调、什么时候停：这三件事只归开药的医生
+    predicate: limit
+    body: >-
+      “吃药是不是就代表我很严重”之外，更实际的问题是“药能不能自己决定”。官方口径很清楚：药物常与
+      心理治疗等其他治疗联合使用，重要的是与医务人员或精神卫生专业人员一起制定符合你个人需要与
+      医学状况的治疗方案；选哪种方案取决于个人需要与医学情况，应当在专业人员指导下进行。科普页面
+      本身不能当决策依据——NIMH 直接写明这页不是所有可用药物的完整来源、不应用于做医疗决定。
+      已经开了药之后有两条底线：即使已经感觉好转，也不要在没有医务人员帮助的情况下自行停药；
+      不要吃别人开的药，也不要把自己的处方药给别人。校园里的落地方式：药物相关的疑问回到开药的那一位
+      复诊处理，心理咨询中心的老师与辅导员不能替你调整；如果同时在做心理咨询，把用药情况告诉双方，
+      并按就诊准备把正在吃的所有东西列出来。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/medicine-self-care/self-medication-scope
+      - care-navigation/medicine-self-care/prescription-sharing-prohibited
+      - care-navigation/visit-preparation/record-bring-along
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/medication-side-effects-adherence
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+      - care-navigation/visit-preparation/second-opinion-when
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          It’s important to work with a health care provider or a mental health professional to develop
+          a treatment plan that meets your individual needs and medical situation.
+      - source: nimh_psychotherapies
+        quote: >-
+          Choosing the right treatment plan is based on a person's individual needs and medical
+          situation and should occur under the guidance of a mental health professional.
+      - source: nimh_mental_health_medications
+        quote: >-
+          People should not stop taking a prescribed medication, even if they are feeling better,
+          without the help of a health care provider.
+      - source: nimh_mental_health_medications
+        quote: >-
+          Do not take medications prescribed for another person. Do not give your prescribed
+          medication to someone else.
+      - source: nimh_mental_health_medications
+        quote: >-
+          This page provides basic information on mental health medications. It is not a complete
+          source for all medications available. It should not be used as a guide when making medical
+          decisions.
+    aliases:
+      - 要不要吃药
+      - 吃药是不是说明很严重
+      - 心理咨询能代替吃药吗
+      - 医生开的药可以自己停吗
+      - 别人的精神科药能吃不
+    contraindications:
+      - 自行停药、加量或按网络科普自行选药
+      - 使用或转借他人处方药
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.ther.med-onset-dependence
+    concept: mental-emotional/therapy-counselling-basics/medication-side-effects-adherence
+    title: “吃几次没感觉就是没用、吃了就一定上瘾”两个都不成立
+    predicate: myth_buster
+    body: >-
+      三点纠正这个说法。第一，起效本身需要时间：用于治疗抑郁的处方药通常要 4~8 周才起效，
+      而且睡眠、食欲、精力与注意力的问题常常比情绪更早改善，所以在给它机会之前就判定“没用”是错的。
+      第二，个体差异是常态：药物对不同的人作用不同，往往要试几种才能找到效果最好、副作用最少的方案，
+      有人用一段时间后症状会回落——这属于要回诊说清的情况，不是自己加量的理由。第三，“一定依赖”
+      不成立，但风险也不是零：长期使用某些用于快速缓解严重焦虑症状的药物可能出现耐受甚至依赖，
+      因此这类药的使用范围被限制在特定情境与期限内，减停由医生安排；而在医嘱下使用药物治疗注意力
+      问题时，证据显示滥用或依赖的可能性不大。结论：依赖风险取决于“哪一类药、用多久、谁在监测”，
+      所以它由开药的医生评估，不能由帖子或同学的经历推到自己身上；感觉好了能不能停也要问同一位医生。
+    quantity:
+      low: 4
+      high: 8
+      unit: week
+      basis: NIMH 精神科药物科普：用于治疗抑郁的处方药通常需 4~8 周起效，睡眠/食欲/精力/注意力常早于情绪改善；个体差异大，可能需要尝试多种
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/medicine-self-care/adherence-missed-dose
+      - care-navigation/visit-preparation/second-opinion-when
+      - mental-emotional/therapy-counselling-basics/medication-therapy-combination
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    uncertainty:
+      disagreement: 依赖风险不是药物大类的统一属性：NIMH 一方面指出长期使用某些抗焦虑药可产生耐受或依赖，另一方面指出按医嘱使用时兴奋剂类药物的滥用与依赖可能性不大；因此本条不给“会不会依赖”的统一答案。
+    evidence:
+      quality: high
+      direction: mixed
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          Antidepressants take time—usually 4−8 weeks—to work, and problems with sleep, appetite,
+          energy, and concentration often improve before mood lifts.
+      - source: nimh_mental_health_medications
+        quote: >-
+          Medications can affect people in different ways, and it may take several tries to find the
+          medication that works best with the fewest side effects.
+      - source: nimh_mental_health_medications
+        quote: >-
+          However, taking benzodiazepines over long periods may lead to drug tolerance or even
+          dependence.
+      - source: nimh_mental_health_medications
+        quote: >-
+          Some parents worry that stimulants may lead to misuse or dependence, but evidence shows this
+          is unlikely when the medications are used as prescribed.
+    aliases:
+      - 吃药会不会依赖
+      - 精神科药物会成瘾吗
+      - 吃了几次没效果是不是没用
+      - 抑郁的药多久见效
+      - 感觉好了能自己停药吗
+    contraindications:
+      - 因担心依赖而自行停药或减量
+      - 因“没立刻见效”而自行加量
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.ther.cooccur
+    concept: mental-emotional/therapy-counselling-basics/when-to-start-counselling
+    title: 情绪问题和喝酒用药问题同时出现时，要一起评估
+    predicate: risk_factor
+    body: >-
+      两者同时出现并不罕见，而且方向是相互的：有物质使用障碍的人常同时经历抑郁、焦虑或双相等
+      其他精神障碍；反过来说，有精神障碍的人发展出物质使用问题的风险也更高。为什么这会影响“找谁”：
+      症状会重叠，只查一头容易漏诊，所以需要同时熟悉物质使用与精神障碍的临床人员用系统的评估工具
+      来判断；治疗上也有把心理健康与物质使用放在同一处提供的整合照护，行为治疗与家庭层面的干预
+      都在可选方案里。求助顺序与情绪问题相同：先和初级保健（校医院/社区医生）谈，由他们转介到
+      合格的心理治疗师、精神科医师或临床社工，把下一步理清楚。两个提醒：不要指望“先把酒戒了再谈情绪”
+      或反过来只做咨询回避饮酒问题；“比平时吸烟、喝酒或使用药物更多”本身就被列为可能的心理困扰信号。
+      物质使用障碍属于需要专业评估的状况，本条不给任何自行减停或戒断的做法。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+      - mental-emotional/psychological-scales/audit-c-interpretation
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - care-navigation/medicine-self-care/alcohol-medication-interaction
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_substance_use_and_mental_health
+        quote: >-
+          Many people with substance use disorders also experience other mental disorders like
+          depression , anxiety , or bipolar disorder .
+      - source: nimh_substance_use_and_mental_health
+        quote: >-
+          Similarly, people with mental disorders are at a higher risk of developing substance use
+          problems.
+      - source: nimh_substance_use_and_mental_health
+        quote: >-
+          Accurate diagnosis is key for treating co-occurring substance use and mental disorders, since
+          symptoms may overlap.
+      - source: nimh_substance_use_and_mental_health
+        quote: >-
+          Integrated care combines mental health and substance use treatment so patients can receive
+          more convenient, coordinated care in one place.
+      - source: nimh_substance_use_and_mental_health
+        quote: >-
+          If you have concerns about your mental health, talk to a primary care provider. They can
+          refer you to a qualified mental health professional, such as a psychologist, psychiatrist,
+          or clinical social worker, who can help you figure out the next steps.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Smoking, drinking, or using drugs more than usual
+    aliases:
+      - 心情不好喝酒算不算问题
+      - 同学喝酒越来越多
+      - 戒不掉又抑郁怎么办
+      - 喝酒和吃药能一起吗
+      - 双重诊断是什么
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.int.disclosure-family
+    concept: mental-emotional/interpersonal-family/disclosure-support-choosing
+    title: 跟家里人说了他们不信：把争论换成一次评估
+    predicate: recommend
+    body: >-
+      “说了也不信，还要被说是懒”是不求助的最常见理由之一。两件事要分开。第一，这个判断本身有依据：
+      精神障碍不是人格缺陷，与懒惰或软弱无关，所以家人的不信不是你需要自证的部分。第二，不要把目标
+      定在“这一次说服他们”，换成“先把一次医学评估走完”：先由医务人员做检查可以帮助排除躯体原因，
+      因为情绪改变、注意力问题有时来自其他医学状况；诊断流程包括病史、体格检查与必要的化验，
+      再加一项心理评估——回答关于你的思维、感受与行为的问题。可执行的做法：把症状从什么时候开始、
+      影响了哪些课与日常功能写成一份记录带去，让医生而不是你来给出结论；精神健康状况确实会影响与
+      家人朋友的关系，也可能由学校里的问题引发或反过来影响学业，这个功能性说法比“我有病”更容易被接住。
+      如果家里暂时说不通，先把校内通道用起来：学生可以通过学校健康中心或同伴支持小组获得服务与支持。
+      就诊时的保密与家长知情范围，属于可以提前单独问清的问题。
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/visit-preparation/confidentiality-in-clinic
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    related_concepts:
+      - mental-emotional/interpersonal-family/family-expectation-pressure
+      - mental-emotional/psychological-distress-signs/privacy-confidentiality-limits
+      - mental-emotional/low-mood-depression/help-seeking-depression
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          Mental disorders are not caused by character flaws. They have nothing to do with being lazy
+          or weak.
+      - source: nimh_psychotherapies
+        quote: >-
+          First being examined by a health care provider can help rule out a physical health issue.
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          A psychological evaluation . You will answer questions about your thinking, feelings, and
+          behaviors.
+      - source: whoht_mental_health
+        quote: >-
+          Mental health conditions can cause difficulties in all aspects of life, including
+          relationships with family, friends and community. They can result from or lead to problems
+          at school and at work.
+      - source: nimh_psychotherapies
+        quote: >-
+          Supporting a child or family member who has been diagnosed with a condition affecting their
+          mental health
+    aliases:
+      - 跟家里说了他们不信
+      - 爸妈觉得我是装的
+      - 要不要告诉家长
+      - 怎么跟父母开口心理
+      - 家里人反对看心理科
+    scenes:
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.int.roommate-conflict
+    concept: mental-emotional/interpersonal-family/roommate-conflict-skills
+    title: 宿舍矛盾按行为谈，不按人格判：沟通与问题解决是可以训练的
+    predicate: recommend
+    body: >-
+      学校生活自带压力源，官方对大学生活的描述里就包括“你要应对与饮食、饮酒、外表、药物和性有关的
+      压力”，而关系与家庭问题本身就被列在寻求心理治疗的常见理由里。更重要的是定位：检视与他人的
+      互动、教授社交与沟通技能，以及识别应对压力的方法、发展问题解决策略，都是心理治疗的组成要素——
+      也就是说“处理冲突”是一项可训练的技能，不是“我们性格不合”的死结。落到宿舍里可执行的层级是：
+      把讨论锁定在具体行为与影响（作息、卫生、噪音、公共费用），而不是给对方下人格判断；
+      把可协商的安排写下来，而不是只达成口头共识；两轮谈不动就用第三方（心理咨询中心、辅导员、
+      宿舍管理），而不是自己升级对抗。需要保留的方向性：精神健康状况会影响与室友朋友的关系，
+      也可能由学校中的问题引发或反过来导致学业问题，所以冲突持续升级、同时睡眠与食欲明显变化时，
+      目标不是赢下这场争吵，而是先把自己的状态评估下来。
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/insurance-access/campus-health-resources-map
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+    related_concepts:
+      - mental-emotional/interpersonal-family/boundary-assertion-skills
+      - mental-emotional/loneliness-belonging/belonging-uncertainty
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Examine interactions with others and teach social and communication skills.
+      - source: nimh_psychotherapies
+        quote: >-
+          Identify ways to cope with stress and develop problem-solving strategies.
+      - source: medlineplus_collegehealth
+        quote: >-
+          You have to deal with pressures related to food, drink, appearance, drugs, and sexual activity.
+      - source: whoht_mental_health
+        quote: >-
+          Mental health conditions can cause difficulties in all aspects of life, including
+          relationships with family, friends and community. They can result from or lead to problems
+          at school and at work.
+    aliases:
+      - 室友矛盾怎么解决
+      - 宿舍作息不一样很崩溃
+      - 和室友不说话
+      - 室友针对我怎么办
+      - 宿舍卫生吵架
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.int.breakup
+    concept: mental-emotional/interpersonal-family/romantic-relationship-breakup
+    title: 分手后走不出来：它本来就在“可以去咨询”的清单上
+    predicate: expectation
+    body: >-
+      “这点事也要去咨询？”是分手后最常见的自我驳回。但接受心理治疗的常见理由里直接包括来自工作或
+      家庭处境的严重或长期压力、失去重要的人、以及关系与家庭问题，不需要先达到某个严重程度。
+      心理治疗的目标也被写得清楚：从症状中获得缓解、维持或提升日常功能、改善生活质量——
+      所以判断标准是功能而不是“够不够惨”：还能不能上课、能不能睡、能不能吃。另外两条现实提示：
+      在情绪上很难分辨什么是正常、什么是不正常，这正是咨询要一起做的事；而“与支持性咨询探索困扰的
+      议题并获得情绪支持”本身就是心理治疗的组成要素之一。范围也要说清：恋爱里的动手、威胁与
+      极端控制不属于沟通技巧问题，要先走安全与紧急渠道，再谈关系。
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/interpersonal-family/relationship-safety-violence
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    related_concepts:
+      - mental-emotional/low-mood-depression/low-mood-normalisation
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+      - mental-emotional/interpersonal-family/disclosure-support-choosing
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Dealing with severe or long-term stress from a job or family situation, the loss of a loved
+          one, or relationship or family problems
+      - source: nimh_psychotherapies
+        quote: >-
+          In general, the goals of psychotherapy are to gain relief from symptoms, maintain or enhance
+          daily functioning, and improve quality of life.
+      - source: nimh_psychotherapies
+        quote: >-
+          Use supportive counseling to explore troubling issues and receive emotional support.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          When it comes to your emotions, it can be hard to know what is normal and what is not.
+    aliases:
+      - 分手了很难受怎么办
+      - 失恋走不出来
+      - 这状态要去咨询吗
+      - 分手后睡不着吃不下去
+      - 恋爱总是吵架
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.int.grief
+    concept: mental-emotional/interpersonal-family/family-loss-grief
+    title: 家里出事或亲人去世后：支持是治疗的一部分，但有些信号不能等
+    predicate: referral
+    body: >-
+      哀伤与家庭变故不需要“熬过去就好”：WHO 对精神健康状况的界定就包括与显著痛苦、功能受损或
+      自伤风险相关的心理状态，而不只限于诊断标签；治疗一侧的官方描述也明确写到，除治疗与药物之外，
+      有些人还需要社会支持以及学习如何管理自己的状况。服务网络里也有对应位置：以社区为基础的精神
+      卫生照护比机构照护更易获得、也更容易被接受，同伴支持是其中一环；学校健康项目属于卫生系统之外
+      的精神健康支持场景。保护因素一侧同样落在关系上：积极的社交互动与稳固的社区联结有助于建立韧性。
+      必须升级的情况：出现伤害自己的念头、觉得撑不住、饮酒或用药明显增加，此时不走常规排期，
+      直接联系校内紧急联系人、心理援助热线或精神科急诊；本条不提供任何处理自伤的具体做法。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/grief-reaction-normalisation
+      - mental-emotional/interpersonal-family/family-expectation-pressure
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          Mental health conditions include mental disorders and psychosocial disabilities as well as
+          other mental states associated with significant distress, impairment in functioning, or risk
+          of self-harm.
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          Some people also need social support and education on managing their condition.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          This is best achieved through community-based mental health care, which is more accessible
+          and acceptable than institutional care, helps prevent human rights violations, and delivers
+          better recovery outcomes.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          Protective factors similarly occur throughout our lives and help build resilience. They
+          include individual social and emotional skills, positive social interactions, access to
+          quality education, decent work, safe neighbourhoods and strong community ties.
+    aliases:
+      - 亲人去世了我很难受
+      - 家里出事了学不进去
+      - 悲伤多久才算正常
+      - 爷爷奶奶走了走不出来
+      - 家里瞒着我病情
+    scenes:
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.dig.chatbot-not-therapy
+    concept: mental-emotional/digital-mental-health/chatbot-app-boundaries
+    title: “聊天机器人能替我做咨询”不成立：这个行业没有评审，多数 App 没有同行评审证据
+    predicate: myth_buster
+    body: >-
+      事实层写得很直白：目前不存在评估或挑选心理健康 App 的评审委员会、检查清单或被广泛接受的规则，
+      也没有评估现有数百款 App 有效性的国家标准，因此“人们应当对信任一个 App 保持谨慎”；
+      而且多数 App 并没有支持其宣称的同行评审研究。所以“它说得像咨询师”不等于“它有咨询的效果”。
+      官方要求你追问的问题恰好是这些：有没有科学证据显示它有效、并且和传统面对面方法一样有效；
+      它是否承诺过多、反而把人从更有效的治疗上引开；如何处理敏感的个人信息。合理的定位是：
+      对过去不愿寻求心理健康照护的人，它可以是一个良好的第一步；把它当入口与过渡，不当治疗本身。
+      一旦涉及自伤、自杀念头或已经明显做不了日常事，就不要停留在人机对话里。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/consent-privacy/sensitive-record-handling
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    related_concepts:
+      - mental-emotional/digital-mental-health/self-help-reading-evidence
+      - mental-emotional/digital-mental-health/community-peer-support
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          There are no review boards, checklists, or widely accepted rules for evaluating or choosing
+          a mental health app or other technology.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Currently, there are no national standards for evaluating the effectiveness of the hundreds
+          of available mental health apps. People should be cautious about trusting an app.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Most apps do not have peer-reviewed research to support their claims
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Introduction to care : Acts as a good first step for people who have been reluctant to seek
+          mental health care in the past
+    aliases:
+      - 聊天机器人能替我做咨询吗
+      - AI 陪聊有用吗
+      - 跟机器人说有作用吗
+      - 心理 App 靠谱吗
+      - 情绪陪伴 App 能不能代替咨询师
+    scenes:
+      - dorm-night
+    stale_after: "2027-06-30"
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.dig.app-checklist
+    concept: mental-emotional/digital-mental-health/chatbot-app-boundaries
+    title: 挑心理 App 的核对清单，以及它不能兜底危机
+    predicate: recommend
+    body: >-
+      在没有行业评审标准的前提下，官方给的挑选建议可以直接当清单用：先问你信任的医务人员有没有推荐；
+      看这个 App 有没有写明“症状加重或出现精神科紧急情况时该怎么办”，并提前知道怎么获得帮助；
+      想清楚你要的是全自动工具，还是包含与受过训练的专业人员联系机会的工具；查开发者的资质与经验；
+      警惕误导性的机构标识；查不到这款 App 的信息时，退一步看它依据的治疗方法有没有被测试过——
+      例如研究显示网络版认知行为治疗对包含抑郁、焦虑、社交焦虑障碍与惊恐障碍在内的问题
+      可以和传统形式同样有效；最后自己试几天，因为它只有在你持续使用的前提下才有效。
+      数字工具在危机里的位置是“提示需要帮助”，不是处置本身：App 不能替代精神卫生专业人员，
+      它能在别人需要更多帮助时提醒照护者。所以出现自伤或自杀念头、觉得有即刻危险时，
+      直接走校内紧急联系人与急救、心理援助热线或精神科急诊，不要先把时间花在 App 上。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+    related_concepts:
+      - mental-emotional/digital-mental-health/mood-tracking-effect
+      - mental-emotional/digital-mental-health/self-help-reading-evidence
+      - care-navigation/consent-privacy/model-data-read-consent
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    citations:
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Ask a trusted health care provider for a recommendation.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Check to see if the app offers recommendations for what to do if symptoms get worse or there
+          is a psychiatric emergency. Know how to get help if needed.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Decide if you want an app that is completely automated versus an app that offers
+          opportunities for contact with a trained professional.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Beware of misleading logos.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          research has shown that internet-based cognitive behavior therapy (CBT) is as effective as
+          conventional CBT for disorders that include depression, anxiety, social anxiety disorder,
+          and panic disorder
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          An app is only effective if it keeps you engaged.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Although an app may not replace a mental health professional, it can alert caregivers when
+          someone needs additional help.
+    aliases:
+      - 心理App怎么选
+      - 冥想 App 哪个好
+      - 怎么知道这个 App 有没有效
+      - App 里写了紧急情况怎么办
+      - 睡眠 App 有用吗
+    scenes:
+      - dorm-night
+    stale_after: "2027-06-30"
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.dig.digital-cbt-evidence
+    concept: mental-emotional/digital-mental-health/self-help-reading-evidence
+    title: 自助式数字干预不是安慰剂：一篇学生人群随机试验给出的量级
+    predicate: protective_factor
+    body: >-
+      一项随机、评估者盲、平行对照试验在中国 15~25 岁、同时有失眠障碍与亚临床抑郁症状的青年中，
+      比较了 6 周 App 版失眠认知行为治疗与同样通过手机交付的 6 周 App 版健康教育：共 708 人被随机
+      分到两组（各 354 人，平均年龄 22.1 岁）。12 个月随访中新发重度抑郁的比例是干预组 37 人（10%）
+      对对照组 62 人（18%），风险比 0.58（95% 置信区间 0.38~0.87），1 年内多预防一例新发抑郁
+      约需治疗 10.9 人；干预组的失眠障碍缓解率也更高，且未报告与干预相关的不良事件，失眠还是
+      干预对抑郁起效的中介因素。WHO 也把非专科心理干预与数字自助工具列为在照护缺口下可以
+      高效、可负担扩展的选项。诚实边界：这是单篇随机试验（因此本库只给中等证据等级），
+      人群限定在“失眠 + 亚临床抑郁”，不能推广成“任何情绪低落都可以用 App 处理”；
+      它适合当作等待挂号期间的循证一步与失眠本身的干预，替代不了评估。
+    quantity:
+      low: 10
+      high: 18
+      unit: "%"
+      basis: 12 个月随访内新发重度抑郁的比例：App 版 CBT-I 组 37/354（10%）对 App 版健康教育组 62/354（18%），风险比 0.58（95% CI 0.38~0.87，p=0.008），1 年需治数 10.9（6.8~26.6）
+      comparison: 干预组低于对照组
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - mental-emotional/digital-mental-health/chatbot-app-boundaries
+      - sleep-circadian/insomnia-maintenance/cbt-i-core-elements
+      - sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+    uncertainty:
+      disagreement: 单一随机试验支持“针对失眠的 App 版 CBT-I 在失眠合并亚临床抑郁青年中有效”，但 NIMH 同时指出多数心理健康 App 没有同行评审证据支持其宣称、行业缺乏评估标准，因此不能把该结论外推到一般“心理 App”。
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    citations:
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          This was a randomized, assessor-blind, parallel group-controlled trial in Chinese youth
+          (aged 15-25 years) with insomnia disorder and subclinical depressive symptoms.
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          708 participants (407 females [57%]; mean age, 22.1 years [SD = 1.9]) were randomly allocated
+          to app-based CBT-I group (n = 354) or app-based HE group (n = 354).
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          Thirty-seven participants (10%) in the intervention group and 62 participants (18%) in the
+          control group developed new-onset MDD throughout the 12-month follow-up, with a hazard ratio
+          of 0.58 (95% confidence interval 0.38-0.87; p = 0.008).
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          The number needed to treat to prevent MDD at 1 year was 10.9 (6.8-26.6).
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          No adverse events related to the interventions were reported.
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          Insomnia was a mediator of intervention effects on depression.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          These include non-specialist psychological interventions and digital self-help tools, which
+          can be scaled efficiently and affordably.
+    aliases:
+      - 自助手册和 App 有用吗
+      - 失眠 App 治抑郁
+      - 数字认知行为治疗
+      - 看书自助有证据吗
+      - 线上 CBT 靠谱吗
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.dig.screen-attention
+    concept: mental-emotional/digital-mental-health/notification-attention-hygiene
+    title: “刷到停不下来”和情绪同时变差是真的相关，但方向还没定
+    predicate: risk_factor
+    body: >-
+      一项横断面研究在 761 名医学生中报告手机成瘾的检出率为 21.7%；多因素分析里，
+      每天使用手机超过 4 小时与抑郁水平升高是与手机成瘾独立相关的因素，单因素分析还显示手机成瘾
+      与睡眠质量差、压力、焦虑与抑郁水平升高同时出现。要小心理解这个结果：它来自同一时间点的
+      相关分析，不能证明“刷手机导致情绪变差”，作者自己也把机制与因果关系列为需要后续研究的问题；
+      样本是医学院学生（学业与临床压力偏高），外推到所有专业有限。可执行的部分并不依赖因果结论：
+      如果夜间刷到停不下来同时伴随睡眠变差与白天情绪变差，可以把“睡前把手机放到宿舍另一头、
+      关掉非必要通知”当成一个可逆的实验，两周后看睡眠与白天状态是否变化，而不是把它当成治疗；
+      若情绪问题已经影响到上课与生活，走的是评估与求助路径，不是关通知。
+    quantity:
+      value: 4
+      unit: h/day
+      basis: 该横断面研究（761 名医学生）中“每天使用手机超过 4 小时”作为与手机成瘾独立相关的切点（OR=2.39，p<0.001）；同一模型中抑郁水平升高的 OR=2.51
+      comparison: 超过
+    uncertainty:
+      disagreement: 横断面设计无法区分方向：可能是过度使用影响睡眠与情绪，也可能是情绪更差的人更多使用手机；作者明确提出机制与因果关系有待后续研究。
+    evidence:
+      quality: low
+      direction: mixed
+      strength: not-a-recommendation
+    citations:
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          Multivariate regression analysis identified spending more than 4 h daily on smartphones
+          (OR = 2.39; p < 0.001) and increased levels of depression (OR = 2.51; p < 0.001) as
+          independent significant factors associated with smartphone addiction.
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          Studies consistently link excessive smartphone use to poor sleep quality, depression,
+          anxiety, and stress.
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          Future research should delve into the underlying mechanisms and causal relationships between
+          smartphone addiction and these psychosocial factors.
+    aliases:
+      - 刷手机停不下来
+      - 睡前玩手机影响情绪吗
+      - 关掉通知有用吗
+      - 消息太多很焦虑
+      - 一天四小时手机算多吗
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.dig.peer-response
+    concept: mental-emotional/digital-mental-health/community-peer-support
+    title: 同学情绪很差，你能做和不能做的分别是什么
+    predicate: recommend
+    body: >-
+      你的角色是“把人带到能帮忙的人那里”，不是接手治疗。可以做的：认真对待，把“你是不是太玻璃心”
+      换成具体观察（这周没来上课、凌晨还在发消息）；鼓励他走校内入口——学生可以通过学校健康中心
+      或同伴支持小组获得心理健康服务与支持；陪同去第一次会谈通常比自己分析问题管用。
+      不能替他做的：评估风险等级、决定要不要停药或加药、以及一个人承担这件事。
+      原因写在治疗要素里：与支持性咨询探索困扰议题并获得情绪支持、制定安全计划以应对自伤或自杀念头
+      并识别警示信号、使用包括联系朋友家人或应急人员在内的应对策略——这些是专业人员在做的工作，
+      你被列在计划里，而不是在执行计划。积极的社交互动与稳固的社区联结确实是保护因素，
+      所以“继续当他的同学”本身有价值；但如果他可能正在危险中，立刻转向危机通道，不要自己劝。
+      你自己也属于需要支持的一方，可以同时找辅导员或咨询中心。
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+    related_concepts:
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - mental-emotional/interpersonal-family/disclosure-support-choosing
+      - care-navigation/emergency-crisis-lines/confidentiality-exception-rules
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          If you’re a student, you may have access to mental health services and support through your
+          school’s health center or peer support groups.
+      - source: nimh_psychotherapies
+        quote: >-
+          Use supportive counseling to explore troubling issues and receive emotional support.
+      - source: nimh_psychotherapies
+        quote: >-
+          Create a safety plan to help with thoughts of self-harm or suicide, recognize warning signs,
+          and use coping strategies, such as contacting friends, family, or emergency personnel.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          Protective factors similarly occur throughout our lives and help build resilience. They
+          include individual social and emotional skills, positive social interactions, access to
+          quality education, decent work, safe neighbourhoods and strong community ties.
+    aliases:
+      - 同学情绪很差我怎么帮
+      - 室友最近很不对劲
+      - 朋友向我倾诉我该怎么办
+      - 我要不要告诉他家长
+      - 陪同学去做心理咨询
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.help.dig.peer-danger-signal
+    concept: mental-emotional/digital-mental-health/community-peer-support
+    title: 只在社交媒体上看到危险信号，也要马上转给能介入的人
+    predicate: red_flag
+    body: >-
+      当对方可能正在危险中，问题不再是“我劝得动吗”，而是“谁能立刻介入”。官方求助页对这一情形的
+      说法很直接：如果你看到令人担忧的社交媒体动态，可以联系该平台的安全团队，这些团队可以主动
+      联系、把当事人接到他需要的帮助上。同时不要自己承担专业部分：不替他保守危险的秘密、
+      不截图传播、不自行判断风险有多严重。此刻该做的是把信息交给能到场或能调度的人——
+      校内的辅导员与值班、同宿舍的人、家人，以及急救与心理援助热线；出现即刻人身危险时按急救处理，
+      能陪同就医就陪同。具体联系顺序与陪同就医的做法见危机联络与陪伴危机同学相关条目。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          If you see concerning social media messages, contact the company’s safety team.
+      - source: nimh_find_help
+        quote: >-
+          Social media companies have safety teams that can reach out to connect the person with the
+          help they need.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Thinking of harming yourself or others
+    aliases:
+      - 室友说不想活了
+      - 朋友圈发轻生的内容
+      - 同学半夜说想消失
+      - 看到有人要自杀怎么办
+      - 要不要替他保密
+      - 替他保密
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

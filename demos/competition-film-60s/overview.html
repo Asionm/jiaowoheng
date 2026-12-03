@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>交我衡 · 60 秒分镜总览</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f5ee;
+        color: #203f34;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+      header {
+        padding: 28px 36px 24px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      header small {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        color: #768775;
+      }
+      h1 {
+        font:
+          500 34px Georgia,
+          SimSun,
+          serif;
+        margin: 10px 0 0;
+      }
+      header p {
+        font-size: 12px;
+        color: #6e806d;
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 36px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .card {
+        background: #fffefa;
+        border: 1px solid #d7dfcf;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .image {
+        aspect-ratio: 16/9;
+        position: relative;
+      }
+      .image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .label {
+        padding: 11px 12px 12px;
+      }
+      .label b {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .label small {
+        display: block;
+        font-size: 10px;
+        color: #7b8d77;
+        margin-top: 5px;
+      }
+      footer {
+        padding: 20px 36px 28px;
+        font-size: 11px;
+        color: #768775;
+      }
+      .end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+      }
+      .end b {
+        font-size: 20px;
+      }
+      .end span {
+        font-size: 12px;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: repeat(2, 1fr);
+          padding: 0 16px;
+          gap: 12px;
+        }
+        header {
+          display: block;
+          padding: 24px 16px;
+        }
+        header p {
+          margin-top: 12px;
+        }
+        footer {
+          padding: 20px 16px;
+        }
+      }
+      @media print {
+        header {
+          padding-top: 10px;
+        }
+        main {
+          gap: 10px;
+        }
+        .card {
+          break-inside: avoid;
+        }
+        footer {
+          padding-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>交我衡 / 比赛展示 / 60 秒 / 16:9</small>
+        <h1>先做眼前这一件。</h1>
+      </div>
+      <p>本科生 00–15″　研究生 15–36″　教职工 36–55″　片尾 55–60″</p>
+    </header>
+    <main>
+      <a class="card" href="preview.html#shot-01"
+        ><div class="image"><img src="frames/01.png" alt="镜头01" /></div>
+        <div class="label">
+          <b>01　今晚只有两小时</b><small>00–05 秒 · 小许 · 本科生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-02"
+        ><div class="image"><img src="frames/02.png" alt="镜头02" /></div>
+        <div class="label">
+          <b>02　把空档和任务一起说清楚</b
+          ><small>05–10 秒 · 小许 · 本科生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-03"
+        ><div class="image"><img src="frames/03.png" alt="镜头03" /></div>
+        <div class="label">
+          <b>03　做完一件，看清剩下什么</b
+          ><small>10–15 秒 · 小许 · 本科生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-04"
+        ><div class="image"><img src="frames/04.png" alt="镜头04" /></div>
+        <div class="label">
+          <b>04　校园路上先接住想法</b><small>15–20 秒 · 小林 · 研究生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-05"
+        ><div class="image"><img src="frames/05.png" alt="镜头05" /></div>
+        <div class="label">
+          <b>05　回到本机，核对后继续</b><small>20–26 秒 · 小林 · 研究生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-06"
+        ><div class="image"><img src="frames/06.png" alt="镜头06" /></div>
+        <div class="label">
+          <b>06　出门后，抬腕核对待办</b><small>26–30 秒 · 小林 · 研究生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-07"
+        ><div class="image"><img src="frames/07.png" alt="镜头07" /></div>
+        <div class="label">
+          <b>07　看过具体改动，再完成</b><small>30–36 秒 · 小林 · 研究生</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-08"
+        ><div class="image"><img src="frames/08.png" alt="镜头08" /></div>
+        <div class="label">
+          <b>08　备课时，还有临时的事</b
+          ><small>36–40 秒 · 陈老师 · 教职工</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-09"
+        ><div class="image"><img src="frames/09.png" alt="镜头09" /></div>
+        <div class="label">
+          <b>09　把备课与事务分开记</b><small>40–45 秒 · 陈老师 · 教职工</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-10"
+        ><div class="image"><img src="frames/10.png" alt="镜头10" /></div>
+        <div class="label">
+          <b>10　交回来的，是具体文件目录</b
+          ><small>45–50 秒 · 陈老师 · 教职工</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-11"
+        ><div class="image"><img src="frames/11.png" alt="镜头11" /></div>
+        <div class="label">
+          <b>11　把注意力留给眼前这堂课</b
+          ><small>50–55 秒 · 陈老师 · 教职工</small>
+        </div></a
+      ><a class="card" href="preview.html#shot-12"
+        ><div class="image">
+          <img src="frames/12.png" alt="镜头12" />
+          <div class="end">
+            <b>交我衡</b><span>比你多想一步，却不打扰你。</span>
+          </div>
+        </div>
+        <div class="label">
+          <b>12　交我衡</b><small>55–60 秒 · 片尾旁白</small>
+        </div></a
+      >
+    </main>
+    <footer>
+      12 张独立关键帧 · 点击镜头查看台词、动作提示与软件原图 ·
+      软件界面使用对应故事的案例数据
+    </footer>
+  </body>
+</html>

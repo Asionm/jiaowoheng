@@ -1,0 +1,2309 @@
+schema: jwh-knowledge-corpus/1
+domain: sleep-circadian
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/ 的正文。
+# 引文全部用 scripts/find_quote.py 取到原文后逐字复制（含来源里的换行断词与
+# "disorder ." 这类排版细节），编译器按归一化子串比对，凭记忆改写必掉。
+# 故意留空的叶：sleep-need-architecture/sleep-pressure-homeostasis、
+# sleep-deprivation-risk/acute-sleep-loss-effects —— 本域已登记来源里没有可逐字引用的
+# 睡眠压力/急性睡眠剥夺表述，宁可留 gap，也不用机制推测冒充证据。
+assertions:
+  # ================================================== 睡眠需求与结构
+  - id: slp.duration.adult-range
+    concept: sleep-circadian/sleep-need-architecture/sleep-duration-need
+    title: 成人每晚睡眠时长区间
+    predicate: reference_range
+    quantity:
+      low: 7
+      high: 9
+      unit: h/night
+      basis: NIH/NLM 面向公众的成人睡眠时长口径；老年人同样按此区间（NIA 明确"和所有成人一样"），个体差异见相邻条目，不是按分钟计算的处方
+    body: >-
+      成人每晚大致需要 7~9 小时，这个区间对老年人同样成立：NIA 的写法是"和所有成人一样，老年人
+      每晚需要约 7~9 小时"，老年人睡不够通常是被失眠、更年期、睡眠呼吸暂停这类因素挡住，而不是
+      需求本身下降了。校园里的等价说法是：把 7 小时当底线，而不是把"我已经习惯 6 小时"当体质优势。
+    citations:
+      - source: nia_health_sleep
+        quote: >-
+          Like all adults, older adults need about 7 to 9 hours of sleep each night.
+      - source: medlineplus_sleepdisorders
+        quote: Most adults need about 7-9 hours each night.
+      - source: nia_health_sleep
+        quote: >-
+          But there are factors that may prevent older adults from getting the amount they need,
+          such as insomnia, going through menopause, or developing sleep apnea.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: actionable
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+      - sleep-circadian/sleep-disorders/snoring-osa-risk
+    aliases:
+      - 睡多久够
+      - 八小时
+      - 睡眠推荐时长
+      - 睡六个小时够吗
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.duration.quality-not-only-hours
+    concept: sleep-circadian/sleep-need-architecture/sleep-duration-need
+    title: 时长之外：需求因人而异、质量单独算
+    predicate: expectation
+    body: >-
+      "我睡 6 小时够不够"没有跨人答案：需要的量取决于年龄、生活方式、健康状况与个人睡眠模式；
+      而且小时数不是唯一指标，睡眠质量同样重要——低质量睡眠不只是让人觉得累，它会影响到身体与
+      心理健康、思维与日常功能。所以本库把"够不够"判成两问：睡了多少、睡的过程被切碎了没有。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          The amount of sleep you need depends on your age, lifestyle, health, and sleep patterns.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          It's not just the number of hours of sleep you get that matters.
+          The quality of your sleep is also important.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Poor-quality sleep does more than make you feel tired.
+          It can affect your physical and mental health, thinking, and daily functioning.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: background
+    aliases:
+      - 睡眠质量
+      - 睡够几小时
+      - 睡了但没休息感
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.architecture.rem-window
+    concept: sleep-circadian/sleep-need-architecture/sleep-stages-cycles
+    title: 睡眠阶段与首次进入 REM 的时间窗
+    predicate: definition
+    quantity:
+      low: 60
+      high: 90
+      unit: min
+      basis: 正常睡眠周期中"入睡后进入 REM"的时间范围（NINDS 面向患者的说明）；是群体描述，不构成把闹钟精确到分钟的依据
+    body: >-
+      睡眠不是均质的一整块：夜间大脑在 non-REM 与 REM 阶段之间循环，正常人在入睡后约 60~90 分钟
+      才进入 REM，而 REM 是做梦最集中的阶段。如果睡眠频繁被打断，某些阶段的实际时间就会不足——
+      这解释了"小时数够但一直醒"为什么同样不解乏。反过来看，"我必须按 90 分钟整数倍起床"这类
+      算法在本库里没有取证，来源给的是一个 60~90 分钟的宽范围，而不是个体精确周期表。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          During the night, your brain cycles through different stages of non-rapid eye movement
+          (non-REM) sleep and rapid eye movement (REM) sleep. If your sleep is often interrupted,
+          you may not get enough time in certain stages of sleep.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          In a normal sleep cycle, people enter rapid eye movement (REM) sleep after about 60 to
+          90 minutes. REM sleep is the sleep stage during which people do the most dreaming.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: background
+    aliases:
+      - 睡眠周期
+      - 深睡眠
+      - REM
+      - 快速眼动
+      - 90分钟周期
+      - 睡眠分期
+      - 深睡和浅睡
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.napping.afternoon-benefit
+    concept: sleep-circadian/sleep-need-architecture/napping
+    title: 午后小睡的认知收益与其边界
+    predicate: recommend
+    quantity:
+      high: 120
+      unit: min
+      basis: 小睡后认知表现提升可维持的时间上限（11 项研究、381 名工作年龄成人的 meta 分析合并结果）；不是"午睡应该睡满多久"的建议时长——同一分析里午睡时长本身不影响认知表现
+      comparison: 之内
+    body: >-
+      白天小睡对认知有小幅、短暂的收益：合并 11 项研究（共 381 名工作年龄成人）的 meta 分析显示，
+      午后小睡后整体认知表现改善，其中警觉度提升最明显，效益主要在醒后 120 分钟内可见，且下午 1 点
+      前的小睡效果更好。两点必须一起说：来源没有给出"最佳午睡分钟数"（午睡时长与测试间隔并不影响
+      认知表现），而刚醒来的睡眠惯性期结果不一致，所以"午睡 20 分钟考试就考得更好"这类话不在本库
+      支持范围内。纳入研究几乎全是实验室条件，作者本人要求更多真实场景研究才能推广到"课间打盹"。
+    citations:
+      - source: pubmed_napping_cognition_34639511
+        quote: >-
+          RESULTS: We included 11 studies (all in laboratory conditions including one with
+          a subgroup in working conditions) for a total of 381 participants.
+      - source: pubmed_napping_cognition_34639511
+        quote: >-
+          Whatever the model used, performance mainly improved until 120 min
+          after nap, with conflicting results during the sleep inertia period.
+      - source: pubmed_napping_cognition_34639511
+        quote: >-
+          CONCLUSIONS: Despite the fact that our meta-analyses included almost exclusively
+          laboratory studies, daytime napping in the afternoon improved cognitive
+          performance with beneficial effects of early nap.
+      - source: pubmed_napping_cognition_34639511
+        quote: >-
+          More studies in real work
+          condition are warranted before implementing daytime napping at work as a
+          preventive measure to improve work efficiency.
+    uncertainty:
+      disagreement: 睡眠惯性期（刚醒后）的表现结果不一致；效应量小（整体 0.18、警觉度 0.29），且证据几乎全部来自实验室条件
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: conditional
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 午睡多久
+      - 白天补觉
+      - 课间打盹
+      - 午睡醒来难受
+    scenes:
+      - exam-week
+      - dorm-night
+      - night-shift
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ================================================== 昼夜节律与光照
+  - id: slp.chronotype.definition
+    concept: sleep-circadian/circadian-rhythm-light/chronotype-social-jetlag
+    title: 时间类型与节律错位是什么
+    predicate: definition
+    body: >-
+      时间类型（chronotype）指的是一个人偏好的入睡与清醒时点，它描述的是"偏好"，不是自控力或品行。
+      当内在偏好与外在时间要求对不上时，文献用"节律错位（circadian misalignment）"来命名这种来源。
+      证据边界要说清：本条引用的研究样本是 100 名慢性精神科门诊患者（希腊），讨论的是时型与情绪幸福
+      的关系，不是普通大学生；把"晚睡型"直接读成"心理有问题"是超出证据的。
+    citations:
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Chronotypes refer to an individual's preferred timing for sleep and wakefulness.
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          One common source for circadian
+          disruptions is circadian misalignment that can be related to chronotypes.
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Participants (n = 100)
+          were recruited from the outpatient clinic of the 3rd Department of Psychiatry,
+          AHEPA University Hospital, Thessaloniki, Greece, and the AX Mental Health
+          Outpatient Clinic in Heraklion, Crete, Greece.
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    applicability: background
+    safety_class: self-care
+    aliases:
+      - 时间类型
+      - chronotype
+      - 社交性时差
+      - 生物钟推迟
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.screen.bedtime-limit
+    concept: sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+    title: 屏幕暴露与睡眠：方向一致，因果未定
+    predicate: recommend
+    body: >-
+      覆盖 1999 至 2014 年初 67 项研究的系统综述给出的方向是稳定的：90% 的研究里屏幕时间与更差的
+      睡眠结局相关，主要表现是睡眠时长被压缩、入睡时间被推迟；综述作者建议青少年减少屏幕暴露，
+      尤其是在睡前与卧床时段。但同一篇明确列出限制：因果关联尚未确认、屏幕暴露与睡眠都有测量误差、
+      对同时使用多块屏幕以及内容特征的数据有限。因此本库支持"睡前把屏幕降下来"这一动作，
+      不支持"蓝光是唯一/主要机制"这类超出来源的解释。
+    citations:
+      - source: pubmed_screen_time_sleep_25193149
+        quote: We reviewed 67 studies published from 1999 to early 2014.
+      - source: pubmed_screen_time_sleep_25193149
+        quote: >-
+          We found that screen
+          time is adversely associated with sleep outcomes (primarily shortened duration
+          and delayed timing) in 90% of studies.
+      - source: pubmed_screen_time_sleep_25193149
+        quote: >-
+          Youth should be advised to limit or
+          reduce screen time exposure, especially before or during bedtime hours to
+          minimize any harmful effects of screen time on sleep and well-being.
+      - source: pubmed_screen_time_sleep_25193149
+        quote: >-
+          While the
+          evidence regarding the association between screen time and sleep is consistent,
+          we discuss limitations of the current studies: 1) causal association not
+          confirmed; 2) measurement error (of both screen time exposure and sleep
+          measures); 3) limited data on simultaneous use of multiple screens,
+          characteristics and content of screens used.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 睡前刷手机
+      - 蓝光影响睡眠
+      - 手机越玩越清醒
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.screen.daily-use-association
+    concept: sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+    title: 手机使用时长的关联量级与方向不可判定
+    predicate: risk_factor
+    quantity:
+      value: 4
+      unit: h/day
+      basis: 以"每天使用手机超过 4 小时"为该横断面研究回归变量的暴露分界（塞尔维亚 761 名医学生，自我报告量表），关联强度为单因素 logistic 回归 OR
+      comparison: 超过
+    body: >-
+      在 761 名医学生的横断面样本中，手机成瘾的患病率为 21.7%（男 22.9%、女 21.1%），它与睡眠质量差、
+      压力、焦虑、抑郁水平升高同时出现；"每天用手机超过 4 小时"在多因素模型里是与手机成瘾独立相关的
+      因素之一。方向不能确定是这条知识的关键限制：同一多因素分析也把"抑郁水平升高"列为手机成瘾的
+      独立相关因素，即更抑郁的人可能更依赖手机。所以本库只说"减少睡前手机使用与更好的睡眠同时出现"，
+      不说"刷手机导致抑郁"。样本是塞尔维亚医学生，不能写成中国大学生的实测数字。
+    citations:
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          MATERIALS AND METHODS: The cross-sectional study included a sample of 761
+          students, who were selected from both the Faculties of Medicine at the
+          University of Belgrade and the University of Nis.
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          Univariate logistic regression analysis revealed
+          significant associations between smartphone addiction and spending over 4 h
+          daily on smartphones (OR = 2.39; p < 0.001), poor sleep quality (OR = 1.65; p
+          = 0,005), as well as elevated levels of stress (OR = 1.75; p = 0.003), anxiety
+          (OR = 2.04; p < 0.001), and depression (OR = 2.29; p < 0.001).
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          Multivariate
+          regression analysis identified spending more than 4 h daily on smartphones
+          (OR = 2.39; p < 0.001) and increased levels of depression (OR = 2.51; p < 0.001)
+          as independent significant factors associated with smartphone addiction.
+    uncertainty:
+      disagreement: 横断面设计无法区分"手机→睡眠/情绪"与"情绪→手机"两个方向；全部指标为自我报告问卷
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    applicability: background
+    safety_class: self-care
+    aliases:
+      - 刷手机多久算多
+      - 手机成瘾
+      - 睡前玩手机
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.light.morning-bright
+    concept: sleep-circadian/circadian-rhythm-light/light-exposure-timing
+    title: 光照作为节律手段：早晨强光
+    predicate: recommend
+    body: >-
+      在本库登记来源里，光照是作为治疗手段出现的：睡眠障碍的治疗选项包含"（在早晨）使用强光治疗"，
+      而节律性睡眠-觉醒障碍本身的界定就是"在正确的时间入睡或醒来"出现困难，原因可以是轮班工作与时差。
+      实操含义是：调作息时把白天的强光（含早晨的光照）当作结构性手段，配合固定起床时间使用，
+      而不是只靠当晚硬躺。来源没有给出光照强度（勒克斯）、暴露时长或具体时刻表，因此本库不提供
+      这类数字，涉及强光治疗器的使用应由专业人员安排。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: Using bright light therapy (in the morning)
+      - source: medlineplus_sleepdisorders
+        quote: This may be due to shift work or jet lag.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 晨光暴露
+      - 白天晒太阳
+      - 强光治疗
+      - 节律调整
+    scenes:
+      - dorm-night
+      - night-shift
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.melatonin.boundary
+    concept: sleep-circadian/circadian-rhythm-light/melatonin-use
+    title: 褪黑素的表述边界：不给剂量
+    predicate: precaution
+    body: >-
+      本库对褪黑素只做到"归类 + 转介"这一层：NLM 把"服用助眠药物或使用褪黑素这类天然产物"列为睡眠
+      障碍的治疗方式之一，紧接着要求"服用任何药物或补剂前先与医务人员确认"，并指出多数助眠药物
+      一般只用于短期使用。因此关于"吃几毫克、几点吃、会不会依赖"的问题，本库不提供答案，也不把
+      褪黑素写成可以长期替代评估的安眠方案；补剂与正在服用的药物之间是否相互影响，属于需要
+      专业人员核对的部分。时间疗法类的光照/作息调整同理，具体方案在指导下执行。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: Taking sleep aid medicines, or natural products such as melatonin
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Always check with your provider before taking any medicine or supplement.
+          Most sleep aid medicines are generally for short-term use.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: caution
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/medicine-self-care/self-medication-scope
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    contraindications:
+      - 不在本库给出褪黑素剂量或服用时刻
+      - 不把褪黑素作为长期安眠方案
+    aliases:
+      - 褪黑素
+      - 褪黑素怎么吃
+      - 褪黑素剂量
+      - 吃褪黑素有依赖吗
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ================================================== 睡眠卫生与行为
+  - id: slp.caffeine.timing-evening
+    concept: sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    title: 咖啡因的时点：效应持续 4~6 小时
+    predicate: recommend
+    quantity:
+      low: 4
+      high: 6
+      unit: h
+      basis: NLM 记述的咖啡因主观效应持续范围；把它用作"末次摄入距就寝"的保守间隔，来源本身并未给出统一的"睡前几小时"阈值
+      comparison: 之前
+    body: >-
+      咖啡因起效快、退得慢：NLM 写明摄入后 1 小时内达到血液峰值，效应可持续 4~6 小时，因此把末次
+      咖啡、浓茶、功能饮料放在就寝前 4~6 小时以外，是能从这句话直接支持的保守做法（想更稳就往 6 小时
+      靠）。已经有睡眠障碍（包括失眠）的人，NLM 明确列在"应与医务人员确认是否需要限制或避免咖啡因"
+      的名单里；NINDS 给患者的生活方式清单也写"睡前数小时避免酒精与咖啡因"。宿舍的实际陷阱是隐性来源：
+      奶茶、功能饮料、某些感冒药与止痛药都可能含咖啡因。
+    citations:
+      - source: medlineplus_caffeine
+        quote: >-
+          Within one hour of eating or drinking caffeine, it reaches its peak level in your blood.
+          You may continue to feel the effects of caffeine for four to six hours.
+      - source: medlineplus_caffeine
+        quote: >-
+          You should check with your health care provider about whether you should limit or avoid
+          caffeine if you:
+      - source: medlineplus_caffeine
+        quote: Have sleep disorders , including insomnia.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Individuals should avoid alcohol and caffeine for several hours before bedtime.
+        note: 语境为 NINDS 面向发作性睡病患者的生活方式清单，此处只借用"睡前数小时避免咖啡因"这一条方向
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: self-care
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/alcohol-nicotine-sleep
+      - sleep-circadian/insomnia-maintenance/sleep-onset-difficulty
+    aliases:
+      - 下午喝咖啡
+      - 几点后不喝咖啡
+      - 咖啡影响睡眠
+      - 咖啡因半衰期
+    scenes:
+      - exam-week
+      - dorm-night
+      - night-shift
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.caffeine.daily-ceiling
+    concept: sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    title: 每日咖啡因总量与常见饮品的量级
+    predicate: limit
+    quantity:
+      high: 400
+      unit: mg/day
+      basis: NLM 对"多数人"的每日咖啡因摄入上限表述（所有来源合计）；同一页注明有些人更敏感，儿童与青少年不应按成人上限
+      comparison: 低于
+    body: >-
+      总量上，NLM 的表述是"对多数人每天摄入不超过 400 mg 咖啡因不造成危害"，同时把失眠、坐立不安、
+      心跳加快、焦虑与"需要越喝越多才有同样效果"列为过量时的表现，并提醒有些人天生更敏感。
+      同一来源给出的常见饮品量级（按 8 盎司/约 240 ml 计）：咖啡 95~200 mg、12 盎司罐装可乐 35~45 mg、
+      8 盎司功能饮料 70~100 mg、茶 14~60 mg——也就是说两杯浓咖啡就可能顶到上限，"下午那杯"不是免费的。
+      这是通用人群口径，孕期、心律失常、高血压、焦虑等情况需要按医务人员意见另行收紧。
+    citations:
+      - source: medlineplus_caffeine
+        quote: For most people, it is not harmful to consume up to 400mg of caffeine a day.
+      - source: medlineplus_caffeine
+        quote: >-
+          If you do eat or drink too much caffeine, it can cause health problems, such as:
+          • Restlessness and shakiness
+          • Insomnia
+          • Headaches
+          • Dizziness
+          • Fast heart rate
+          • Dehydration
+          • Anxiety
+          • Dependency, so you need to take more of it to get the same results
+          Some people are more sensitive to the effects of caffeine than others.
+      - source: medlineplus_caffeine
+        quote: >-
+          The amount of caffeine in different drinks can vary a lot, but it is generally:
+          • An 8-ounce cup of coffee: 95-200 mg
+          • A 12-ounce can of cola: 35-45 mg
+          • An 8-ounce energy drink: 70-100 mg
+          • An 8-ounce cup of tea: 14-60 mg
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 每天多少咖啡因
+      - 咖啡因上限
+      - 一杯咖啡多少咖啡因
+    scenes:
+      - canteen-meal
+      - exam-week
+    audience:
+      pregnancy: pregnant
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.caffeine.energy-drink-short-sleep
+    concept: sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    title: 功能饮料不是"安全提神"：与短睡量的关联
+    predicate: risk_factor
+    quantity:
+      low: 1.64
+      high: 2.42
+      unit: RR（95%CI 端点）
+      basis: 挪威 SHOT2022 全国高校学生调查（53266 名 18~35 岁在读学生，模型按年龄调整）中"每日饮用功能饮料"与短睡量的相对危险度：男 2.07（1.77~2.42）、女 1.87（1.64~2.14）；短睡与摄入量均由自我报告
+    body: >-
+      功能饮料不该被当作"提神但不伤睡眠"的选项：在 53266 名 18~35 岁高校学生的全国性横断面调查中，
+      饮用频率与睡眠时长、睡眠效率呈反向关系，而与入睡潜伏期延长、入睡后清醒时间增加呈正向关系；
+      每天饮用者"睡得太短"的风险接近两倍，作者指出即使少量饮用也与更差的睡眠结局相关。美国一项
+      272 名护理专业学生的比较研究给出同方向：喝功能饮料的学生比只从其他来源摄取咖啡因或不摄取的
+      学生报告更差的睡眠质量、更少的小时数与更高的感知压力。两项都是横断面自我报告，不能证明剂量
+      与效应的因果关系，也不能直接搬到中国校园的具体消费量上。
+    citations:
+      - source: pubmed_energy_drink_college_38262632
+        quote: >-
+          PARTICIPANTS: 53 266 students, aged 18-35 years, enrolled in higher education in
+          Norway (2022).
+      - source: pubmed_energy_drink_college_38262632
+        quote: >-
+          The frequency of ED consumption was inversely associated
+          with sleep duration and sleep efficiency, while a direct association was
+          observed with the frequency of ED consumption and sleep patterns such as sleep
+          onset latency and wake after sleep onset across sexes.
+      - source: pubmed_energy_drink_college_38262632
+        quote: >-
+          The strongest association
+          was found between daily ED consumption and short sleep duration where men had a
+          risk ratio (RR) of 2.07; 95% CI 1.77 to 2.42, and women had a RR of 1.87; 95% CI
+          1.64 to 2.14.
+      - source: pubmed_caffeine_sleep_students_34366419
+        quote: >-
+          RESULTS: Nursing students at both universities who consumed energy drinks
+          reported poorer sleep quality, fewer sleep hours, and higher levels of perceived
+          stress than caffeine-only consumers and non-caffeine consumers.
+    uncertainty:
+      disagreement: 两项均为横断面/比较设计且依赖自我报告；挪威调查作者本人说明因果方向需进一步研究
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: actionable
+    safety_class: self-care
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/food-drink-before-bed
+    aliases:
+      - 功能饮料
+      - 能量饮料
+      - 熬夜饮料
+      - 喝红牛睡不着
+    scenes:
+      - exam-week
+      - dorm-night
+      - night-shift
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.window.fixed-schedule
+    concept: sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+    title: 固定睡眠窗：先锁起床时间
+    predicate: recommend
+    body: >-
+      规律性本身是被当作干预来写的：NLM 把"作息不规律，例如上夜班"列为睡眠问题的贡献因素之一；
+      NINDS 与 NHLBI 系的患者生活方式清单都把"保持规律睡眠时间表""维持规律作息"列为第一条层级的
+      做法，其中 NINDS 明确写"每天同一时间睡觉和起床，包括周末"。宿舍的可执行版本是：熄灯与早八
+      由别人定，起床时间由你定——先锁死起床锚点，再倒推就寝窗口，周末不要整体后移太多。
+      来源没有给出具体的"周末最多晚起几小时"数字，本库不提供该阈值。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: Having an irregular schedule, such as working the night shift
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Maintain a regular sleep schedule.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: Maintaining a regular sleep schedule
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: self-care
+    related_concepts:
+      - sleep-circadian/circadian-rhythm-light/chronotype-social-jetlag
+      - sleep-circadian/sleep-deprivation-risk/sleep-debt-recovery-limits
+    aliases:
+      - 作息规律
+      - 定时起床
+      - 睡觉时间不固定
+      - 生物钟怎么调
+    scenes:
+      - dorm-night
+      - exam-week
+      - night-shift
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.window.weekend-recovery-myth
+    concept: sleep-circadian/sleep-deprivation-risk/sleep-debt-recovery-limits
+    title: “周末一次性补觉”能不能还债
+    predicate: myth_buster
+    body: >-
+      "平时少睡、周末睡饱就能把债还清"在本库里不成立为建议——不是因为来源证明了补觉有害，而是
+      登记来源里根本没有"睡眠债可被周末一次性偿还"的支持性结论；能给的是相邻的两条：需要多少睡眠
+      取决于年龄、生活方式、健康与睡眠模式（不是一个可以攒余额的固定数），以及所有给出的建议都指向
+      "包括周末在内保持同一作息"。把周末作息整体后移，恰好落在被明确列为睡眠问题贡献因素的
+      "作息不规律"一侧。补觉的具体限度（几天、几小时能恢复什么）是本库的已知取证缺口。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Going to bed and waking up at the same time every day, even on the weekends,
+          can help people sleep better.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Other factors that may contribute to sleep problems include:
+          • Using caffeine or alcohol
+          • Having an irregular schedule, such as working the night shift
+          • Aging, since older adults may sleep less, spend less time in deep sleep, and wake easily
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          The amount of sleep you need depends on your age, lifestyle, health, and sleep patterns.
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 补觉能补回来吗
+      - 周末睡饱
+      - 睡眠负债
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.bedroom.environment
+    concept: sleep-circadian/sleep-hygiene-behaviour/bedroom-stimulus-control
+    title: 卧室与睡前程序：来源支持到哪一步
+    predicate: recommend
+    body: >-
+      卧室侧能被来源支持的只有两件事：睡眠环境保持凉爽舒适，以及睡前安排放松活动（NINDS 举的例子是
+      温水澡，用于帮助产生睡意）。NLM 也把"练习良好睡眠习惯等生活方式改变"列为睡眠障碍的治疗方式之一，
+      并说明生活方式改变常能缓解急性（短期）失眠、让人更容易入睡和维持睡眠。要诚实标注缺口：
+      "床只用来睡觉""躺 20 分钟就起来"这类标准刺激控制细则在本库登记来源里没有取证，
+      因此不作为事实给出；需要这类操作时按 CBT-I 路径在专业人员指导下做。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Try to keep the sleep space cool and comfortable.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Relaxing activities such as a warm bath before bedtime can help promote sleepiness.
+      - source: medlineplus_insomnia
+        quote: >-
+          Lifestyle changes, including good sleep habits , often help relieve acute (short-term)
+          insomnia. These changes might make it easier for you to fall asleep and stay asleep.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Practicing good sleep habits and other lifestyle changes, such as eating a healthy diet
+          and getting regular exercise
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 卧室环境
+      - 床上玩手机
+      - 床只用来睡觉
+      - 睡不着要起来吗
+      - 睡前放松
+      - 房间太热睡不好
+      - 睡前洗热水澡
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.alcohol.before-bed
+    concept: sleep-circadian/sleep-hygiene-behaviour/alcohol-nicotine-sleep
+    title: 酒精不是助眠工具：它出现在"要去掉"的一栏
+    predicate: myth_buster
+    body: >-
+      "喝点酒好睡"在登记来源里站不住：NLM 在减少打鼾的做法中直接写"睡前减少或避免酒精与其他镇静剂"；
+      NINDS 的患者生活方式清单写"睡前数小时避免酒精与咖啡因"，并另有"避免吸烟，尤其夜间"；NLM 还把
+      "使用咖啡因或酒精"列为睡眠问题的一般贡献因素，把咖啡因、烟草、酒精列为慢性失眠的可能成因。
+      也就是说酒精在本库里始终位于被去除的一侧。边界要说清：这些来源没有描述酒精对后半夜睡眠结构的
+      机制，本库因此只给"睡前饮酒不属于建议"这一层结论，不写具体代谢解释。把功能饮料掺酒另有一条
+      独立风险（咖啡因会干扰对自己醉酒程度的判断）。
+    citations:
+      - source: medlineplus_snoring
+        quote: Cut down or avoid alcohol and other sedatives at bedtime
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Individuals should avoid alcohol and caffeine for several hours before bedtime.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Avoid smoking , especially at night.
+      - source: medlineplus_sleepdisorders
+        quote: Using caffeine or alcohol
+      - source: medlineplus_insomnia
+        quote: >-
+          Substances such as
+          caffeine
+          , tobacco, and
+          alcohol
+          can also be a cause.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    aliases:
+      - 喝酒助眠
+      - 睡前饮酒
+      - 抽烟影响睡眠
+      - 微醺好睡
+    scenes:
+      - holiday-break
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.alcohol-caffeine.mixing
+    concept: sleep-circadian/sleep-hygiene-behaviour/alcohol-nicotine-sleep
+    title: 酒精掺功能饮料：判断醉酒的能力被干扰
+    predicate: precaution
+    body: >-
+      聚会或熬夜赶 due 时用功能饮料兑酒是双重问题：NLM 写明"把酒精和咖啡因混在一起是危险的"，
+      原因是咖啡因会干扰你识别自己已经醉到什么程度，从而可能喝下更多，并更容易做出糟糕决定；
+      同一来源也指出功能饮料可能含大量咖啡因与糖，可促进体重增加并加重糖尿病问题。这条不涉及剂量，
+      本库也不提供"安全混合比例"——不存在这样的取值。
+    citations:
+      - source: medlineplus_caffeine
+        quote: >-
+          It is dangerous to combine alcohol and caffeine. Caffeine can interfere with your
+          ability to recognize how drunk you are, which can lead you to drink more. This also
+          makes you more likely to make bad decisions.
+      - source: medlineplus_caffeine
+        quote: >-
+          But what we do know is that energy drinks can be dangerous because they have large
+          amounts of caffeine. And since they have lots of sugar, they can contribute to weight
+          gain and worsen diabetes.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: caution
+    applicability: actionable
+    contraindications:
+      - 不以功能饮料兑酒作为熬夜或社交饮酒方案
+    aliases:
+      - 功能饮料兑酒
+      - 喝酒加红牛
+      - 酒和咖啡混
+    scenes:
+      - holiday-break
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.food.before-bed
+    concept: sleep-circadian/sleep-hygiene-behaviour/food-drink-before-bed
+    title: 睡前进食与饮水：能支持的限制
+    predicate: limit
+    body: >-
+      睡前进食的量与时点有明确表述可用：NINDS 的患者清单建议"吃得好，并避免一天中很晚的大份厚重餐"，
+      并写明"非常接近就寝时进食会更难入睡"。饮水侧能被支持的是机制方向而非数字：NLM 指出咖啡因会
+      增加胃酸分泌、有时导致胃部不适或烧心，并有利尿作用（通过排尿排出多余的盐与水），这与"睡前喝
+      浓茶咖啡后半夜起来上厕所、胃里难受"的经验一致。来源没有给"睡前几小时禁食""起夜几次算异常"
+      这类阈值，本库不提供；夜宵与体重控制的关系属于能量平衡条目，不在此重复。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Eat healthy and avoid large, heavy meals late in the day .
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: Eating very close to bedtime can make it harder to sleep.
+      - source: medlineplus_caffeine
+        quote: >-
+          Increases the release of acid in your stomach, sometimes leading to an upset stomach
+          or heartburn
+      - source: medlineplus_caffeine
+        quote: >-
+          Is a diuretic, meaning that it helps your body get rid of extra salt and water by
+          urinating more
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: self-care
+    applicability: actionable
+    aliases:
+      - 夜宵影响睡眠
+      - 睡前吃东西
+      - 睡前喝水起夜
+      - 几点后不吃饭
+    scenes:
+      - canteen-meal
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.exercise.timing-window
+    concept: sleep-circadian/sleep-hygiene-behaviour/exercise-timing-sleep
+    title: 运动时间与睡眠：时段而非"能不能练"
+    predicate: recommend
+    quantity:
+      low: 20
+      unit: min
+      basis: NINDS 面向发作性睡病患者的生活方式清单原文"多数日子至少 20 分钟、距就寝至少 4~5 小时"，结局为该句所称的"改善睡眠质量"；不是针对普通失眠人群的试验估计
+      comparison: 至少
+    body: >-
+      来源给的是一个"时长 + 时段"的组合：NINDS 写明"多数日子至少 20 分钟运动、安排在就寝前至少
+      4~5 小时以上可改善睡眠质量"；NLM 把规律运动作为生活方式改变列入睡眠障碍治疗；NINDS 的不宁腿
+      清单也建议"适度而持续地运动"、NLM 建议"白天中等强度运动"。对夜跑与晚练同学的实际含义是：
+      问题通常不是"晚上能不能练"，而是"练完离躺下还剩几小时"。强度与个体差异未在来源里细分，
+      本库不给出个性化训练量。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Exercising for at least 20 minutes most days at least four or five hours before bedtime
+          improves sleep quality.
+      - source: medlineplus_restlesslegs
+        quote: >-
+          Lifestyle changes, such as regular sleep habits, relaxation techniques, and moderate
+          exercise during the day can help.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: Exercising moderately and consistently
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: actionable
+    safety_class: self-care
+    aliases:
+      - 晚上运动睡不着
+      - 睡前运动
+      - 白天运动改善睡眠
+      - 夜跑影响睡眠吗
+    scenes:
+      - gym-training
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ================================================== 失眠与维持困难
+  - id: slp.insomnia.definition-types
+    concept: sleep-circadian/insomnia-maintenance/sleep-onset-difficulty
+    title: 失眠的定义与急性/慢性分型
+    predicate: definition
+    quantity:
+      low: 1
+      unit: month
+      basis: MedlinePlus 对"慢性失眠"的持续时长门槛（一个月或更长）；同一来源称急性失眠通常持续数天到数周
+      comparison: 达到或超过
+    body: >-
+      失眠的定义是入睡困难、维持困难或两者都有，结果是睡眠量不足或质量差、醒来不解乏。分型上有用：
+      急性（短期）失眠很常见，常见诱因是工作压力、家庭压力或创伤事件，通常持续数天到数周；
+      慢性失眠持续一个月或以上，且多数是"继发性"的——即其他问题（某些疾病、药物、其他睡眠障碍）
+      的表现或副作用，咖啡因、烟草、酒精这类物质也可以是原因。实操含义：慢性失眠要先找源头，
+      而不是先加一张助眠药清单。
+    citations:
+      - source: medlineplus_insomnia
+        quote: >-
+          Insomnia is a common
+          sleep disorder
+          . If you have it, you may have trouble falling asleep, staying asleep, or both. As a
+          result, you may get too little sleep or have poor-quality sleep.
+      - source: medlineplus_insomnia
+        quote: >-
+          Insomnia can be acute (short-term) or chronic (ongoing). Acute insomnia is common.
+          Common causes include stress at work, family pressures, or a traumatic event. It
+          usually lasts for days or weeks.
+      - source: medlineplus_insomnia
+        quote: >-
+          Chronic insomnia lasts for a month or longer. Most cases of chronic insomnia are
+          secondary. This means they are the symptom or side effect of some other problem, such
+          as certain medical conditions, medicines, and other sleep disorders.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: self-care
+    applicability: background
+    aliases:
+      - 失眠
+      - 入睡困难
+      - 急性失眠
+      - 慢性失眠
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.insomnia.onset-self-check
+    concept: sleep-circadian/insomnia-maintenance/sleep-onset-difficulty
+    title: 入睡困难的自评分界：30 分钟且经常性
+    predicate: self_check
+    quantity:
+      high: 30
+      unit: min
+      basis: NLM 睡眠障碍信号清单中的入睡耗时提示值，原文限定词是"regularly（经常性）"，指躺下到入睡的耗时，不是单次偶发
+      comparison: 超过
+    body: >-
+      可以直接照用的自评边界来自 NLM 的"可能有睡眠障碍"信号清单：经常性入睡需要 30 分钟以上；
+      经常性夜里醒数次且之后难再入睡、或过早醒来；经常白天犯困、频繁小睡、或在不该睡的时间睡着。
+      清单里的关键限定词是"经常"——偶尔一晚不算。它是提示需要评估的门槛，不是诊断工具，
+      也不能替代就诊；躺一两个小时但仍属偶发的情况，先按作息与咖啡因时点排查，不要直接自诊。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Some signs that you may have a sleep disorder include that:
+          • You regularly take more than 30 minutes to fall asleep.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          • You regularly wake up several times and then have trouble falling back to sleep, or you
+          wake up too early in the morning.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          • You often feel sleepy during the day, take frequent naps, or fall asleep at the wrong
+          times during the day.
+      - source: medlineplus_insomnia
+        quote: >-
+          Symptoms of insomnia include:
+          • Lying awake for a long time before you fall asleep
+          • Sleeping for only short periods
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: self-care
+    applicability: actionable
+    aliases:
+      - 睡不着
+      - 入睡慢
+      - 躺一两个小时睡不着
+      - 翻来覆去
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.insomnia.maintenance-causes
+    concept: sleep-circadian/insomnia-maintenance/sleep-maintenance-waking
+    title: 半夜醒与早醒：多数要先找源头
+    predicate: risk_factor
+    body: >-
+      反复夜间觉醒与早醒在来源里更多被写成"别的问题的表现"：NLM 说多数慢性失眠是继发于其他问题的
+      症状或副作用，若失眠是某个问题的症状或副作用，重要的是处理那个问题；失眠风险名单包括大量压力、
+      抑郁或其他情绪困扰、较低收入、夜间工作或频繁大幅轮班、跨时区长途旅行、久坐不动的生活方式；
+      不同睡眠障碍的成因则包括心肺疾病、神经疾病、疼痛、精神疾病（含抑郁与焦虑）、药物与遗传。
+      因此本库把"半夜总醒/早醒"按需要专业评估处理：它可能是睡眠呼吸暂停、不宁腿、情绪障碍或药物的
+      表现，而不是"睡前少喝点水"能解释掉的。
+    citations:
+      - source: medlineplus_insomnia
+        quote: >-
+          You are also at higher risk of insomnia if you:
+          • Have a lot of stress
+          • Are depressed or have other emotional distress, such as divorce or death of a spouse
+          • Have a lower income
+          • Work at night or have frequent major shifts in your work hours
+          • Travel long distances with time changes
+          • Have an inactive lifestyle
+      - source: medlineplus_insomnia
+        quote: >-
+          If your insomnia is the symptom or side effect of another problem, it's important to
+          treat that problem (if possible).
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          They may include:
+          • Other health conditions, such as heart disease , lung disease , nerve disorders , or pain
+          • Mental illnesses , including depression and anxiety
+          • Medicines
+          • Genetics
+          Sometimes the cause is unknown.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    aliases:
+      - 半夜醒
+      - 早醒
+      - 睡眠浅
+      - 多梦易醒
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.insomnia.anxiety-loop
+    concept: sleep-circadian/insomnia-maintenance/psychophysiological-insomnia
+    title: “对失眠的焦虑”是被当作可处理靶点的
+    predicate: mechanism
+    body: >-
+      "一到床上就清醒、越急越睡不着"在来源里的表述是治疗性的：NLM 写明认知行为治疗（CBT）这类咨询
+      可以帮助缓解与慢性失眠相关联的焦虑，治疗选项里也单列"通过认知行为治疗或放松技术减少对睡眠的
+      焦虑"。所以本库支持的机制说法是"预期焦虑被当作处理靶点"，而不是"焦虑导致失眠"的因果证明。
+      另一半诚实信息是：原发（非继发）性失眠的确切原因来源自己写"并不清楚"，长期压力、情绪波动、
+      旅行与轮班被列为可能的影响因素，且原发性失眠通常持续超过一个月。
+    citations:
+      - source: medlineplus_insomnia
+        quote: >-
+          A type of counseling called cognitive-behavioral therapy (CBT) can help relieve the
+          anxiety linked to chronic (ongoing) insomnia
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Reducing anxiety about sleep with cognitive behavioral therapy or relaxation techniques
+      - source: medlineplus_insomnia
+        quote: >-
+          Sometimes chronic insomnia is the primary problem. This means that it is not caused by
+          something else. Its cause is not well understood, but long-lasting stress, emotional
+          upset, travel and shift work can be factors. Primary insomnia usually lasts more than
+          one month.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - sleep-circadian/insomnia-maintenance/cbt-i-core-elements
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    aliases:
+      - 一到床上就清醒
+      - 怕睡不着
+      - 越急越睡不着
+      - 睡眠焦虑
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.cbti.sleep-restriction-firstline
+    concept: sleep-circadian/insomnia-maintenance/cbt-i-core-elements
+    title: 睡眠限制是 CBT-I 的核心成分，可被简版交付
+    predicate: recommend
+    body: >-
+      CBT-I 的地位有两层：其一，来源写明失眠的一线治疗是认知行为治疗，但可获得性"极其有限"；
+      其二，在英国 35 家全科诊所开展的实用性随机试验（642 名成人失眠患者）检验了护士交付的
+      睡眠限制治疗（CBT 的关键成分）对比睡眠卫生手册，结论是简版睡眠限制治疗能降低失眠症状、
+      可能具成本效果，并有作为一线治疗广泛实施的潜力。适用边界要说清：该试验人群平均年龄 55.4 岁
+      （范围 19~88）、以女性为主，不是学生样本；本库只取"睡眠限制是核心成分且可由非专科简版交付"
+      这一点，具体时间窗计算与递增步骤属于需要在专业人员指导下执行的部分——自行压缩睡眠会加重
+      白天困倦，涉及驾驶时风险更高。
+    citations:
+      - source: pubmed_sleep_restriction_cognition_37573859
+        quote: >-
+          BACKGROUND: Insomnia is prevalent and distressing but access to the first-line
+          treatment, cognitive behavioural therapy (CBT), is extremely limited.
+      - source: pubmed_sleep_restriction_cognition_37573859
+        quote: >-
+          METHODS: We did a pragmatic, superiority, open-label, randomised controlled
+          trial of sleep restriction therapy versus sleep hygiene.
+      - source: pubmed_sleep_restriction_cognition_37573859
+        quote: >-
+          INTERPRETATION: Brief nurse-delivered sleep restriction therapy in primary care
+          reduces insomnia symptoms, is likely to be cost-effective, and has the potential
+          to be widely implemented as a first-line treatment for insomnia disorder.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    safety_class: caution
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    related_concepts:
+      - sleep-circadian/sleep-deprivation-risk/driving-drowsiness
+    aliases:
+      - CBT-I
+      - 睡眠限制
+      - 压缩睡眠
+      - 失眠自助方法
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.cbti.app-depression-prevention
+    concept: sleep-circadian/insomnia-maintenance/cbt-i-core-elements
+    title: 数字 CBT-I 降低青年新发抑郁的风险
+    predicate: protective_factor
+    quantity:
+      value: 0.58
+      unit: HR（95%CI 0.38~0.87）
+      basis: 708 名 15~25 岁有失眠障碍与亚临床抑郁症状的中国青年随机试验中，6 周 app 版 CBT-I 相对 app 版健康教育在 12 个月随访内新发重性抑郁的风险比；1 年防一例的需治数 10.9（6.8~26.6）
+      comparison: 低于
+    body: >-
+      治失眠不只是治失眠：在这项随机、评估者盲的中国青年试验中（15~25 岁，均同时有失眠障碍与
+      亚临床抑郁症状），6 周 app 版 CBT-I 组的 12 个月新发重性抑郁比例为 10%，对照组 18%
+      （HR 0.58，95%CI 0.38~0.87；需治数约 10.9），失眠障碍缓解率也更高（52% 对 28%），
+      且未报告与干预相关的不良事件；分析显示失眠的改善是干预影响抑郁的中介。适用边界：
+      人群是"有失眠 + 亚临床抑郁"的青年而不是全体学生，结论不能写成"人人做 CBT-I 就能不得抑郁"；
+      出现自伤或持续抑郁想法时属于求助路径问题，不是自我处理范围。
+    citations:
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          METHODS AND FINDINGS: This was a randomized, assessor-blind, parallel
+          group-controlled trial in Chinese youth (aged 15-25 years) with insomnia
+          disorder and subclinical depressive symptoms.
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          Thirty-seven participants
+          (10%) in the intervention group and 62 participants (18%) in the control group
+          developed new-onset MDD throughout the 12-month follow-up, with a hazard ratio
+          of 0.58 (95% confidence interval 0.38-0.87; p = 0.008).
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          The app-based CBT-I group
+          has higher remission rates of insomnia disorder than the controls at
+          post-intervention (52% versus 28%; relative risk 1.83 [1.49-2.24]; p < 0.001)
+          and throughout 12-month follow-up.
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          No adverse events
+          related to the interventions were reported.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    safety_class: caution
+    applicability: actionable
+    requires_referral: false
+    related_concepts:
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+    aliases:
+      - CBT-I 有用吗
+      - 数字失眠治疗
+      - 治失眠能不能防抑郁
+      - 失眠和抑郁
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.cbti.digital-delivery-rationale
+    concept: sleep-circadian/insomnia-maintenance/cbt-i-core-elements
+    title: 为什么推荐走 CBT-I 而不是长期靠药
+    predicate: comparison
+    body: >-
+      在"药还是行为治疗"这个选择上，来源给出的取向是一致的：CBT（含针对慢性失眠的认知行为治疗）
+      被列为治疗方式，助眠药物"一般只用于短期使用"，且任何药物或补剂服用前都要先与医务人员确认；
+      试验层面，CBT-I 的简版与数字化形式均能改善失眠结局。对比之下，把褪黑素或助眠药当作长期方案
+      在本库没有支持。本条只做取向对比，不做具体方案推荐——用药决定、疗程与停药都由医生判断。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Always check with your provider before taking any medicine or supplement.
+          Most sleep aid medicines are generally for short-term use.
+      - source: medlineplus_insomnia
+        quote: >-
+          A type of counseling called cognitive-behavioral therapy (CBT) can help relieve the
+          anxiety linked to chronic (ongoing) insomnia
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          CONCLUSIONS: App-based CBT-I is effective in preventing future onset of major
+          depression and improving insomnia outcomes among youth with insomnia and
+          subclinical depression.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    safety_class: caution
+    applicability: actionable
+    contraindications:
+      - 不作为自行长期服用助眠药或褪黑素的依据
+    aliases:
+      - 先吃药还是先做CBT
+      - 失眠认知行为治疗
+      - 不想吃安眠药
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.meds.short-term-boundary
+    concept: sleep-circadian/insomnia-maintenance/short-term-sleep-meds
+    title: 助眠药物：只识别与转介，不给方案
+    predicate: precaution
+    body: >-
+      本库对助眠药只做"识别 + 转介"：NLM 写明多数助眠药物一般只用于短期使用，服用任何药物或补剂前
+      应与医务人员确认；失眠治疗里"几种药物确实可以帮助缓解失眠并让人重建规律睡眠时间表"，但如果
+      失眠是另一个问题的症状或副作用，重点在于处理那个源头。因此"要不要吃、吃哪种、吃多久、能不能
+      长期吃、怎么停"都是就诊决定，本库不提供药名层面的选择建议，也不提供剂量或服用时刻。
+      正在用的其他处方药（含抗抑郁药、感冒药）与助眠药的相互影响，需要专业人员核对。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Always check with your provider before taking any medicine or supplement.
+          Most sleep aid medicines are generally for short-term use.
+      - source: medlineplus_insomnia
+        quote: >-
+          Several medicines also can help relieve your insomnia and allow you to re-establish a
+          regular sleep schedule
+      - source: medlineplus_sleepdisorders
+        quote: Taking sleep aid medicines, or natural products such as melatonin
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/medicine-self-care/self-medication-scope
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    contraindications:
+      - 不提供助眠药剂量、具体选药或长期服用方案
+      - 不得把药物当作未经评估的慢性失眠首选
+    aliases:
+      - 安眠药
+      - 佐匹克隆
+      - 助眠药依赖
+      - 褪黑素当安眠药
+      - 两种药一起吃
+      - 药相互影响
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.daytime.sleepiness-function
+    concept: sleep-circadian/insomnia-maintenance/daytime-sleepiness-function
+    title: 白天困与功能受损是可评估的症状
+    predicate: risk_factor
+    body: >-
+      失眠的白天代价被明确列出：白天困倦与精力不足、焦虑/抑郁感/易怒，以及专注任务、注意、学习和
+      记忆方面的困难；在睡眠障碍层面，嗜睡（hyper-somnia，指极端的白天困倦）是一类独立的问题，
+      发作性睡病就归在其中。这条对"上课总睡觉是不是我态度差"的回答是：它属于可被评估的症状线索，
+      不是品格问题——来源里甚至把"白天多快入睡、白天能保持清醒多久"作为某些睡眠检查的测量内容。
+      当白天困倦同时伴随响亮打鼾或憋气、或强烈情绪触发的突然肌肉无力时，应按呼吸暂停或发作性睡病
+      路径去评估，而不是继续归因于"没睡醒"。
+    citations:
+      - source: medlineplus_insomnia
+        quote: >-
+          Insomnia can cause daytime sleepiness and a lack of energy. It also can make you feel
+          anxious, depressed, or irritable. You may have trouble focusing on tasks, paying
+          attention, learning, and remembering.
+      - source: medlineplus_sleepdisorders
+        quote: Hypersomnia, which is extreme daytime sleepiness. This includes narcolepsy.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Other types of sleep studies may check how quickly you fall asleep during daytime naps
+          or how well you can stay awake during the day.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: background
+    related_concepts:
+      - sleep-circadian/sleep-disorders/narcolepsy-signs
+      - sleep-circadian/sleep-disorders/snoring-osa-risk
+    aliases:
+      - 白天困
+      - 上课睡觉
+      - 打瞌睡
+      - 注意力下降是因为缺觉
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ================================================== 睡眠剥夺与风险
+  - id: slp.deprivation.chronic-risk
+    concept: sleep-circadian/sleep-deprivation-risk/chronic-short-sleep-risk
+    title: 长期睡不够与睡不碎的代价（以及不能合并的部分）
+    predicate: risk_factor
+    body: >-
+      低质量睡眠的代价在来源里的表述是"不只是让你觉得累"：它会影响身体与心理健康、思维与日常功能；
+      与年龄相关的变化也被写成"睡得少、深睡时间少、容易醒"。需要严格区分的是更具体的慢病风险链条：
+      本库唯一取证到的是"未经诊断或治疗的睡眠呼吸暂停"这一支——NHLBI 写明它会导致注意、决策、记忆
+      与行为控制方面的问题，并提高卒中、心梗等风险。该结论的主体是睡眠呼吸暂停，不是"晚睡"本身，
+      本库不把两者合并成"熬夜会得心脑血管病"这样的表述。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Poor-quality sleep does more than make you feel tired.
+          It can affect your physical and mental health, thinking, and daily functioning.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Aging, since older adults may sleep less, spend less time in deep sleep, and wake easily
+      - source: nhlbi_health_sleep_apnea
+        quote: >-
+          Untreated sleep apnea increases the risk for
+          stroke
+          ,
+          heart attack
+          , and other
+          serious problems
+          .
+        note: 语境为未经治疗的睡眠呼吸暂停，不是单纯睡眠时长不足
+      - source: medlineplus_sleepdisorders
+        quote: Sleep disorders are conditions that disturb your normal sleep patterns.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    applicability: background
+    aliases:
+      - 长期睡不够
+      - 慢性睡眠剥夺
+      - 熬夜致病
+      - 熬夜会得病吗
+    scenes:
+      - dorm-night
+      - night-shift
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.deprivation.drowsy-driving
+    concept: sleep-circadian/sleep-deprivation-risk/driving-drowsiness
+    title: 犯困时的出行边界：有困意就不要开车
+    predicate: red_flag
+    body: >-
+      这一条可以直接照做：NLM 把"开车时觉得困"列为失眠可能造成的严重后果之一，并说明这可能导致车祸；
+      睡眠呼吸暂停人群的车祸与工作相关意外风险更高，来源同时强调"如果有这个病，接受治疗很重要"；
+      NINDS 给患者的安全建议里最直白的一条就是"困的时候不要开车"。判断标准是当下的困意，而不是
+      "昨晚睡了几小时"。来源没有给出"睡 15 分钟就能安全驾驶""嚼口香糖可以顶住"这类解锁条件，
+      本库不提供这类说法；骑行同样不适合在困倦状态下进行。
+    citations:
+      - source: medlineplus_insomnia
+        quote: >-
+          Insomnia also can cause other serious problems. For example, it could make you feel
+          drowsy while driving. This could cause you get into a car accident.
+      - source: medlineplus_sleepapnea
+        quote: >-
+          People with sleep apnea are at higher risk for car crashes, work-related accidents, and
+          other medical problems. If you have it, it is important to get treatment.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Take safety precautions. Taking steps to stay safe, especially when driving, is important
+          for people with narcolepsy. Avoiding driving when sleepy is one way to stay safe.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    safety_class: caution
+    applicability: actionable
+    contraindications:
+      - 困倦状态下不得驾驶
+      - 不以咖啡因作为代替睡眠后驾车的"解困"手段
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    aliases:
+      - 困了开车
+      - 疲劳驾驶
+      - 睡着骑车
+    scenes:
+      - commute-outdoor
+      - night-shift
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ================================================== 睡眠障碍识别
+  - id: slp.apnea.definition-episodes
+    concept: sleep-circadian/sleep-disorders/snoring-osa-risk
+    title: 睡眠呼吸暂停的操作性定义与两种类型
+    predicate: definition
+    quantity:
+      low: 10
+      unit: s/次
+      basis: NLM 对睡眠呼吸暂停的科普界定（睡眠中呼吸停止 10 秒或更久；暂停可持续数秒到数分钟，每小时可出现 30 次或以上）。这是定义口径，不是病情严重程度的分级阈值
+      comparison: 达到或超过
+    body: >-
+      睡眠呼吸暂停是一种常见的状况：睡眠中呼吸反复停止或变得很浅。NLM 给的操作性说法是"睡眠中呼吸
+      停止 10 秒或以上"，并说明暂停可持续数秒到数分钟、每小时可出现 30 次或以上；恢复正常呼吸时常
+      以一声鼾响或呛咳开始。最常见类型是阻塞型（OSA），机制是睡眠中上气道塌陷或被阻塞；中枢型的
+      机制不同——大脑没有发出呼吸所需的信号。两个来源都强调它是"常见的"疾病，而不只是"打得响"。
+      严重程度的判定与分型需要睡眠研究，本库不自行分级。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Sleep-related breathing disorders such as sleep apnea , a condition in which you stop
+          breathing for 10 seconds or more during sleep.
+      - source: medlineplus_sleepapnea
+        quote: >-
+          Sleep apnea is a common disorder that causes your breathing to stop or get very shallow.
+          Breathing pauses can last from a few seconds to minutes. They may occur 30 times or more
+          an hour.
+      - source: medlineplus_sleepapnea
+        quote: >-
+          The most common type is obstructive sleep apnea. It causes your airway to collapse or
+          become blocked during sleep.
+      - source: nhlbi_health_sleep_apnea
+        quote: >-
+          Sleep apnea is a common condition that occurs when your breathing stops and restarts many
+          times while you sleep. This can prevent your body from getting enough oxygen.
+      - source: nhlbi_health_sleep_apnea
+        quote: >-
+          Central sleep apnea occurs when your brain does not send the signals needed to breathe.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: background
+    aliases:
+      - 睡眠呼吸暂停
+      - OSA
+      - 阻塞性呼吸暂停
+      - 憋气
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.apnea.snoring-is-not-apnea
+    concept: sleep-circadian/sleep-disorders/snoring-osa-risk
+    title: 打鼾不等于呼吸暂停，瘦人也可能有
+    predicate: myth_buster
+    body: >-
+      两个常见误解可以直截了当否掉：第一，"打鼾就是睡眠呼吸暂停"——NLM 的原话是"睡眠呼吸暂停的人
+      常常鼾声很大，但不是每个打鼾的人都有睡眠呼吸暂停"；第二，"我不胖，不用担心"——风险名单里
+      除超重外还有男性、家族史与气道偏小，NHLBI 另外列出肥胖、扁桃体肥大、激素水平变化可使气道变窄。
+      反向的误解也要挡掉：把它当"天生打呼、没法处理"也不对——生活方式改变、口腔矫治器、手术与
+      呼吸设备可以治疗很多人的睡眠呼吸暂停。是否属于哪一类，要靠评估而不是自我对号。
+    citations:
+      - source: medlineplus_sleepapnea
+        quote: >-
+          People with sleep apnea often snore loudly. However, not everyone who
+          snores
+          has sleep apnea.
+      - source: medlineplus_sleepapnea
+        quote: >-
+          You are more at risk for sleep apnea if you are overweight, male, or have a family
+          history or small airways.
+      - source: nhlbi_health_sleep_apnea
+        quote: >-
+          Factors such as obesity , large tonsils, or changes in your hormone levels can narrow
+          your airway. Any of these factors could increase your risk for obstructive sleep apnea.
+      - source: medlineplus_sleepapnea
+        quote: >-
+          Lifestyle changes, mouthpieces, surgery, and breathing devices can treat sleep apnea in
+          many people.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: background
+    aliases:
+      - 打呼就是呼吸暂停吗
+      - 瘦子会呼吸暂停吗
+      - 打呼要不要紧
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.apnea.when-to-be-evaluated
+    concept: sleep-circadian/sleep-disorders/snoring-osa-risk
+    title: 该去评估的鼾声：同睡者的报告与憋气惊醒
+    predicate: red_flag
+    body: >-
+      需要就诊的信号大多来自别人的报告：同睡者说你睡眠中鼾声响、鼾声中断、喘气、发出呛咳声或短暂
+      停止呼吸；NLM 的打鼾页直接写"如果你经常白天疲倦、觉得自己睡得不好、或憋气惊醒，应看医务人员"；
+      NHLBI 也说，如果有人告诉你睡觉时打鼾或喘不上气，或有睡眠质量差的其他表现（如过度白天嗜睡），
+      应当与医务人员谈。诊断路径是睡眠研究——多数睡眠研究在整个夜间记录身体数据（脑电活动、眼动、
+      呼吸率、血压、心率等）。本库不判读严重程度、不推荐家用监测设备的具体方案，也不给出"戴个止鼾器
+      就行"这类替代治疗的建议。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Your bed partner says that when you sleep, you snore loudly, snort, gasp, make choking
+          sounds, or stop breathing for short periods.
+      - source: medlineplus_snoring
+        quote: >-
+          You should see your health care provider if you are often tired during the day, don't
+          feel that you sleep well, or wake up gasping.
+      - source: nhlbi_health_sleep_apnea
+        quote: >-
+          If someone tells you that you snore or gasp for air during sleep, you may want to talk to
+          your healthcare provider.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Most sleep studies monitor and record data about your body during a full night of sleep.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    aliases:
+      - 打呼要看医生吗
+      - 憋气惊醒
+      - 打呼吵到室友
+      - 睡眠监测怎么做
+      - 打着打着没声音
+      - 睡着睡着呼吸停了
+      - 猛吸一口气呛醒
+      - 同睡的人说我停止呼吸
+      - 夜里憋醒
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.snoring.reduce-measures
+    concept: sleep-circadian/sleep-disorders/snoring-osa-risk
+    title: 减少打鼾的三条做法及其限度
+    predicate: precaution
+    body: >-
+      NIA 在打鼾页给出的减少打鼾做法只有三条：超重者减重（并特别注明"可能有帮助，但瘦人也会打鼾"）、
+      睡前减少或避免酒精与其他镇静剂、不要平躺仰睡。同页说明严重打鼾会造成夜间频繁觉醒与白天困倦、
+      干扰同伴睡眠，并可能是睡眠呼吸暂停的信号，鼾声本身来自气道顶部组织相互撞击振动。
+      本库因此不推荐止鼾贴、止鼾器等产品（登记来源未取证），也不把"改睡姿"当成对已经存在的
+      呼吸暂停的治疗；先排除呼吸暂停，再谈这些调整。
+    citations:
+      - source: medlineplus_snoring
+        quote: >-
+          To reduce snoring:
+          • Lose weight if you are overweight. It may help, but thin people can snore, too.
+          • Cut down or avoid alcohol and other sedatives at bedtime
+          • Don't sleep flat on your back
+      - source: medlineplus_snoring
+        quote: >-
+          Snoring is the sound you make when your breathing is blocked while you are asleep.
+          The sound is caused by tissues at the top of your airway that strike each other and
+          vibrate.
+      - source: medlineplus_snoring
+        quote: >-
+          When severe, snoring can cause frequent awakenings at night and daytime sleepiness. It
+          can disrupt your bed partner's sleep.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    safety_class: clinical
+    applicability: professional
+    aliases:
+      - 打呼怎么办
+      - 止鼾器
+      - 侧睡能止鼾吗
+      - 室友打呼
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.narcolepsy.red-flags
+    concept: sleep-circadian/sleep-disorders/narcolepsy-signs
+    title: 发作性睡病的识别信号与起病年龄
+    predicate: red_flag
+    quantity:
+      low: 7
+      high: 25
+      unit: 岁
+      basis: NINDS 记载的症状起始年龄常见区间，同一句话限定"任何年龄都可起病"；不是自诊用的窗口
+    body: >-
+      按发作性睡病评估的信号组合：难以改善的过度白天嗜睡（所有患者都有嗜睡期，"即使夜间睡够也不改善"，
+      常像"睡眠发作"一样突然袭来，发作间期可以保持正常警觉）；由强烈情绪（大笑、恐惧、愤怒、压力、
+      兴奋）触发的突然肌肉无力即猝倒，发作时人始终清醒、通常持续数秒到数分钟并自行缓解；入睡或刚醒时
+      暂时不能动、不能说话（睡眠瘫痪）；以及夜间睡眠碎片化。起病多见于 7~25 岁，正好覆盖大学阶段，
+      而 NINDS 明确说这类患者常被误诊为其他疾病（包括精神科诊断），正确诊断可能需要数年——所以
+      "被说是懒/态度问题"不能作为排除依据。本库不做分型判断，诊断需要睡眠专科的检查。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          EDS causes severe daytime sleepiness that doesn't improve, even after getting enough
+          sleep at night.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Cataplexy —This symptom leads to sudden episodes of muscle weakness, often triggered by
+          strong emotions such as laughter, fear, anger, stress, or excitement.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Even during the most severe episodes, people remain fully conscious, a characteristic
+          that makes cataplexy different from fainting or seizure disorders.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Sleep paralysis —This temporary inability to move or speak while falling asleep or waking
+          up usually lasts only a few seconds or minutes and is similar to the reductions of
+          voluntary muscle activity brought on by REM sleep.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Symptoms usually begin between ages 7 and 25 but can start at any age. People with
+          narcolepsy are often misdiagnosed with other conditions like psychiatric disorders, so
+          it can take years to get the correct diagnosis.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    aliases:
+      - 突然睡着
+      - 猝倒
+      - 发作性睡病
+      - 上课睡着叫不醒
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.narcolepsy.rem-boundary
+    concept: sleep-circadian/sleep-disorders/narcolepsy-signs
+    title: 为什么患者会"刚躺下就做梦"：睡眠/清醒边界紊乱
+    predicate: mechanism
+    quantity:
+      high: 15
+      unit: min
+      basis: NINDS 对患者进入 REM 速度的描述（"常常在入睡后 15 分钟内"），与同一来源给出的正常 60~90 分钟对照；不是个体化的周期读数
+      comparison: 之内
+    body: >-
+      发作性睡病的机制表述是"睡眠与清醒的边界变得不清晰"：调节被打乱（称碎片化睡眠），清醒与睡眠的
+      成分可以混在一起。时间学上的对照很直观——正常人入睡后约 60~90 分钟进入 REM，而患者常常在入睡
+      后 15 分钟内就进入 REM，并可能在清醒状态下出现 REM 期的肌肉无力或梦境活动。这解释了"刚躺下就
+      做梦""醒来瞬间动不了"这类体验为什么会被误读成怪事或态度问题。1 型的主要病因是下丘脑中产生
+      hypocretin（orexin）的神经元丢失，这类神经元帮助稳定睡眠与清醒状态。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          In people with narcolepsy, the regulation of the sleep and waking cycle is disrupted
+          (called fragmented sleep). Therefore, the boundaries between wakefulness and sleep are
+          less distinct, and elements of sleep and wakefulness can mix.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          People with narcolepsy frequently enter REM sleep much more quickly, often within 15
+          minutes of falling asleep. They also can experience muscle weakness or dream activity of
+          REM sleep while they are awake.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          The loss of hypocretin neurons in the hypothalamus is the main cause of type 1 narcolepsy.
+          These neurons help stabilize sleep and wake states.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: background
+    related_concepts:
+      - sleep-circadian/sleep-need-architecture/sleep-stages-cycles
+    aliases:
+      - 刚躺下就做梦
+      - 鬼压床
+      - 睡瘫症
+      - hypocretin
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.parasomnia.spectrum
+    concept: sleep-circadian/sleep-disorders/parasomnias
+    title: 异态睡眠包含哪些表现
+    predicate: definition
+    body: >-
+      异态睡眠（parasomnia）的界定是"睡眠中、或入睡/醒来时出现的不寻常行为"，NLM 举的例子包括梦游、
+      说梦话、睡眠中进食。同一份"可能有睡眠障碍"的信号清单还列了两条容易被忽略的现象：入睡或打盹时
+      出现生动的、梦境般的体验；刚醒来时短暂"动不了也说不出"。要区分的是：这些表现可以出现在没有
+      发作性睡病的人身上，但清单把它们列为需要评估的提示。本库不给"梦游的人叫醒会出事""说梦话是
+      压力大"这类未取证的说法，也不提供民间解梦类内容。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Parasomnia , which is unusual behaviors during sleep or while falling asleep or waking
+          up. This may include sleepwalking, talking, or eating during sleep.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          You have vivid, dreamlike experiences while falling asleep or dozing.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          You feel as though you cannot move or speak for a brief time when you first wake up.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Very vivid dreamlike and sometimes frightening visual, auditory, or tactile
+          hallucinations can accompany sleep paralysis and usually occur when people are falling
+          asleep or waking up.
+        note: 语境为发作性睡病资料中的睡眠瘫痪伴随现象，用于说明入睡前/醒前幻觉的形态
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: background
+    aliases:
+      - 梦游
+      - 说梦话
+      - 噩梦
+      - 夜惊
+      - 睡眠中吃东西
+      - 鬼压床
+      - 周公解梦
+      - 梦见掉牙
+      - 做梦有预兆吗
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.parasomnia.dream-enactment
+    concept: sleep-circadian/sleep-disorders/parasomnias
+    title: 梦里动手与夜间肢体抽动：需要评估的形态
+    predicate: red_flag
+    quantity:
+      low: 15
+      high: 40
+      unit: s/次
+      basis: NINDS 对睡眠中周期性肢体动作（PLMS）出现间隔的描述（"通常每 15~40 秒一次，可持续整夜"），是现象描述，不是"异常"判定阈值
+    body: >-
+      两类表现不该只归因于"最近压力大"：其一，REM 睡眠行为障碍——正常情况下做梦时肌肉会暂时瘫痪，
+      使人不把梦"演"出来，而患者没有这种瘫痪，可能在睡眠中打、踢、喊、抓，既扰乱自己的睡眠也影响
+      身旁的人；NINDS 指出它可能是独立问题，也可能是另一种神经系统疾病（如发作性睡病）的信号。
+      其二，睡眠中腿或手臂反复抽动：NLM 的信号清单里写"同睡者注意到你的腿或手臂在睡眠中经常抽动"，
+      NINDS 描述这类动作通常每 15~40 秒一次、可持续整夜，且多数不宁腿患者同时有周期性肢体动作。
+      处置层面本库只到识别与转介，不给出居家约束或保护性装置的具体方案。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          However, people with RBD don't experience this paralysis. As a result, they might punch,
+          kick, shout, or grab while asleep, disturbing their sleep and the sleep of people around
+          them.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          RBD can be a problem on its own, or it could be a sign of another neurological disorder
+          like narcolepsy.
+      - source: medlineplus_sleepdisorders
+        quote: Your bed partner notices that your legs or arms jerk often during sleep.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: These movements typically happen every 15 to 40 seconds and can last throughout the night.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    aliases:
+      - 做梦打人
+      - 睡觉抽搐
+      - 睡着后腿抖
+      - 室友睡觉动手
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.rls.recognition
+    concept: sleep-circadian/sleep-disorders/restless-legs
+    title: 不宁腿的四条可自查特征
+    predicate: self_check
+    body: >-
+      不宁腿（RLS，又称 Willis-Ekbom 病）的特征可以在躺下前后自查：静息或久坐（如长时间坐车、看电影）
+      时腿部出现不适感（酸、胀、跳、痒、爬行或烧灼感）并伴随强烈的想动冲动；活动或按摩带来暂时缓解、
+      一停下又回来；傍晚与夜间加重，清晨有一段相对无症状期；结果是入睡与睡后再入睡困难。NLM 的
+      表述与之一致："躺下或坐着时腿不舒服，动一动会好一点但维持不久"。要说明的是 NINDS 明确写
+      "RLS 没有特异性诊断试验"，需要医务人员结合症状、用药与家族史评估，并可能用血液检查排除
+      肾功能问题、铁缺乏等。本库不据此自我诊断，也不给用药方案。
+    citations:
+      - source: medlineplus_restlesslegs
+        quote: >-
+          Restless legs syndrome (RLS) causes a powerful urge to move your legs. Your legs become
+          uncomfortable when you are lying down or sitting. Some people describe it as a creeping,
+          crawling, tingling, or burning sensation. Moving makes your legs feel better, but not for
+          long.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          You have creeping or tingling sensations in your legs or arms that are relieved by moving
+          or massaging them, especially in the evening and when trying to fall asleep.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: >-
+          Symptoms after rest —Sensations typically occur when the individual is inactive and
+          sitting for extended periods (e.g., taking a plane trip or watching a movie).
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: People with RLS commonly feel symptoms in the late afternoon or evening hours.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: There is no specific diagnostic test for RLS.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    aliases:
+      - 腿部难受想动
+      - 不宁腿
+      - RLS
+      - 睡前腿痒要动
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.rls.triggers-and-first-step
+    concept: sleep-circadian/sleep-disorders/restless-legs
+    title: 不宁腿的加重因素与第一步处理
+    predicate: risk_factor
+    body: >-
+      多数病例没有明确病因，但两类内容被反复列出。加重相关：NLM 写"咖啡因、烟草与酒精可能使症状
+      加重"，某些疾病或状况（如贫血、妊娠）也可引起，某些药物可造成暂时性 RLS；NINDS 把酒精、尼古丁
+      与咖啡因的使用、睡眠剥夺与其他睡眠状况（含睡眠呼吸暂停）、肾功能衰竭与神经病变、妊娠列为
+      可能相关，并提到部分止吐药、抗精神病药、增加 5-羟色胺的抗抑郁药与某些抗组胺药可能使症状恶化。
+      处理取向：NINDS 说治疗第一步是处理任何可能让症状加重的因素（包括治疗共存疾病与铁缺乏），
+      生活方式与活动可能提供部分缓解——减少或避免酒精/尼古丁/咖啡因、保持规律作息、适度而持续地运动、
+      按摩腿部或温水浴；NLM 同样把"规律睡眠习惯、放松技术、白天中等强度运动"列为可以先试的部分。
+      脑内铁水平低是可能机制之一，但要不要补铁取决于检查结果，本库不给剂量。
+    citations:
+      - source: medlineplus_restlesslegs
+        quote: >-
+          In most cases, there is no known cause for RLS. In other cases, RLS is caused by a
+          disease or condition, such as anemia or pregnancy. Some medicines can also cause
+          temporary RLS. Caffeine, tobacco, and alcohol may make symptoms worse.
+      - source: medlineplus_restlesslegs
+        quote: >-
+          Lifestyle changes, such as regular sleep habits, relaxation techniques, and moderate
+          exercise during the day can help. If those don't work, medicines may reduce the symptoms
+          of RLS.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: >-
+          RLS may happen alongside other conditions:
+          • End-stage renal disease and hemodialysis
+          • Neuropathy (nerve damage)
+          • Sleep deprivation and other sleep conditions, including sleep apnea
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: >-
+          The first step in treatment is to address anything that could be making RLS symptoms
+          worse. This includes treating other conditions the person has, like diabetes, neuropathy,
+          sleep apnea, or iron deficiency.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: Low levels of iron in the brain also may be responsible for RLS.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+      - sleep-circadian/sleep-hygiene-behaviour/alcohol-nicotine-sleep
+    aliases:
+      - 不宁腿怎么办
+      - 腿 syndrome 咖啡因
+      - 缺铁和腿难受
+      - 睡前腿不舒服
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ================================================== 睡眠与情绪认知
+  - id: slp.mood.emotion-loop
+    concept: sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+    title: 睡眠与情绪的双向关系各自有据
+    predicate: mechanism
+    body: >-
+      两个方向分开写：睡眠→情绪，NLM 写失眠会让人感到焦虑、抑郁或易怒，并造成白天精力不足；
+      情绪→睡眠，NLM 把"大量压力"与"抑郁或其他情绪困扰"列入失眠的风险因素，并把"精神疾病（含抑郁
+      与焦虑）"列为睡眠障碍的成因之一。更强的因果证据来自干预端：针对失眠的 app 版 CBT-I 在有失眠
+      与亚临床抑郁的青年中降低了 12 个月新发抑郁，且分析显示失眠改善是干预影响抑郁的中介。
+      所以"缺觉易怒"与"心情差导致失眠"都被支持，但强度不同：前者是描述性的伴随，后者有干预证据。
+      若已经出现持续抑郁或自伤想法，属于求助路径问题，不由睡眠条目自行处理。
+    citations:
+      - source: medlineplus_insomnia
+        quote: It also can make you feel anxious, depressed, or irritable.
+      - source: medlineplus_insomnia
+        quote: >-
+          You are also at higher risk of insomnia if you:
+          • Have a lot of stress
+          • Are depressed or have other emotional distress, such as divorce or death of a spouse
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: >-
+          BACKGROUND: Increasing evidence suggests that insomnia plays an important role
+          in the development of depression, supporting insomnia intervention as a
+          promising approach to prevent depression in youth.
+      - source: pubmed_cbt_i_insomnia_students_39836656
+        quote: Insomnia was a mediator of intervention effects on depression.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: background
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - sleep-circadian/insomnia-maintenance/cbt-i-core-elements
+    aliases:
+      - 缺觉易怒
+      - 睡不着心情差
+      - 情绪差导致失眠
+      - 失眠和情绪
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.mood.crisis-escalation
+    concept: sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+    title: 睡不着叠加"撑不住"时按危机处理，不按睡眠卫生处理
+    predicate: red_flag
+    body: >-
+      本条只回答一个问题：什么时候"睡不好"这件事必须从自我管理升级到专业求助。来源给出的信号是并列出现的：
+      WHO 的抑郁症状清单里同时包含"睡得太多或睡不够"与"想到死亡或自杀"；NIMH 把"入睡困难"列为需要寻求专业
+      帮助的严重或令人困扰症状之首，并给出"持续 2 周及以上"这一时间界限；WHO 进一步写明，若已有自杀念头，
+      应当联系信任的人、医生或咨询师等可求助对象，而如果自觉处于伤害自己的即刻危险中，应联系任何可用的急救
+      服务或危机热线；NLM 也指出抑郁往往需要长期治疗，但尽早求助有助于管理症状。落到校园场景：连续多夜失眠
+      同时出现"活着没意思""不想撑下去"，或同学以言语、行为流露出这类信号时，正确的动作是立刻走求助与陪同
+      就医路径，而不是继续尝试调整作息、午睡或光照。本条有意不提供任何与自伤相关的方法、剂量或工具细节，
+      也不提供任何"先自己扛几天"的观察方案；睡眠卫生条目在危机情形下不得替代求助。需要写清的边界：
+      睡不好与情绪困扰是并列信号，本条不断言失眠导致自杀念头，也不用于自我诊断。
+    quantity:
+      value: 2
+      unit: 周
+      basis: 症状持续时长阈值（NIMH：严重或令人困扰的症状持续 2 周及以上应寻求专业帮助，清单首项即入睡困难）
+      comparison: 超过
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - sleep-circadian/insomnia-maintenance/short-term-sleep-meds
+      - care-navigation/emergency-crisis-lines/confidentiality-exception-rules
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    note: 睡眠域唯一的危机级条目；只作识别与转介，不提供方法、剂量或工具细节。
+    citations:
+      - source: medlineplus_depression
+        quote: Sleeping too much, or not enough
+      - source: medlineplus_depression
+        quote: Having thoughts of death or suicide
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Seek professional help if you are experiencing severe or distressing symptoms that have
+          lasted 2 weeks or more, such as: • Difficulty sleeping
+      - source: who_fs_depression
+        quote: >-
+          If you have thoughts of suicide:
+          • remember you are not alone, and that many people have gone through what you're
+          experiencing and found help
+          • talk to someone you trust about how you feel
+          • talk to a health worker, such as a doctor or counsellor
+          • join a support group.
+      - source: who_fs_depression
+        quote: >-
+          If you think you are in immediate danger of harming yourself, contact any available
+          emergency services or a crisis line.
+      - source: medlineplus_depression
+        quote: >-
+          Depression often needs long-term treatment but getting help at the earliest sign of a
+          problem can help manage your symptoms.
+    aliases:
+      - 睡不着也不想活
+      - 撑不住了
+      - 有想伤害自己的念头
+      - 失眠情绪崩溃
+      - 整夜睡不着心情差到极点
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.chronotype.college-schedule
+    concept: sleep-circadian/sleep-mood-interaction/late-chronotype-students
+    title: 晚睡型与早课安排：一个可执行的权衡
+    predicate: comparison
+    body: >-
+      把"早上起不来"当节律问题而不是态度问题时，可用的证据是：晚睡型在以早晨为导向的现代世界里
+      处于不利位置，其生活多方面的负面影响在该文献的背景部分被指出；在 100 名慢性精神科门诊患者中，
+      "晨型"与更高的情绪幸福评分相关，作者认为时型对这群患者情绪幸福的重要性值得重视，并建议探索
+      时间疗法。限制必须写清：样本不是大学生（也不是中国学生），是横断面关联，不构成"晚睡导致情绪差"
+      的因果证明。因此本库支持的只是一个安排层面的权衡——把高强度任务与自己的清醒效率窗口对齐，
+      并优先保住起床锚点，而不是把"我夜间效率高"当长期熬夜的理由。
+    citations:
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Individuals with late chronotypes are at a disadvantage in the morning-oriented
+          modern world and are demonstrated to have negative consequences in many aspects
+          of life.
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          These findings clearly indicate the critical
+          importance of chronotypes to the emotional well-being of chronic psychiatric
+          patients.
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Additional thought and research should explore possible chronotherapy
+          interventions that will address this issue in patients.
+    uncertainty:
+      disagreement: 样本为慢性精神科门诊患者（n=100）、横断面设计；对普通学生的外推未被检验
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: self-care
+    applicability: background
+    aliases:
+      - 早上起不来
+      - 第一节翘课
+      - 宿舍熄灯后睡不着
+      - 晚间效率高
+      - 夜猫子怎么办
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.schedule.course-conflict
+    concept: sleep-circadian/sleep-mood-interaction/shift-social-schedule-conflict
+    title: 课表与内在节律的冲突是可识别的问题类别
+    predicate: risk_factor
+    body: >-
+      "晚上自习、白天睡觉"这类整体后移不是生活作风问题，而是被单独分类的问题：NLM 把
+      节律性睡眠-觉醒障碍界定为"在正确的时间入睡或醒来"出现困难，原因可以是轮班工作与时差；
+      不规律作息被列为睡眠问题的贡献因素；失眠风险名单里也有"夜间工作或频繁大幅轮班"。
+      因此当课表与作息长期对不上时，可执行方向是保住固定起床锚点、把白天的光照用起来，
+      并在频繁早课导致白天困倦时评估是否需要专业帮助（而不是靠咖啡因把缺口一路往后推）。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Circadian rhythm sleep-wake disorders , which are problems falling asleep or waking up at
+          the right times.
+      - source: medlineplus_sleepdisorders
+        quote: Having an irregular schedule, such as working the night shift
+      - source: medlineplus_insomnia
+        quote: Work at night or have frequent major shifts in your work hours
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+      - sleep-circadian/circadian-rhythm-light/light-exposure-timing
+    aliases:
+      - 早八起不来
+      - 晚上自习白天睡觉
+      - 作息和课表冲突
+      - 轮班作息
+    scenes:
+      - dorm-night
+      - night-shift
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.cognition.memory-support
+    concept: sleep-circadian/sleep-mood-interaction/sleep-cognition-learning
+    title: 睡眠支持学习与记忆：来源说到哪一层
+    predicate: mechanism
+    body: >-
+      直接的表述有两层：睡眠是自然过程，帮助身体恢复能量、支持学习与记忆、维持健康；反过来失眠会造成
+      专注、注意、学习与记忆方面的困难。在专业评估里，白天功能是被当作可测量结局来处理的——有些睡眠
+      检查测的就是"白天多快入睡"与"白天能保持清醒多久"。注意证据的性质：这些是权威科普层面的过程
+      描述与症状清单，本库不把它写成"记忆巩固发生在某个具体睡眠阶段"这类未在登记来源中取证的机制。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Sleep is a natural process that helps your body restore energy, supports learning and
+          memory, and keeps you healthy.
+      - source: medlineplus_insomnia
+        quote: >-
+          You may have trouble focusing on tasks, paying attention, learning, and remembering.
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Other types of sleep studies may check how quickly you fall asleep during daytime naps
+          or how well you can stay awake during the day.
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: background
+    aliases:
+      - 记忆巩固
+      - 睡眠与学习
+      - 睡眠和考试表现
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.cognition.all-nighter-myth
+    concept: sleep-circadian/sleep-mood-interaction/sleep-cognition-learning
+    title: 考前通宵突击不是有据策略
+    predicate: myth_buster
+    body: >-
+      "平时不睡、考前通宵"拿不到支持：来源能支持的只有三点——睡眠支持学习与记忆（NLM）、白天小睡的
+      认知收益幅度小且主要在醒后约 2 小时内可见（meta 分析，效应量 0.18，警觉度 0.29）、以及失眠本身
+      就会造成学习与记忆困难。登记来源里没有任何"通宵复习可以替代睡眠"或"熬夜后考试表现不受影响"的
+      证据；同时证据本身也有限：午睡结论几乎全部来自实验室条件，作者要求更多真实场景研究。
+      因此本库的取向止于：保住睡眠时长与规律，需要补的时候用下午早段的小睡，而不是把整夜拆掉。
+    citations:
+      - source: medlineplus_sleepdisorders
+        quote: >-
+          Sleep is a natural process that helps your body restore energy, supports learning and
+          memory, and keeps you healthy.
+      - source: pubmed_napping_cognition_34639511
+        quote: >-
+          Overall cognitive performance did not differ at
+          baseline (t0) between groups (effect size -0.03, 95% CI -0.14 to 0.07), and
+          improved in the nap group following the nap (t1) (0.18, 0.09 to 0.27),
+          especially for alertness (0.29, 0.10 to 0.48).
+      - source: pubmed_napping_cognition_34639511
+        quote: >-
+          Duration of nap and time between nap and t1 did not influence cognitive
+          performance.
+    evidence:
+      quality: low
+      direction: mixed
+      strength: not-a-recommendation
+    applicability: actionable
+    safety_class: informational
+    aliases:
+      - 熬夜复习效率
+      - 通宵背书
+      - 考前熬夜
+      - 熬夜刷题
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.cognition.activity-grade-myth
+    concept: sleep-circadian/sleep-mood-interaction/sleep-cognition-learning
+    title: “多运动就能提绩点”不能当证据用
+    predicate: myth_buster
+    body: >-
+      学生常把"熬夜 + 靠运动和咖啡顶住"连成一条链，但这一环的证据很薄：针对大学生体力活动—压力—
+      学业表现三元关系的系统综述只纳入 4 项中到高风险偏倚的原始研究，meta 分析未发现显著关联且
+      结果异质性大，作者明确表示这是一个研究缺口、未来研究应使用经验证的测量工具并考虑数据采集时点。
+      所以本库只在睡眠直接证据的范围内使用运动建议（规律运动作为生活方式干预之一被列入睡眠障碍治疗），
+      不用这条来承诺"运动提高成绩"，也不把它当作可以抵消缺觉的筹码。
+    citations:
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          The
+          systematic review includes four original research studies with a
+          moderate-to-high risk of bias.
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          The meta-analysis found no significant associations and
+          considerable heterogeneity of the results.
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          Findings indicate a research gap
+          concerning the connection of PA, stress, and AP in university students.
+    uncertainty:
+      disagreement: 纳入研究仅 4 项且偏倚风险中到高；作者认为关系方向尚未确定（压力与学业表现的关系被描述为"未定"）
+    evidence:
+      quality: low
+      direction: contradictory
+      strength: not-a-recommendation
+    applicability: background
+    aliases:
+      - 运动能提高成绩吗
+      - 锻炼改善学习
+      - 熬夜后靠运动顶住
+    scenes:
+      - exam-week
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.deprivation.narcolepsy-versus-debt
+    concept: sleep-circadian/sleep-disorders/narcolepsy-signs
+    title: “睡够还是困”与“睡不够所以困”的分界
+    predicate: self_check
+    body: >-
+      一个有用的分界问法：如果把夜间睡眠时长拉够之后白天嗜睡仍然不改善，这不符合单纯睡眠不足的
+      表现模式——NINDS 对发作性睡病的过度白天嗜睡写的正是"即使夜间睡够也不改善"，并描述为突然袭来的
+      "睡眠发作"，发作间期可以保持正常警觉（尤其在需要专注的活动中）。相反，如果困倦随补睡而缓解，
+      更可能落在睡眠时长/作息一侧。这条只是提示评估路径的分界，不是自我诊断：无论哪一侧，长期存在
+      都应评估，涉及驾驶时先保证安全。
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          EDS causes severe daytime sleepiness that doesn't improve, even after getting enough
+          sleep at night.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          Sleepiness in narcolepsy is often like a “sleep attack,” where an overwhelming feeling of
+          sleepiness comes on quickly. In between sleep attacks, individuals can have normal levels
+          of alertness, particularly if doing activities that keep their attention.
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          People with narcolepsy may feel rested after waking but then feel very sleepy throughout
+          much of the day.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    aliases:
+      - 睡够了还是困
+      - 怎么分辨嗜睡和缺觉
+      - 睡眠发作
+    scenes:
+      - lab-class
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: slp.rls.deprivation-aggravates
+    concept: sleep-circadian/sleep-disorders/restless-legs
+    title: 睡眠剥夺会加重其他睡眠状况（以不宁腿为例）
+    predicate: mechanism
+    body: >-
+      关系是双向的：NINDS 把"睡眠剥夺与其他睡眠状况（包括睡眠呼吸暂停）"列为可与不宁腿共存的情形，
+      并说睡眠被打断、进一步减少睡眠的事件或活动也会加重症状；同时把"睡眠不足"列为需要一并处理的
+      方向。这与 RLS 治疗"先去掉加重因素"的第一步相呼应：在等待评估的那段时间里，规律作息与减少
+      酒精/尼古丁/咖啡因属于本库里可支持的部分。机制层面来源只说到脑内铁水平低与基底节多巴胺
+      功能可能相关，本库不据此推补剂或药物。
+    citations:
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: >-
+          Sleep deprivation and other sleep conditions, including sleep apnea
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: >-
+          Events or activity that further reduce sleep may also worsen their symptoms.
+      - source: ninds_health_information_disorders_restless_legs_syndrome
+        quote: >-
+          The basal ganglia uses a brain chemical called dopamine to produce smooth, purposeful
+          muscle activity and movement.
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    safety_class: clinical
+    applicability: background
+    related_concepts:
+      - sleep-circadian/sleep-deprivation-risk/chronic-short-sleep-risk
+      - sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+    aliases:
+      - 熬夜会让不宁腿加重吗
+      - 睡不够腿更难受
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

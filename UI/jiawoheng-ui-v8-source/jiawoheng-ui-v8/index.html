@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9f5">
+  <meta name="description" content="交我衡——Agent 主动协同健康与计划的移动 H5 原型。">
+  <title>交我衡 · Agent First H5 原型 V8</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="studio">
+  <aside class="studio-side">
+    <div class="side-eyebrow">JIA WO HENG / PRODUCT DESIGN V8</div>
+    <h1>让生活有序，<br><em>让每一天都有迹可循。</em></h1>
+    <p>Agent 是核心，健康与计划是两大独立功能板块，「我的」负责时间线日报、周报与偏好设置。</p>
+    <div class="side-list" aria-label="页面快速切换">
+      <button class="side-link active" data-nav="agent"><span class="side-icon">✦</span><span><strong>Agent</strong><small>主动发现、协商与执行</small></span></button>
+      <button class="side-link" data-nav="health"><span class="side-icon">♡</span><span><strong>健康</strong><small>饮食 · 运动 · 心理 · 碳足迹</small></span></button>
+      <button class="side-link" data-nav="plan"><span class="side-icon">▦</span><span><strong>计划</strong><small>多日期日历 · 待办 · 专注 · 提醒</small></span></button>
+      <button class="side-link" data-nav="mine"><span class="side-icon">◉</span><span><strong>我的</strong><small>时间线日报 · 周报 · 设置 · 退出</small></span></button>
+    </div>
+    <div class="side-note"><strong>V8 交互重点</strong><p>输入框左侧的「＋」可以拍照或上传图片。照片随 Agent 消息一起发送，之后确认菜品和份量。<br>「我的 → 设置」可以退出，回到演示登录页。</p></div>
+    <div class="side-foot">纯前端离线原型 · 无需安装依赖或接入服务器</div>
+  </aside>
+
+  <div class="device" id="device">
+    <div class="safe-status"><span>9:41</span><span class="signal">●●● ▰</span></div>
+    <header class="topbar"><div class="brand"><span class="brand-mark">∿</span><span>交我衡</span></div><span class="demo-tag">11.12 · 演示</span></header>
+
+    <main class="viewport" id="viewport">
+      <!-- Agent 主入口 -->
+      <section class="page active" data-page="agent" aria-label="智能体首页">
+        <div class="eyebrow">YOUR PERSONAL AGENT</div>
+        <h2 class="page-title">今天的生活，<br><em>我和你一起安排。</em></h2>
+        <div class="agent-hero">
+          <div class="hero-kicker"><span class="hero-spark">✦</span><span id="agent-state">Agent 主动发现 · 等你确认</span></div>
+          <h3 id="agent-title">我发现下午的安排有点冲突。</h3>
+          <p id="agent-description"></p>
+          <div class="hero-evidence" id="agent-evidence"></div>
+          <div class="hero-actions"><button class="hero-accept" id="agent-action" data-agent-primary>查看建议 ↗</button><button class="hero-dismiss" data-agent-dismiss>稍后再说</button></div>
+        </div>
+        <div class="section-heading"><strong>我正在关注</strong><span class="hint">跨模块协同</span></div>
+        <div class="domain-grid">
+          <button class="domain-card green" data-nav="health"><span>♡ 健康</span><strong id="agent-health-stat">睡眠 6.0h</strong><small>饮食 / 运动 / 心理 / 低碳</small></button>
+          <button class="domain-card sand" data-nav="plan"><span>▦ 计划</span><strong id="agent-plan-stat">2 项待办</strong><small>日程 / 待办 / 专注 / 提醒</small></button>
+        </div>
+        <div class="section-heading"><strong>不必问 AI，直接操作</strong></div>
+        <div class="quick-grid">
+          <button data-open="meal"><span>🍱</span>记饮食</button><button data-open="event"><span>🗓</span>加日程</button><button data-open="task"><span>✓</span>加待办</button><button data-report="daily"><span>📝</span>今日日记</button>
+        </div>
+        <div class="section-heading"><strong>我帮你记住的事</strong><button class="text-link" data-nav="mine" data-report="daily">查看时间线 ›</button></div>
+        <div class="white-panel" id="agent-next"></div>
+        <div class="section-heading" id="chat-heading" hidden><strong>最近的 Agent 互动</strong></div><div class="white-panel" id="chat-history" hidden></div>
+        <div class="microcopy">主动发现尽量少而精准；涉及修改日程或添加提醒的操作必须经过你确认。</div>
+      </section>
+
+      <!-- 健康 -->
+      <section class="page" data-page="health" aria-label="健康">
+        <div class="eyebrow">HEALTH & WELLBEING</div>
+        <h2 class="page-title">关于健康，<br><em>从简单记录开始。</em></h2>
+        <div class="health-intro"><div class="health-intro-icon">🥗</div><div><strong>一餐，一次运动，一点心情</strong><p>可以手动记录；也可以在底部 Agent 输入框中添加照片。</p><button class="small-action" data-focus-composer>在输入框里发照片 ↗</button></div></div>
+        <div class="section-heading"><strong>今日健康概览</strong><button class="text-link" data-open="checkin">更新状态 ＋</button></div>
+        <div class="metric-grid">
+          <div class="metric"><span>🍚 饮食能量</span><strong id="health-intake">—</strong><small>kcal · 已记录餐食粗估</small></div>
+          <div class="metric"><span>🏃 运动时长</span><strong id="health-movement">—</strong><small>已记录的运动</small></div>
+          <div class="metric soft"><span>☁ 心理与睡眠</span><strong id="health-stress">—</strong><small id="health-sleep">用户自报</small></div>
+          <div class="metric soft-green" id="health-carbon-tile"><span>🌱 生活碳足迹</span><strong id="health-carbon">—</strong><small>kgCO₂e · 已记录部分</small></div>
+        </div>
+        <div class="white-panel block-panel" id="health-meal-panel"><div class="panel-heading"><strong>🍱 饮食记录</strong><button class="text-link" data-open="meal">＋ 记一餐</button></div><div id="meal-list"></div></div>
+        <div class="white-panel block-panel"><div class="panel-heading"><strong>🏃 运动记录</strong><button class="text-link" data-open="exercise">＋ 记录</button></div><div id="exercise-list"></div></div>
+        <div class="white-panel block-panel" id="carbon-panel"><div class="panel-heading"><strong>🌱 碳足迹记录</strong><button class="text-link" data-open="trip">＋ 出行</button></div><div id="carbon-list"></div><p class="microcopy">碳排放系数均为演示估值，不代表完整生命周期核算。</p></div>
+      </section>
+
+      <!-- 计划 -->
+      <section class="page" data-page="plan" aria-label="计划">
+        <div class="eyebrow">CALENDAR & DAILY PLAN</div>
+        <h2 class="page-title">你的安排，<br><em>不止今天。</em></h2>
+        <div class="calendar-card">
+          <div class="calendar-top"><strong id="calendar-month">2026年11月</strong><div class="calendar-controls"><button data-prev-month aria-label="上一个月">‹</button><button data-today>今</button><button data-next-month aria-label="下一个月">›</button></div></div>
+          <div class="view-switch"><button data-calendar-mode="month" class="active">月视图</button><button data-calendar-mode="week">周视图</button></div>
+          <div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+        <div class="section-heading"><strong id="selected-date-title">11月12日 · 周四</strong><button class="text-link" data-open="event">＋ 新建日程</button></div><div class="white-panel" id="selected-events"></div>
+        <div class="section-heading"><strong>所选日期的待办</strong><button class="text-link" data-open="task">＋ 创建</button></div><div class="white-panel" id="selected-tasks"></div>
+        <div class="white-panel block-panel"><div class="panel-heading"><strong>⏱ 番茄钟</strong><span class="hint">可独立使用</span></div><div class="timer-display" id="timer-value">25:00</div><div class="button-row"><button class="primary" data-timer-toggle id="timer-button">▶ 开始专注</button><button class="secondary" data-timer-reset>重置</button></div></div>
+        <div class="white-panel block-panel"><div class="panel-heading"><strong>⏰ 提醒与闹钟</strong><button class="text-link" data-open="reminder">＋ 添加</button></div><div id="reminder-list"></div><p class="microcopy">此原型不会触发真实的系统闹钟或锁屏提醒。</p></div>
+      </section>
+
+      <!-- 我的 -->
+      <section class="page" data-page="mine" aria-label="我的">
+        <div class="eyebrow">MY LIFE · REFLECTION</div>
+        <div class="user-card"><span class="user-avatar">☺</span><div><strong>我的交我衡</strong><small>把生活里的小事，慢慢写成自己的故事</small></div></div>
+        <div class="report-tabs"><button data-report-tab="daily" class="active">每日时光</button><button data-report-tab="weekly">每周报告</button><button data-report-tab="settings">设置</button></div>
+        <div class="report-view active" data-report-view="daily">
+          <div class="report-date"><button data-report-prev>‹ 前一天</button><strong id="report-date-label"></strong><button data-report-next>后一天 ›</button></div>
+          <div class="report-banner"><span>✦ DAILY JOURNAL</span><strong id="report-heading"></strong><p id="report-summary"></p></div>
+          <div class="report-metrics" id="daily-metrics"></div>
+          <div class="section-heading"><strong>这一天的时间线</strong><button class="text-link" data-report-today>回到今天</button></div>
+          <div class="timeline" id="daily-timeline"></div>
+          <p class="microcopy">未来日期或无记录的日期会留空。过去的示例数据会明确标注，不会冒充真实生活记录。</p>
+        </div>
+        <div class="report-view" data-report-view="weekly">
+          <div class="report-banner"><span>✦ WEEKLY REFLECTION</span><strong>这一周，学习和生活都有值得回顾的片段。</strong><p id="week-summary"></p></div>
+          <div class="report-metrics" id="week-metrics"></div>
+          <div class="white-panel block-panel"><div class="panel-heading"><strong>最近 7 天 · 待办完成</strong><span class="hint">历史含模拟样本</span></div><div class="week-bars" id="week-bars"></div></div>
+          <div class="white-panel block-panel"><div class="panel-heading"><strong>✦ Agent 观察</strong></div><p class="small-paragraph">日程冲突和任务密度可以作为规划依据，但心理或生理健康情况不能仅凭自报数据诊断。周报强调可回看的行动，而不是对你做评价。</p></div>
+        </div>
+        <div class="report-view" data-report-view="settings">
+          <div class="white-panel block-panel"><div class="panel-heading"><strong>✦ Agent 与主动服务</strong></div>
+            <div class="setting-row"><div><strong>主动建议</strong><small>检测任务冲突和潜在需要后适时询问</small></div><button class="toggle on" data-setting="proactive" aria-label="切换主动建议" aria-pressed="true"></button></div>
+            <div class="setting-row"><div><strong>健康主动提醒</strong><small>可关闭未记录午餐、状态更新等提示</small></div><button class="toggle on" data-setting="healthNudge" aria-label="切换健康提醒" aria-pressed="true"></button></div>
+            <div class="setting-row"><div><strong>低碳生活建议</strong><small>尊重用户选择，不擅自执行</small></div><button class="toggle on" data-setting="carbonNudge" aria-label="切换低碳建议" aria-pressed="true"></button></div>
+          </div>
+          <div class="white-panel block-panel"><div class="panel-heading"><strong>♡ 数据与报告</strong></div>
+            <div class="setting-row"><div><strong>健康记录展示</strong><small>饮食、运动和身心数据</small></div><button class="toggle on" data-setting="health" aria-label="切换健康记录展示" aria-pressed="true"></button></div>
+            <div class="setting-row"><div><strong>碳足迹分析</strong><small>显示估算，不删除原始活动</small></div><button class="toggle on" data-setting="carbon" aria-label="切换碳足迹" aria-pressed="true"></button></div>
+            <div class="setting-row"><div><strong>每周总结</strong><small>汇总健康、计划及 Agent 行为</small></div><button class="toggle on" data-setting="weekly" aria-label="切换周报" aria-pressed="true"></button></div>
+          </div>
+          <div class="white-panel block-panel"><div class="panel-heading"><strong>隐私、连接与账户</strong></div><div class="settings-info">🏫 校园账户与课表 <span>未连接</span></div><div class="settings-info">⌚ 运动设备 <span>未连接</span></div><div class="settings-info">📷 图片识别服务 <span>未连接</span></div><p class="microcopy">照片仅在本次页面会话中本地预览。开关只控制相应展示或建议，不自动清除历史。</p></div>
+          <button class="logout-button" data-logout>退出登录 <span>↗</span></button>
+          <p class="microcopy centered">当前是演示账户；退出将返回登录页，不涉及真实 SSO 会话。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 全局 Agent 输入：附件/拍照仅在这里 -->
+    <div class="composer-area" id="composer-area">
+      <div class="composer-caption">✦ 交我衡 Agent · 文字、照片都可以直接发给我</div>
+      <div class="attachment-preview" id="attachment-preview" hidden><img id="attachment-image" alt="准备发送的图片缩略图"><span id="attachment-name">1 张照片待发送</span><button data-remove-attachment aria-label="移除附件">×</button></div>
+      <div class="composer-row">
+        <div class="attach-wrapper"><button class="attach-trigger" data-attach-menu aria-label="添加照片或附件" aria-expanded="false">＋</button><div class="attach-menu" id="attach-menu" hidden><button data-camera>📷 拍照</button><button data-upload>▧ 上传图片</button></div></div>
+        <input type="file" id="camera-file" accept="image/*" capture="environment" hidden>
+        <input type="file" id="upload-file" accept="image/*" hidden>
+        <input class="prompt-input" id="prompt" aria-label="向 Agent 发送消息" placeholder="例如：帮我看看这顿饭的热量…">
+        <button class="mic" data-voice aria-label="语音输入演示">🎙</button>
+        <button class="send" data-send aria-label="发送消息">↗</button>
+      </div>
+    </div>
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="active" data-nav="agent"><svg viewBox="0 0 24 24"><path d="M12 2 9.8 9.8 2 12l7.8 2.2L12 22l2.2-7.8L22 12l-7.8-2.2Z"/></svg>Agent</button>
+      <button data-nav="health"><svg viewBox="0 0 24 24"><path d="M3 13h4l3-6 4 11 3-5h4"/></svg>健康</button>
+      <button data-nav="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>计划</button>
+      <button data-nav="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg>我的</button>
+    </nav>
+
+    <div class="modal-overlay" id="modal" hidden><button class="modal-backdrop" data-close aria-label="关闭弹窗"></button><div class="sheet" role="dialog" aria-modal="true" aria-label="交我衡操作面板"><div class="grab"></div><button class="sheet-close" data-close aria-label="关闭">×</button>
+      <section class="sheet-view" data-sheet="proposal"><div class="sheet-kicker">✦ AGENT ACTION PROPOSAL</div><h3>给下午留一点缓冲。</h3><p>检测到论文待办与固定小组讨论重叠。Agent 只提出方案，不自行修改。</p><div class="proposal-steps"><div>📖 原计划：14:30–16:00 · 论文初稿</div><div>✦ 建议：13:30–14:30 · 论文初稿</div><div>☕ 14:30–15:00 · 休息缓冲</div><div>👥 15:00–16:00 · 固定讨论不变</div></div><button class="primary" data-apply-plan>确认并更新待办</button><button class="secondary gap-top" data-close>暂不调整</button></section>
+      <section class="sheet-view" data-sheet="meal"><div class="sheet-kicker">FOOD JOURNAL</div><h3>记录今天的一餐</h3><p>不强制通过 AI，也能手动记录饮食、热量和碳足迹。</p><label for="meal-kind">餐次</label><select id="meal-kind"><option>午餐</option><option>早餐</option><option>晚餐</option><option>加餐</option></select><label for="meal-food">食物（示例可调整）</label><select id="meal-food"><option value="chicken">鸡肉米饭与蔬菜</option><option value="tofu">豆腐蔬菜饭</option><option value="beef">牛肉盖饭</option><option value="salad">沙拉和鸡蛋</option></select><label for="meal-portion">份量</label><select id="meal-portion"><option value="0.5">半份</option><option value="1" selected>一份</option><option value="1.5">一份半</option></select><div class="estimate-box" id="meal-estimate"></div><button class="primary" data-save-meal>保存餐食记录</button></section>
+      <section class="sheet-view" data-sheet="photo-review"><div class="sheet-kicker">PHOTO + AGENT</div><h3>确认照片里的这一餐</h3><p>已收到你的图片。当前没有接入视觉识别，所以这里展示可手动修改的示例候选餐食，<strong>并非 AI 实际识别结果</strong>。</p><div class="photo-review"><img id="review-image" alt="已发送给 Agent 的本地图片"><div><strong>已收到图片</strong><small id="review-caption">图片仅在页面会话中使用</small></div></div><label for="photo-meal-kind">餐次</label><select id="photo-meal-kind"><option>午餐</option><option>早餐</option><option>晚餐</option><option>加餐</option></select><label for="photo-food">确认食物</label><select id="photo-food"><option value="chicken">鸡肉米饭与蔬菜</option><option value="tofu">豆腐蔬菜饭</option><option value="beef">牛肉盖饭</option><option value="salad">沙拉和鸡蛋</option></select><label for="photo-portion">份量</label><select id="photo-portion"><option value="0.5">半份</option><option value="1" selected>一份</option><option value="1.5">一份半</option></select><div class="estimate-box" id="photo-estimate"></div><button class="primary" data-save-photo-meal>确认并保存到健康与日报</button><button class="secondary gap-top" data-close>稍后再确认</button></section>
+      <section class="sheet-view" data-sheet="event"><div class="sheet-kicker">CALENDAR</div><h3>添加任意日期的日程</h3><label for="event-day">日期</label><input id="event-day" type="date"><label for="event-title">标题</label><input id="event-title" placeholder="例如：项目组讨论"><div class="fields-2"><div><label for="event-start">开始</label><input id="event-start" type="time" value="14:00"></div><div><label for="event-end">结束</label><input id="event-end" type="time" value="15:00"></div></div><button class="primary margin-top" data-save-event>保存日程</button></section>
+      <section class="sheet-view" data-sheet="task"><div class="sheet-kicker">TO-DO</div><h3>创建待办</h3><label for="task-day">日期</label><input id="task-day" type="date"><label for="task-title">任务名称</label><input id="task-title" placeholder="例如：整理课题材料"><label for="task-time">计划时间</label><input id="task-time" type="time" value="18:00"><button class="primary margin-top" data-save-task>保存待办</button></section>
+      <section class="sheet-view" data-sheet="exercise"><div class="sheet-kicker">ACTIVITY</div><h3>记录运动</h3><label for="exercise-type">活动</label><select id="exercise-type"><option>步行</option><option>慢跑</option><option>骑行</option><option>拉伸</option></select><label for="exercise-minutes">时长（分钟）</label><input id="exercise-minutes" type="number" min="1" max="240" value="20"><button class="primary margin-top" data-save-exercise>保存运动</button></section>
+      <section class="sheet-view" data-sheet="checkin"><div class="sheet-kicker">WELLBEING</div><h3>更新身心状态</h3><label for="sleep-input">昨晚睡眠（小时）</label><input id="sleep-input" type="number" min="0" max="16" step=".5"><label for="stress-input">当前压力自评</label><select id="stress-input"><option value="1">1 · 很轻松</option><option value="2">2 · 较轻松</option><option value="3">3 · 一般</option><option value="4">4 · 偏高</option><option value="5">5 · 很高</option></select><button class="primary margin-top" data-save-checkin>保存状态</button></section>
+      <section class="sheet-view" data-sheet="trip"><div class="sheet-kicker">CARBON FOOTPRINT</div><h3>记录一次出行</h3><label for="trip-mode">出行方式</label><select id="trip-mode"><option value="metro">地铁</option><option value="bus">公交</option><option value="car">打车</option><option value="walk">步行/骑行</option></select><label for="trip-distance">距离（km）</label><input id="trip-distance" type="number" min="0.1" max="1000" step=".1" value="2"><p class="warning-box">仅使用演示因子计算，且不覆盖交通工具制造和基础设施等完整生命周期。</p><button class="primary" data-save-trip>保存出行记录</button></section>
+      <section class="sheet-view" data-sheet="reminder"><div class="sheet-kicker">REMINDER</div><h3>创建提醒</h3><label for="reminder-day">日期</label><input id="reminder-day" type="date"><label for="reminder-title">提醒内容</label><input id="reminder-title" value="喝水，休息一下"><label for="reminder-time">时间</label><input id="reminder-time" type="time" value="15:30"><button class="primary margin-top" data-save-reminder>保存提醒设置</button><p class="microcopy">仅保存到演示状态，无法充当真实系统闹钟。</p></section>
+      <section class="sheet-view" data-sheet="reply"><div class="sheet-kicker">✦ AGENT · DEMO RESPONSE</div><h3>我收到了</h3><p class="warning-box" id="agent-reply"></p><p class="microcopy">这里只使用本地规则模拟对话。正式版需要调用 LLM 和工具。</p><button class="primary" data-close>返回</button></section>
+      <section class="sheet-view" data-sheet="confirm-logout"><div class="sheet-kicker">ACCOUNT</div><h3>确定要退出登录吗？</h3><p>将返回演示登录页。此独立 H5 原型没有真实账户会话，重新进入会恢复初始演示数据。</p><div class="button-row"><button class="secondary" data-close>取消</button><button class="danger" data-confirm-logout>确认退出</button></div></section>
+    </div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 演示登录覆盖层，仅供演示退出流程 -->
+    <div class="login-screen" id="login-screen" hidden><div class="login-art"><span>∿</span><div class="orbit one"></div><div class="orbit two"></div></div><div class="login-kicker">JIWOHENG BALANCE</div><h2>让学习有序，<br>让生活有度。</h2><p>Agent 主动协同健康与计划，<br>也尊重你自己的生活节奏。</p><button data-demo-login>进入演示</button><small>本地 UI 体验 · 未连接校园统一身份认证</small></div>
+  </div>
+</div>
+<script src="./app.js" defer></script>
+</body>
+</html>

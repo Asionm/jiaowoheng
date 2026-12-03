@@ -1,0 +1,971 @@
+schema: jwh-knowledge-corpus/1
+domain: mental-emotional
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/2026-11/ 的正文。
+# 本文件是 mental-emotional 域「焦虑、压力反应与情绪调节」分册（chunk 2）：
+#   覆盖 anxiety-worry / stress-mechanisms / emotion-regulation-skills 三个分支的补充角度，
+#   与 knowledge/corpus/mental-emotional.yaml 里的 men.anx.normal-vs-disorder、
+#   men.anx.avoidance-cycle、men.anx.panic-attack、men.anx.social-campus、men.anx.test-anxiety、
+#   men.stress.*、men.erg.* 不重复：这里做流行病数字、担忧管理、躯体症状排查、
+#   创伤后的回避维持机制、疲劳与作息、正念剂量、用药决策归属与危机时点。
+# 许可纪律：WHO 与 PubMed 全部是 reference-only，引文一律控制在 400 字符以内。
+# 安全纪律：涉及自杀念头、物质使用、创伤记忆处理的条目一律 clinical/crisis + 转介，
+#   不给药名、剂量、减停步骤，也不给自我暴露/回忆复盘的操作细节。
+# 断言 id 短码：men.anx.
+assertions:
+  # ============================================================ anxiety-worry：这是什么、有多常见
+  - id: men.anx.prevalence-most-common
+    concept: mental-emotional/anxiety-worry/anxiety-function-normalisation
+    title: 焦虑障碍是全球最常见的一类精神障碍
+    predicate: reference_range
+    quantity:
+      value: 5.8
+      unit: "%"
+      basis: WHO 焦虑障碍事实清单给出的全球现患比例；同页注明该估算取自 2023 年全球疾病负担，对应约 4.7 亿人
+    body: >-
+      「身边人都挺正常，就我紧张成这样」这个判断可以校准一下：WHO 把焦虑障碍列为全球最常见的精神障碍，
+      并给出约 5.8% 的全球现患比例；症状多在儿童或青少年期起病，女性多于男性。NIMH 则把"大学过渡期"
+      与社交媒体使用列为青少年焦虑研究的重点时段，说明升学阶段本身就落在风险窗口里。
+      要分清的是：这些数字说的是"障碍"这一层，考前的短暂紧张不在其中。
+    related_concepts:
+      - mental-emotional/anxiety-worry/generalized-worry-management
+      - mental-emotional/self-esteem-identity/future-career-anxiety
+      - mental-emotional/loneliness-belonging/social-comparison-online
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Anxiety disorders are the world’s most common mental disorders, affecting 470 million people in 2023.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          An estimated 5.8% of the global population currently experience an anxiety disorder
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Symptoms of anxiety often have onset during childhood or adolescence.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          More women are affected by anxiety disorders than men.
+      - source: nimh_anxiety_disorders
+        quote: >-
+          Of particular interest are predictors and symptoms of anxiety disorders among youth, including during the college transition and in relation to social media use.
+    aliases:
+      - 焦虑症的人多吗
+      - 很多人都会焦虑吗
+      - 焦虑障碍发病率
+      - 是不是只有我这样
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.treatment-gap-myth
+    concept: mental-emotional/anxiety-worry/anxiety-function-normalisation
+    title: “焦虑忍忍就过去了”不成立：它可治，但全球只有约四分之一的人得到过治疗
+    predicate: myth_buster
+    quantity:
+      value: 25
+      unit: "%"
+      basis: WHO 表述为"约 1 in 4 有需要者接受过任何治疗（27.6%）"，依据为 21 国世界心理健康调查的治疗缺口研究
+    body: >-
+      WHO 在同一页写了两件事：焦虑障碍存在高度有效的治疗；以及尽管如此，全球只有约四分之一有需要的人
+      接受过任何形式的治疗。它列出的障碍里第一条就是"不知道这是一种可治的健康状况"，再加上服务投入不足、
+      专业人员缺乏与病耻感。换句话说，"这事没人管、管了也没用"是错觉，最常见的真实损失是在宿舍一个人硬扛。
+      把焦虑当成一个可以去问的健康问题，本身就是数据来源支持的下一步。
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Although highly effective treatments for anxiety disorders exist, only about 1 in 4 people in need (27.6%) receive any treatment
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Barriers to care include lack of awareness that this is a treatable health condition, lack of investment in mental health services, lack of trained health-care providers, and social stigma.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          People with symptoms of anxiety should seek care.
+    aliases:
+      - 焦虑症能治好吗
+      - 焦虑要不要看医生
+      - 忍一忍就好了
+      - 看心理科有用吗
+      - 压力大是不是病
+      - 怎么判断要不要看医生
+      - 忍忍就能过去吗
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.pressure-vs-problem-signs
+    concept: mental-emotional/anxiety-worry/anxiety-function-normalisation
+    title: “室友总说压力大”怎么判断：为这些事先担心是正常的，这些信号才要当真
+    predicate: self_check
+    body: >-
+      MedlinePlus 青少年心理条目的框架很直接：想被人喜欢、要把试考好、要和家人相处、要做重大决定，
+      这些压力躲不掉，为它们担心属于正常；但如果出现很强的悲伤、无望或"自己毫无价值"的感受，
+      或者经常非常愤怒、非常担忧，就应该当成心理健康问题的可能信号去谈一谈，对象可以是家长、
+      学校的心理咨询师或医生——它同时强调心理健康问题是真实的、会痛的、可以治疗的。
+      WHO 对"心理健康"的定义也在同一方向：那是一种能够应对生活压力、发挥自身能力、学得好工作得好的状态，
+      而不是"永远不紧张"。所以判断"是不是病"的落点是感受的强度与是否还能应对，不是"有没有压力"。
+    safety_class: clinical
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/anxiety-worry/generalized-worry-management
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_teenmentalhealth
+        quote: >-
+          Being a teenager is hard. You're under stress to be liked, do well in school, get along with your family, and make big decisions.
+      - source: medlineplus_teenmentalhealth
+        quote: >-
+          You can't avoid most of these pressures, and worrying about them is normal. But feeling very sad, hopeless or worthless could be warning signs of a mental health problem.
+      - source: medlineplus_teenmentalhealth
+        quote: >-
+          Often feel very angry or very worried
+      - source: medlineplus_teenmentalhealth
+        quote: >-
+          Mental health problems can be treated. To find help, talk to your parents, school counselor, or health care provider.
+      - source: whoht_mental_health
+        quote: >-
+          Mental health is a state of mental well-being that enables people to cope with the stresses of life, realize their abilities, learn well and work well, and contribute to their community.
+    aliases:
+      - 室友总说压力大
+      - 压力大算不算病
+      - 同学情绪不对劲
+      - 我怎么判断是不是心理问题
+      - 考试前紧张正常吗
+      - 要不要带他去看医生
+      - 怎么判断是不是病了
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.worry-symptom-cluster
+    concept: mental-emotional/anxiety-worry/generalized-worry-management
+    title: 广泛性担忧不只是“想太多”：控制不住 + 身体症状 + 影响生活
+    predicate: definition
+    body: >-
+      两个来源对"担忧过度"的描述指向同一组三件事。第一是控制感：这些想法难以控制，会造成明显痛苦，
+      不处理可以持续很久；WHO 对广泛性焦虑的写法是"对日常活动或事件的持续且过度的担忧"。
+      第二是身体一起进来：易怒、紧张、坐立不安、恶心或腹部不适、心慌、出汗震颤、睡不好。
+      第三是功能：它干扰日常活动，并影响家庭、社交与学业或工作。时长上 WHO 的说法是"通常持续相当长一段时间，
+      至少数月"。所以判断不是"我这人是不是爱瞎想"，而是这三条有没有同时成立。
+    related_concepts:
+      - mental-emotional/anxiety-worry/anxiety-function-normalisation
+      - mental-emotional/psychological-scales/gad-7-interpretation
+      - sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          They are difficult to control, cause significant distress and can last a long time if untreated.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          They typically experience these symptoms over an extended period – at least several months.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          generalized anxiety disorder (persistent and excessive worry about daily activities or events)
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          feeling irritable, tense or restless
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          experiencing nausea or abdominal distress
+      - source: medlineplus_anxiety
+        quote: >-
+          Anxious thoughts or beliefs that are hard to control.
+    aliases:
+      - 什么都担心
+      - 闲不下来地担心
+      - 灾难化想象
+      - 过度忧虑
+      - 担心到胃不舒服
+      - 控制不住地担心
+      - 心慌又坐立不安
+      - 脑子里全是担心的事
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.worry-now-or-later
+    concept: mental-emotional/anxiety-worry/generalized-worry-management
+    title: 把“担心”换成两栏：现在要做的，和可以再等的
+    predicate: recommend
+    body: >-
+      公开建议对"什么都担心"给的方向不是"别想了"，而是把担忧转成可处理的事项：
+      MedlinePlus 在长期压力管理清单里写的是"决定什么必须现在做、什么可以等，并把注意力放在当天完成的事上，
+      而不是没做完的事上"，同一张清单还包括"向家人或朋友寻求支持"。WHO 侧的对应物是它开发的低强度干预手册
+      （如 Problem Management Plus），内容是压力管理技能、问题解决治疗与加强社会支持的组合，可由受训的非专业人员
+      交付——这说明"怎么处理担忧"是一项可教的技能，而不是性格问题。落地按来源给的粒度即可：
+      先分栏，再只挑一件今天能动的，其余明确标为"等待"，并把"找谁说"也写成清单上的一项。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Decide what you need to do now and what can wait. And focus on what you got done each day, not on what you weren't able to do.
+      - source: medlineplus_stress
+        quote: >-
+          Ask your family or friends for support.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          uses techniques like stress management, problem solving treatment and strengthening social support
+    aliases:
+      - 太多事一起担心怎么办
+      - 焦虑得看不进书
+      - 怎么缓解焦虑情绪
+      - 担心考不好怎么办
+      - 事情多到不敢想
+      - 紧张到看不进去书
+      - 复习看不进去
+    scenes:
+      - exam-week
+      - dorm-night
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.palpitations-ruleout
+    concept: mental-emotional/anxiety-worry/panic-attack-steps
+    title: 心慌手抖：先按躯体症状排查，再归因于焦虑
+    predicate: self_check
+    body: >-
+      心悸、出汗、震颤、气短、头晕确实是焦虑障碍常见的躯体表现，WHO 的症状清单里就列着这些。
+      但同一组表现也出现在身体疾病里：MedlinePlus 把"某些躯体健康状况，例如甲状腺问题或心律异常"
+      明确列为焦虑的风险因素之一。顺序因此不能反——新出现的、程度明显的、或在安静状态下突然发作的
+      心慌手抖，应先由医生评估，而不是先在手机上给自己贴上"焦虑症"。另外一条常被忽略：
+      咖啡因、其他物质与某些药物会让症状更重，就诊时把自己在喝的咖啡、能量饮料、提神或减肥类产品如实说清楚。
+      本条不给任何用药建议。
+    safety_class: caution
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    related_concepts:
+      - mental-emotional/anxiety-worry/generalized-worry-management
+      - care-navigation/chronic-conditions/thyroid-disorder-longterm
+      - care-navigation/visit-preparation/symptom-description-structure
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          having heart palpitations
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          sweating, trembling or shaking
+      - source: medlineplus_anxiety
+        quote: >-
+          Some physical health conditions, such as thyroid problems or arrhythmia
+      - source: medlineplus_anxiety
+        quote: >-
+          other substances, and certain medicines can make your symptoms worse.
+    aliases:
+      - 心慌手抖是不是心脏病
+      - 心跳很快很慌
+      - 手抖出汗
+      - 心悸要不要去查
+      - 喝了咖啡心慌加重
+      - 心脏出问题了吗
+      - 会不会是心脏的毛病
+      - 安静的时候突然心慌
+    scenes:
+      - exam-week
+      - dorm-night
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.avoidance-perpetuates-symptoms
+    concept: mental-emotional/anxiety-worry/avoidance-cycle-breaking
+    title: “越回避越慌”在创伤后同样成立：回避会把症状留在身上
+    predicate: mechanism
+    body: >-
+      WHO 在创伤后应激条目里把这条回路写得很直白：PTSD 的人会避开会想起事件的情境、活动、想法或记忆，
+      甚至回避与亲友或医护人员谈论；这些策略的本意是躲开痛苦的回忆，但"可能无意中随时间加重再体验症状，
+      从而让 PTSD 持续存在"。这与焦虑障碍里"通常会回避让自己焦虑的情境"是同一条机制，
+      所以"等我不怕了再回去上课/再开口"不是有效前提。界限也要划清：处理创伤记忆的暴露类技术属于专业治疗，
+      由专业人员在安全、支持性的环境中安排——不要自己反复回看、复述细节来"练脱敏"。
+      在校园里的对应动作是把自己回避的范围（不去的教室、不接的电话、不敢坐的位置）如实告诉咨询师或医生，
+      由他们决定节奏。
+    safety_class: caution
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/trauma-acute-reactions
+      - mental-emotional/anxiety-worry/social-anxiety-campus
+      - mental-emotional/motivation-procrastination/procrastination-mechanism
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          People with PTSD avoid situations, activities, thoughts or memories that remind them of the traumatic event(s).
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          Yet avoidance strategies may inadvertently intensify re-experiencing symptoms over time and thus perpetuate the presence of PTSD.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Usually they avoid the situations that make them anxious.
+    aliases:
+      - 越躲越怕
+      - 逃避让自己更难受
+      - 不敢去上课
+      - 回避行为
+      - 不想提起那件事
+      - 不敢回想
+    scenes:
+      - lab-class
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.exam-week-baseline
+    concept: mental-emotional/anxiety-worry/test-anxiety-intervention
+    title: 考前一周能做的是守住作息与活动，不是把紧张清零
+    predicate: recommend
+    quantity:
+      value: 30
+      unit: min/day
+      basis: MedlinePlus 长期压力管理建议中"每天 30 分钟散步"这一条，作为"规律运动"的具体形式；不是考前专项证据
+    body: >-
+      把来源实际写到的高度和"考前速效放松法"这类期待对齐一下：MedlinePlus 的长期压力管理清单是
+      规律运动（每天 30 分钟散步就有帮助）、放松类活动（可用带呼吸、冥想或肌肉放松的 app 或课程）、
+      每晚睡够、避免过多咖啡因、分清什么现在做什么可以等、向家人朋友求助；WHO 的焦虑自助条目同样落在
+      "尽量保持规律的进食与睡眠习惯、健康饮食、规律运动"这一层。也就是说，考前一周可交付的是
+      "降低唤醒 + 保住功能"的基础设置，而不是让紧张感消失。需要升级处理的是另一回事：
+      担忧持续数月、在多种场合出现并已影响学习与睡眠时，应走咨询或就医路径。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Get regular exercise. A 30-minute daily walk can help you feel better and help keep your immune system strong, so you don't get sick.
+      - source: medlineplus_stress
+        quote: >-
+          Get enough sleep every night.
+      - source: medlineplus_stress
+        quote: >-
+          Avoid too much caffeine
+      - source: medlineplus_stress
+        quote: >-
+          You could look for an app or wellness program that uses breathing, meditation, or muscle relaxation exercises.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          stick to regular eating and sleeping habits as much as possible and eat a healthy diet
+    aliases:
+      - 考试前紧张怎么办
+      - 紧张到看不进书
+      - 考前焦虑
+      - 明天要考试睡不着
+      - 一上考场就慌
+      - 一考试就慌
+      - 考前一周怎么稳住
+    scenes:
+      - exam-week
+      - dorm-night
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ stress-mechanisms：负荷、恢复与求助时点
+  - id: men.anx.fatigue-weeks-checkup
+    concept: mental-emotional/stress-mechanisms/recovery-activation-balance
+    title: “一直待机、休息也累”：疲劳可以来自压力，但持续数周要查原因
+    predicate: red_flag
+    body: >-
+      MedlinePlus 把疲劳定义为倦怠、疲惫或精力不足的感觉，它可以是体力活动、情绪压力、无聊或睡眠不足的
+      正常反应，但"有时也可能是某种心理或躯体状况的信号"，并明确写着"如果已经好几周一直很累，请联系医生"——
+      医生会问睡眠、日常活动、食欲与运动情况，并做体检与必要的化验。抑郁与焦虑本身就在疲劳的病因清单里。
+      压力侧的可见信号也对得上：长期压力下常见的还有睡不好、头痛、胃肠不适、情绪易怒低落。
+      自助层面来源只写到这个粒度：规律活动、改善睡眠习惯、管理压力，以及记一份疲劳日记，
+      帮自己发现一天里什么时候更累、什么时候更有精力。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/screening-prevention/anaemia-screening
+    related_concepts:
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_fatigue
+        quote: >-
+          Fatigue can be a normal response to physical activity, emotional stress , boredom, or lack of sleep.
+      - source: medlineplus_fatigue
+        quote: >-
+          If you have been feeling tired for weeks, contact your health care provider.
+      - source: medlineplus_fatigue
+        quote: >-
+          Mental disorders such as depression and anxiety
+      - source: medlineplus_fatigue
+        quote: >-
+          It also may be helpful for you to keep a fatigue diary.
+      - source: medlineplus_stress
+        quote: >-
+          Having trouble sleeping
+      - source: medlineplus_stress
+        quote: >-
+          Having headaches
+    aliases:
+      - 一直很累
+      - 睡够了还是累
+      - 累但睡不着
+      - 放松不下来
+      - 没有精力
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.routine-anchors
+    concept: mental-emotional/stress-mechanisms/recovery-activation-balance
+    title: 情绪调节的地基是节律：吃、睡、动，而且它是配合治疗不是替代
+    predicate: recommend
+    body: >-
+      WHO 焦虑条目的自我照顾清单并不高深：避免或减少酒精、不使用非法药物；规律运动，哪怕只是一段短步行；
+      尽量保持规律的进食与睡眠习惯并健康饮食；学习慢呼吸与渐进式肌肉放松；培养每天几分钟的正念习惯。
+      关键是它给这套做法的定位——自我照顾"可以在支持治疗方面发挥重要作用"，也就是配合，而不是替代治疗。
+      焦虑期最先被牺牲的恰好是这三样：熬夜补进度、跳过饭、取消运动。把它们当成"降低唤醒的基础设置"
+      先排回日程，比等情绪崩了再找技巧更省力。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Self-care can play an important role in supporting treatment.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          stick to regular eating and sleeping habits as much as possible and eat a healthy diet
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          exercise regularly, even if it’s just a short walk
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          learn relaxation techniques, such as slow breathing and progressive muscle relaxation
+      - source: medlineplus_fatigue
+        quote: >-
+          Improve your sleep habits
+    aliases:
+      - 规律作息
+      - 焦虑的时候该做什么
+      - 情绪管理基础
+      - 一焦虑就不饿不吃
+      - 熬夜赶进度更焦虑
+      - 每天几分钟正念
+      - 先把吃饭睡觉排回日程
+    scenes:
+      - dorm-night
+      - canteen-meal
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.chronotype-and-load
+    concept: mental-emotional/stress-mechanisms/chronic-stress-load
+    title: 作息时型与情绪状态相关，但这条证据不能被用过头
+    predicate: risk_factor
+    quantity:
+      value: 100
+      unit: participants
+      basis: 该横断面研究的样本量（希腊两处精神科门诊招募的慢性精神障碍门诊患者，n=100）
+    body: >-
+      一项在希腊慢性精神科门诊人群中做的研究（n=100，用清晨性-晚间性问卷 MEQ 测时型）报告，
+      早晨型与更高的情绪幸福感得分相关，作者并强调时型对这一人群情绪福祉的重要意义；
+      其讨论部分还写到晚型者"在以早晨为中心的现代世界中处于不利地位"。
+      需要如实说明的三点限制：设计是横断面（相关不等于因果）；样本是慢性精神科门诊患者
+      （多数落在精神病性与心境障碍两个诊断簇），不是健康大学生；作者本人把结论落在"需要更多研究去检验时间疗法"。
+      所以这条只能当作"作息错位可能是额外压力负荷"的方向性提示，
+      不能推出"把自己掰成早起就能减焦虑"。夜型同学在早八前的紧绷，更值得从睡眠总量与课程安排上去看。
+    uncertainty:
+      disagreement: 单一横断面研究、门诊人群、样本小且未与学生群体比较；"晚型=更差"的因果方向未经检验，作者明确要求后续研究，不能按干预结论使用。
+    applicability: background
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Individuals with late chronotypes are at a disadvantage in the morning-oriented modern world and are demonstrated to have negative consequences in many aspects of life.
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Participants (n = 100) were recruited from the outpatient clinic of the 3rd Department of Psychiatry, AHEPA University Hospital, Thessaloniki, Greece
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          morningness was associated with higher score of emotional well-being
+      - source: pubmed_chronotype_academic_40656076
+        quote: >-
+          Most participants were diagnosed within the F2 cluster, Psychotic disorders (n = 38), or F3 cluster, Mood (affective) disorders (n = 48).
+    aliases:
+      - 夜猫子情绪差
+      - 作息乱了心情也差
+      - 早八起不来很难受
+      - 晚上精神白天难受
+    scenes:
+      - dorm-night
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.overwhelm-act-now
+    concept: mental-emotional/stress-mechanisms/chronic-stress-load
+    title: 压力大到这几种情况，不要“再观察两周”，当天就要找人
+    predicate: red_flag
+    quantity:
+      value: 2
+      unit: week
+      basis: MedlinePlus 压力条目：严重症状持续 2 周或以上应寻求帮助；同页另列出三条"立刻求助"的情形，不受这个时间限制
+    body: >-
+      这里有两层时点，别只记住第一层。一般门槛是"严重症状持续 2 周或以上就寻求帮助"，
+      包括睡不好、进食改变导致体重变化、因情绪而起不了床、难以集中、对平常喜欢的事失去兴趣、做不了日常活动。
+      另有三条属于"立刻求助"：压力让你出现自杀念头、觉得自己无法应对、用药或饮酒比平时更频繁。
+      第二条最容易被低估——"觉得撑不住"本身就是求助理由，不需要等到出现更"够格"的表现。
+      对身边人的动作：不要让他独处，陪同去校医院或学校心理咨询中心，情况紧急时直接联系精神科急诊或急救电话。
+      本条不提供任何药物或戒断方案。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/stress-mechanisms/recovery-activation-balance
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Get help if you're having severe symptoms for 2 weeks or more
+      - source: medlineplus_stress
+        quote: >-
+          Always get help right away if stress is causing you to: Have thoughts of suicide
+      - source: medlineplus_stress
+        quote: >-
+          Feel you can't cope
+      - source: medlineplus_stress
+        quote: >-
+          Use drugs or alcohol more often than usual
+    aliases:
+      # 同上：本条目讲的是"压力大到哪几种情况当天就要找人"，说法要留住这个主题；
+      # 「今天要不要去看医生」「带他去看医生」剥掉框架词后什么都不剩，崴脚、早醒、孩子咳嗽
+      # 都会顺嘴带上它而被当成压力求助问题（量过：降级对 379 条标注零代价）。
+      - 扛不住了
+      - 觉得自己撑不住
+      - 压力大到受不了要不要去医院
+      - 朋友说他撑不住了
+      - 撑不住了
+      - 说压力大怎么办
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ emotion-regulation-skills：技能与证据边界
+  - id: men.anx.worry-vs-obsession
+    concept: mental-emotional/emotion-regulation-skills/rumination-breaking
+    title: “脑子里反复想同一件事”不等于强迫症
+    predicate: myth_buster
+    body: >-
+      反刍与强迫思维经常被混为一谈。NIMH 给 OCD 的定义是：不受控制、反复出现的想法（强迫思维），
+      重复且过度的行为（强迫行为），或两者兼有；症状可在任何时候起病，但多见于儿童晚期到青年早期；
+      它通常耗时明显，会造成显著痛苦或干扰日常生活，并且患者常同时被诊断出心境或焦虑障碍。
+      区分点落在"有没有必须做的重复动作来中和那份不安"以及耗时与功能损害上——
+      这是需要专业人员回答的问题，本条不给自我诊断流程，也不给"自己做暴露练习"的步骤。
+      同时也别反向误读：反复想一件事、越想越难受本身不是"疯了"，它是可处理的情绪调节问题。
+    safety_class: clinical
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/visit-preparation/department-selection
+    related_concepts:
+      - mental-emotional/anxiety-worry/generalized-worry-management
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_obsessive_compulsive_disorder_ocd
+        quote: >-
+          Obsessive-compulsive disorder (OCD) is a disorder marked by uncontrollable and recurring thoughts (obsessions), repetitive and excessive behaviors (compulsions), or both.
+      - source: nimh_obsessive_compulsive_disorder_ocd
+        quote: >-
+          OCD symptoms can begin any time but usually start between late childhood and young adulthood.
+      - source: nimh_obsessive_compulsive_disorder_ocd
+        quote: >-
+          OCD symptoms are often time-consuming and can cause significant distress or interfere with daily life.
+      - source: nimh_obsessive_compulsive_disorder_ocd
+        quote: >-
+          It is common for people with OCD also to have a diagnosed mood or anxiety disorder
+      - source: nimh_obsessive_compulsive_disorder_ocd
+        quote: >-
+          Although there is no cure for OCD, available treatments can help people manage their symptoms, participate in day-to-day activities, and improve their quality of life.
+    aliases:
+      - 反复想一件事
+      - 是不是强迫症
+      - 脑子里停不下来
+      - 越想越难受
+      - 控制不住地想
+      - 反复想同一件事
+      - 脑子停不下来
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.grounding-after-a-shock
+    concept: mental-emotional/emotion-regulation-skills/grounding-techniques
+    title: 受惊之后把自己拉回当下：日常节律、可信的人、还能管的那件事
+    predicate: recommend
+    body: >-
+      "着陆"在公开来源里的形态比短视频里的技巧朴素得多。NIMH 对创伤事件后自我照顾的原文粒度是：
+      尽量保持吃饭、运动、睡眠的规律；多与信任且支持你的亲友相处；参与运动、正念或其他能减压的活动；
+      设定现实的目标，把注意力放在自己还能管理的事情上。WHO 的 PTSD 自助条目同样写着
+      "尽量维持正常的日常节律""在本人愿意的时候与信任的人谈谈发生了什么""保持或发展健康的睡眠习惯"
+      "学习与压力管理，包括呼吸技巧与渐进式肌肉放松"。共同方向是：不等恐惧感消失，先把注意交还给
+      身体节律与当下可控的一件小事。界限也要写清：出现闪回或"像重新经历一遍"时，不要独自反复回忆细节，
+      那类处理属于专业治疗安排的范围。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/trauma-acute-reactions
+      - mental-emotional/emotion-regulation-skills/breathing-muscle-relaxation
+      - mental-emotional/anxiety-worry/panic-attack-steps
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_coping_with_traumatic_events
+        quote: >-
+          Healthy ways of coping can help reduce stress and improve well-being.
+      - source: nimh_coping_with_traumatic_events
+        quote: >-
+          Try to maintain routines for meals, exercise, and sleep
+      - source: nimh_coping_with_traumatic_events
+        quote: >-
+          Spend time with trusted friends and relatives who are supportive
+      - source: nimh_coping_with_traumatic_events
+        quote: >-
+          Set realistic goals and focus on what you can manage
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          continue normal daily routines as far as possible
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          connect with and talk to trusted people about what happened but only when the person feels ready to do so
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          learn stress management, which may include breathing techniques and progressive muscle relaxation
+    aliases:
+      - 恐慌时怎么稳住自己
+      - grounding
+      - 五感落地
+      - 回到当下
+      - 出事之后一直发抖
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.ptsd-not-the-default
+    concept: mental-emotional/psychological-distress-signs/trauma-acute-reactions
+    title: 出事之后难受不等于会得 PTSD：人群层面的概率
+    predicate: expectation
+    quantity:
+      value: 3.9
+      unit: "%"
+      basis: WHO 创伤后应激障碍事实清单：全球约 3.9% 的人在人生某个阶段经历过 PTSD（世界心理健康调查估算）
+    body: >-
+      WHO 给的两层事实可以稳定住"我是不是完了"这类判断：一是大多数人暴露于潜在创伤性事件后会经历痛苦，
+      但会自然恢复；二是全球一生中经历 PTSD 的估算比例约 3.9%，也就是说"出事→得 PTSD"不是默认结局。
+      风险方向也明确：事件后得到家人朋友的支持可以降低发展出 PTSD 的风险；既往创伤暴露、
+      持续处于压力或不安全情境、缺少支持则让症状更重。所以陪伴者的正确定位是"给支持 + 观察有没有随时间减轻"，
+      而不是逼对方讲出来或要求他"别想了"。何时升级：症状没有随时间好转，或开始出现闪回、噩梦、
+      回避与惊跳并影响上课与睡眠，就应寻求专业评估。本条不涉及任何创伤记忆处理的操作细节。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+    related_concepts:
+      - mental-emotional/anxiety-worry/avoidance-cycle-breaking
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+      - mental-emotional/interpersonal-family/relationship-safety-violence
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          Most people exposed to potentially traumatic events do not develop PTSD.
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          An estimated 3.9% of the world population has had post-traumatic stress disorder (PTSD) at some stage in their lives.
+      - source: who_fs_post_traumatic_stress_disorder
+        quote: >-
+          Receiving social support following potentially traumatic events can reduce the risk for PTSD.
+      - source: nimh_coping_with_traumatic_events
+        quote: >-
+          It is important to seek professional help if symptoms do not improve over time or begin to interfere with daily life.
+    aliases:
+      - 会不会得创伤后应激
+      - 出事之后一直害怕
+      - 受刺激后多久会好
+      - 创伤后一定会 PTSD 吗
+      - 一直没好转要看医生吗
+      - 陪着受过刺激的同学
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.self-medication-worsens
+    concept: mental-emotional/emotion-regulation-skills/distress-tolerance-skills
+    title: 用酒或药物把焦虑压下去，会让症状更重
+    predicate: limit
+    body: >-
+      WHO 焦虑自助清单的第一条就是"避免或减少酒精、不使用非法药物，因为它们会让焦虑更重"；
+      NIMH 的创伤后自我照顾条目同样写着"避免使用酒精或药物"。人群层面的方向也一致：
+      焦虑障碍会抬高抑郁与物质使用障碍的风险，也抬高自杀念头与行为的风险。
+      这正是"喝点酒才睡得着""吃别人的处方镇静药"不能被当成普通应对方式的原因。
+      出现"不用它就撑不过去"的迹象，属于要尽快找专业评估的信号。
+      本条不提供任何戒断、减量或用药安排——这些只能由医生决定。
+    safety_class: clinical
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/medicine-self-care/prescription-sharing-prohibited
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    related_concepts:
+      - mental-emotional/anxiety-worry/generalized-worry-management
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+      - care-navigation/medicine-self-care/self-medication-scope
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          avoid or cut down on alcohol and don’t use illicit drugs, which can make anxiety worse
+      - source: nimh_coping_with_traumatic_events
+        quote: >-
+          Avoid the use of alcohol or drugs
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Anxiety disorders increase the risk for depression and substance use disorders as well as the risk of suicidal thoughts and behaviours.
+    aliases:
+      - 喝酒解压
+      - 焦虑睡不着喝点酒
+      - 借酒消愁
+      - 吃别人的镇静药
+      - 用药物麻痹自己
+      - 焦虑到睡不着
+      - 想自己找点药吃
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.mindfulness-dose
+    concept: mental-emotional/emotion-regulation-skills/mindfulness-practice-evidence
+    title: 正念“有没有用”与练了多少有关：一门课不等于打卡两天
+    predicate: limit
+    quantity:
+      value: 8
+      unit: week
+      basis: 该随机对照研究中 MBSR（正念减压）课程的时长为 8 周，通过音视频材料授课
+    body: >-
+      学生群体里被反复引用的那项研究是这样设计的：84 名义学生参加整群随机对照试验，干预组上 8 周的正念减压课。
+      课后测（time 1）有 71 人完成，两个组之间没有差异；焦虑的显著下降出现在 3 个月随访的 41 人里。
+      同一篇摘要给出的另一条方向是"剂量"：参加的 MBSR 次数越多，抑郁与焦虑的得分相关性越负。
+      诚实的读法是两层：一是这是一种需要连续参与数周的结构化练习，"下载 app 打卡两天没感觉"
+      和"跟完一整个周期"不是同一件事；二是它是相关性观察、随访脱落明显，因此不能推出
+      "正念可以替代心理治疗或药物"。WHO 也把它放在"压力管理技能可帮助减轻焦虑症状"的配合位置上。
+    uncertainty:
+      disagreement: 主要时点的组间比较为阴性，阳性结果来自 3 个月随访子组（41 人）与练习次数的相关分析；样本为医学生、脱落明显；指南层面只把它列为辅助性压力管理技能，不是一线治疗。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: conditional
+    citations:
+      - source: pubmed_mindfulness_students_anxiety_37906599
+        quote: >-
+          MBSR group received eight weeks of sessions through audiovisual materials.
+      - source: pubmed_mindfulness_students_anxiety_37906599
+        quote: >-
+          Seventy-one participants completed the post-test (time 1).
+      - source: pubmed_mindfulness_students_anxiety_37906599
+        quote: >-
+          Furthermore, attending more MBSR sessions was inversely correlated with depression (r, -0.556; P, 0.002), and anxiety (r, -0.630; P, 0.000).
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          In addition, learning stress management skills, such as relaxation skills and mindfulness skills, can help reduce symptoms of anxiety disorders.
+    aliases:
+      - 正念冥想真的有用吗
+      - 冥想多久才有效
+      - 正念打卡没感觉
+      - 冥想 app 有用吗
+      - MBSR 是什么
+      - 打卡两天没效果
+      - 要连着练几周吗
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.medication-prescriber-decision
+    concept: mental-emotional/therapy-counselling-basics/medication-therapy-combination
+    title: “要不要吃药”是处方者的决策：这里只说决策要素，不说药名与用量
+    predicate: limit
+    body: >-
+      WHO 的表述层次很清楚：抗抑郁药（包括 SSRIs 这一类）"对成人焦虑障碍也可能有用"，
+      而具体选择要由医务人员权衡可能的不良反应、当地能否提供相应干预以及个人偏好；
+      MedlinePlus 同样写着药物包括抗焦虑药与某些抗抑郁药，"需要与治疗者密切协作判断哪种药适合你，
+      可能要试过不止一种才能找到合适的那一种"。至于历史上常用的一类处方镇静抗焦虑药，
+      WHO 因其成瘾潜力高、长期效果有限而写明"一般不推荐用于焦虑障碍"。
+      所以"来一个药名和用量"不在可回答范围内：需要药物时走精神科评估由处方者决定，
+      已经在服药的人不要自行加量或停用。本条不提供任何药名方案、用量与减停步骤。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/visit-preparation/department-selection
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/medicine-self-care/prescription-sharing-prohibited
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/medication-side-effects-adherence
+      - mental-emotional/anxiety-worry/anxiety-function-normalisation
+      - care-navigation/medicine-self-care/self-medication-scope
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Antidepressant medications, such as selective serotonin reuptake inhibitors (SSRIs), can also be useful in treating adults with anxiety disorders.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Health-care providers should keep in mind the possible adverse effects associated with antidepressant medication, the ability to deliver either intervention (in terms of expertise, and/or treatment availability), and individual preferences.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Benzodiazepines, which have historically been prescribed for anxiety disorders, are generally not recommended for anxiety disorders because of their high potential for dependence as well as their limited long-term effectiveness.
+      - source: medlineplus_anxiety
+        quote: >-
+          Medicines to treat anxiety disorders include anti-anxiety medicines and certain antidepressants
+      - source: medlineplus_anxiety
+        quote: >-
+          You should work closely with your provider to identify which medicine is best for you. You may need to try more than one medicine before you can find the right one.
+    aliases:
+      - 要不要吃药该由谁定
+      - 有没有推荐的抗焦虑药
+      - 能不能给我开个助眠药
+      - 吃药是不是就严重了
+      - 处方药要谁来开
+      - 吃几毫克
+      - 递减表格
+      - 自己减药
+      - 剂量怎么定
+      - 等效剂量
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

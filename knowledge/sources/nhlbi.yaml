@@ -1,0 +1,29 @@
+schema: jwh-knowledge-sources/1
+publisher: National Heart, Lung, and Blood Institute (NHLBI)
+publisher_slug: nhlbi
+license: Work of the U.S. federal government (NIH/HHS); not subject to copyright in the United States. NIH content
+  may be freely reused; attribution to the source institute requested.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: nhlbi_health_sleep_apnea
+  title: sleep apnea - National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/sleep-apnea
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - sleep
+  raw: knowledge/raw/2026-11/nhlbi_health_sleep_apnea.html
+  extracted: knowledge/extracted/2026-11/nhlbi_health_sleep_apnea.txt
+- id: nhlbi_science_obesity_nutrition_and_physical_activity
+  title: obesity, nutrition, and physical activity - National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/science/obesity-nutrition-and-physical-activity
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - energy-balance
+  - diet
+  - physical-activity
+  raw: knowledge/raw/2026-11/nhlbi_science_obesity_nutrition_and_physical_activity.html
+  extracted: knowledge/extracted/2026-11/nhlbi_science_obesity_nutrition_and_physical_activity.txt

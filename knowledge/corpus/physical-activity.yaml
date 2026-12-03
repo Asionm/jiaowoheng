@@ -1,0 +1,2156 @@
+schema: jwh-knowledge-corpus/1
+domain: physical-activity
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/ 的正文。
+# 编译器逐条比对引文，对不上就丢弃该条出处并把断言降级为 draft。
+# 本域来源以 USDA《Physical Activity Guidelines for Americans》、WHO 身体活动条目、
+# MedlinePlus/NIH 与少量 PubMed 文献为主；凡库里没有依据的数值（步数目标、心率区间、
+# 热身时长、组间休息、减量周、经期/空腹/酒后运动）一律不写进 body。
+assertions:
+  - id: act.guide.adult-aerobic-volume
+    concept: physical-activity/activity-guidelines/adult-aerobic-volume
+    title: 成人每周有氧推荐量是一个区间，不是一个及格线
+    predicate: recommend
+    body: >-
+      成人的有氧推荐落在每周 150–300 分钟中等强度这一带：下限是"拿到明确健康收益"的起点，
+      上限之内越多越好，因此不必把 150 分钟当达标线、把不足当失败。
+      同一份推荐把"每周 2 天的肌肉强化活动"和有氧量并列，只做有氧不算完整执行。
+      这里没有按性别分开的成人剂量。
+    quantity:
+      low: 150
+      high: 300
+      unit: 分钟/周
+      basis: 成人中等强度有氧活动的每周总量推荐区间
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Adults need at least 150 to 300 minutes of moderate-intensity aerobic activity each
+          week plus muscle strengthening activities on 2 days each week to attain the most
+          health benefits from physical activity.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Get at least 150 to 300 minutes of moderate-intensity or 75 to 150 minutes of
+          vigorous-intensity aerobic physical activity each week. Or you could do a combination
+          of the two:
+    aliases:
+      - 每周运动量
+      - 150分钟
+      - 有氧推荐量
+      - 一周要动多少
+      - 运动多少才算达标
+      - 女生和男生训练量一样吗
+      - 体测前一周怎么排训练量
+    scenes:
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    stale_after: "2027-12-31"
+
+  - id: act.guide.vigorous-half-dose
+    concept: physical-activity/activity-guidelines/vigorous-equivalent-dose
+    title: 高强度做一半时间即可等价
+    predicate: comparison
+    body: >-
+      同一周内 75–150 分钟高强度与 150–300 分钟中等强度被列为可互换的选项，两者也可以按比例混着凑。
+      这条换算只说明"时间可压缩"，不代表高强度更快减脂——库里没有减脂速率比较的来源。
+    quantity:
+      low: 75
+      high: 150
+      unit: 分钟/周
+      basis: 高强度有氧的每周总量推荐区间（与中等强度 150–300 分钟对应）
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Vigorous intensity means that while you are doing that activity, you won't be able to
+          say more than a few words without stopping for a breath.
+      - source: dga_questions_answers
+        quote: >-
+          As a rule of thumb, a person doing moderate-intensity aerobic activity can talk, but not
+          sing, during the activity. A person doing vigorous-intensity activity can’t say more than
+          a few words without pausing for a breath.
+    aliases:
+      - 高强度换算
+      - 75分钟
+      - 一周75分钟够吗
+      - 非要练满时长吗
+      - 练得狠能少练会儿吗
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    stale_after: "2027-12-31"
+
+  - id: act.guide.strength-two-days
+    concept: physical-activity/activity-guidelines/muscle-strengthening-frequency
+    title: 力量练习按"每周几天"计，不按"举多重"计
+    predicate: recommend
+    body: >-
+      指南层对肌肉强化活动的硬指标只有频次：每周 2 天及以上，覆盖全身即算执行。
+      从这个角度看，把力量练习安排成每周固定两天，比纠结单次重量更容易达标。
+      库里没有针对具体项目的分组/负荷处方，见渐进超负荷与组次安排两条。
+    quantity:
+      value: 2
+      unit: 天/周
+      basis: 成人肌肉强化活动的最少天数
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Also, do strengthening activities two or more days per week:
+      - source: dga_questions_answers
+        quote: >-
+          For those who are inactive, the Guidelines recommend starting with small amounts of
+          activity and working up to at least 150 minutes of moderate-to-vigorous aerobic activity
+          each week plus two days per week of muscle strengthening activities over time.
+    aliases:
+      - 力量训练频次
+      - 一周练几次
+      - 一周到底要练几次
+      - 力量一周两天
+      - 只做有氧不练力量
+    scenes:
+      - gym-training
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    stale_after: "2027-12-31"
+
+  - id: act.guide.start-small-if-inactive
+    concept: physical-activity/activity-guidelines/adult-aerobic-volume
+    title: 目前不动的人获益最大，起步不需要直接达标
+    predicate: recommend
+    body: >-
+      指南明确写的是"从少量开始，逐步加到有氧每周 150 分钟以上、力量每周 2 天"，
+      并把最明显的收益留给原本不动的人。因此重启训练期的正确目标不是本周补齐缺口，
+      而是让下周比这周多一点。
+    quantity:
+      low: 150
+      unit: 分钟/周
+      basis: 从零起点人群逐步达到的有氧每周总量下限（力量练习对应每周 2 天）
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Those that are currently inactive benefit the most from physical activity.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          If you have been inactive , you may need to start exercising slowly. You can keep adding
+          more gradually.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Getting some physical activity is always better than getting none. Even small increases in
+          exercise can benefit your health.
+    aliases:
+      - 从零开始锻炼
+      - 重启训练
+    scenes:
+      - dorm-night
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.guide.youth-60-min-daily
+    concept: physical-activity/activity-guidelines/youth-activity-dose
+    title: 青少年参照量是每天 60 分钟，且可分段累积
+    predicate: recommend
+    body: >-
+      这是 6–17 岁人群的参照量，不是大学生自己的适用标准：进入成人组后按每周 150–300 分钟执行。
+      列在这里用于回答"弟弟妹妹/家里小孩一天动多少合适"，以及对照自己中学阶段的运动习惯。
+      同一个来源强调 60 分钟不需要一次做完，零散累积同样计入。
+    quantity:
+      value: 60
+      unit: 分钟/天
+      basis: 6 至 17 岁儿童青少年的每日中高强度身体活动量
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: background
+    safety_class: informational
+    audience:
+      age_band: '6-17'
+    citations:
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          Kids and teens ages 6 to 17 need at least 60 minutes of physical activity every day to stay
+          healthy.
+      - source: dga_questions_answers
+        quote: >-
+          Youth ages 6 through 17 need at least 60 minutes of moderate-to-vigorous activity every day
+          to attain the most health benefits from physical activity.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          And keep in mind that 60 minutes doesn't have to happen all at once — every bit of activity
+          adds up!
+    aliases:
+      - 每天60分钟
+      - 未成年人运动量
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    stale_after: "2027-12-31"
+
+  - id: act.guide.youth-bone-muscle-3-days
+    concept: physical-activity/activity-guidelines/youth-activity-dose
+    title: 青少年额外的肌肉与骨骼强化频次
+    predicate: recommend
+    body: >-
+      在每日 60 分钟之外，青少年版本把肌肉强化和骨骼强化活动单独列出，要求每周至少 3 天。
+      成人推荐里没有这一条独立频次要求，所以不能把"每周 3 天骨骼强化"当作成人标准引用。
+    quantity:
+      value: 3
+      unit: 天/周
+      basis: 青少年肌肉强化与骨骼强化活动的最少天数
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: background
+    safety_class: informational
+    audience:
+      age_band: '6-17'
+    citations:
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          muscle- and bone-strengthening activities at least 3 days a week.
+    aliases:
+      - 骨骼强化
+      - 青少年力量练习
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    stale_after: "2027-12-31"
+
+  - id: act.guide.risk-reduction-magnitudes
+    concept: physical-activity/activity-guidelines/adult-aerobic-volume
+    title: 规律活动对慢病风险的降低幅度
+    predicate: protective_factor
+    body: >-
+      WHO 把规律身体活动与多种疾病的发病与死亡风险下降并列陈述，其中心血管病与卒中、糖尿病、
+      抑郁与痴呆的相对幅度在同一份条目里给出，癌症一类的幅度约为个位到近三成。
+      这些是人群层面的相对幅度，不能换算成"我个人练一学期能少多少风险"，
+      也不能用来支持"练了就可以不控制饮食/不体检"。
+    quantity:
+      low: 8
+      high: 28
+      unit: '%'
+      basis: WHO 条目中规律身体活动对应的多种癌症风险降低幅度区间
+      comparison: 风险降低
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: background
+    safety_class: informational
+    citations:
+      - source: whoht_physical_activity
+        quote: >-
+          Regular physical activity can reduce the risk of many cancers by 8–28%, heart disease and
+          stroke by 19%, diabetes by 17%, and depression and dementia by 28–32%.
+      - source: who_fs_physical_activity
+        quote: >-
+          in adults and older adults , reduced risk of all-cause mortality, risk of cardiovascular
+          disease mortality, incident hypertension, incident site-specific cancers, incident type-2
+          diabetes, and falls and improved mental health, cognitive health, sleep and measures of
+          body fat
+      - source: dga_10_things_know
+        quote: >-
+          Physical activity benefits people of all ages — for example, it can help people prevent or
+          manage chronic health conditions like heart disease, high blood pressure, and type 2
+          diabetes.
+    aliases:
+      - 运动的长期收益
+      - 慢病风险
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.guide.insufficient-activity-mortality
+    concept: physical-activity/sedentary-behaviour/prolonged-sitting-risk
+    title: 活动不足本身是全因死亡的风险因素
+    predicate: risk_factor
+    body: >-
+      指南层给出的对照是"活动不足 vs 活动充足"，其全因死亡风险的相对升高约在两到三成；
+      另有汇总综述把久坐作为与死亡、心血管病、高血压并列的独立相关因素陈述。
+      两个说法的角度不同：前者衡量"没练够"，后者衡量"坐太多"，两者可同时成立。
+      全球范围内未达到推荐量的人口比例很高，所以这不是小众问题。
+    quantity:
+      low: 20
+      high: 30
+      unit: '%'
+      basis: WHO 对活动不足者与活动充足者全因死亡风险的相对差异
+      comparison: 风险升高
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: background
+    safety_class: informational
+    citations:
+      - source: who_fs_physical_activity
+        quote: >-
+          People who are insufficiently active have a 20–30% increased risk of death compared to
+          people who are sufficiently active.
+      - source: dga_questions_answers
+        quote: >-
+          This recommendation is supported by new evidence that shows a strong relationship between
+          increased sedentary behavior and increased risk of all-cause mortality, heart disease, and
+          high blood pressure.
+      - source: who_fs_physical_activity
+        quote: >-
+          Thirty-one percent of adults and 86% of adolescents do not meet the recommended levels of
+          physical activity.
+      - source: pubmed_sedentary_behaviour_health_37858149
+        quote: >-
+          Sedentary behaviour has become the new reference of living, which has paralleled the
+          increase in the prevalence of multiple chronic diseases.
+    aliases:
+      - 久坐危害
+      - 运动不足风险
+      - 坐一整天不动会怎样
+      - 没练够会不会影响寿命
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.guide.older-adult-balance-bone
+    concept: physical-activity/activity-guidelines/older-adult-balance-additional
+    title: 老年人要在有氧+力量之外加平衡练习
+    predicate: recommend
+    body: >-
+      老年人群的建议不是把成人剂量缩小，而是在有氧、力量之外加入平衡训练（如脚跟对脚尖行走、
+      单腿站），理由是降低跌倒风险、跌伤概率以及骨质疏松与年龄相关的肌肉量流失。
+      起点低的人被明确要求"慢起步、逐步加长加难"。
+      这是家中长辈的适用逻辑，不是大学生替代力量训练的理由。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: background
+    safety_class: informational
+    audience:
+      age_band: '65+'
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          If you are an older adult , you may also benefit from a combination of activities that
+          include aerobic exercises, strength or resistance training, and balance training. Balance
+          training such as walking heel-to-toe or standing on one leg may help improve stability and
+          prevent falls.
+      - source: dga_10_things_know
+        quote: >-
+          It can help lower their risk of falls, make it less likely they’ll get hurt if they do fall,
+          and help protect against osteoporosis (bone disease) and age-related sarcopenia (loss of
+          muscle mass and strength).
+      - source: dga_10_things_know
+        quote: >-
+          For older adults who aren’t currently active, it’s important to start slow and gradually
+          build up to longer and more intense activity — so they can gain confidence, stay motivated,
+          and create a sustainable and enjoyable physical activity routine.
+    aliases:
+      - 老人平衡训练
+      - 防跌倒运动
+      - 爸妈有慢性病一起练吗
+      - 老人能跟着练我的计划吗
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.guide.older-adult-trial-dose
+    concept: physical-activity/activity-guidelines/older-adult-balance-additional
+    title: 一项老年抗阻训练试验的实际剂量（仅作参照）
+    predicate: reference_range
+    body: >-
+      这是一项在伴认知障碍的老年人中进行的对照试验所用的训练量：单次 40 分钟、每周 3 次、连续 6 周。
+      该研究同时报告双重任务抗阻训练在认知上优于单纯抗阻训练，两者都改善了情绪与日常功能。
+      人群是老年认知障碍者，不能当作大学生或健康成人的处方；列出只是为了说明"有效干预的剂量
+      其实频次不高、时长不长"。
+    quantity:
+      value: 40
+      unit: 分钟/次
+      basis: 该老年人群随机对照试验的单次训练时长（每周 3 次、共 6 周、合计 18 次）
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    applicability: background
+    safety_class: informational
+    citations:
+      - source: pubmed_exercise_depression_rct_38658827
+        quote: >-
+          Both groups performed the exercise for 40 min per session, three times a week, for 6 weeks
+          (18 sessions).
+      - source: pubmed_exercise_depression_rct_38658827
+        quote: >-
+          Dual-task resistance exercise is more effective than resistance exercise in improving
+          cognitive function in older adults with cognitive impairment. Both dual-task resistance
+          exercise and resistance exercise improves mood, depression, functional fitness, and ADL
+          after the intervention.
+    note: 该 PubMed 记录的标题关键词是抑郁/老年认知障碍，不是青年运动处方，引用时已限定人群。
+    aliases:
+      - 老人训练量参考
+      - 照搬我的训练计划
+      - 带老人一起锻炼
+      - 老年人练多久一次
+      - 照着计划一起练
+      - 跟我一起练行吗
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.guide.check-provider-if-chronic
+    concept: physical-activity/activity-guidelines/older-adult-balance-additional
+    title: 慢病、孕产期、残障人群先问专业人员，能动就动
+    predicate: referral
+    body: >-
+      两条来源合起来构成一个不矛盾的组合：一方面，无法达到推荐量的人（例如因慢性疾病）
+      应在自己能力范围内尽量活动；另一方面，老年人、孕产妇、有残障或特殊健康需求者
+      应就"动多少、做什么类型"向自己的医疗提供者确认。
+      库内没有针对具体疾病的运动禁忌清单，所以不在这里替代评估。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: professional
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Older adults, pregnant women , and people who have disabilities or special health needs
+          should check with their provider on how much physical activity they should get and what
+          types of activities they should do.
+      - source: dga_10_things_know
+        quote: >-
+          Older adults who can’t meet these recommendations — for example, because of chronic health
+          conditions — should be as physically active as they can.
+      - source: who_fs_physical_activity
+        quote: >-
+          for pregnant and post-partum women , decreased risk of pre-eclampsia, gestational
+          hypertension, gestational diabetes, excessive gestational weight gain, delivery
+          complications, postpartum depression and newborn complications.
+    aliases:
+      - 慢性病运动建议
+      - 孕妇运动
+      - 老人有慢病能动吗
+      - 跟老人一起训练
+      - 直接照别人的计划练
+    audience:
+      age_band: '65+'
+      pregnancy: pregnant
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.guide.weight-loss-needs-more
+    concept: physical-activity/activity-guidelines/adult-aerobic-volume
+    title: 减脂所需的活动量高于"保持健康"的推荐量
+    predicate: comparison
+    body: >-
+      健康维持的推荐量与体重管理所需的量不是同一个数：想减重的人往往需要比推荐量更多的活动，
+      同时调整膳食使消耗大于摄入。也就是"练得多"与"吃得对"是两条独立的杠杆，
+      库里没有任何来源支持只靠运动或只靠某类食物完成减重。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - physiology-basis/energy-metabolism/energy-balance
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          People who are trying to lose weight may need to get more physical activity. They also need
+          to adjust their diet, so they are burning more calories than they eat and drink.
+      - source: nhlbi_science_obesity_nutrition_and_physical_activity
+        quote: >-
+          A healthy body weight, good nutrition, and physical activity can help prevent or manage
+          serious and chronic cardiovascular diseases, high blood pressure, heart disease, and stroke.
+    aliases:
+      - 减脂运动量
+      - 减肥要动多少
+      - 怎么减掉肚子上的肉
+      - 局部减脂
+      - 只练腹肌能瘦肚子吗
+    scenes:
+      - gym-training
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.int.moderate-vs-vigorous
+    concept: physical-activity/intensity-metrics/moderate-vigorous-definition
+    title: 中等与高强度的区分是呼吸与说话能力，不是出汗量
+    predicate: definition
+    body: >-
+      指南用的是可观察的呼吸标志：中等强度能说话但不能唱歌；高强度只能说几个词就要停下来喘气。
+      重要补充是同一活动的强度归类因人而异——对体能较差的人，别人眼中的中等强度可能已经是高强度。
+      因此"微微出汗算不算锻炼"这种问法没有唯一答案，判断应回到自己的呼吸与说话能力。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          The intensity of a specific activity can vary based on a person’s fitness level. Some
+          activities may be moderate intensity for an average person and vigorous intensity for
+          others who are less fit.
+      - source: dga_questions_answers
+        quote: >-
+          As a rule of thumb, a person doing moderate-intensity aerobic activity can talk, but not
+          sing, during the activity. A person doing vigorous-intensity activity can’t say more than
+          a few words without pausing for a breath.
+    aliases:
+      - 什么算中等强度
+      - 微微出汗算吗
+      - 怎么判断运动强度
+      - 出多少汗算练到位
+      - 练到什么程度算中等
+    scenes:
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.int.talk-test
+    concept: physical-activity/intensity-metrics/talk-test
+    title: 现场判断强度：谈话测试
+    predicate: self_check
+    body: >-
+      在动作进行中试说一句完整的话：能连贯说几个词但不能唱，属中等强度；
+      说几个词就要停下来换气，属高强度。这个自查不需要器材、不需要心率带，
+      在操场、宿舍楼梯、健身房都能立刻做，也是判断"今天这次算不算中等强度"的首选办法。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - physical-activity/intensity-metrics/moderate-vigorous-definition
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Moderate intensity means that while you are doing that activity you should be able to say a
+          few words in a row but not sing.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Vigorous intensity means that while you are doing that activity, you won't be able to say
+          more than a few words without stopping for a breath.
+    aliases:
+      - 说话测试
+      - 能说话不能唱歌
+      - 怎么判断强度够不够
+      - 不用手表测强度
+      - 跑步时怎么判断强度
+      - 不戴手表也能判断
+    scenes:
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.int.exertion-indicators
+    concept: physical-activity/intensity-metrics/rpe-perceived-exertion
+    title: 自觉用力程度是合法强度指标，但库里没有量表分值
+    predicate: definition
+    body: >-
+      公共卫生与运动处方文献把"自觉用力程度、摄氧量、心率"并列为界定强度的指标。
+      但我们库里没有收录 Borg/RPE 的具体分值定义，也没有最大心率、储备心率、心率区间的算法来源，
+      所以这里只能确认"费力程度可以作为判断依据"，不给 220 减年龄一类的数值。
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    applicability: background
+    safety_class: informational
+    related_concepts:
+      - physical-activity/intensity-metrics/talk-test
+    citations:
+      - source: pubmed_highintensity_training_vo2max_37804419
+        quote: >-
+          It is demarcated by various indicators related to perceived exertion, oxygen uptake, or
+          heart rate as defined in authoritative public health and exercise prescription guidelines.
+    aliases:
+      - RPE
+      - 自感强度
+      - borg量表
+      - 没有心率表怎么判断
+      - 凭感觉判断强度
+      - 觉得吃力算不算练到位
+      - 不戴手表看强度
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.aero.every-bit-counts
+    concept: physical-activity/aerobic-training/steps-incidental-activity
+    title: 活动按累积计算：10 分钟门槛已被取消
+    predicate: myth_buster
+    body: >-
+      "必须连续练满 10 分钟才算数"是旧版说法，现行指南明确移除了单次最短时长的要求；
+      青少年版本同样写明 60 分钟不必一次做完。因此三节连排之间走一趟、宿舍到教学楼的步行
+      都计入当周总量。库里也没有任何步数目标（一万步之类）的来源，
+      所以不把步数当作达标标准。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Based on this, we’ve removed the requirement that bouts of physical activity be at least
+          10 minutes long.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          And keep in mind that 60 minutes doesn't have to happen all at once — every bit of activity
+          adds up!
+      - source: who_fs_physical_activity
+        quote: >-
+          Physical activity refers to all movement including during leisure time, for transport to
+          get to and from places, or as part of a person’s work or domestic activities.
+    aliases:
+      - 零散运动
+      - 碎片化锻炼
+      - 步数目标
+      - 十几分钟也算运动
+      - 只做几分钟也算数吗
+      - 碎片时间锻炼
+    scenes:
+      - commute-outdoor
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    stale_after: "2027-12-31"
+
+  - id: act.aero.incidental-counts
+    concept: physical-activity/aerobic-training/steps-incidental-activity
+    title: 通勤、家务、园艺都算身体活动
+    predicate: definition
+    body: >-
+      定义层面没有"只有换好运动服才算锻炼"的门槛：任何由骨骼肌产生、需要消耗能量的动作都计入，
+      包括通勤、工作时的活动与家务园艺。判断"今天够不够"的可行起点是把这些既有动作
+      先承认下来，再决定额外补多少，而不是把它们当零然后自我否定。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: who_fs_physical_activity
+        quote: >-
+          WHO defines physical activity as any bodily movement produced by skeletal muscles that
+          requires energy expenditure.
+      - source: whoht_physical_activity
+        quote: >-
+          Being active at work and undertaking household chores or gardening are other ways to be
+          physically active.
+      - source: dga_materials_adults
+        quote: >-
+          Work in the garden? That all counts as #PhysicalActivity!
+    aliases:
+      - 日常活动量
+      - 非运动消耗
+      - 家务算运动吗
+      - 碎片时间算活动吗
+      - 走路上下班也算锻炼
+    scenes:
+      - commute-outdoor
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.aero.progress-slowly
+    concept: physical-activity/aerobic-training/endurance-adaptation-progression
+    title: 心肺进步来自"重复 + 渐进"，不是某一次练到虚脱
+    predicate: mechanism
+    body: >-
+      身体适应的是你最常做的那类活动，所以规律重复本身就是机制；进阶方式是逐步提高量或难度，
+      而不是单次透支。可执行的表述是"每次只加一点点"：多几分钟、稍快一点、稍重一点。
+      库里没有配速表、训练分区与平台期处理方案的来源，因此不给具体的周增幅百分比。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Make exercise a habit, as your body adapts to the type of activity you do most often.
+          Regular practice will help you improve.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Build up your activity level slowly to help you continue to get stronger, faster, or more
+          flexible without pushing too hard all at once.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Challenge yourself by lifting slightly heavier weights, adding a few more minutes to your
+          walk, or increasing your pace.
+    aliases:
+      - 训练进阶
+      - 平台期
+      - 配速提升
+      - 考前一周能突击出来吗
+      - 平时不练临时猛练
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.aero.hiit-structure
+    concept: physical-activity/aerobic-training/hiit-vigorous-methods
+    title: 间歇训练的结构是"偏难 + 恢复"交替
+    predicate: definition
+    body: >-
+      健康情境下的间歇训练被界定为"高于中等强度的反复运动段，中间插入较轻松或休息的恢复段"，
+      在指南的强度分类里主要落在高强度一档；对活动不足的人以及有心血管代谢疾病的人，
+      它是改善心肺适能的可行方式之一。库里没有收录具体的做功/休息比例、组数与每周频次，
+      所以不给现成 HIIT 模板；强度自查仍按谈话测试判断。
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: background
+    safety_class: caution
+    related_concepts:
+      - physical-activity/intensity-metrics/talk-test
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+    citations:
+      - source: pubmed_highintensity_training_vo2max_37804419
+        quote: >-
+          Interval training is a simple concept that refers to repeated bouts of relatively hard work
+          interspersed with recovery periods of easier work or rest.
+      - source: pubmed_highintensity_training_vo2max_37804419
+        quote: >-
+          In a health context, we contend that HIIT can be characterized as intermittent exercise
+          bouts performed above moderate intensity. This categorization of HIIT is primarily
+          encompassed by the classification of vigorous intensity.
+      - source: pubmed_highintensity_training_vo2max_37804419
+        quote: >-
+          HIIT is also a viable method to improve cardiorespiratory fitness and other health-related
+          indices in people who are insufficiently active, including those with cardiometabolic
+          diseases.
+    aliases:
+      - HIIT
+      - 间歇跑
+      - 波比跳
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.aero.walking-counts
+    concept: physical-activity/aerobic-training/walking-as-exercise
+    title: 快走是合格的中等强度运动
+    predicate: comparison
+    body: >-
+      快走与跳舞、家务劳动被同一份来源列为中等强度活动的例子，慢跑、游泳、骑车则是有氧活动的常见选项。
+      对没养成习惯的人，把校园通勤与步行上下课"提速"计入当日活动量，是比"另找时间跑步"
+      更容易稳定执行的路径；能否计入取决于强度（谈话测试），而不是形式。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Moderate-intensity activities include brisk walking, dancing, and household chores
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Aerobic activities include walking fast, jogging, swimming, and biking.
+    aliases:
+      - 走路算锻炼吗
+      - 快走
+      - 万步
+    scenes:
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.aero.options-interchangeable
+    concept: physical-activity/aerobic-training/cycling-swimming-low-impact
+    title: 有氧方式可以互相替换，按强度归类
+    predicate: comparison
+    body: >-
+      走路、骑车、游泳、跑步、球类、日常游戏与竞技运动都在同一份清单里被列为可行的活动方式，
+      并且被强调"任何技能水平的人都能做"。也就是说选择跑步还是游泳/骑车是偏好与依从性问题。
+      库里没有"某类运动对关节冲击更小"这类对比表述的来源，
+      因此不作"护膝所以改游泳"的推荐，那类问题应由专业人员按个人情况评估。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: who_fs_physical_activity
+        quote: >-
+          Popular ways to be active include walking, cycling, wheeling, sports, active recreation and
+          play, and can be done at any level of skill and for enjoyment by everybody.
+      - source: dga_questions_answers
+        quote: >-
+          Vigorous-intensity activities include running, swimming laps, and hiking
+    aliases:
+      - 椭圆机
+      - 骑车代步
+      - 跳绳
+    scenes:
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.aero.running-start-from-walk
+    concept: physical-activity/aerobic-training/running-training-beginner
+    title: 跑步入门：同一配速对不同人强度不同
+    predicate: precaution
+    body: >-
+      新手最常见的错误是拿别人的配速当自己的标准。指南明确说同一活动对不同体能的人强度不同，
+      对较少运动的人可能已经属于高强度。所以起步期的合理做法是以"能说话但不能唱歌"为节奏，
+      逐步延长时间。库里没有 5 公里训练计划、跑走交替方案与周跑量上限的来源，
+      不在此提供具体课表。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: caution
+    related_concepts:
+      - physical-activity/aerobic-training/endurance-adaptation-progression
+      - physical-activity/injury-recovery/overuse-injury-signs
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          The intensity of a specific activity can vary based on a person’s fitness level. Some
+          activities may be moderate intensity for an average person and vigorous intensity for
+          others who are less fit.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Build up your activity level slowly to help you continue to get stronger, faster, or more
+          flexible without pushing too hard all at once.
+    aliases:
+      - 新手跑步
+      - 跑走结合
+      - 五公里
+      - 配速要不要跟别人比
+      - 刚开始跑步强度怎么定
+    scenes:
+      - commute-outdoor
+      - sports-meet
+    audience:
+      training_level: beginner
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.sed.move-more-sit-less
+    concept: physical-activity/sedentary-behaviour/movement-breaks-every-hour
+    title: 对久坐的第一条建议是"多动少坐"
+    predicate: recommend
+    body: >-
+      成人指南把"多动少坐"列为第一条关键建议，理由是每次起身、走动、扭转都在计入心血管收益。
+      在学校场景里，这条也被具体化为"课间/课上一起动一动"，其附带好处是减少坐不住与打断行为。
+      可执行的形式包括提前一站下车走路、站着听一段、课间走出教学楼。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          The first key guideline for adults is to move more and sit less.
+      - source: nhlbi_science_obesity_nutrition_and_physical_activity
+        quote: >-
+          Break those long sitting bouts. Why? Literally, every time you twist, turn, walk, or stand
+          counts towards improving your cardiovascular health.
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Take movement breaks. Getting up and moving together can get antsy students back on track
+          and reduce disruptive behaviors.
+    aliases:
+      - 久坐提醒
+      - 打断久坐
+      - 起身活动
+      - 上课坐一天怎么破
+      - 课间动一动
+      - 白天久坐晚上补练
+    scenes:
+      - lab-class
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.sed.no-sitting-limit-evidence
+    concept: physical-activity/sedentary-behaviour/movement-breaks-every-hour
+    title: 指南没有给出"每天最多坐几小时"的上限
+    predicate: myth_buster
+    body: >-
+      证据没有支持一个具体的每日久坐时长上限，也没有支持"每隔固定多久必须打断一次"这一硬性操作建议；
+      同时明确任何身体活动（尤其中等到高强度）都能抵消久坐带来的风险。
+      所以"没每小时起身就白练了"是把弱证据当强规则；正确解读是：
+      时长上限没有依据，能动的部分尽量动才是有依据的。
+    evidence:
+      quality: high
+      direction: limited
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          While the evidence didn’t support a specific recommended limit on daily sedentary behavior —
+          or recommendations on how to break up sedentary behavior throughout the day — all physical
+          activity, especially moderate-to-vigorous activity, can help offset these risks.
+    aliases:
+      - 每小时起身一次
+      - 久坐多少小时
+      - 坐一整天锻炼能抵消吗
+      - 晚上再练也补不回来
+      - 要不要每小时都起身
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.sed.sedentary-definition
+    concept: physical-activity/sedentary-behaviour/screen-time-replacement
+    title: 久坐的判定标准是"清醒 + 极低能量消耗"
+    predicate: definition
+    body: >-
+      久坐指的是清醒时坐、靠或躺这类低能量消耗的行为，屏幕时间只是其中常见的一种。
+      因此"刷视频"的问题不在于屏幕，而在于它替代掉了本可以站起来动的时段；
+      反过来，站着刷手机不算解决，把这段时间换成任意强度的活动才算替代。
+      库里没有"每天屏幕时间上限"的来源，不给具体小时数。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - physical-activity/sedentary-behaviour/prolonged-sitting-risk
+    citations:
+      - source: who_fs_physical_activity
+        quote: >-
+          Sedentary behaviour is any period of low-energy expenditure while awake such as sitting,
+          reclining or lying.
+      - source: whoht_physical_activity
+        quote: >-
+          Sedentary behaviour refers to activities associated with very low energy expenditure such as
+          sitting and watching television.
+      - source: who_fs_physical_activity
+        quote: >-
+          Lives are becoming increasingly sedentary through the use of motorized transport and the
+          increased use of screens for work, education and recreation.
+    aliases:
+      - 屏幕时间
+      - 刷视频没时间运动
+      - 上课坐着算久坐吗
+      - 白天基本都坐着
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.sed.active-transport
+    concept: physical-activity/sedentary-behaviour/commuting-active-transport
+    title: 把通勤变成活动量是合法路径
+    predicate: recommend
+    body: >-
+      指南把"用于往返出行的活动"直接写进身体活动的定义里，骑车、步行遛狗、逛公园步道都被列为
+      可以日常化的做法，同时提醒按天气着装并防晒。校园场景里这意味着：
+      骑车/走路上下课不是"路上浪费时间"，而是当天活动量的一部分。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Try riding a bike, walking your dog, or exploring local parks and trails. Dress for the
+          weather and protect yourself from the sun
+      - source: who_fs_physical_activity
+        quote: >-
+          Physical activity refers to all movement including during leisure time, for transport to get
+          to and from places, or as part of a person’s work or domestic activities.
+    aliases:
+      - 骑车上课
+      - 走路代步
+      - 校园通勤
+    scenes:
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.res.sets-reps-range
+    concept: physical-activity/resistance-training/sets-reps-load-guidance
+    title: 新手力量练习的组次参照：每个动作 8–12 次，逐步做到 2–3 轮
+    predicate: recommend
+    body: >-
+      面向普通成年人的做法是每个动作重复 8–12 次，随着力量提升做到 2–3 轮。
+      这一句只给出次数与轮次的参照，没有给出重量百分比、1RM 换算、组间休息秒数，
+      这些内容库里没有来源，不要用"增肌区间/力量区间"之类的说法补空。
+    quantity:
+      low: 8
+      high: 12
+      unit: 次/组
+      basis: 面向普通成年人每个力量动作每组的重复次数
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - physical-activity/resistance-training/progressive-overload-recovery
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          For each exercise, try repeating the movement 8 to 12 times. As you get stronger, work up to
+          doing 2 or 3 rounds of each exercise for the best results.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Strength, or resistance training, exercises use weights, resistance bands, or your own body
+          weight to build stronger muscles.
+    aliases:
+      - 几组几次
+      - 每组多少次
+      - RM
+    scenes:
+      - gym-training
+      - muscle-gaining
+    audience:
+      training_level: beginner
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.res.full-body-selection
+    concept: physical-activity/resistance-training/compound-movement-selection
+    title: 全身覆盖优先于挑动作
+    predicate: recommend
+    body: >-
+      选择标准是"把腿、髋、背、胸、腹、肩、臂都练到"，而不是纠结哪个动作最优。
+      举铁、弹力带、仰卧起坐与俯卧撑都属于合格的强化活动，所以器械不全不构成跳过理由。
+      库里没有具体动作的技术教程与负荷曲线来源，不在此给出动作库。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Choose activities that work all parts of your body your legs, hips, back, chest, stomach,
+          shoulders, and arms.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Strengthening activities include lifting weights, working with exercise bands, and doing
+          sit-ups and pushups.
+    aliases:
+      - 深蹲
+      - 硬拉
+      - 复合动作
+      - 只练腹肌行不行
+      - 女生力量训练怎么安排
+      - 练全身还是只练局部
+    scenes:
+      - gym-training
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.res.progressive-overload
+    concept: physical-activity/resistance-training/progressive-overload-recovery
+    title: 加量的逻辑：略重一点，但慢慢加
+    predicate: mechanism
+    body: >-
+      超负荷在这里只有两个可核对的动作：把重量稍微加一点，或把其他条件（时间、节奏）稍微提一点；
+      同时强调"逐步建立"以避免一次过度。身体适应的是你重复最多的那类活动，
+      所以渐进必须与规律共存才有效。训练后的蛋白需要量不在本条给出，
+      见营养域的蛋白摄入区间条目，避免重复与冲突。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - nutrition-diet/macronutrients/protein-requirements
+      - physical-activity/recovery-adaptation/rest-day-planning
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Challenge yourself by lifting slightly heavier weights, adding a few more minutes to your
+          walk, or increasing your pace.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Build up your activity level slowly to help you continue to get stronger, faster, or more
+          flexible without pushing too hard all at once.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Make exercise a habit, as your body adapts to the type of activity you do most often.
+          Regular practice will help you improve.
+    aliases:
+      - 渐进超负荷
+      - 加重量
+      - 多久加一次重量
+      - 超量恢复
+    scenes:
+      - gym-training
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.res.dorm-no-equipment
+    concept: physical-activity/resistance-training/home-no-equipment-options
+    title: 宿舍与无器械方案：自重、弹力带、装水的瓶子
+    predicate: procedure
+    body: >-
+      可行的最低配置是哑铃、壶铃、垫子或弹力带这一类便宜多用的器材；有氧则可用跑步机、
+      动感单车或跟练视频。指南材料还给出零成本替代：把空奶桶装水当哑铃。
+      自重训练本身被明确承认是力量练习的一种形式，所以"没器械"不是不练的理由。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Dumbbells, kettlebells, a mat, or resistance bands are versatile and affordable options for
+          strength training and stretching. A treadmill, a stationary bike, or a workout video are a
+          few options for indoor cardio.
+      - source: dga_materials_adults
+        quote: >-
+          Try filling empty milk jugs with water and lifting those instead. There are lots of ways to
+          get active without breaking the bank!
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Strength, or resistance training, exercises use weights, resistance bands, or your own body
+          weight to build stronger muscles.
+    aliases:
+      - 宿舍锻炼
+      - 徒手训练
+      - 弹力带
+    scenes:
+      - dorm-night
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.res.no-sex-specific-dose
+    concept: physical-activity/resistance-training/gender-beginner-program-design
+    title: 成人剂量不按性别分开；"先减脂还是先增肌"库里没有依据
+    predicate: myth_buster
+    body: >-
+      指南层的表述对象是"成人"：每周 150–300 分钟中等强度有氧 + 每周 2 天肌肉强化，
+      并选择覆盖全身的动作，没有出现男女不同的频次或组次。
+      同样，库里没有"女性练器械会变壮"或"必须先减脂再增肌"这类说法的来源，
+      两者都属于无据可依的常见传言，不按它们安排计划。
+    quantity:
+      low: 150
+      high: 300
+      unit: 分钟/周
+      basis: 成人有氧每周总量推荐区间，不分性别；肌肉强化对应每周至少 2 天
+      comparison: 至少
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Adults need at least 150 to 300 minutes of moderate-intensity aerobic activity each week
+          plus muscle strengthening activities on 2 days each week to attain the most health benefits
+          from physical activity.
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Choose activities that work all parts of your body your legs, hips, back, chest, stomach,
+          shoulders, and arms.
+    aliases:
+      - 女生力量训练
+      - 新手计划怎么排
+      - 减脂还是增肌
+      - 要不要跟男生一样练
+      - 女生跟男生练法不同吗
+    scenes:
+      - gym-training
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.res.technique-and-equipment
+    concept: physical-activity/resistance-training/technique-safety-spine
+    title: 技术安全的可依据部分：核心、合适器材、别过量
+    predicate: precaution
+    body: >-
+      有据可依的三条是：核心肌群强壮有助于平衡与稳定，并可降低背部受伤风险；
+      使用合适的器材来预防损伤；倾听身体信号、不要过度。
+      至于具体的脊柱力学标准、腰椎负荷上限、"代偿"的判定阈值，库里没有来源，
+      所以不给出"重量不超过几公斤""腰不能前倾几度"这类数值。
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: actionable
+    safety_class: caution
+    related_concepts:
+      - physical-activity/injury-recovery/overuse-injury-signs
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          A strong core helps with balance and stability and can lower your risk of back injuries
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Exercise safely . Use the proper equipment to prevent injuries , listen to your body, and
+          don't overdo it.
+    aliases:
+      - 动作标准
+      - 代偿
+      - 腰疼是不是姿势错
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.flex.warmup-reduces-injury
+    concept: physical-activity/flexibility-balance/warmup-cooldown
+    title: 热身与拉伸不足被列为受伤风险，但库里没有时长与流程
+    predicate: precaution
+    body: >-
+      运动损伤的常见成因里包含"没有充分热身或拉伸"，损伤预防清单同样列出赛前体检、
+      合适的鞋与护具、充分饮水与热身拉伸。库里没有热身时长、动态与静态拉伸先后顺序、
+      练后冷身安排的来源，所以只确认"不要跳过"，不给固定几分钟或固定动作序列。
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: background
+    safety_class: caution
+    related_concepts:
+      - physical-activity/injury-recovery/overuse-injury-signs
+    citations:
+      - source: medlineplus_sportsinjuries
+        quote: >-
+          Not warming up or stretching enough can also lead to injuries.
+      - source: medlineplus_sportssafety
+        quote: >-
+          You can help prevent injuries by: Getting a physical to make sure you are healthy before you
+          start playing your sport Wearing the right shoes, gear, and equipment Drinking lots of water
+          Warming up and stretching
+    aliases:
+      - 热身多久
+      - 练完拉伸
+      - 冷身
+    scenes:
+      - gym-training
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.flex.mobility-posture
+    concept: physical-activity/flexibility-balance/mobility-range-of-motion
+    title: 柔韧练习的收益是关节活动更顺、姿态更好
+    predicate: definition
+    body: >-
+      拉伸、瑜伽这类柔韧练习被描述为帮助关节更容易活动并改善姿势。
+      库里没有"髋紧/开肩"的具体受限机制、活动度测试方法与改善周数的来源，
+      所以不对"多久能开髋"给时间承诺，也不做动作诊断。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Flexibility exercises, such as stretching or yoga, help your joints move more easily and
+          improve your posture.
+    aliases:
+      - 柔韧性差
+      - 活动度训练
+      - 髋关节紧
+    scenes:
+      - dorm-night
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.flex.balance-training
+    concept: physical-activity/flexibility-balance/balance-proprioception
+    title: 平衡训练：单腿站、太极，收益写在防跌倒上
+    predicate: recommend
+    body: >-
+      平衡类练习被明确用于改善稳定性与协调性，从而更容易走不平坦的路面并减少跌倒；
+      示例动作是单腿站、脚跟对脚尖行走、太极。需要注意证据的落点在"防跌倒"人群，
+      库里没有踝关节不稳康复方案、本体感觉训练进阶的来源，
+      所以伤后踝不稳不属于自行加练的范围。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: caution
+    related_concepts:
+      - physical-activity/injury-recovery/return-to-activity-after-injury
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Balance exercises, such as tai chi or standing on one leg, improve your stability and
+          coordination. They may make it easier for you to walk on uneven surfaces and help prevent
+          falls
+    aliases:
+      - 平衡训练
+      - 单腿站
+      - 脚踝不稳
+    scenes:
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.flex.yoga-breaks
+    concept: physical-activity/flexibility-balance/yoga-pilates-mind-body
+    title: 瑜伽与正念类练习被推荐用于集中注意力与降压
+    predicate: recommend
+    body: >-
+      在学校场景的身体活动策略里，除开臂、开合跳、原地跑这类活动外，
+      还建议纳入瑜伽与其他正念活动以改善专注、缓解焦虑与压力。
+      库里没有普拉提的独立条目来源，也没有瑜伽具体体式与时长的处方，
+      因此不把瑜伽作为治疗焦虑的手段来推荐。
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Try arm circles, jumping jacks, or running in place — and consider incorporating yoga and
+          other mindfulness activities to help improve students’ focus and lower anxiety and stress.
+    aliases:
+      - 瑜伽
+      - 普拉提
+      - 身心运动
+    scenes:
+      - dorm-night
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.inj.stop-and-rice
+    concept: physical-activity/injury-recovery/acute-sprain-management
+    title: 受伤后先停，常见初始处理是 RICE
+    predicate: procedure
+    body: >-
+      受伤后继续比赛或训练可能造成更多伤害，应先停止；常见初始处理为 RICE
+      （休息、冰敷、加压、抬高），目的是止痛、减轻肿胀、促进愈合。
+      这只是损伤的一般说明，不构成诊断：疼痛剧烈、无法承重、明显变形、持续加重
+      都需要由校医院或医生评估后再决定处理与护具。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: background
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    related_concepts:
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+      - physical-activity/injury-recovery/return-to-activity-after-injury
+    citations:
+      - source: medlineplus_sportsinjuries
+        quote: >-
+          If you get hurt, stop playing. Continuing to play or exercise can cause more harm. Treatment
+          often begins with the RICE (Rest, Ice, Compression, and Elevation) method to relieve pain,
+          reduce swelling, and speed healing.
+    aliases:
+      - 崴脚怎么办
+      - 冰敷多久
+      - 急性损伤处理
+      - 打球崴脚了先怎么处理
+      - 崴脚当场冰敷
+      - 崴脚了还能坚持打完吗
+    scenes:
+      - sports-meet
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.inj.overuse-signals
+    concept: physical-activity/injury-recovery/overuse-injury-signs
+    title: 常见运动损伤的类型与诱因
+    predicate: risk_factor
+    body: >-
+      被列出的常见运动损伤包括扭伤与拉伤、膝伤、肌肉肿胀、跟腱损伤以及沿胫骨的疼痛；
+      诱因包括事故、训练方式不当与装备不合适。训练安排本身（增加过快、动作不当）
+      属于可以自己调整的一环，但已经出现的定位性疼痛需要专业评估，
+      库里没有"跑步膝/胫骨应力性损伤"的自我判定标准来源。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: background
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - physical-activity/recovery-adaptation/overtraining-spectrum
+    citations:
+      - source: medlineplus_sportsinjuries
+        quote: >-
+          The most common sports injuries are: Sprains and strains Knee injuries Swollen muscles
+          Achilles tendon injuries Pain along the shin bone
+      - source: medlineplus_sportsinjuries
+        quote: >-
+          Accidents, poor training practices, or improper gear can cause them.
+    aliases:
+      - 胫骨疼痛
+      - 跑步膝
+      - 小腿骨头疼
+      - 跟腱炎
+    scenes:
+      - gym-training
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.inj.stop-exercise-red-flags
+    concept: physical-activity/injury-recovery/red-flags-exercise-cessation
+    title: 运动中必须停下来求助的信号
+    predicate: red_flag
+    body: >-
+      训练中感觉明显不对，或出现疼痛、极度气短、头晕时应立即停止运动并寻求帮助。
+      "气短超过预期"这一条不属于可以自行观察后继续的范围。
+      需要说明的缺口：库里没有运动诱发哮喘、横纹肌溶解（深色尿、肌肉肿胀无力）
+      等具体病症的来源，因此不列它们的判定标准，出现上述信号时按急症处理并就医。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    applicability: professional
+    safety_class: clinical
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          If you don't feel right, or have any pain, extreme shortness of breath , or dizziness , stop
+          exercising and seek help right away.
+    aliases:
+      - 胸痛还能跑吗
+      - 运动中头晕
+      - 心悸要停吗
+      - 坚持打完球会有事吗
+      - 跑完步感觉不对劲要不要停
+      - 受伤了还继续练吗
+      - 跑完步不对劲立刻停
+    scenes:
+      - sports-meet
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.inj.return-slowly
+    concept: physical-activity/injury-recovery/return-to-activity-after-injury
+    title: 伤后恢复训练：先完全恢复，再从慢开始
+    predicate: precaution
+    body: >-
+      两条明确的要求是：受伤后要完全恢复再重新开始运动，能则用护垫、支具或专用装备保护受伤部位；
+      重新开始时要慢起步。库里没有具体的减量方案与"恢复到几成"的阶梯来源，
+      所以不给出百分比进度表，恢复节奏应由评估你伤情的人员确定。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: professional
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    citations:
+      - source: medlineplus_sportssafety
+        quote: >-
+          If you have already hurt yourself playing a sport, make sure you recover completely before
+          you start up again. If possible, protect the injured part of your body with padding, a
+          brace, or special equipment.
+      - source: medlineplus_sportssafety
+        quote: >-
+          When you do start playing again, start slowly.
+    aliases:
+      - 伤后什么时候能练
+      - 康复训练
+      - 减量恢复
+      - 崴脚没好就打球行吗
+      - 伤没完全恢复继续练
+      - 打球崴脚怎么恢复
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.inj.cramp-relief
+    concept: nutrition-diet/micronutrients-water/water-electrolyte-needs
+    title: 运动中抽筋：拉、按、热/冷敷、补水
+    predicate: self_check
+    body: >-
+      最常见的抽筋原因是肌肉被拉伤或过度使用。可尝试的缓解办法是拉伸或轻柔按摩该肌肉、
+      肌肉紧张时热敷、疼痛时冰敷，以及在脱水时补充液体；
+      大强度运动或高温下运动时，运动饮料可用于补充电解质。
+      这是运动场景下的抽筋处理参照，不构成对反复抽筋的诊断。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: background
+    safety_class: caution
+    related_concepts:
+      - physical-activity/contextual-exercise/heat-cold-air-quality
+    citations:
+      - source: medlineplus_musclecramps
+        quote: >-
+          Causes of muscle cramps include: Straining or overusing a muscle. This is the most common
+          cause.
+      - source: medlineplus_musclecramps
+        quote: >-
+          You may be able to find some relief from cramps by: Stretching or gently massaging the
+          muscle Applying heat when the muscle is tight and ice when the muscle is sore Getting more
+          fluids if you are dehydrated
+      - source: medlineplus_musclecramps
+        quote: >-
+          If you do intense exercise or exercise in the heat, sports drinks can help you replace
+          electrolytes.
+      - source: medlineplus_musclecramps
+        quote: >-
+          To prevent muscle cramps, you can: Stretch your muscles, especially before exercising.
+    aliases:
+      - 运动性抽筋
+      - 腿抽筋怎么办
+      - 肌肉痉挛
+      - 夜里小腿抽筋
+      - 运动中抽筋怎么处理
+    scenes:
+      - gym-training
+      - sports-meet
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.inj.cramp-when-to-seek-care
+    concept: nutrition-diet/micronutrients-water/water-electrolyte-needs
+    title: 抽筋哪些情况要找医生
+    predicate: referral
+    body: >-
+      需要联系医务人员的情形被明确列出：程度剧烈、频繁发生、拉伸并补足液体后不改善、
+      持续时间长、伴随肿胀发红发热、伴随肌无力。
+      对学生场景的直接含义是：夜里的偶发小腿抽筋可以先按处理办法做，
+      但反复发生或伴无力的抽筋不该靠补剂自己解决。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: professional
+    safety_class: clinical
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    citations:
+      - source: medlineplus_musclecramps
+        quote: >-
+          But you should contact your health care provider if the cramps: Are severe Happen frequently
+          Don't get better with stretching and drinking enough fluids Last a long time Are accompanied
+          by swelling, redness, or a feeling of warmth Are accompanied by muscle weakness
+    aliases:
+      - 老抽筋要查什么
+      - 抽筋伴无力
+      - 反复小腿抽筋要看医生吗
+      - 运动中或夜里频繁抽筋
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.rec.spread-across-days
+    concept: physical-activity/recovery-adaptation/rest-day-planning
+    title: 一周活动量摊到多天优于集中一两天
+    predicate: recommend
+    body: >-
+      指南把"分散到一周多天"作为优于"一两天做完"的安排方式，因此周末战士式的集中训练
+      在时间安排上不占优。休息日、减量周该怎样具体安排，库里没有来源，
+      所以只能给"分散到多天"这一条原则，不给固定天数配比。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Try to spread your physical activity out over several days of the week. That's better than
+          trying to do it all in one or two days.
+      - source: dga_questions_answers
+        quote: >-
+          Adults need at least 150 to 300 minutes of moderate-intensity aerobic activity each week
+          plus muscle strengthening activities on 2 days each week to attain the most health benefits
+          from physical activity.
+    aliases:
+      - 要不要休息日
+      - 天天练行不行
+      - 周末集中运动
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.rec.burnout-countermeasures
+    concept: physical-activity/recovery-adaptation/burnout-signs
+    title: 应对训练倦怠：换花样、找同伴、记录进度
+    predicate: recommend
+    body: >-
+      被给出的坚持策略是换内容（新课程、新歌单、新路线）、选自己喜欢的活动、
+      找同伴或社群互相监督、用手环或计步应用记录进度。同一份来源也把"变换训练内容"
+      列为避免受伤与倦怠的手段。"热情消退是自己不行"这种解读没有依据，
+      库里没有动机下降机制的研究来源，只给可操作的外部调整。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - behaviour-habits/maintenance-relapse/motivation-fluctuation-normal
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Mix up your workouts to keep things interesting and help prevent injuries or burnout.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Choose activities you enjoy. It's easier to make exercise a regular part of your life if you
+          have fun doing it.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Mix it up. Try a new class, playlist, Podcast, or outdoor route when things get stale.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Find an accountability partner. Exercise with a friend, join a group challenge, or check in
+          with an online community.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Use wearable technology. A pedometer or an app like a fitness tracker on your phone or other
+          device can help you track your progress.
+    aliases:
+      - 不想练了
+      - 运动倦怠
+      - 对运动失去兴趣
+    scenes:
+      - gym-training
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.rec.overdoing-signals
+    concept: physical-activity/recovery-adaptation/overtraining-spectrum
+    title: 练过头的最早信号是持续疲惫与疼痛
+    predicate: self_check
+    body: >-
+      来源给的可自查信号是：经常感到筋疲力尽或出现疼痛，往往意味着做得太多。
+      这是主观指标，库里没有心率变异、成绩下降幅度、血液指标等客观监测依据，
+      也没有周期化与减量周的来源，所以不给出训练负荷量化方案；
+      出现持续疼痛时优先按损伤处理而不是"再顶一周"。
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    applicability: background
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - physical-activity/injury-recovery/overuse-injury-signs
+    citations:
+      - source: medlineplus_sportsfitness
+        quote: >-
+          Remember to listen to your body. If you frequently feel exhausted or you are in pain, you
+          may be overdoing it.
+    aliases:
+      - 练过头
+      - 越练越累
+      - 过度训练综合征
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.rec.activity-sleep-mood
+    concept: physical-activity/recovery-adaptation/sleep-recovery-nutrition
+    title: 一次活动就有即刻收益：情绪、血压、睡眠质量
+    predicate: protective_factor
+    body: >-
+      指南把"单次活动的即刻效应"单独列为发现：一次身体活动即可降低焦虑与血压、
+      改善睡眠质量与胰岛素敏感性。WHO 的汇总也把心理健康、认知、睡眠与体脂指标
+      列入规律活动的收益项。库里没有"睡前几小时不能运动"这类时间窗来源，
+      所以不推荐具体的运动—入睡间隔；训练后蛋白需要量见营养域条目。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Can have immediate benefits: A single episode of physical activity can reduce anxiety and
+          blood pressure and improve quality of sleep and insulin sensitivity.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          Regular physical activity strengthens muscles and bones, helps prevent health problems like
+          diabetes and heart disease, and reduces symptoms of anxiety and depression.
+      - source: pubmed_exercise_depression_rct_38658827
+        quote: >-
+          Both groups performed the exercise for 40 min per session, three times a week, for 6 weeks
+          (18 sessions).
+    note: 该试验人群为伴认知障碍的老年人，此处仅用于说明情绪改善所对应的干预频次量级，不外推为成人处方。
+    aliases:
+      - 运动改善睡眠
+      - 运动与情绪
+      - 训练后恢复
+      - 心情会变好吗
+      - 复习时动一动提神
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.rec.hydration-around-training
+    concept: physical-activity/recovery-adaptation/sleep-recovery-nutrition
+    title: 水对训练者是最重要的营养素：练前中后都要喝
+    predicate: recommend
+    body: >-
+      运动中被强调为最重要的营养素是水，建议在训练前、中、后都喝；
+      损伤预防清单里的对应项是"多喝水"。高温或大强度时可用运动饮料补充电解质。
+      库里没有每小时补水量上限、低钠血症风险与具体配方的来源，
+      所以不给出"必须喝多少毫升"的数字。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - nutrition-diet/beverages/water-intake-guidance
+      - physical-activity/contextual-exercise/heat-cold-air-quality
+    citations:
+      - source: medlineplus_sportsfitness
+        quote: >-
+          Water is the most important nutrient for active people. Drink it before, during and after
+          workouts.
+    aliases:
+      - 运动中补水
+      - 出汗补电解质
+      - 喝水时机
+      - 夏天训练要多喝水
+      - 天热训练补水
+    scenes:
+      - gym-training
+      - sports-meet
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.exam-week-chunks
+    concept: physical-activity/contextual-exercise/exam-week-minimal-dose
+    title: 考试周：把运动拆成小块，先保住"有动"
+    predicate: recommend
+    body: >-
+      没有整块的时段时可以拆段做，少量也有帮助，这是指南与患者教育材料共同的表述；
+      同时"多动少坐"本身就是成人第一条建议，所以复习周最低目标是把久坐时段打断，
+      而不是维持平时的训练量。库里没有"考试周最小剂量"的具体分钟数来源，
+      因此不给固定数字，只给可拆分的做法。
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    citations:
+      - source: medlineplus_howmuchexercisedoineed
+        quote: >-
+          Some days you may not have long blocks of time to do physical activity. You can start slowly
+          and break your exercise time into chunks. Even small amounts of exercise can be helpful.
+      - source: dga_questions_answers
+        quote: >-
+          The first key guideline for adults is to move more and sit less.
+    aliases:
+      - 期末没时间运动
+      - 复习期怎么保持锻炼
+      - 十分钟运动
+      - 只有几分钟能动一动
+      - 十几分钟拆着练
+    scenes:
+      - exam-week
+      - lab-class
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.activity-school-benefits
+    concept: physical-activity/contextual-exercise/exam-week-minimal-dose
+    title: 活动与学业表现：官方说法积极，研究证据并不可靠
+    predicate: expectation
+    body: >-
+      官方材料把"在校表现"列为活动的收益之一（成绩更好、缺勤更少、上课更专注），
+      并把活动描述为缓解大学生压力相关身心问题的可能策略。但一项针对大学生样本的系统综述
+      发现四项原始研究存在中等到高的偏倚风险，其汇总分析未发现显著关联且异质性很大，
+      并明确指出活动—压力—成绩三者关系仍是研究空白。
+      因此合理预期是"值得动，但不要把它当提分手段"。
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: conditional
+    applicability: background
+    safety_class: informational
+    uncertainty:
+      basis: 官方健康材料给出的是观察性描述，Meta 分析在大学生样本中未发现显著关联
+      disagreement: 官方材料陈述活动与成绩正相关，系统综述与 Meta 分析未发现显著关联且结果异质性大
+    citations:
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          Physical activity also has clear benefits for life at school.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          For example, students who are physically active tend to: Get better grades Miss fewer school
+          days Focus better in class
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          Higher education students often suffer from physiological and psychological health problems
+          caused by stress, which may negatively impact their academic performance (AP). Physical
+          activity (PA) can be a promising strategy to buffer these stress-induced complaints.
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          The meta-analysis found no significant associations and considerable heterogeneity of the
+          results. Findings indicate a research gap concerning the connection of PA, stress, and AP in
+          university students.
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          The systematic review includes four original research studies with a moderate-to-high risk
+          of bias.
+    aliases:
+      - 运动提高成绩
+      - 锻炼有助于学习吗
+      - 期末多运动有用吗
+      - 运动能提高学习效率吗
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.gym-try-before-join
+    concept: physical-activity/contextual-exercise/campus-facility-options
+    title: 用健身房前可以先试，并让人教器材
+    predicate: recommend
+    body: >-
+      健身中心/健身房提供器材、课程，有时有教练可以指导和支持；给出的具体建议是
+      问清楚能否先体验再决定加入、以及是否有工作人员教你使用器械。
+      校内场地时段、预约规则与器材清单属于本校信息，库里没有来源，
+      因此不在这里编造开放时间与预约流程。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - physical-activity/resistance-training/technique-safety-spine
+    citations:
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          A fitness center, gym, or health club. These places offer equipment, classes, and sometimes
+          personal trainers for guidance and support. Ask if you can try the center before you join,
+          and if staff are available to show you how to use the exercise equipment.
+    aliases:
+      - 健身房怎么用
+      - 操场时段
+      - 器材使用
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.sport-specific-training
+    concept: physical-activity/contextual-exercise/sports-events-preparation
+    title: 备赛与体测：按项目专项化，同时交叉训练
+    predicate: recommend
+    body: >-
+      原则是训练方式跟着项目走（撑竿跳和游泳不会用同一套练法），并且专项之外
+      加入多样的活动即交叉训练，被指出有助于构建更强的骨骼。
+      体测项目（800/1000 米、引体向上）的具体突击安排、赛前一周的调整方式，
+      以及中国大学生体质测试标准数值，库里都没有来源，因此不给突击课表与达标线。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: actionable
+    safety_class: informational
+    related_concepts:
+      - physical-activity/resistance-training/progressive-overload-recovery
+    citations:
+      - source: medlineplus_sportsfitness
+        quote: >-
+          Sports can be a great way to get in shape or stay that way. Having a specific goal can be a
+          great motivator. Physically, you need strength and endurance. Your training will vary with
+          your sport. You would not train the same way for pole vaulting as for swimming.
+      - source: medlineplus_sportsfitness
+        quote: >-
+          Cross training simply means that you include a variety of fitness activities in your
+          program. Research shows that cross training builds stronger bones.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          muscle- and bone-strengthening activities at least 3 days a week.
+    aliases:
+      - 体测突击
+      - 800米1000米
+      - 引体向上考核
+      - 800米快考试了怎么练
+      - 体测前一周训练安排
+    scenes:
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.heat-risk-groups
+    concept: physical-activity/contextual-exercise/heat-cold-air-quality
+    title: 高温高湿下运动是中暑风险的直接场景
+    predicate: risk_factor
+    body: >-
+      在很热尤其潮湿的天气里，仅靠出汗不足以降温，体温可升到危险水平并引发热病；
+      户外高强度工作与运动同样会导致热病，风险较高的是老年人、幼儿、生病者与超重者。
+      降低风险的做法被明确列为补水、补回丢失的盐与矿物质、限制暴露在热中的时间。
+      至于低温与空气质量（雾霾）下能否运动，库里没有可用来源，不作判断。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    applicability: background
+    safety_class: caution
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+    citations:
+      - source: medlineplus_heatillness
+        quote: >-
+          During hot weather, especially when it is very humid, sweating just isn't enough to cool you
+          off. Your body temperature can rise to dangerous levels and you can develop a heat illness.
+      - source: medlineplus_heatillness
+        quote: >-
+          Exercising and working outside in high heat can also lead to heat illness. Older adults,
+          young children, and those who are sick or overweight are most at risk.
+      - source: medlineplus_heatillness
+        quote: >-
+          You can lower your risk of heat illness by drinking fluids to prevent dehydration ,
+          replacing lost salt and minerals, and limiting your time in the heat.
+    aliases:
+      - 天热运动中暑
+      - AQI运动建议
+      - 雾霾能跑步吗
+      - 夏天训练要注意什么
+      - 闷热天气户外运动
+      - 高温高湿下跑步
+    scenes:
+      - sports-meet
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.heat-exhaustion-vs-cramps
+    concept: physical-activity/contextual-exercise/heat-cold-air-quality
+    title: 热痉挛与热衰竭：可识别但不是急症同一级
+    predicate: comparison
+    body: >-
+      热痉挛是大量运动中出现的肌肉疼痛或痉挛；热衰竭可在多日高温暴露且液体不足后发生，
+      表现为大量出汗、呼吸加快、脉搏快而弱。两者与热射病不同级：
+      出现意识/协调异常或皮肤干热、脉搏强快时按急症处理，见热射病条目。
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    applicability: background
+    safety_class: caution
+    related_concepts:
+      - physical-activity/contextual-exercise/heat-cold-air-quality
+      - nutrition-diet/micronutrients-water/water-electrolyte-needs
+    citations:
+      - source: medlineplus_heatillness
+        quote: >-
+          Heat exhaustion - an illness that can happen after several days of exposure to high
+          temperatures and not enough fluids. Symptoms include heavy sweating, rapid breathing, and a
+          fast, weak pulse.
+      - source: medlineplus_heatillness
+        quote: >-
+          Heat cramps - muscle pains or spasms that happen during heavy exercise.
+    aliases:
+      - 热衰竭
+      - 热痉挛
+      - 中暑前期
+      - 闷热天训练抽筋
+      - 夏天运动大量出汗怎么办
+      - 夏天操场训练
+      - 闷热天训练要注意什么
+    scenes:
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: act.ctx.heat-stroke-emergency
+    concept: physical-activity/contextual-exercise/heat-cold-air-quality
+    title: 热射病是会致命的急症：立刻叫急救
+    predicate: red_flag
+    body: >-
+      热射病被列为可致命的疾病，体温可在数分钟内升至约 41 摄氏度以上，
+      表现包括皮肤干热、脉搏快而有力、头晕、恶心与意识混乱；
+      看到这些征象要立刻获取医疗帮助，不要在原地继续观察或自行走完回宿舍的路。
+      在校园运动会或夜跑场景下，同伴随行时负责叫人与拨急救电话。
+    quantity:
+      value: 41
+      unit: °C
+      basis: 热射病发作时可在数分钟内升到的体温（原文写作 106 °F (41 °C)）
+      comparison: 高于
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    applicability: emergency
+    safety_class: crisis
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    citations:
+      - source: medlineplus_heatillness
+        quote: >-
+          Heat stroke - a life-threatening illness in which body temperature may rise above 106 °F
+          (41 °C) in minutes. Symptoms include dry skin, a rapid, strong pulse, dizziness, nausea, and
+          confusion.
+      - source: medlineplus_heatillness
+        quote: >-
+          If you see any of these signs, get medical help right away.
+    aliases:
+      - 中暑急救
+      - 热射病
+      - 晕倒在操场
+      - 跑完步皮肤发烫
+      - 同学热到说话不清楚
+      - 热到意识混乱叫不应
+      - 说话糊糊涂涂
+    scenes:
+      - sports-meet
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

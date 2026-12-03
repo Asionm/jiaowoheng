@@ -1,0 +1,2104 @@
+# 交我衡健康知识本体（Level-1 域 / Level-2 分支 / Level-3 落点）
+#
+# 规范见 docs/11-knowledge-system.md。
+#   - slug 只写本节点最后一段；完整概念路径 = 祖先 slug 以 "/" 连接。
+#   - title_zh / title_en 双语标签；aliases 同时收录规范术语、口语与缩写，用于查询扩展。
+#   - safety_class 是该概念下条目的默认安全等级，条目可覆写但不得降级。
+#   - audience / scenes 是切面提示，不是约束；真正的可适用性判定在条目上。
+#   - 本文件只声明概念与关系，不断言任何事实；事实在 knowledge/corpus/ 中。
+schema: jwh-knowledge-taxonomy/1
+version: "2026-11-17.1"
+language_default: zh-CN
+audience_default: college-student
+
+domains:
+  # ---------------------------------------------------------------- D1
+  - slug: physiology-basis
+    title_zh: 生理基础与常见指标
+    title_en: Physiology basics and clinical metrics
+    branches:
+      - slug: energy-metabolism
+        title_zh: 能量代谢与体重
+        children:
+          - slug: basal-metabolic-rate
+            title_zh: 基础代谢率
+            title_en: Basal metabolic rate
+            aliases: [基础代谢, 静息代谢率, BMR, RMR, resting metabolic rate]
+            safety_class: informational
+          - slug: total-daily-energy-expenditure
+            title_zh: 每日总能量消耗
+            title_en: Total daily energy expenditure
+            aliases: [每日消耗, 总消耗, TDEE, 日常消耗多少热量]
+            safety_class: informational
+          - slug: energy-balance
+            title_zh: 能量平衡与体重变化
+            aliases: [热量平衡, 能量缺口, 热量缺口, 摄入消耗平衡]
+            safety_class: caution
+          - slug: body-composition
+            title_zh: 体成分与体脂
+            aliases: [体脂率, 肌肉量, 体成分]
+            safety_class: informational
+          - slug: bmi-waist-circumference
+            title_zh: BMI 与腰围
+            aliases: [体质指数, BMI, 腰围, 中心性肥胖, 腹型肥胖]
+            safety_class: informational
+      - slug: cardiorespiratory
+        title_zh: 心血管与呼吸
+        children:
+          - slug: resting-heart-rate
+            title_zh: 静息心率
+            aliases: [安静心率, 心率偏低, 心率快, resting heart rate]
+            safety_class: informational
+          - slug: heart-rate-zones
+            title_zh: 心率区间与最大心率
+            aliases: [靶心率, 最大心率, 心率区间, 燃脂心率, HRmax]
+            safety_class: self-care
+          - slug: blood-pressure
+            title_zh: 血压
+            aliases: [高血压, 低血压, 血压偏高, 收缩压, 舒张压]
+            safety_class: clinical
+          - slug: vo2max-cardiorespiratory-fitness
+            title_zh: 心肺耐力与最大摄氧量
+            aliases: [心肺功能, 最大摄氧量, VO2max, 耐力水平, 爬楼喘]
+            safety_class: informational
+      - slug: musculoskeletal
+        title_zh: 肌肉骨骼
+        children:
+          - slug: bone-health
+            title_zh: 骨健康与峰值骨量
+            aliases: [骨密度, 骨质疏松, 青年骨量]
+            safety_class: informational
+          - slug: muscle-adaptation
+            title_zh: 肌肉适应与生长
+            aliases: [增肌原理, 肌肥大, 力量增长, 肌肉酸痛恢复]
+            safety_class: informational
+          - slug: joint-ligament-load
+            title_zh: 关节与韧带负荷
+            aliases: [膝盖疼, 踝扭伤, 腰肌劳损, 关节响]
+            safety_class: caution
+          - slug: posture-neck-back
+            title_zh: 坐姿与颈背劳损
+            aliases: [低头族, 颈肩酸痛, 圆肩, 久坐腰痛, 上交叉综合征]
+            safety_class: self-care
+      - slug: endocrine-reproductive
+        title_zh: 内分泌与生殖生理
+        children:
+          - slug: cortisol-stress-axis
+            title_zh: 皮质醇与压力轴
+            aliases: [HPA轴, 压力激素, 皮质醇偏高, 慢性压力]
+            safety_class: informational
+          - slug: glucose-insulin
+            title_zh: 血糖与胰岛素
+            aliases: [血糖波动, 胰岛素抵抗, 餐后困倦, 升糖, 糖耐量]
+            safety_class: clinical
+          - slug: thyroid
+            title_zh: 甲状腺功能
+            aliases: [甲亢, 甲减, 甲状腺结节, 甲功检查]
+            safety_class: clinical
+          - slug: menstrual-cycle-physiology
+            title_zh: 月经周期生理
+            aliases: [月经周期, 排卵期, 黄体期, 经期, 例假, 大姨妈]
+            safety_class: informational
+          - slug: sex-hormones
+            title_zh: 性激素与发育
+            aliases: [睾酮, 雌激素, 孕酮, 性激素六项]
+            safety_class: clinical
+      - slug: immune-inflammation
+        title_zh: 免疫与炎症
+        children:
+          - slug: infection-recovery-exercise
+            title_zh: 感染与生病期间的运动
+            aliases: [感冒还能跑步吗, 发烧后运动, 病中训练, 开窗期]
+            safety_class: caution
+          - slug: inflammation-diet
+            title_zh: 炎症与饮食
+            aliases: [抗炎饮食, 慢性炎症, 炎症指标]
+            safety_class: informational
+          - slug: common-infection-prevention
+            title_zh: 常见传染病预防
+            aliases: [流感, 结核, 宿舍传染, 手卫生, 口罩]
+            safety_class: self-care
+      - slug: gastrointestinal
+        title_zh: 消化与吸收
+        children:
+          - slug: digestion-absorption
+            title_zh: 消化吸收过程
+            aliases: [消化原理, 营养吸收, 胃肠功能]
+            safety_class: informational
+          - slug: reflux-dyspepsia
+            title_zh: 反流与消化不良
+            aliases: [胃食管反流, 烧心, 反酸, 胃胀, 消化不良]
+            safety_class: clinical
+          - slug: ibs-gut-brain
+            title_zh: 肠易激与脑肠轴
+            aliases: [肠易激, IBS, 紧张就拉肚子, 情绪性胃痛, 脑肠轴]
+            safety_class: clinical
+          - slug: constipation-fibre-fluid
+            title_zh: 便秘与膳食纤维饮水
+            aliases: [便秘, 纤维摄入, 排便不畅, 肠道不通]
+            safety_class: self-care
+      - slug: sensory-oral-skin
+        title_zh: 感官、口腔与皮肤
+        children:
+          - slug: eye-strain-digital
+            title_zh: 视疲劳与近视进展
+            aliases: [眼疲劳, 干眼, 屏幕眼, 视力下降, 假性近视]
+            safety_class: self-care
+          - slug: hearing-noise-exposure
+            title_zh: 噪声与听力
+            aliases: [耳机音量, 噪音损伤, 耳鸣]
+            safety_class: self-care
+          - slug: oral-health
+            title_zh: 口腔健康
+            aliases: [牙龈出血, 龋齿, 智齿, 刷牙方式, 口腔溃疡]
+            safety_class: self-care
+          - slug: acne-diet
+            title_zh: 痤疮与饮食作息
+            aliases: [长痘, 痘痘, 痤疮, 高糖饮食长痘, 牛奶与痘痘]
+            safety_class: informational
+      - slug: clinical-metrics
+        title_zh: 常见检查与参考区间
+        children:
+          - slug: blood-pressure-metric
+            title_zh: 血压参考区间
+            aliases: [正常血压, 血压范围, 高血压诊断值]
+            safety_class: clinical
+          - slug: glucose-hba1c-metric
+            title_zh: 血糖与糖化血红蛋白
+            aliases: [空腹血糖, 糖化血红蛋白, HbA1c, 血糖正常范围]
+            safety_class: clinical
+          - slug: lipid-panel-metric
+            title_zh: 血脂四项
+            aliases: [胆固醇, 低密度脂蛋白, LDL, 甘油三酯, 血脂异常]
+            safety_class: clinical
+          - slug: thyroid-panel-metric
+            title_zh: 甲功指标
+            aliases: [TSH, FT3, FT4, 甲功五项]
+            safety_class: clinical
+          - slug: hepatic-renal-metric
+            title_zh: 肝肾功能指标
+            aliases: [转氨酶, ALT, AST, 肌酐, 尿素氮, 肝功能异常]
+            safety_class: clinical
+          - slug: cbc-iron-metric
+            title_zh: 血常规与铁
+            aliases: [血红蛋白, 贫血, 铁蛋白, 白细胞, 血小板]
+            safety_class: clinical
+          - slug: vitamin-mineral-labs
+            title_zh: 维生素与矿物质检查
+            aliases: [维生素D水平, 25OHD, 维生素B12, 血钙, 血锌]
+            safety_class: clinical
+      - slug: measurement-methods
+        title_zh: 测量方法与变异
+        children:
+          - slug: self-measurement-technique
+            title_zh: 自我测量方法
+            aliases: [怎么量血压, 早晨称重, 体脂秤准吗, 手环准不准]
+            safety_class: informational
+          - slug: variability-interpretation
+            title_zh: 测量波动解读
+            aliases: [体重波动, 一天体重变化, 心率波动, 数据不准]
+            safety_class: informational
+
+  # ---------------------------------------------------------------- D2
+  - slug: sleep-circadian
+    title_zh: 睡眠与昼夜节律
+    title_en: Sleep and circadian rhythm
+    branches:
+      - slug: sleep-need-architecture
+        title_zh: 睡眠需求与结构
+        children:
+          - slug: sleep-duration-need
+            title_zh: 睡眠时长需求
+            aliases: [睡多久够, 八小时, 睡眠推荐时长, 睡六个小时够吗, 只睡六小时够吗, 一定要睡满八小时吗, 睡六小时也还行]
+            safety_class: informational
+          - slug: sleep-stages-cycles
+            title_zh: 睡眠阶段与周期
+            aliases: [深睡眠, REM, 快速眼动, 睡眠周期, 90分钟周期]
+            safety_class: informational
+          - slug: sleep-pressure-homeostasis
+            title_zh: 睡眠压力与稳态调节
+            aliases: [睡眠驱动力, 腺苷, 为什么熬夜后更睡不着]
+            safety_class: informational
+          - slug: napping
+            title_zh: 午睡
+            aliases: [午睡多久, 白天补觉, 课间打盹, 午睡醒来难受]
+            safety_class: self-care
+      - slug: circadian-rhythm-light
+        title_zh: 昼夜节律与光照
+        children:
+          - slug: chronotype-social-jetlag
+            title_zh: 睡眠时相与社交性时差
+            aliases: [晚睡晚起, 夜猫子, 生物钟推迟, 周一综合征]
+            safety_class: self-care
+          - slug: light-exposure-timing
+            title_zh: 光照时间与节律校准
+            aliases: [晨光暴露, 白天晒太阳, 晚上灯光, 节律调整, 晚上开灯, 白天光照少, 室内光线太暗]
+            safety_class: self-care
+          - slug: screen-light-before-bed
+            title_zh: 睡前屏幕与蓝光
+            aliases: [睡前刷手机, 蓝光影响睡眠, 手机越玩越清醒, 刷手机, 亮度调到最低, 夜间模式护眼, 关灯看手机]
+            safety_class: self-care
+          - slug: melatonin-use
+            title_zh: 褪黑素与时间疗法
+            aliases: [褪黑素怎么吃, 吃褪黑素有依赖吗, 褪黑素剂量, 长期吃褪黑素, 褪黑素能不能一直吃, 褪黑素依赖]
+            safety_class: caution
+      - slug: sleep-hygiene-behaviour
+        title_zh: 睡眠卫生与行为
+        children:
+          - slug: consistent-sleep-window
+            title_zh: 固定睡眠时间窗
+            aliases: [作息规律, 定时起床, 周末补觉, 睡觉时间不固定, 值班后作息乱, 白天睡多了晚上睡不着, 作息倒不过来]
+            safety_class: self-care
+          - slug: bedroom-stimulus-control
+            title_zh: 卧室与刺激控制
+            aliases: [床上玩手机, 床只用来睡觉, 睡不着要起来吗]
+            safety_class: self-care
+          - slug: caffeine-timing
+            title_zh: 咖啡因与饮用时点
+            aliases: [下午喝咖啡, 咖啡因半衰期, 咖啡影响睡眠, 几点后不喝咖啡, 下午几点不喝咖啡, 喝咖啡睡不着, 咖啡因代谢多久]
+            safety_class: self-care
+          - slug: alcohol-nicotine-sleep
+            title_zh: 酒精与尼古丁对睡眠
+            aliases: [喝酒助眠, 睡前饮酒, 抽烟影响睡眠, 睡前喝酒助眠, 喝点酒更好睡, 喝酒后半夜醒]
+            safety_class: caution
+          - slug: food-drink-before-bed
+            title_zh: 睡前饮食与饮水
+            aliases: [睡前吃东西, 夜宵影响睡眠, 睡前喝水起夜]
+            safety_class: self-care
+          - slug: exercise-timing-sleep
+            title_zh: 运动时间与睡眠
+            aliases: [晚上运动睡不着, 睡前运动, 白天运动改善睡眠]
+            safety_class: self-care
+      - slug: insomnia-maintenance
+        title_zh: 失眠与维持困难
+        children:
+          - slug: sleep-onset-difficulty
+            title_zh: 入睡困难
+            aliases: [睡不着, 入睡慢, 躺一两个小时睡不着, 翻来覆去, 躺下睡不着, 入睡要很久, 很难再入睡]
+            safety_class: self-care
+          - slug: sleep-maintenance-waking
+            title_zh: 夜间觉醒与早醒
+            aliases: [半夜醒, 早醒, 睡眠浅, 多梦易醒, 醒了很难再睡, 半夜醒后睡不着, 凌晨三四点醒, 睡不踏实, 夜里容易惊醒]
+            safety_class: clinical
+          - slug: psychophysiological-insomnia
+            title_zh: 条件性觉醒与预期焦虑
+            aliases: [一到床上就清醒, 怕睡不着, 越急越睡不着]
+            safety_class: self-care
+          - slug: cbt-i-core-elements
+            title_zh: 失眠认知行为治疗要素
+            aliases: [CBT-I, 睡眠限制, 压缩睡眠, 失眠自助方法]
+            safety_class: caution
+          - slug: short-term-sleep-meds
+            title_zh: 短期助眠药物与就医边界
+            aliases: [安眠药, 褪黑素当安眠药, 佐匹克隆, 助眠药依赖, 长期吃安眠药, 靠药才睡得着, 安眠药能不能一直吃, 睡不着就要吃药吗]
+            safety_class: clinical
+          - slug: daytime-sleepiness-function
+            title_zh: 白天嗜睡与功能受损
+            aliases: [白天困, 上课睡觉, 打瞌睡, 注意力下降是因为缺觉, 会突然睡着, 上课打瞌睡, 困得撑不住]
+            safety_class: clinical
+      - slug: sleep-disorders
+        title_zh: 睡眠障碍识别
+        children:
+          - slug: snoring-osa-risk
+            title_zh: 打鼾与睡眠呼吸暂停
+            aliases: [打呼, 睡眠呼吸暂停, OSA, 憋气惊醒, 打呼中间停一下, 打着打着没声, 猛吸一口气, 夜里憋醒, 呼吸停几秒, 张嘴睡觉]
+            safety_class: clinical
+          - slug: restless-legs
+            title_zh: 不宁腿综合征
+            aliases: [腿部难受想动, 不宁腿, RLS, 腿里面酸胀想动, 不动就难受, 一动就舒服, 晚上腿停不下来, 腿像有虫爬]
+            safety_class: clinical
+          - slug: parasomnias
+            title_zh: 异态睡眠
+            aliases: [梦游, 说梦话, 噩梦, 夜惊, 睡眠瘫痪, 鬼压床, 睡着后拳打脚踢, 像在演梦里的事, 睡觉掉下床, 梦中喊叫, 睡觉手脚乱动]
+            safety_class: clinical
+          - slug: narcolepsy-signs
+            title_zh: 发作性睡病信号
+            aliases: [突然睡着, 猝倒, 发作性睡病, 大笑腿发软, 一激动就腿软, 白天控制不住睡倒, 上课突然睡过去, 睡够了还是困]
+            safety_class: clinical
+      - slug: sleep-deprivation-risk
+        title_zh: 睡眠剥夺与风险
+        children:
+          - slug: acute-sleep-loss-effects
+            title_zh: 短期缺觉的影响
+            aliases: [熬夜一次的危害, 通宵后状态, 睡眠剥夺反应]
+            safety_class: informational
+          - slug: chronic-short-sleep-risk
+            title_zh: 长期短睡的健康风险
+            aliases: [长期睡不够, 慢性睡眠剥夺, 熬夜致病, 熬夜会得病吗, 长期睡眠不足危害]
+            safety_class: informational
+          - slug: sleep-debt-recovery-limits
+            title_zh: 睡眠债与偿还的限度
+            aliases: [补觉能补回来吗, 周末睡饱, 睡眠负债]
+            safety_class: self-care
+          - slug: driving-drowsiness
+            title_zh: 犯困驾驶与意外
+            aliases: [困了开车, 疲劳驾驶, 睡着骑车, 犯困开车, 困了再撑一段, 撑一下就能到, 熬夜后开车]
+            safety_class: caution
+      - slug: sleep-mood-interaction
+        title_zh: 睡眠与情绪认知双向关系
+        children:
+          - slug: sleep-emotion-regulation
+            title_zh: 睡眠与情绪调节
+            aliases: [缺觉易怒, 睡不着心情差, 情绪差导致失眠, 容易发脾气, 最近爱生气, 缺觉心情差]
+            safety_class: informational
+          - slug: sleep-cognition-learning
+            title_zh: 睡眠与认知学习
+            aliases: [记忆巩固, 熬夜复习效率, 睡眠与考试表现, 通宵复习, 考前熬夜背书, 睡一觉记得更牢, 熬夜刷题效率]
+            safety_class: informational
+          - slug: late-chronotype-students
+            title_zh: 大学作息与晚睡模式
+            aliases: [早上起不来, 第一节翘课, 宿舍熄灯后睡不着, 晚间效率高, 早课起不来, 夜猫子起不来]
+            safety_class: self-care
+          - slug: shift-social-schedule-conflict
+            title_zh: 课程安排与节律冲突
+            aliases: [早八起不来, 晚上自习白天睡觉, 作息和课表冲突, 值班后白天睡觉, 夜班后作息乱, 课表和生物钟对不上]
+            safety_class: self-care
+
+  # ---------------------------------------------------------------- D3
+  - slug: physical-activity
+    title_zh: 身体活动与锻炼
+    title_en: Physical activity and exercise
+    branches:
+      - slug: activity-guidelines
+        title_zh: 活动推荐量
+        children:
+          - slug: adult-aerobic-volume
+            title_zh: 成人有氧推荐量
+            aliases: [每周运动量, 150分钟, 中等强度运动时间, 锻炼多少次]
+            safety_class: self-care
+          - slug: vigorous-equivalent-dose
+            title_zh: 高强度等价剂量
+            aliases: [跑步时间减半, 高强度换算, 75分钟]
+            safety_class: self-care
+          - slug: muscle-strengthening-frequency
+            title_zh: 力量练习频次
+            aliases: [举铁几次一周, 抗阻训练频次, 力量训练频率]
+            safety_class: self-care
+          - slug: older-adult-balance-additional
+            title_zh: 特殊人群的额外建议
+            aliases: [慢性病运动建议, 孕妇运动, 老人平衡练习]
+            safety_class: clinical
+          - slug: youth-activity-dose
+            title_zh: 青少年活动量参照
+            aliases: [每天60分钟, 未成年人运动量, 高中生锻炼]
+            safety_class: self-care
+      - slug: intensity-metrics
+        title_zh: 强度度量
+        children:
+          - slug: met-concept
+            title_zh: 代谢当量 MET
+            aliases: [MET, 代谢当量, 卡路里换算强度]
+            safety_class: informational
+          - slug: moderate-vigorous-definition
+            title_zh: 中等与高强度界定
+            aliases: [什么算中等强度, 微微出汗算吗, 快走强度]
+            safety_class: informational
+          - slug: rpe-perceived-exertion
+            title_zh: 自觉用力程度
+            aliases: [RPE, 自感强度, borg量表, 费力程度]
+            safety_class: self-care
+          - slug: talk-test
+            title_zh: 谈话测试
+            aliases: [能说话不能唱歌, 说话测试定强度]
+            safety_class: self-care
+          - slug: hrmax-zone-methods
+            title_zh: 最大心率与区间算法
+            aliases: [220减年龄, 心率区间怎么算, 储备心率]
+            safety_class: informational
+      - slug: aerobic-training
+        title_zh: 有氧与耐力
+        children:
+          - slug: walking-as-exercise
+            title_zh: 步行作为运动
+            aliases: [走路算锻炼吗, 快走, 校园步行通勤, 万步]
+            safety_class: self-care
+          - slug: running-training-beginner
+            title_zh: 跑步入门与进阶
+            aliases: [新手跑步, 跑走结合, 五公里, 路跑, 夜跑]
+            safety_class: self-care
+          - slug: cycling-swimming-low-impact
+            title_zh: 低冲击有氧选择
+            aliases: [骑车, 游泳, 椭圆机, 跳绳, 不伤膝的有氧]
+            safety_class: self-care
+          - slug: hiit-vigorous-methods
+            title_zh: 高强度间歇训练
+            aliases: [HIIT, 间歇跑, 波比跳, 高效燃脂训练]
+            safety_class: caution
+          - slug: endurance-adaptation-progression
+            title_zh: 耐力适应与渐进
+            aliases: [配速提升, 心肺进步, 训练进阶, 平台期]
+            safety_class: self-care
+          - slug: steps-incidental-activity
+            title_zh: 日常活动与步数
+            aliases: [步数目标, 8000步, 通勤活动量, 非运动消耗]
+            safety_class: self-care
+      - slug: resistance-training
+        title_zh: 抗阻与力量
+        children:
+          - slug: compound-movement-selection
+            title_zh: 复合动作选择
+            aliases: [深蹲, 硬拉, 卧推, 划船, 引体向上, 主要练什么]
+            safety_class: self-care
+          - slug: sets-reps-load-guidance
+            title_zh: 组次与负荷安排
+            aliases: [几组几次, 增肌组数, 力量训练重量怎么选, RM]
+            safety_class: self-care
+          - slug: technique-safety-spine
+            title_zh: 动作技术与脊柱安全
+            aliases: [动作标准, 腰疼是不是姿势错, 代偿, 借力]
+            safety_class: caution
+          - slug: progressive-overload-recovery
+            title_zh: 渐进超负荷与恢复
+            aliases: [加重量原则, 超量恢复, 训练后恢复, 休息日安排]
+            safety_class: self-care
+          - slug: home-no-equipment-options
+            title_zh: 宿舍与无器械方案
+            aliases: [宿舍锻炼, 徒手训练, 弹力带, 无器械计划]
+            safety_class: self-care
+          - slug: gender-beginner-program-design
+            title_zh: 新手与不同目标的项目设计
+            aliases: [女生力量训练, 减脂还是增肌先做, 新手计划怎么排]
+            safety_class: self-care
+      - slug: flexibility-balance
+        title_zh: 柔韧、平衡与热身放松
+        children:
+          - slug: warmup-cooldown
+            title_zh: 热身与放松
+            aliases: [热身多久, 练完拉伸, 冷身, 运动前准备]
+            safety_class: self-care
+          - slug: static-dynamic-stretching
+            title_zh: 静态与动态拉伸
+            aliases: [训练前要不要拉伸, 动态热身, 静态拉伸时间]
+            safety_class: self-care
+          - slug: mobility-range-of-motion
+            title_zh: 关节活动度
+            aliases: [柔韧性差, 髋关节紧, 开肩, 活动度训练]
+            safety_class: self-care
+          - slug: balance-proprioception
+            title_zh: 平衡与本体感觉
+            aliases: [平衡训练, 脚踝不稳, 单腿站]
+            safety_class: self-care
+          - slug: yoga-pilates-mind-body
+            title_zh: 瑜伽、普拉提与身心练习
+            aliases: [瑜伽, 普拉提, 身心运动, 拉伸课]
+            safety_class: self-care
+      - slug: sedentary-behaviour
+        title_zh: 久坐与静态生活方式
+        children:
+          - slug: prolonged-sitting-risk
+            title_zh: 长时间久坐的风险
+            aliases: [久坐危害, 一坐一整天, 上课加自习久坐]
+            safety_class: informational
+          - slug: movement-breaks-every-hour
+            title_zh: 每小时起身活动
+            aliases: [打断久坐, 定时起身, 久坐提醒]
+            safety_class: self-care
+          - slug: screen-time-replacement
+            title_zh: 屏幕时间与活动替代
+            aliases: [刷视频没时间运动, 坐着不动的娱乐, 屏幕时间交换]
+            safety_class: self-care
+          - slug: commuting-active-transport
+            title_zh: 主动通勤与校园出行
+            aliases: [骑车上课, 走路代步, 校园通勤运动]
+            safety_class: self-care
+      - slug: injury-recovery
+        title_zh: 损伤与恢复
+        children:
+          - slug: overuse-injury-signs
+            title_zh: 过度使用损伤信号
+            aliases: [胫骨疼痛, 跑步膝, 跟腱炎, 网球肘, 累积劳损]
+            safety_class: clinical
+          - slug: acute-sprain-management
+            title_zh: 急性扭伤处理
+            aliases: [崴脚怎么办, 冰敷多久, 急性损伤处理, 护具]
+            safety_class: caution
+          - slug: delayed-onset-muscle-soreness
+            title_zh: 延迟性肌肉酸痛
+            aliases: [DOMS, 第二天酸痛, 酸胀还能练吗]
+            safety_class: self-care
+          - slug: return-to-activity-after-injury
+            title_zh: 伤后恢复训练
+            aliases: [伤好了什么时候能练, 减量恢复, 康复训练]
+            safety_class: clinical
+          - slug: red-flags-exercise-cessation
+            title_zh: 立即停止运动的信号
+            aliases: [胸痛还能跑吗, 运动中头晕, 心悸要停吗, 呼吸异常]
+            safety_class: crisis
+      - slug: recovery-adaptation
+        title_zh: 恢复与适应
+        children:
+          - slug: rest-day-planning
+            title_zh: 休息日安排
+            aliases: [要不要休息日, 天天练行不行, 恢复日做什么]
+            safety_class: self-care
+          - slug: sleep-recovery-nutrition
+            title_zh: 睡眠与营养对恢复的作用
+            aliases: [睡不够影响增肌, 训练后吃什么, 恢复窗口]
+            safety_class: self-care
+          - slug: periodization-deload
+            title_zh: 周期化与减量周
+            aliases: [减量周, deload, 训练安排周期, 计划休息一周]
+            safety_class: self-care
+          - slug: overtraining-spectrum
+            title_zh: 过度训练谱系
+            aliases: [练过头, 越练越累, 成绩下降, 过度训练综合征]
+            safety_class: caution
+          - slug: burnout-signs
+            title_zh: 训练倦怠信号
+            aliases: [不想练了, 对运动失去兴趣, 运动倦怠]
+            safety_class: self-care
+      - slug: contextual-exercise
+        title_zh: 情境化运动
+        children:
+          - slug: exam-week-minimal-dose
+            title_zh: 考试周的最小剂量
+            aliases: [期末没时间运动, 复习期怎么保持锻炼, 十分钟运动]
+            safety_class: self-care
+          - slug: fasted-training
+            title_zh: 空腹与晨练
+            aliases: [空腹有氧, 早上没吃饭跑步, 晨练低血糖]
+            safety_class: caution
+          - slug: heat-cold-air-quality
+            title_zh: 高温、低温与空气质量
+            aliases: [雾霾能跑步吗, 天热运动中暑, AQI运动建议, 冬天户外锻炼, 雾霾天能不能运动, 空气差还能跑步, 冬天户外跑步]
+            safety_class: caution
+          - slug: post-drinking-training
+            title_zh: 饮酒后与宿醉运动
+            aliases: [喝完酒能健身吗, 宿醉跑步, 酒后运动脱水]
+            safety_class: caution
+          - slug: menstrual-cycle-training
+            title_zh: 月经期运动
+            aliases: [经期能运动吗, 痛经时锻炼, 月经期力量训练]
+            safety_class: self-care
+          - slug: campus-facility-options
+            title_zh: 校园场地与器材使用
+            aliases: [健身房怎么用, 操场时段, 器材使用, 团体课]
+            safety_class: informational
+          - slug: sports-events-preparation
+            title_zh: 体测与运动会准备
+            aliases: [体测突击, 800米1000米, 引体向上考核, 运动会准备]
+            safety_class: self-care
+
+  # ---------------------------------------------------------------- D4
+  - slug: nutrition-diet
+    title_zh: 营养与饮食
+    title_en: Nutrition and diet
+    branches:
+      - slug: diet-patterns
+        title_zh: 膳食模式与结构
+        children:
+          - slug: chinese-dietary-guidelines-core
+            title_zh: 中国居民膳食指南核心推荐
+            aliases: [膳食指南, 中国居民膳食指南, 膳食宝塔, 平衡膳食宝塔]
+            safety_class: self-care
+          - slug: dietary-guidelines-pattern
+            title_zh: 膳食指南饮食模式参照
+            aliases: [健康饮食模式, 美式膳食指南, DGA, 膳食模式对比]
+            safety_class: self-care
+          - slug: dash-pattern
+            title_zh: 得舒饮食
+            aliases: [DASH, 得舒饮食, 控盐降压饮食]
+            safety_class: self-care
+          - slug: mediterranean-pattern
+            title_zh: 地中海饮食
+            aliases: [地中海饮食, 橄榄油坚果饮食]
+            safety_class: self-care
+          - slug: plant-forward-variety
+            title_zh: 食物多样与植物为主
+            aliases: [食物多样化, 每天吃多少种, 粗细搭配, 荤素搭配]
+            safety_class: self-care
+      - slug: meal-structure
+        title_zh: 餐次与进食结构
+        children:
+          - slug: regular-meals-skipping
+            title_zh: 规律进餐与不吃早餐
+            aliases: [不吃早餐, 三餐不规律, 忘记吃饭, 饥一顿饱一顿]
+            safety_class: self-care
+          - slug: late-night-eating
+            title_zh: 夜宵与晚间进食
+            aliases: [吃夜宵, 半夜饿, 晚上十点吃东西, 夜宵会不会胖]
+            safety_class: self-care
+          - slug: eating-out-canteen-choices
+            title_zh: 食堂与外食选餐
+            aliases: [食堂怎么点, 外卖选择, 重油重盐, 打饭搭配]
+            safety_class: self-care
+          - slug: snack-selection
+            title_zh: 零食与加餐选择
+            aliases: [零食吃什么, 加餐, 下午茶, 薯片奶茶]
+            safety_class: self-care
+          - slug: label-reading-energy-density
+            title_zh: 营养标签与能量密度
+            aliases: [看营养成分表, 每100克还是每份, 能量密度, 配料表顺序]
+            safety_class: informational
+      - slug: energy-balance-diet
+        title_zh: 能量与卡路里
+        children:
+          - slug: energy-coefficients
+            title_zh: 产能营养素系数
+            aliases: [一克脂肪多少热量, 449系数, 千卡与千焦换算, 大卡]
+            safety_class: informational
+          - slug: calorie-intake-estimate
+            title_zh: 每日摄入能量估算
+            aliases: [一天吃多少热量, 卡路里怎么算, 估算摄入]
+            safety_class: caution
+          - slug: energy-density-satiety
+            title_zh: 能量密度与饱腹感
+            aliases: [低热量高饱腹, 为什么容易饿, 体积食物]
+            safety_class: self-care
+          - slug: portion-sizes
+            title_zh: 食物份量与估重
+            aliases: [一份是多少, 手掌估量, 生熟重量, 一碗米饭热量]
+            safety_class: informational
+          - slug: food-composition-data
+            title_zh: 食物成分与营养数据
+            aliases: [食物成分表, 每100克营养, 营养数据库, 热量查询]
+            safety_class: informational
+      - slug: macronutrients
+        title_zh: 宏量营养素
+        children:
+          - slug: carbohydrate-quality
+            title_zh: 碳水质量与全谷物
+            aliases: [精制碳水, 全谷物, 粗细粮, 控碳水, 主食减量]
+            safety_class: self-care
+          - slug: added-sugars-sweetened-drinks
+            title_zh: 添加糖与含糖饮料
+            aliases: [奶茶, 含糖饮料, 无糖饮料, 游离糖, 一天糖摄入上限]
+            safety_class: self-care
+          - slug: protein-requirements
+            title_zh: 蛋白质需要量与来源
+            aliases: [每天吃多少蛋白, 蛋白质够不够, 植物蛋白, 鸡蛋牛奶豆类]
+            safety_class: self-care
+          - slug: protein-distribution-timing
+            title_zh: 蛋白质分配与时机
+            aliases: [每餐蛋白量, 训练后蛋白, 蛋白质分布]
+            safety_class: self-care
+          - slug: fat-types-limit
+            title_zh: 脂肪类型与摄入限制
+            aliases: [饱和脂肪, 反式脂肪, 不饱和脂肪, 油炸食品, 坚果脂肪]
+            safety_class: self-care
+          - slug: saturated-fat-limit
+            title_zh: 饱和脂肪上限
+            aliases: [饱和脂肪比例, 少黄油肥肉, 心血管饮食]
+            safety_class: self-care
+          - slug: fibre-intake
+            title_zh: 膳食纤维摄入
+            aliases: [纤维不足, 每天纤维量, 蔬菜水果全谷纤维]
+            safety_class: self-care
+      - slug: micronutrients-water
+        title_zh: 微量营养素与水
+        children:
+          - slug: calcium-vitamin-d
+            title_zh: 钙与维生素 D
+            aliases: [补钙, 维生素D缺乏, 晒太阳补D, 奶制品钙]
+            safety_class: self-care
+          - slug: iron-folate
+            title_zh: 铁与叶酸
+            aliases: [缺铁, 铁吸收, 动物性铁, 植物性铁, 叶酸]
+            safety_class: clinical
+          - slug: iodine-salt
+            title_zh: 碘与碘盐
+            aliases: [碘缺乏, 加碘盐, 海带紫菜, 不用碘盐]
+            safety_class: informational
+          - slug: sodium-intake
+            title_zh: 钠盐摄入
+            aliases: [每天多少盐, 控盐, 高钠, 外卖很咸, 隐形盐]
+            safety_class: self-care
+          - slug: potassium-intake
+            title_zh: 钾与果蔬
+            aliases: [补钾, 高钾食物, 果蔬摄入不足]
+            safety_class: informational
+          - slug: magnesium-zinc
+            title_zh: 镁与锌
+            aliases: [缺镁, 补锌, 锌与免疫, 镁与睡眠]
+            safety_class: informational
+          - slug: vitamin-b-complex-b12
+            title_zh: B 族与维生素 B12
+            aliases: [维生素B, B12缺乏, 口角炎, 素食者B12]
+            safety_class: clinical
+          - slug: vitamin-c
+            title_zh: 维生素 C
+            aliases: [维C, 坏血病, 感冒吃维C, 水果维生素C]
+            safety_class: informational
+          - slug: water-electrolyte-needs
+            title_zh: 水与电解质需要量
+            aliases: [一天喝多少水, 口渴, 补水, 运动出汗补电解质, 喝水少, 一天八杯水, 不渴要不要喝, 出汗多补什么]
+            safety_class: self-care
+      - slug: weight-management
+        title_zh: 体重与身体成分管理
+        children:
+          - slug: healthy-weight-range
+            title_zh: 健康体重范围
+            aliases: [标准体重, 理想体重, 我是不是太瘦, 体重多少正常]
+            safety_class: caution
+          - slug: gradual-weight-loss-rate
+            title_zh: 减重速率
+            aliases: [一周瘦多少合适, 减重速度, 快速减肥, 掉秤太快]
+            safety_class: caution
+          - slug: weight-regain-maintenance
+            title_zh: 体重维持与回升
+            aliases: [反弹, 减肥后复胖, 维持体重, 溜溜球效应]
+            safety_class: self-care
+          - slug: weight-cycling-harms
+            title_zh: 反复节食减重的害处
+            aliases: [反复减肥伤身, 体重循环, 节食反弹]
+            safety_class: caution
+          - slug: fat-loss-muscle-preservation
+            title_zh: 减脂与保肌
+            aliases: [减脂不掉肌肉, 蛋白够不够, 力量训练保肌肉, 热量缺口大小]
+            safety_class: self-care
+          - slug: scale-obsession-frequency
+            title_zh: 称重频率与解读
+            aliases: [天天称体重, 早上体重, 体重波动大, 称多了焦虑]
+            safety_class: self-care
+      - slug: disordered-eating
+        title_zh: 进食行为与失调
+        children:
+          - slug: restrictive-eating-warning-signs
+            title_zh: 限制性进食的警示
+            aliases: [只吃一点点, 害怕吃饭, 严格忌口, 不吃主食]
+            safety_class: clinical
+          - slug: binge-eating-episodes
+            title_zh: 暴食发作
+            aliases: [暴食, 停不下来地吃, 一口气吃很多, 深夜暴食]
+            safety_class: clinical
+          - slug: compensatory-behaviours-harm
+            title_zh: 清除行为的危害
+            aliases: [催吐, 吃完后悔, 泻药减肥, 过度运动抵消]
+            safety_class: crisis
+          - slug: body-image-dissatisfaction
+            title_zh: 体像不满
+            aliases: [嫌自己胖, 照镜子难受, 身材焦虑, 白幼瘦]
+            safety_class: clinical
+          - slug: diet-culture-mindset
+            title_zh: 饮食文化与道德化标签
+            aliases: [罪恶感食物, 吃不胖的食物, 干净饮食, 放纵餐]
+            safety_class: self-care
+          - slug: meal-replacement-products
+            title_zh: 代餐产品使用边界
+            aliases: [代餐奶昔, 只喝代餐, 减肥糖果, 代餐能代替正餐吗]
+            safety_class: caution
+          - slug: sports-supplement-risk
+            title_zh: 运动补剂与增肌产品风险
+            aliases: [蛋白粉安全吗, 增肌粉, 违禁增肌补剂, 左旋肉碱, 网购减肥药]
+            safety_class: clinical
+      - slug: supplements-sports-nutrition
+        title_zh: 补剂与运动营养
+        children:
+          - slug: supplement-necessity-principle
+            title_zh: 补剂必要性与食物优先
+            aliases: [要不要吃补剂, 保健品有用吗, 食补优先]
+            safety_class: informational
+          - slug: protein-powder-use
+            title_zh: 蛋白粉使用
+            aliases: [乳清蛋白, 一天几勺蛋白粉, 蛋白粉伤肾吗]
+            safety_class: caution
+          - slug: creatine-use
+            title_zh: 肌酸使用
+            aliases: [肌酸怎么吃, 肌酸伤肾吗, 一水肌酸]
+            safety_class: caution
+          - slug: multivitamin-evidence
+            title_zh: 复合维生素证据
+            aliases: [多维片, 维生素补充剂有没有用, 过量维生素]
+            safety_class: caution
+          - slug: vitamin-excess-risk
+            title_zh: 维生素过量风险
+            aliases: [维生素中毒, 脂溶性维生素过量, 大剂量维C]
+            safety_class: caution
+          - slug: pre-post-workout-nutrition
+            title_zh: 训练前后营养
+            aliases: [练前吃什么, 练后补充, 训练窗口, 碳水加蛋白]
+            safety_class: self-care
+          - slug: hydration-strategies
+            title_zh: 补水策略
+            aliases: [运动中喝水, 一次性喝太多, 电解质水, 长跑补水]
+            safety_class: self-care
+          - slug: endurance-fueling
+            title_zh: 耐力项目的能量补充
+            aliases: [长跑补给, 能量胶, 比赛吃东西, 糖原]
+            safety_class: self-care
+      - slug: beverages
+        title_zh: 饮品
+        children:
+          - slug: water-intake-guidance
+            title_zh: 饮水建议
+            aliases: [八杯水, 喝够水, 喝水时间, 不渴也要喝吗]
+            safety_class: self-care
+          - slug: sugar-sweetened-beverage-limits
+            title_zh: 含糖饮料限量
+            aliases: [可乐, 果汁饮料, 奶茶糖分, 饮料热量]
+            safety_class: self-care
+          - slug: energy-drinks
+            title_zh: 能量饮料
+            aliases: [红牛, 魔爪, 功能饮料, 一天几罐能量饮料, 提神饮料]
+            safety_class: caution
+          - slug: tea-coffee-caffeine
+            title_zh: 茶与咖啡
+            aliases: [每天咖啡量, 咖啡因上限, 喝茶提神, 咖啡加糖]
+            safety_class: self-care
+          - slug: alcohol-intake-limits
+            title_zh: 饮酒限量
+            aliases: [喝多少算多, 标准饮酒单位, 少喝点没事吧, 安全饮酒量]
+            safety_class: caution
+          - slug: non-nutritive-sweeteners
+            title_zh: 非糖甜味剂
+            aliases: [代糖, 赤藓糖醇, 阿斯巴甜, 0糖0卡]
+            safety_class: informational
+      - slug: food-safety
+        title_zh: 食品安全
+        children:
+          - slug: takeout-storage
+            title_zh: 外卖与剩餐存放
+            aliases: [隔夜菜, 放冰箱多久, 外卖不新鲜, 剩饭能不能吃]
+            safety_class: caution
+          - slug: undercooked-food-risks
+            title_zh: 生食与未熟风险
+            aliases: [生鱼片, 半熟蛋, 醉虾, 未熟肉类寄生虫]
+            safety_class: caution
+          - slug: nitrate-mouldy-grain
+            title_zh: 亚硝酸盐与霉变食物
+            aliases: [腌菜, 亚硝酸盐, 发霉粮食, 黄曲霉毒素]
+            safety_class: caution
+          - slug: food-handling-hygiene
+            title_zh: 食品处理卫生
+            aliases: [宿舍做饭卫生, 生熟分开, 洗手, 餐具消毒]
+            safety_class: self-care
+          - slug: food-poisoning-signs
+            title_zh: 食物中毒信号与处理
+            aliases: [拉肚子呕吐, 吃了不对劲, 急性胃肠炎, 上吐下泻]
+            safety_class: clinical
+      - slug: special-diets
+        title_zh: 特殊饮食模式
+        children:
+          - slug: vegetarian-pattern
+            title_zh: 素食模式
+            aliases: [吃素, 素食, 蛋奶素, 纯素, 素食够不够蛋白]
+            safety_class: self-care
+          - slug: vegan-planning
+            title_zh: 纯素膳食规划
+            aliases: [全素, vegan, 纯素要补什么, B12与铁]
+            safety_class: caution
+          - slug: lactose-intolerance-management
+            title_zh: 乳糖不耐受应对
+            aliases: [喝牛奶拉肚子, 乳糖不耐, 无乳糖奶, 酸奶代替]
+            safety_class: self-care
+          - slug: gluten-free-medical
+            title_zh: 无麸质的医学指征
+            aliases: [无麸质饮食, 麸质敏感, 乳糜泻, 不吃面食]
+            safety_class: clinical
+          - slug: halal-religious-diets
+            title_zh: 宗教与民族饮食
+            aliases: [清真饮食, 清真食堂, 宗教禁忌食物]
+            safety_class: informational
+          - slug: ketogenic-high-fat
+            title_zh: 高脂与生酮饮食
+            aliases: [生酮, 断食减重, 极低碳水, 轻断食]
+            safety_class: clinical
+          - slug: allergy-management-campus
+            title_zh: 食物过敏与校园管理
+            aliases: [食物过敏, 花生过敏, 海鲜过敏, 食堂过敏原]
+            safety_class: clinical
+
+  # ---------------------------------------------------------------- D5
+  - slug: mental-emotional
+    title_zh: 心理与情绪
+    title_en: Mental health and emotion
+    branches:
+      - slug: stress-mechanisms
+        title_zh: 压力机制
+        children:
+          - slug: acute-stress-response
+            title_zh: 急性应激反应
+            aliases: [紧张反应, 心跳加速手心出汗, 战斗或逃跑, 应激]
+            safety_class: informational
+          - slug: chronic-stress-load
+            title_zh: 慢性压力负荷
+            aliases: [压力很大, 长期紧绷, 压力累积, 耗竭感]
+            safety_class: self-care
+          - slug: stress-bounds
+            title_zh: 压力的双面性
+            aliases: [适度压力有益, 压力一定有害吗, 焦虑是动力吗]
+            safety_class: informational
+          - slug: recovery-activation-balance
+            title_zh: 恢复与激活的平衡
+            aliases: [放松不下来, 无法切换, 休息也累, 一直待机]
+            safety_class: self-care
+          - slug: uncertainty-intolerance
+            title_zh: 不确定性不耐受
+            aliases: [受不了未知, 一定要个答案, 反复确认, 害怕不确定]
+            safety_class: self-care
+      - slug: emotion-regulation-skills
+        title_zh: 情绪识别与调节
+        children:
+          - slug: emotion-awareness-labeling
+            title_zh: 情绪觉察与命名
+            aliases: [不知道自己什么情绪, 情绪说不清, 识别情绪, 给情绪贴标签]
+            safety_class: self-care
+          - slug: cognitive-reappraisal
+            title_zh: 认知重评
+            aliases: [换个角度想, 想法不等于事实, 改变看法, 认知调节]
+            safety_class: self-care
+          - slug: distress-tolerance-skills
+            title_zh: 痛苦耐受技能
+            aliases: [扛过去的方法, 情绪上头怎么办, 急就措施, DBT技能]
+            safety_class: self-care
+          - slug: breathing-muscle-relaxation
+            title_zh: 呼吸与肌肉放松
+            aliases: [深呼吸, 腹式呼吸, 渐进式肌肉放松, 放松训练, 478呼吸]
+            safety_class: self-care
+          - slug: grounding-techniques
+            title_zh: 着陆技术
+            aliases: [grounding, 五感落地, 恐慌时稳住自己, 回到当下]
+            safety_class: self-care
+          - slug: rumination-breaking
+            title_zh: 反刍中断
+            aliases: [反复想同一件事, 脑子里停不下来, 越想越难受, 反刍]
+            safety_class: self-care
+          - slug: self-compassion-techniques
+            title_zh: 自我关怀
+            aliases: [对自己好一点, 自我批评太重, 自我同情, 允许自己不完美]
+            safety_class: self-care
+          - slug: behavioural-activation-basics
+            title_zh: 行为激活基础
+            aliases: [不想动但还是做, 从行动带动情绪, 安排有乐趣的事, 行为激活]
+            safety_class: self-care
+          - slug: mindfulness-practice-evidence
+            title_zh: 正念练习与证据边界
+            aliases: [冥想, 正念, 觉察练习, 正念有用吗, 冥想APP]
+            safety_class: self-care
+      - slug: low-mood-depression
+        title_zh: 情绪低落与抑郁
+        children:
+          - slug: low-mood-normalisation
+            title_zh: 情绪低落的正常化
+            aliases: [心情不好, emo, 难过, 情绪低谷, 提不起劲]
+            safety_class: self-care
+          - slug: depression-symptoms-signs
+            title_zh: 抑郁常见表现
+            aliases: [抑郁症状, 对什么都没兴趣, 快感缺失, 精力差, 注意力差, 提不起劲, 什么都不想做, 高兴不起来]
+            safety_class: clinical
+          - slug: depression-course-expectation
+            title_zh: 抑郁的过程与预期
+            aliases: [多久会好, 会不会一直这样, 好转需要多长时间]
+            safety_class: clinical
+          - slug: help-seeking-depression
+            title_zh: 抑郁求助路径
+            aliases: [抑郁了该怎么办, 要不要去看心理科, 找谁帮忙]
+            safety_class: clinical
+          - slug: self-harm-warning-signs
+            title_zh: 自伤信号
+            aliases: [自伤, 划手, 伤害自己, 用疼痛缓解, 手腕痕迹]
+            safety_class: crisis
+          - slug: suicidal-thoughts-immediate-steps
+            title_zh: 自杀意念与即时步骤
+            aliases: [不想活了, 有轻生念头, 想消失, 活着没意思, 自杀]
+            safety_class: crisis
+      - slug: anxiety-worry
+        title_zh: 焦虑与担忧
+        children:
+          - slug: anxiety-function-normalisation
+            title_zh: 焦虑的功能与正常化
+            aliases: [焦虑是正常的吗, 紧张说明在乎, 焦虑有什么用]
+            safety_class: informational
+          - slug: panic-attack-steps
+            title_zh: 惊恐发作应对
+            aliases: [惊恐发作, 突然喘不上气, 心跳快要死了, 惊恐时怎么办]
+            safety_class: caution
+          - slug: social-anxiety-campus
+            title_zh: 社交焦虑与校园场景
+            aliases: [社恐, 不敢发言, 怕被人看, 上台紧张, 打招呼难受]
+            safety_class: self-care
+          - slug: generalized-worry-management
+            title_zh: 广泛担忧管理
+            aliases: [什么都担心, 灾难化想象, 闲不下来地担心, 过度忧虑]
+            safety_class: self-care
+          - slug: test-anxiety-intervention
+            title_zh: 考试焦虑干预
+            aliases: [考试紧张, 大考发挥失常, 考前慌, 面试焦虑]
+            safety_class: self-care
+          - slug: avoidance-cycle-breaking
+            title_zh: 回避循环打断
+            aliases: [越躲越怕, 逃避让自己更难受, 不敢去, 回避行为]
+            safety_class: self-care
+      - slug: loneliness-belonging
+        title_zh: 孤独与归属
+        children:
+          - slug: loneliness-normalisation
+            title_zh: 孤独感的正常化
+            aliases: [孤单, 没人陪, 刚到学校很孤独, 被孤立]
+            safety_class: self-care
+          - slug: social-comparison-online
+            title_zh: 线上社交比较
+            aliases: [刷朋友圈更焦虑, 别人都过得很好, 比较心理, 点赞焦虑]
+            safety_class: self-care
+          - slug: friendship-maintenance-effort
+            title_zh: 友谊维护与主动
+            aliases: [不知道怎么交朋友, 朋友越来越少, 主动联系别人]
+            safety_class: self-care
+          - slug: belonging-uncertainty
+            title_zh: 归属感与身份不确定
+            aliases: [觉得自己格格不入, 不属于这里, 融不进宿舍]
+            safety_class: self-care
+      - slug: self-esteem-identity
+        title_zh: 自尊与自我认同
+        children:
+          - slug: self-worth-source-diversification
+            title_zh: 自我价值的来源多样化
+            aliases: [只靠成绩定义自己, 一次失败就崩, 我值不值得]
+            safety_class: self-care
+          - slug: perfectionism-management
+            title_zh: 完美主义管理
+            aliases: [必须做到最好, 全或无, 不能出错, 高标准压垮自己]
+            safety_class: self-care
+          - slug: imposter-phenomenon
+            title_zh: 冒名顶替感
+            aliases: [觉得自己是骗子, 怕被拆穿, 侥幸才进来]
+            safety_class: self-care
+          - slug: academic-identity
+            title_zh: 学业与专业认同
+            aliases: [不喜欢自己的专业, 选错专业, 学这个有意义吗, 转专业纠结]
+            safety_class: self-care
+          - slug: future-career-anxiety
+            title_zh: 未来与就业焦虑
+            aliases: [毕业就失业, 考研还是工作, 看不到前途, 就业压力]
+            safety_class: self-care
+          - slug: meaning-emptiness-coping
+            title_zh: 意义感与空虚应对
+            aliases: [空虚, 没意思, 不知道为了什么, 摆烂又心慌]
+            safety_class: self-care
+          - slug: body-image-acceptance
+            title_zh: 身体意象接纳
+            aliases: [对外貌不自信, 嫌自己矮, 长相焦虑, 身材不满意]
+            safety_class: self-care
+      - slug: motivation-procrastination
+        title_zh: 动机与拖延
+        children:
+          - slug: procrastination-mechanism
+            title_zh: 拖延的机制
+            aliases: [拖延症, 明知该做却不做, 一直推, 情绪性拖延]
+            safety_class: self-care
+          - slug: task-initiation-strategies
+            title_zh: 启动任务策略
+            aliases: [开头最难, 怎么开始, 五分钟起步, 打开书就好]
+            safety_class: self-care
+          - slug: small-step-implementation
+            title_zh: 小步与执行意图
+            aliases: [拆成小任务, 第一步很小, 微习惯]
+            safety_class: self-care
+          - slug: environmental-friction-design
+            title_zh: 环境与摩擦设计
+            aliases: [把手机放远, 增加分心的难度, 去图书馆, 环境安排]
+            safety_class: self-care
+          - slug: reward-bundling
+            title_zh: 奖赏与诱惑捆绑
+            aliases: [边运动边听剧, 做完奖励自己, 绑定喜欢的东西]
+            safety_class: self-care
+          - slug: self-determination-motivation
+            title_zh: 自主、胜任与关联
+            aliases: [没有内在动力, 被迫做就不想做, 找不到意义, 自主感]
+            safety_class: self-care
+          - slug: grade-pressure-self-talk
+            title_zh: 成绩压力与自我对话
+            aliases: [成绩代表我, 排名焦虑, 比不过别人, 自我批评]
+            safety_class: self-care
+          - slug: academic-burnout-stages
+            title_zh: 学业倦怠阶段
+            aliases: [学不动了, 厌学, 麻木, 效率归零, 毕设没动力]
+            safety_class: self-care
+      - slug: interpersonal-family
+        title_zh: 人际与家庭
+        children:
+          - slug: roommate-conflict-skills
+            title_zh: 室友冲突处理
+            aliases: [宿舍矛盾, 作息不同, 卫生问题, 室友不说话, 和室友闹僵, 宿舍关系紧张, 室友冷战]
+            safety_class: self-care
+          - slug: boundary-assertion-skills
+            title_zh: 边界与拒绝
+            aliases: [不好意思拒绝, 讨好, 被人要求很累, 学会说不]
+            safety_class: self-care
+          - slug: romantic-relationship-breakup
+            title_zh: 亲密关系与分手
+            aliases: [失恋, 分手难受, 恋爱冲突, 走不出来, 分手后不在状态, 失恋影响学习, 感情受挫要不要咨询]
+            safety_class: self-care
+          - slug: relationship-safety-violence
+            title_zh: 关系中的暴力与胁迫
+            aliases: [被动手, 控制欲强, 威胁, 家庭暴力, 强制发生关系]
+            safety_class: crisis
+          - slug: family-expectation-pressure
+            title_zh: 家庭期待与压力
+            aliases: [父母要求高, 家里不支持, 催我考公, 和爸妈沟通不了]
+            safety_class: self-care
+          - slug: family-loss-grief
+            title_zh: 丧失与哀伤
+            aliases: [亲人去世, 家里出事, 悲伤, 哀悼]
+            safety_class: clinical
+          - slug: disclosure-support-choosing
+            title_zh: 求助时的倾诉与告知
+            aliases: [要不要告诉家里, 跟谁说不出口, 求助怎么开口]
+            safety_class: self-care
+      - slug: psychological-distress-signs
+        title_zh: 心理困扰的识别与求助
+        children:
+          - slug: functional-impairment-threshold
+            title_zh: 何时需要专业帮助
+            aliases: [到什么程度要就医, 影响生活了, 扛不住的标准]
+            safety_class: clinical
+          - slug: first-episode-psychosis-signs
+            title_zh: 首发精神症状信号
+            aliases: [听到别人听不到的, 被害感, 觉得被监视, 言行异常]
+            safety_class: crisis
+          - slug: trauma-acute-reactions
+            title_zh: 创伤后的急性反应
+            aliases: [受刺激后, 闪回, 创伤后噩梦, 麻木, 事故后状态]
+            safety_class: clinical
+          - slug: grief-reaction-normalisation
+            title_zh: 哀伤反应的正常范围
+            aliases: [悲伤多久算正常, 走不出来, 哀伤反应]
+            safety_class: clinical
+          - slug: crisis-contact-immediate-steps
+            title_zh: 危机时的即时联络步骤
+            aliases: [现在有危险怎么办, 怎么叫帮助, 陪同就医, 拨打热线]
+            safety_class: crisis
+          - slug: privacy-confidentiality-limits
+            title_zh: 保密与其例外
+            aliases: [咨询会不会告诉老师, 心理中心保密吗, 会被家长知道]
+            safety_class: informational
+          - slug: peer-support-boundaries
+            title_zh: 同伴支持的边界
+            aliases: [朋友向我倾诉怎么办, 我该不该负责, 陪他但我也要求助]
+            safety_class: self-care
+      - slug: therapy-counselling-basics
+        title_zh: 心理咨询与治疗常识
+        children:
+          - slug: when-to-start-counselling
+            title_zh: 什么时候开始心理咨询
+            aliases: [需要咨询吗, 第一次找咨询师, 什么情况去心理科]
+            safety_class: informational
+          - slug: types-effectiveness-overview
+            title_zh: 主要流派与有效性概览
+            aliases: [CBT, 认知行为治疗, 精神动力, 家庭治疗, 哪种咨询好, 咨询有没有用, 心理咨询管用吗, 找哪种咨询师]
+            safety_class: informational
+          - slug: how-therapy-changes-work
+            title_zh: 治疗起效的方式与时间
+            aliases: [咨询多久有效果, 治疗原理, 为什么聊几次就好]
+            safety_class: informational
+          - slug: medication-therapy-combination
+            title_zh: 药物与心理治疗的配合
+            aliases: [要不要吃药, 吃药是不是严重了, 药和咨询一起]
+            safety_class: clinical
+          - slug: medication-side-effects-adherence
+            title_zh: 精神科用药依从与副作用
+            aliases: [副作用困, 自行停药, 体重增加, 抗精神病药副作用]
+            safety_class: clinical
+          - slug: stigma-help-seeking-barriers
+            title_zh: 病耻感与求助障碍
+            aliases: [看心理科丢人, 怕被贴标签, 不想承认有问题]
+            safety_class: self-care
+          - slug: campus-counselling-centre-process
+            title_zh: 校内心理咨询流程
+            aliases: [学校心理中心怎么约, 预约排队, 心理老师, 转介, 什么情况要去咨询, 该不该去做心理咨询, 这算不算要看心理]
+            safety_class: informational
+      - slug: psychological-scales
+        title_zh: 自评量表与筛查
+        children:
+          - slug: phq-9-interpretation
+            title_zh: PHQ-9 抑郁自评解释
+            aliases: [PHQ9, 抑郁量表, 测抑郁的问卷, 抑郁分数]
+            safety_class: clinical
+          - slug: gad-7-interpretation
+            title_zh: GAD-7 焦虑自评解释
+            aliases: [GAD7, 焦虑量表, 焦虑自评]
+            safety_class: clinical
+          - slug: insomnia-severity-index-interpretation
+            title_zh: 失眠严重指数量表解释
+            aliases: [ISI, 失眠量表, 失眠程度测试]
+            safety_class: clinical
+          - slug: audit-c-interpretation
+            title_zh: AUDIT-C 饮酒筛查解释
+            aliases: [AUDIT, 酒依赖筛查, 喝酒量表]
+            safety_class: clinical
+          - slug: ipaq-interpretation
+            title_zh: 国际体力活动问卷解释
+            aliases: [IPAQ, 体力活动量表, 运动量问卷]
+            safety_class: informational
+          - slug: perceived-stress-scale-interpretation
+            title_zh: 知觉压力量表解释
+            aliases: [PSS, PSS-10, 压力测试]
+            safety_class: informational
+          - slug: ucla-loneliness-scale-interpretation
+            title_zh: UCLA 孤独量表解释
+            aliases: [孤独量表, UCLA孤独]
+            safety_class: informational
+          - slug: screen-negative-limitations
+            title_zh: 筛查的局限与阴性含义
+            aliases: [分数低是不是没事, 量表准不准, 自测可信吗]
+            safety_class: clinical
+      - slug: digital-mental-health
+        title_zh: 数字化心理自助
+        children:
+          - slug: self-help-reading-evidence
+            title_zh: 阅读式自助的证据
+            aliases: [看书自助, 心理学科普有用吗, 自助手册]
+            safety_class: self-care
+          - slug: chatbot-app-boundaries
+            title_zh: 聊天型工具的边界
+            aliases: [AI 陪聊有用吗, 心理APP能替代咨询吗, 跟机器人说, 跟 AI 聊有用吗, 心理 APP, 机器人倾诉]
+            safety_class: informational
+          - slug: community-peer-support
+            title_zh: 同伴支持与社群
+            aliases: [心理社团, 树洞, 同辈支持, 线上互助群, 跟同学聊聊, 互助小组, 朋辈帮扶]
+            safety_class: self-care
+          - slug: mood-tracking-effect
+            title_zh: 情绪记录的作用
+            aliases: [记心情, 情绪日记, 打卡情绪, 写下来有用吗]
+            safety_class: self-care
+          - slug: notification-attention-hygiene
+            title_zh: 通知与注意力卫生
+            aliases: [消息太多, 停不下来刷, 注意力涣散, 关掉通知]
+            safety_class: self-care
+
+  # ---------------------------------------------------------------- D6
+  - slug: behaviour-habits
+    title_zh: 行为改变与自我管理
+    title_en: Behaviour change and self-regulation
+    branches:
+      - slug: change-theory
+        title_zh: 行为改变理论
+        children:
+          - slug: com-b-model
+            title_zh: 能力机会动机模型
+            aliases: [COM-B, 做不到是哪种原因, 能力动机机会]
+            safety_class: informational
+          - slug: transtheoretical-stages
+            title_zh: 改变阶段
+            aliases: [TTM, 还没准备好改, 前意向阶段, 矛盾心理, 改变犹豫]
+            safety_class: informational
+          - slug: self-determination-theory
+            title_zh: 自我决定理论
+            aliases: [自主胜任关联, 内在动机, 外在奖励会削弱动机, 奖励反而让人更不想做, 外在奖励副作用, 自主感胜任感归属感]
+            safety_class: informational
+          - slug: planned-behaviour-mechanics
+            title_zh: 计划行为与态度规范
+            aliases: [意图不等于行动, 主观规范, 行为控制感, 知道做不到, 明白但做不到, 意图和行动差距]
+            safety_class: informational
+          - slug: behaviour-change-techniques-taxonomy
+            title_zh: 行为改变技术清单
+            aliases: [BCT, 用什么方法改行为, 干预技术]
+            safety_class: informational
+      - slug: habit-building
+        title_zh: 习惯养成
+        children:
+          - slug: cue-routine-reward-loop
+            title_zh: 线索—惯常行为—奖赏
+            aliases: [习惯回路, 触发点, 习惯怎么形成]
+            safety_class: self-care
+          - slug: habit-stacking
+            title_zh: 习惯叠加
+            aliases: [在已有习惯后加一步, 接在刷牙后面, 习惯绑定]
+            safety_class: self-care
+          - slug: tiny-habits-minimum
+            title_zh: 微习惯与最小可行量
+            aliases: [做一个就好, 两个俯卧撑, 低门槛起步]
+            safety_class: self-care
+          - slug: environment-design-friction
+            title_zh: 环境设计与摩擦调节
+            aliases: [把东西放眼前, 增加坏习惯成本, 降低好习惯成本]
+            safety_class: self-care
+          - slug: implementation-intentions
+            title_zh: 执行意图
+            aliases: [具体到时间地点, 如果…那么…, 提前决定]
+            safety_class: self-care
+          - slug: consistency-over-intensity
+            title_zh: 频率优先于强度
+            aliases: [少量多次, 稳定比猛练重要, 每天一点, 天天一点点, 频率比强度重要, 断断续续没关系]
+            safety_class: self-care
+          - slug: self-efficacy-building
+            title_zh: 自我效能的建立
+            aliases: [相信自己能做到, 成功经验累积, 我能行吗]
+            safety_class: self-care
+      - slug: self-monitoring-feedback
+        title_zh: 自我监测与反馈
+        children:
+          - slug: monitoring-effect-basics
+            title_zh: 记录本身的效应
+            aliases: [记下来就会变, 自我观察的作用, 打卡效应]
+            safety_class: self-care
+          - slug: indicator-selection
+            title_zh: 指标选择：过程与结果
+            aliases: [该记什么, 只看体重不行, 过程指标]
+            safety_class: self-care
+          - slug: feedback-loop-interval
+            title_zh: 反馈周期
+            aliases: [多久看一次趋势, 天天看没意义, 周回顾]
+            safety_class: self-care
+          - slug: trend-reading-single-value
+            title_zh: 趋势与单值解读
+            aliases: [某一天不代表什么, 波动是正常的, 看七天平均]
+            safety_class: informational
+          - slug: data-quality-gaps
+            title_zh: 数据缺口与估算
+            aliases: [漏记了怎么办, 估算不是实际, 没记录不等于没发生]
+            safety_class: informational
+      - slug: goal-planning
+        title_zh: 目标与计划
+        children:
+          - slug: goal-setting-quality
+            title_zh: 目标设定质量
+            aliases: [SMART目标, 目标太空, 目标太多, 定目标的方法]
+            safety_class: self-care
+          - slug: approach-vs-avoidance-goals
+            title_zh: 趋近目标与回避目标
+            aliases: [为了得到 vs 为了不失去, 不要变成否定式目标]
+            safety_class: self-care
+          - slug: values-clarification
+            title_zh: 价值澄清
+            aliases: [什么对我重要, 为什么想做这件事, 价值方向]
+            safety_class: self-care
+          - slug: plan-failure-reason-analysis
+            title_zh: 计划失败的原因分析
+            aliases: [为什么没做到, 计划太满, 低估时间, 排错了序]
+            safety_class: self-care
+          - slug: intention-behaviour-gap
+            title_zh: 意图—行为落差
+            aliases: [想做但没做, 明知故犯, 计划很好执行不了]
+            safety_class: self-care
+          - slug: exam-week-time-blocking
+            title_zh: 考试周时间块安排
+            aliases: [复习排程, 时间块, 番茄钟, 一天怎么排]
+            safety_class: self-care
+          - slug: task-priority-under-pressure
+            title_zh: 压力下的任务取舍
+            aliases: [什么都要做, 先做哪个, 舍弃一部分]
+            safety_class: self-care
+          - slug: workload-recovery-scheduling
+            title_zh: 负荷与恢复的排布
+            aliases: [留出恢复时间, 排太满会崩, 高强度后要低强度]
+            safety_class: self-care
+          - slug: commitment-accountability-devices
+            title_zh: 承诺与问责机制
+            aliases: [找人监督, 公开承诺, 押金机制, 约束自己]
+            safety_class: self-care
+      - slug: maintenance-relapse
+        title_zh: 维持与复发
+        children:
+          - slug: lapse-vs-relapse
+            title_zh: 一次滑坡与复发的差别
+            aliases: [断了一天算失败吗, 偶尔破戒, 一次不算全完]
+            safety_class: self-care
+          - slug: self-compassion-after-lapse
+            title_zh: 滑坡后的自我关怀
+            aliases: [别自我攻击, 破罐破摔, 内疚反而更糟]
+            safety_class: self-care
+          - slug: all-or-nothing-thinking-correction
+            title_zh: 全或无思维纠正
+            aliases: [要么完美要么放弃, 不是零就是一百分]
+            safety_class: self-care
+          - slug: high-risk-situation-planning
+            title_zh: 高风险情境预案
+            aliases: [假期聚餐, 熬夜后, 情绪差的时候容易破功]
+            safety_class: self-care
+          - slug: motivation-fluctuation-normal
+            title_zh: 动机波动是正常的
+            aliases: [一开始热情后来没了, 不想坚持了, 动力会掉]
+            safety_class: self-care
+          - slug: habit-maintenance-schedule
+            title_zh: 习惯维持的节奏
+            aliases: [形成之后怎么保持, 降低频次不失效果]
+            safety_class: self-care
+
+  # ---------------------------------------------------------------- D7
+  - slug: care-navigation
+    title_zh: 就医、预防与健康服务
+    title_en: Care navigation and prevention
+    branches:
+      - slug: when-to-seek-care
+        title_zh: 就医时机与分诊
+        children:
+          - slug: urgent-emergency-signs
+            title_zh: 需要急救的信号
+            aliases: [什么情况叫急救, 立刻去医院, 胸痛呼吸困难, 意识不清]
+            safety_class: crisis
+          - slug: same-day-visit-signs
+            title_zh: 当天就医的信号
+            aliases: [今天就要看病, 高烧不退, 剧烈腹痛, 持续呕吐]
+            safety_class: clinical
+          - slug: routine-vs-urgent-triage
+            title_zh: 常规与紧急的分界
+            aliases: [要不要急着去, 观察几天还是马上看, 分诊]
+            safety_class: clinical
+          - slug: campus-clinic-referral
+            title_zh: 校医院与转诊
+            aliases: [先去校医院, 转诊到大医院, 校医院能看什么]
+            safety_class: informational
+          - slug: red-flag-symptom-checklists
+            title_zh: 红旗征清单
+            aliases: [危险信号, 不能拖的症状, 报警症状]
+            safety_class: crisis
+          - slug: symptom-duration-severity-patterns
+            title_zh: 症状时长与严重度模式
+            aliases: [多久算异常, 越来越重要注意, 间歇性难受]
+            safety_class: clinical
+      - slug: visit-preparation
+        title_zh: 就诊准备与沟通
+        children:
+          - slug: symptom-description-structure
+            title_zh: 症状描述结构
+            aliases: [怎么跟医生说, 说不清症状, 起病时间部位性质]
+            safety_class: informational
+          - slug: record-bring-along
+            title_zh: 需要带的记录与信息
+            aliases: [带检查单, 记录用药史, 告诉医生我在吃什么]
+            safety_class: informational
+          - slug: department-selection
+            title_zh: 科室选择
+            aliases: [挂哪个科, 看心理去哪科, 消化科还是内科]
+            safety_class: informational
+          - slug: second-opinion-when
+            title_zh: 何时寻求第二意见
+            aliases: [诊断不确定, 要不要换医院, 效果不好复诊]
+            safety_class: informational
+          - slug: mental-health-first-visit
+            title_zh: 精神心理科首诊准备
+            aliases: [第一次看心理科, 精神科问诊会问什么, 怕被误解]
+            safety_class: informational
+          - slug: confidentiality-in-clinic
+            title_zh: 门诊保密与家长知情
+            aliases: [医生会告诉家长吗, 未成年人就诊, 隐私]
+            safety_class: informational
+      - slug: medicine-self-care
+        title_zh: 自我药疗与用药安全
+        children:
+          - slug: self-medication-scope
+            title_zh: 自我药疗的范围
+            aliases: [自己买药吃, 什么情况不能自己治, OTC能治什么]
+            safety_class: caution
+          - slug: otc-analgesic-antipyretic
+            title_zh: 解热镇痛非处方药
+            aliases: [退烧药, 对乙酰氨基酚, 布洛芬, 痛经止痛, 头痛吃药]
+            safety_class: caution
+          - slug: antihistamine-cold-meds
+            title_zh: 抗过敏与感冒用药
+            aliases: [氯雷他定, 感冒药混吃, 嗜睡副作用]
+            safety_class: caution
+          - slug: supplement-interaction-risk
+            title_zh: 补剂与药物相互作用
+            aliases: [保健品和药一起吃, 钙铁和药, 相互作用]
+            safety_class: caution
+          - slug: adherence-missed-dose
+            title_zh: 依从性与漏服处理
+            aliases: [忘记吃药, 补服还是跳过, 断续吃药]
+            safety_class: clinical
+          - slug: prescription-sharing-prohibited
+            title_zh: 处方药不得转借
+            aliases: [吃别人的药, 剩药给别人, 分享处方]
+            safety_class: clinical
+          - slug: antibiotic-misuse-harms
+            title_zh: 抗生素滥用危害
+            aliases: [感冒吃消炎药, 抗生素耐药, 自行停抗生素]
+            safety_class: caution
+          - slug: alcohol-medication-interaction
+            title_zh: 酒精与药物相互作用
+            aliases: [吃药能喝酒吗, 头孢配酒, 双硫仑反应]
+            safety_class: caution
+          - slug: storage-expiry
+            title_zh: 药品储存与有效期
+            aliases: [药受潮, 过期药能吃吗, 宿舍存药]
+            safety_class: informational
+      - slug: screening-prevention
+        title_zh: 筛查与预防
+        children:
+          - slug: health-check-frequency
+            title_zh: 体检频率与项目
+            aliases: [要体检吗, 学生体检项目, 一年一次检查, 筛查多久做一次, 一年查几次]
+            safety_class: informational
+          - slug: anaemia-screening
+            title_zh: 贫血筛查
+            aliases: [查血看贫血, 月经多要查铁, 乏力查血红蛋白]
+            safety_class: clinical
+          - slug: vision-hearing-screening
+            title_zh: 视力与听力筛查
+            aliases: [查视力, 配镜复查, 听力下降检查]
+            safety_class: informational
+          - slug: dental-check-cleaning
+            title_zh: 口腔检查与洁牙
+            aliases: [洗牙, 补牙, 口腔检查多久一次]
+            safety_class: informational
+          - slug: bone-peak-mass-prevention
+            title_zh: 峰值骨量与长期骨骼健康
+            aliases: [年轻时存骨量, 钙与运动防骨质疏松]
+            safety_class: self-care
+          - slug: cardiometabolic-risk-factor-meaning
+            title_zh: 心代谢危险因素的意义
+            aliases: [血压血脂要早管, 年轻人风险因素, 家族史]
+            safety_class: informational
+          - slug: skin-sun-protection-baseline
+            title_zh: 防晒与皮肤基线
+            aliases: [防晒有必要吗, 紫外线与皮肤, 痣要留意吗]
+            safety_class: self-care
+      - slug: vaccination-infectious
+        title_zh: 疫苗与传染病
+        children:
+          - slug: hpv-vaccine-basics
+            title_zh: HPV 疫苗常识
+            aliases: [九价, HPV要不要打, 男生能打HPV疫苗吗, 疫苗年龄, 过了 26 岁打 HPV, 男生要不要打疫苗, 打完疫苗还要筛查吗]
+            safety_class: informational
+          - slug: influenza-vaccine-timing
+            title_zh: 流感疫苗与时机
+            aliases: [打流感疫苗, 什么时候接种, 每年都要打吗]
+            safety_class: informational
+          - slug: hepatitis-b-vaccine
+            title_zh: 乙肝疫苗
+            aliases: [乙肝抗体, 补种乙肝, 三项检查]
+            safety_class: informational
+          - slug: tb-awareness-campus
+            title_zh: 结核识别与校园防控
+            aliases: [肺结核, 咳嗽很久, 宿舍结核接触]
+            safety_class: clinical
+          - slug: hiv-std-prevention-basics
+            title_zh: 艾滋与性传播感染预防
+            aliases: [HIV预防, 安全套能防什么, 窗口期, 检测]
+            safety_class: clinical
+          - slug: std-testing-access
+            title_zh: 性传播感染检测与就医
+            aliases: [去哪里检测, 匿名检测, 梅毒淋病检查]
+            safety_class: clinical
+          - slug: post-exposure-care
+            title_zh: 暴露后处置
+            aliases: [高危行为后怎么办, 阻断药, 72小时]
+            safety_class: crisis
+          - slug: infectious-outbreak-campus-response
+            title_zh: 传染病暴发的校园应对
+            aliases: [诺如病毒, 宿舍聚集发病, 隔离与报告]
+            safety_class: informational
+      - slug: sexual-reproductive-health
+        title_zh: 性与生殖健康
+        children:
+          - slug: consent-boundaries
+            title_zh: 同意与边界
+            aliases: [性同意, 不愿意就是不愿意, 边界与尊重]
+            safety_class: clinical
+          - slug: contraception-methods-efficacy
+            title_zh: 避孕方式与有效性
+            aliases: [避孕套, 短效避孕药, 安全期, 体外, 有效率]
+            safety_class: clinical
+          - slug: emergency-contraception-window
+            title_zh: 紧急避孕的时间窗
+            aliases: [事后避孕药, 72小时, 紧急避孕怎么用]
+            safety_class: clinical
+          - slug: menstrual-irregularity-causes
+            title_zh: 月经异常的可能原因
+            aliases: [月经推迟, 周期乱, 闭经, 经量变多]
+            safety_class: clinical
+          - slug: dysmenorrhoea-management
+            title_zh: 痛经的处理
+            aliases: [痛经怎么办, 月经止痛, 宫寒是不是真的]
+            safety_class: clinical
+          - slug: pcos-features-management
+            title_zh: 多囊卵巢综合征
+            aliases: [PCOS, 多囊, 肥胖加月经不调加痤疮]
+            safety_class: clinical
+          - slug: pregnancy-options-support
+            title_zh: 意外妊娠的选择与支持
+            aliases: [意外怀孕, 可咨询的渠道, 决策支持]
+            safety_class: clinical
+          - slug: pelvic-floor-athletic-considerations
+            title_zh: 盆底与运动相关注意
+            aliases: [运动漏尿, 盆底肌, 跳跃时不适]
+            safety_class: clinical
+          - slug: testicular-self-check
+            title_zh: 睾丸自检
+            aliases: [男生自查, 睾丸肿块, 精索静脉曲张]
+            safety_class: clinical
+          - slug: sexual-health-question-clarity
+            title_zh: 性健康疑问的求助路径
+            aliases: [难以启齿的问题问谁, 性少数与健康咨询, 匿名咨询]
+            safety_class: informational
+      - slug: chronic-conditions
+        title_zh: 慢性状况的校园管理
+        children:
+          - slug: asthma-exercise-management
+            title_zh: 哮喘与运动管理
+            aliases: [运动性哮喘, 跑步喘, 随身携带吸入剂]
+            safety_class: clinical
+          - slug: type1-diabetes-college-life
+            title_zh: 1 型糖尿病的大学日常
+            aliases: [胰岛素与作息, 食堂碳水计算, 夜间低血糖]
+            safety_class: clinical
+          - slug: epilepsy-safety-planning
+            title_zh: 癫痫与安全安排
+            aliases: [发作时旁人怎么做, 睡眠剥夺诱发, 独自游泳风险]
+            safety_class: clinical
+          - slug: migraine-identification
+            title_zh: 偏头痛识别与管理
+            aliases: [偏头痛, 头痛伴恶心, 头痛触发因素]
+            safety_class: clinical
+          - slug: ibs-longterm-strategies
+            title_zh: 肠易激的长期策略
+            aliases: [IBS调理, 应激相关胃肠症状]
+            safety_class: clinical
+          - slug: thyroid-disorder-longterm
+            title_zh: 甲状腺疾病的长期管理
+            aliases: [甲减要长期吃药, 复查频率, 孕期甲功]
+            safety_class: clinical
+          - slug: allergy-anaphylaxis-emergency
+            title_zh: 过敏与严重过敏反应急救
+            aliases: [过敏性休克, 肾上腺素笔, 吃完肿了呼吸困难]
+            safety_class: crisis
+          - slug: adhd-accommodation-clarification
+            title_zh: 注意缺陷与学业支持澄清
+            aliases: [ADHD怎么办, 注意力障碍, 学习支持]
+            safety_class: clinical
+          - slug: injury-adapted-training
+            title_zh: 伤病后的适应性训练
+            aliases: [受伤了还能练什么, 替代训练, 康复期活动]
+            safety_class: clinical
+      - slug: insurance-access
+        title_zh: 医保、费用与资源
+        children:
+          - slug: student-medical-insurance-scope
+            title_zh: 大学生医保范围
+            aliases: [学平险, 城乡居民医保, 报销比例]
+            safety_class: informational
+          - slug: reimbursement-flow
+            title_zh: 报销流程
+            aliases: [怎么报, 发票与转诊单, 异地就医]
+            safety_class: informational
+          - slug: counselling-costs-options
+            title_zh: 心理咨询费用与选择
+            aliases: [校外咨询多少钱, 校内免费咨询, 低价渠道]
+            safety_class: informational
+          - slug: campus-health-resources-map
+            title_zh: 校园健康资源清单
+            aliases: [校医院在哪, 心理中心位置, 学生事务办]
+            safety_class: informational
+          - slug: financial-hardship-support-channel
+            title_zh: 经济困难的支持渠道
+            aliases: [没钱看病, 临时困难补助, 资助政策]
+            safety_class: informational
+      - slug: emergency-crisis-lines
+        title_zh: 危机与求助渠道
+        children:
+          - slug: national-mental-health-hotline
+            title_zh: 全国统一心理援助热线
+            aliases: [心理热线, 援助电话, 24小时热线]
+            safety_class: crisis
+          - slug: emergency-number-120
+            title_zh: 急救电话
+            aliases: [120, 叫救护车, 打急救电话怎么说]
+            safety_class: crisis
+          - slug: campus-crisis-contacts
+            title_zh: 校内危机联系人
+            aliases: [辅导员电话, 学校值班, 心理中心紧急联系]
+            safety_class: crisis
+          - slug: hospital-psychiatric-emergency
+            title_zh: 精神科急诊
+            aliases: [急诊收不收, 综合医院有精神科吗, 急性期就医]
+            safety_class: crisis
+          - slug: supporting-peer-in-crisis
+            title_zh: 陪伴处于危机中的同学
+            aliases: [朋友说要自杀怎么办, 该不该告诉他家长, 陪他就医]
+            safety_class: crisis
+          - slug: confidentiality-exception-rules
+            title_zh: 保密例外与安全报告
+            aliases: [什么时候必须告诉学校, 有危险就不保密了]
+            safety_class: informational
+      - slug: consent-privacy
+        title_zh: 授权与隐私
+        children:
+          - slug: model-data-read-consent
+            title_zh: 模型读取数据授权
+            aliases: [AI能看我的记录吗, 授权给模型, 数据隐私]
+            safety_class: informational
+          - slug: consent-revocation-path
+            title_zh: 撤回授权的路径
+            aliases: [取消授权, 撤销同意, 关掉AI读取]
+            safety_class: informational
+          - slug: sensitive-record-handling
+            title_zh: 敏感记录的处理
+            aliases: [就诊记录, 心理咨询记录, 敏感内容存放]
+            safety_class: informational
+          - slug: deletion-retention-difference
+            title_zh: 删除与保留的差别
+            aliases: [删掉还有备份吗, 导出我的数据, 保留多久]
+            safety_class: informational
+      - slug: tests-interpretation
+        title_zh: 检查结果解读边界
+        children:
+          - slug: reference-range-definition
+            title_zh: 参考区间的含义
+            aliases: [正常范围怎么定, 超出一点有问题吗, 参考值不等于诊断, 化验单超出参考值, 指标高一点点, 参考值范围]
+            safety_class: informational
+          - slug: false-positive-negative-meaning
+            title_zh: 假阳性与假阴性
+            aliases: [筛查阳性意味着什么, 一次异常说明不了什么]
+            safety_class: informational
+          - slug: single-value-vs-trend
+            title_zh: 单值与趋势
+            aliases: [一次检查能说明什么, 看变化不看单点]
+            safety_class: informational
+          - slug: doctor-review-required
+            title_zh: 需由医生解读的情形
+            aliases: [哪些结果要马上给医生看, 不能自己判断的检查]
+            safety_class: clinical
+          - slug: at-home-device-limits
+            title_zh: 家用检测设备局限
+            aliases: [手环血氧准吗, 家用血压计, 体脂秤误差, 手环测的准不准, 家用血压计算不算数, 智能手表数据, 家用血糖仪误差]
+            safety_class: informational
+
+  # ---------------------------------------------------------------- D8
+  - slug: risk-exposure
+    title_zh: 风险暴露与环境生活方式
+    title_en: Risk exposure, environment and lifestyle
+    branches:
+      - slug: air-quality-environment
+        title_zh: 空气质量与环境暴露
+        children:
+          - slug: pm2.5-outdoor-exercise
+            title_zh: PM2.5 与户外运动
+            aliases: [雾霾跑步, AQI多少不宜外出, 空气污染锻炼]
+            safety_class: caution
+          - slug: indoor-air-ventilation
+            title_zh: 室内通风与空气
+            aliases: [宿舍闷, 二氧化碳犯困, 开窗通风]
+            safety_class: self-care
+          - slug: extreme-heat-hydration
+            title_zh: 高温与补水
+            aliases: [中暑, 热射病, 军训高温, 高温运动]
+            safety_class: caution
+          - slug: cold-weather-exercise
+            title_zh: 低温运动
+            aliases: [冬天晨跑, 冻伤, 冷空气哮喘]
+            safety_class: caution
+          - slug: secondhand-smoke-exposure
+            title_zh: 二手烟与三手烟
+            aliases: [宿舍有人抽烟, 二手烟危害, 阳台吸烟]
+            safety_class: informational
+      - slug: noise-environment
+        title_zh: 噪声与学习环境
+        children:
+          - slug: sleep-disrupting-noise
+            title_zh: 影响睡眠的噪声
+            aliases: [宿舍吵睡不着, 外面施工, 耳塞有用吗]
+            safety_class: self-care
+          - slug: study-environment-light-noise
+            title_zh: 学习环境的光与声
+            aliases: [自习环境, 灯光太暗, 白噪音学习]
+            safety_class: self-care
+          - slug: headphone-volume-safety
+            title_zh: 耳机音量安全
+            aliases: [耳机音量太大, 60-60原则, 降噪耳机]
+            safety_class: self-care
+      - slug: substance-use-tobacco
+        title_zh: 烟草与电子烟
+        children:
+          - slug: smoking-health-harms
+            title_zh: 吸烟的健康危害
+            aliases: [抽烟危害, 一口烟, 青少年吸烟, 吸烟与心血管]
+            safety_class: informational
+          - slug: vaping-harms-evidence
+            title_zh: 电子烟的危害与证据
+            aliases: [电子烟, 雾化器, 水果烟, 电子烟戒传统烟]
+            safety_class: caution
+          - slug: nicotine-dependence-quit-support
+            title_zh: 尼古丁依赖与戒断支持
+            aliases: [戒烟, 戒断反应, 烟瘾犯了, 戒烟方法]
+            safety_class: self-care
+          - slug: social-smoking-pressure
+            title_zh: 社交压力与敬烟
+            aliases: [不会抽被起哄, 递烟不好拒绝, 聚会抽烟]
+            safety_class: self-care
+      - slug: substance-use-alcohol
+        title_zh: 酒精
+        children:
+          - slug: low-risk-drinking-limits
+            title_zh: 低风险饮酒上限
+            aliases: [喝多少算安全, 一天限量, 一周饮酒量]
+            safety_class: caution
+          - slug: drinking-sleep-architecture
+            title_zh: 饮酒与睡眠结构
+            aliases: [喝酒睡不好, 后半夜醒是喝酒吗, 睡前酒]
+            safety_class: informational
+          - slug: drinking-eating-disinhibition
+            title_zh: 饮酒与进食失控
+            aliases: [喝完暴食, 下酒菜, 酒后吃很多]
+            safety_class: informational
+          - slug: alcohol-calories-weight
+            title_zh: 酒精能量与体重
+            aliases: [酒的热量, 啤酒肚, 酒精7千卡]
+            safety_class: informational
+          - slug: binge-drinking-risks
+            title_zh: 集中大量饮酒的风险
+            aliases: [拼酒, 喝断片, 白酒干杯, 急性酒精中毒]
+            safety_class: crisis
+          - slug: drink-driving-prohibition
+            title_zh: 酒后驾驶禁止
+            aliases: [喝酒开车, 隔夜酒开车, 酒驾标准]
+            safety_class: crisis
+          - slug: alcohol-medication-interaction-risk
+            title_zh: 酒精与药物同用风险
+            aliases: [吃药喝酒, 头孢加酒, 退烧药和酒]
+            safety_class: crisis
+          - slug: alcohol-dependence-signs
+            title_zh: 酒精使用障碍信号
+            aliases: [离不开酒, 不喝难受, 饮酒越来越频繁]
+            safety_class: clinical
+      - slug: substance-use-other
+        title_zh: 其他物质
+        children:
+          - slug: caffeine-safe-limit
+            title_zh: 咖啡因安全上限
+            aliases: [每天多少咖啡因, 咖啡因过量, 心跳加快咖啡, 咖啡耐受]
+            safety_class: caution
+          - slug: energy-drink-risk-patterns
+            title_zh: 能量饮料的高风险用法
+            aliases: [能量饮料加酒, 连喝几罐, 熬夜功能饮料, 运动前后猛喝]
+            safety_class: caution
+          - slug: cannabis-harms-legal-status
+            title_zh: 大麻的健康与法律后果
+            aliases: [大麻, 电子烟油含THC, 国外能抽回来吗]
+            safety_class: crisis
+          - slug: prescription-misuse-risks
+            title_zh: 处方药滥用风险
+            aliases: [聪明药, 专注达, 利他林, 借别人的药, 助眠药加大量]
+            safety_class: crisis
+          - slug: illicit-substance-help-seeking
+            title_zh: 违禁物质的求助路径
+            aliases: [成瘾想戒怎么办, 戒毒求助, 家人涉毒]
+            safety_class: crisis
+          - slug: anabolic-steroid-harms
+            title_zh: 合成类固醇的危害
+            aliases: [类固醇, 增肌针, 科技选手, 激素副作用]
+            safety_class: crisis
+      - slug: injury-prevention-lifestyle
+        title_zh: 伤害预防
+        children:
+          - slug: night-safety-behaviours
+            title_zh: 夜间安全
+            aliases: [夜跑安全, 晚上一个人回宿舍, 结伴与定位分享]
+            safety_class: caution
+          - slug: traffic-cycling-safety
+            title_zh: 骑行与交通安全
+            aliases: [骑车戴头盔, 校园骑车快, 走路看手机]
+            safety_class: caution
+          - slug: drowning-water-activity
+            title_zh: 水上活动安全
+            aliases: [游泳溺水, 野泳, 会游也会出事]
+            safety_class: crisis
+          - slug: sports-equipment-safety
+            title_zh: 运动装备与场地
+            aliases: [跑鞋重要吗, 场地湿滑, 护腕护膝]
+            safety_class: self-care
+          - slug: dorm-electrical-fire-safety
+            title_zh: 宿舍用电与消防安全
+            aliases: [违规电器, 充电起火, 电热毯, 灭火与逃生]
+            safety_class: caution
+          - slug: fall-prevention-training-environment
+            title_zh: 跌倒与环境安全
+            aliases: [健身房摔, 楼梯滑, 光线不足]
+            safety_class: self-care
+      - slug: digital-life-balance
+        title_zh: 数字生活与注意力
+        children:
+          - slug: problematic-media-use
+            title_zh: 问题性媒体使用
+            aliases: [刷不停, 短视频上瘾, 停不下来, 熬夜刷手机]
+            safety_class: self-care
+          - slug: gaming-disorder-signs
+            title_zh: 游戏障碍的信号
+            aliases: [游戏成瘾, 通宵打游戏, 不玩就烦躁]
+            safety_class: clinical
+          - slug: notification-attention-cost
+            title_zh: 通知与注意力成本
+            aliases: [老被消息打断, 无法专注, 分心严重]
+            safety_class: self-care
+          - slug: doomscrolling-emotional-cost
+            title_zh: 反复刷负面信息的情绪成本
+            aliases: [越刷越焦虑, 负面新闻停不下来, 末日刷屏]
+            safety_class: self-care
+          - slug: online-comparison-self-esteem
+            title_zh: 线上比较与自尊
+            aliases: [看别人生活难受, 精修照片焦虑, 点赞数影响心情]
+            safety_class: self-care
+          - slug: sleep-disrupting-night-use
+            title_zh: 夜间使用与睡眠
+            aliases: [夜里刷手机停不下来, 放下手机睡不着, 躺着刷到两点]
+            safety_class: self-care
+          - slug: cyberbullying-help-seeking
+            title_zh: 网络欺凌的应对与求助
+            aliases: [被人网上攻击, 群聊挂我, 截图取证]
+            safety_class: crisis
+      - slug: seasonal-periodic-patterns
+        title_zh: 季节性与周期性模式
+        children:
+          - slug: semester-transition-adaptation
+            title_zh: 学期切换与适应
+            aliases: [开学不适, 新生适应, 学期开始焦虑]
+            safety_class: self-care
+          - slug: exam-period-sleep-mood
+            title_zh: 考试季的睡眠与情绪
+            aliases: [期末熬夜, 复习期崩溃, 考前失眠]
+            safety_class: self-care
+          - slug: seasonal-affective-pattern
+            title_zh: 季节性情绪模式
+            aliases: [冬天情绪低, 春季情绪波动, 光照与心情]
+            safety_class: clinical
+          - slug: holiday-rhythm-collapse-restart
+            title_zh: 假期作息崩塌与重启
+            aliases: [放假熬夜到四五点, 开学倒时差, 假期作息乱]
+            safety_class: self-care
+          - slug: pollen-allergen-season
+            title_zh: 花粉与过敏季
+            aliases: [春敏, 鼻炎发作, 花粉过敏]
+            safety_class: clinical
+
+# ---------------------------------------------------------------------------
+# 跨域关系。关系只声明在概念层；断言通过挂载概念继承这些连线，
+# 使检索可以顺着"睡眠→情绪→拖延"这类链路补齐上下文，而不靠模型自由联想。
+# ---------------------------------------------------------------------------
+relations:
+  # 睡眠 → 情绪 / 认知 / 代谢
+  - kind: related_to
+    from: sleep-circadian/sleep-deprivation-risk/acute-sleep-loss-effects
+    to: mental-emotional/low-mood-depression/depression-symptoms-signs
+  - kind: related_to
+    from: sleep-circadian/sleep-deprivation-risk/acute-sleep-loss-effects
+    to: mental-emotional/anxiety-worry/generalized-worry-management
+  - kind: worsens
+    from: sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+    to: sleep-circadian/insomnia-maintenance/sleep-onset-difficulty
+  - kind: worsens
+    from: sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    to: sleep-circadian/sleep-need-architecture/sleep-duration-need
+  - kind: related_to
+    from: sleep-circadian/circadian-rhythm-light/chronotype-social-jetlag
+    to: mental-emotional/motivation-procrastination/procrastination-mechanism
+  - kind: related_to
+    from: sleep-circadian/sleep-deprivation-risk/sleep-debt-recovery-limits
+    to: nutrition-diet/energy-balance-diet/calorie-intake-estimate
+  - kind: related_to
+    from: sleep-circadian/sleep-need-architecture/napping
+    to: sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+
+  # 身体活动 → 心理 / 睡眠 / 代谢
+  - kind: reduces_risk
+    from: physical-activity/activity-guidelines/adult-aerobic-volume
+    to: mental-emotional/low-mood-depression/depression-symptoms-signs
+  - kind: reduces_risk
+    from: physical-activity/intensity-metrics/moderate-vigorous-definition
+    to: mental-emotional/anxiety-worry/test-anxiety-intervention
+  - kind: related_to
+    from: physical-activity/recovery-adaptation/sleep-recovery-nutrition
+    to: sleep-circadian/sleep-need-architecture/sleep-duration-need
+  - kind: related_to
+    from: physical-activity/sedentary-behaviour/prolonged-sitting-risk
+    to: physiology-basis/musculoskeletal/posture-neck-back
+  - kind: contradicts
+    from: physical-activity/contextual-exercise/exam-week-minimal-dose
+    to: behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+  - kind: related_to
+    from: physical-activity/recovery-adaptation/overtraining-spectrum
+    to: mental-emotional/psychological-distress-signs/functional-impairment-threshold
+
+  # 营养 → 生理 / 睡眠 / 情绪
+  - kind: related_to
+    from: nutrition-diet/macronutrients/added-sugars-sweetened-drinks
+    to: physiology-basis/sensory-oral-skin/acne-diet
+  - kind: related_to
+    from: nutrition-diet/micronutrients-water/iron-folate
+    to: physiology-basis/clinical-metrics/cbc-iron-metric
+  - kind: related_to
+    from: nutrition-diet/micronutrients-water/calcium-vitamin-d
+    to: physiology-basis/musculoskeletal/bone-health
+  - kind: related_to
+    from: nutrition-diet/beverages/water-intake-guidance
+    to: sleep-circadian/sleep-hygiene-behaviour/food-drink-before-bed
+  - kind: related_to
+    from: nutrition-diet/weight-management/gradual-weight-loss-rate
+    to: nutrition-diet/disordered-eating/restrictive-eating-warning-signs
+  - kind: related_to
+    from: nutrition-diet/energy-balance-diet/energy-coefficients
+    to: physiology-basis/energy-metabolism/total-daily-energy-expenditure
+  - kind: related_to
+    from: risk-exposure/substance-use-alcohol/low-risk-drinking-limits
+    to: sleep-circadian/sleep-hygiene-behaviour/alcohol-nicotine-sleep
+
+  # 压力 / 情绪 → 消化 / 免疫 / 睡眠
+  - kind: related_to
+    from: mental-emotional/stress-mechanisms/acute-stress-response
+    to: physiology-basis/gastrointestinal/ibs-gut-brain
+  - kind: related_to
+    from: mental-emotional/stress-mechanisms/chronic-stress-load
+    to: physiology-basis/immune-inflammation/infection-recovery-exercise
+  - kind: related_to
+    from: mental-emotional/low-mood-depression/depression-symptoms-signs
+    to: sleep-circadian/insomnia-maintenance/sleep-maintenance-waking
+  - kind: related_to
+    from: mental-emotional/loneliness-belonging/loneliness-normalisation
+    to: mental-emotional/interpersonal-family/roommate-conflict-skills
+
+  # 危机与求助链路（命中即必须给出转介）
+  - kind: requires_referral
+    from: mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    to: care-navigation/emergency-crisis-lines/national-mental-health-hotline
+  - kind: requires_referral
+    from: mental-emotional/low-mood-depression/self-harm-warning-signs
+    to: care-navigation/visit-preparation/mental-health-first-visit
+  - kind: requires_referral
+    from: nutrition-diet/disordered-eating/compensatory-behaviours-harm
+    to: care-navigation/tests-interpretation/doctor-review-required
+  - kind: requires_referral
+    from: care-navigation/when-to-seek-care/red-flag-symptom-checklists
+    to: care-navigation/when-to-seek-care/urgent-emergency-signs
+
+  # 筛查工具 → 构念
+  - kind: assessed_by
+    from: mental-emotional/low-mood-depression/depression-symptoms-signs
+    to: mental-emotional/psychological-scales/phq-9-interpretation
+  - kind: assessed_by
+    from: mental-emotional/anxiety-worry/generalized-worry-management
+    to: mental-emotional/psychological-scales/gad-7-interpretation
+  - kind: assessed_by
+    from: sleep-circadian/insomnia-maintenance/sleep-onset-difficulty
+    to: mental-emotional/psychological-scales/insomnia-severity-index-interpretation
+  - kind: assessed_by
+    from: risk-exposure/substance-use-alcohol/low-risk-drinking-limits
+    to: mental-emotional/psychological-scales/audit-c-interpretation
+  - kind: assessed_by
+    from: physical-activity/activity-guidelines/adult-aerobic-volume
+    to: mental-emotional/psychological-scales/ipaq-interpretation
+
+  # 行为改变技术 → 具体目标行为
+  - kind: related_to
+    from: behaviour-habits/habit-building/cue-routine-reward-loop
+    to: behaviour-habits/habit-building/habit-stacking
+  - kind: related_to
+    from: behaviour-habits/self-monitoring-feedback/monitoring-effect-basics
+    to: nutrition-diet/weight-management/scale-obsession-frequency
+  - kind: related_to
+    from: behaviour-habits/maintenance-relapse/lapse-vs-relapse
+    to: mental-emotional/self-esteem-identity/perfectionism-management
+  - kind: related_to
+    from: behaviour-habits/goal-planning/exam-week-time-blocking
+    to: mental-emotional/motivation-procrastination/task-initiation-strategies
+
+  # 数字生活 → 睡眠 / 注意力 / 自尊
+  - kind: related_to
+    from: risk-exposure/digital-life-balance/problematic-media-use
+    to: sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+  - kind: related_to
+    from: risk-exposure/digital-life-balance/notification-attention-cost
+    to: physiology-basis/sensory-oral-skin/eye-strain-digital
+  - kind: related_to
+    from: risk-exposure/digital-life-balance/online-comparison-self-esteem
+    to: mental-emotional/self-esteem-identity/body-image-acceptance
+
+  # 相互作用（营养/药物/物质）
+  - kind: interacts_with
+    from: nutrition-diet/micronutrients-water/iron-folate
+    to: nutrition-diet/supplements-sports-nutrition/multivitamin-evidence
+  - kind: interacts_with
+    from: risk-exposure/substance-use-alcohol/alcohol-medication-interaction-risk
+    to: care-navigation/medicine-self-care/otc-analgesic-antipyretic
+  - kind: interacts_with
+    from: risk-exposure/substance-use-other/caffeine-safe-limit
+    to: physiology-basis/cardiorespiratory/resting-heart-rate
+

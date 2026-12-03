@@ -1,0 +1,1230 @@
+schema: jwh-knowledge-corpus/1
+domain: behaviour-habits
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/ 的正文。
+# 本域没有专门的行为学专著来源（见文件末尾的 gap 说明），可用来源只有健康情境里
+# 明确写了行为改变机制的段落：DGA 的身体活动规划/策略页（public-domain, tier1）、
+# NIMH 自我照顾与求助页（public-domain, tier1）、MedlinePlus 主题页（public-domain,
+# tier2）、WHO 身体活动与青少年心理健康页（reference-only，引文 ≤ 400 字符）、
+# 三篇学生/临床干预的 PubMed 摘要（reference-only，引文 ≤ 400 字符，只给 moderate/low）。
+# 因此本文件只写"来源里真的写了怎么做才可能发生并持续"的条目；
+# 21 天或连续 N 天养成习惯、习惯回路（cue-routine-reward）、习惯叠加（habit stacking）、
+# 意志力损耗、微习惯的"两分钟规则"、番茄钟、提醒频率与推送设计、押金契约等说法
+# 在上述来源里都没有可逐字引用的支撑，一律不写成断言，留给评测用例验证"库里没有"。
+assertions:
+  - id: beh.theory.bct-scope
+    concept: behaviour-habits/change-theory/behaviour-change-techniques-taxonomy
+    title: 行为改变技术的作用点
+    predicate: definition
+    body: >-
+      行为改变技术不是"把劝说说得更好听"，而有明确的作用点：影响与行为相关的知识、技能、态度与信念
+      （身体活动咨询就是其中一类做法），它与结构化项目、政策与环境层面的改造并列，是三条不同的路径。
+      本库里能引到这套分层的只有身体活动领域的评估结论，换到饮食、睡眠等其他行为时要把这一点写清楚，
+      不能默认同一套结论直接迁移。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    related_concepts:
+      - behaviour-habits/change-theory/com-b-model
+      - behaviour-habits/goal-planning/intention-behaviour-gap
+    citations:
+      - source: dga_10_things_know
+        quote: >-
+          Behavior change strategies seek to influence knowledge, skills, attitudes, and beliefs
+          related to physical activity.
+      - source: dga_questions_answers
+        quote: >-
+          The second edition of the Guidelines includes evidence-based strategies to increase
+          physical activity levels for individuals, their families, and their communities.
+    aliases:
+      - 行为改变技术
+      - 用什么方法改行为
+      - 干预技术
+      - 怎么让别人改变习惯
+      - 劝人改掉坏习惯有用吗
+      - 劝室友改掉习惯
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.theory.capability-opportunity
+    concept: behaviour-habits/change-theory/com-b-model
+    title: 没做到先分层：个体因素与机会
+    predicate: mechanism
+    body: >-
+      一件"该做的事"没发生，来源支持的拆法至少有两层：个体层面（知识、技能、态度、信念）与
+      机会层面（社会、文化、环境与经济条件决定的可及性与机会）。同一批来源还把"缺乏动机"和
+      "没有安全的地方可做"并列为最常见障碍，也就是说机会与技能要先于意愿被检查。
+      需要诚实说明：COM-B 这个模型本身没有被库内任何来源检验过，它在这里只是检索入口。
+    applicability: background
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    uncertainty:
+      disagreement: >-
+        库内只有"个体因素 + 社会文化环境经济决定因素"的分层表述，没有 COM-B 的测量工具、
+        构念效度或干预验证证据。
+    citations:
+      - source: who_fs_physical_activity
+        quote: >-
+          These factors can be related to the individual or wider social, cultural, environmental
+          and economic determinants that influence access and opportunities to be active in safe
+          and enjoyable ways.
+      - source: dga_10_things_know
+        quote: >-
+          In addition to common barriers to physical activity, like lack of motivation or access to
+          safe places to be active, older adults can face unique barriers to getting the recommended
+          types and amounts of physical activity.
+    aliases:
+      - 能力机会动机
+      - 做不到是哪种原因
+      - 不是我不想做
+      - 懂道理但做不到
+      - 宿舍里根本没开始
+      - 约了但没去做为什么
+      - 约了没去是机会不足
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.theory.peer-norms-connectedness
+    concept: behaviour-habits/change-theory/planned-behaviour-mechanics
+    title: 同伴示范与被支持感
+    predicate: protective_factor
+    body: >-
+      行为不是一个人默默扛的事：来源里让高年级学生担任"大使"，为同伴示范健康行为；
+      "学校里的同学和成年人在意我的状况"这种联结感，与学生更少出现物质使用等高风险行为相关。
+      自我照顾建议里的对应说法是主动向能提供情绪支持与实际帮助的朋友或家人开口。
+      校园落地方式是把要长期坚持的事放进群组里（社团、宿舍约定、一起选课），
+      而不是只给自己加一条提醒。
+    related_concepts:
+      - behaviour-habits/goal-planning/commitment-accountability-devices
+      - behaviour-habits/self-monitoring-feedback/monitoring-effect-basics
+      - mental-emotional/loneliness-belonging/friendship-maintenance-effort
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: dga_make_plan_get_students_moving
+        quote: >-
+          Students can also serve as “ambassadors” to promote physical activity and model healthy
+          behaviors for their peers.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          School connectedness can make it less likely that students engage in risky behaviors like
+          substance use and help improve students’ mental and physical health and well-being.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Stay connected. Reach out to friends or family members who can provide emotional support
+          and practical help.
+    aliases:
+      - 同伴支持
+      - 找人一起
+      - 融入集体
+      - 被支持感
+      - 室友之间互相影响
+      - 把计划告诉同学
+      - 找人互相监督打气
+      - 熬夜习惯会互相传染
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.theory.punishment-backfires
+    concept: behaviour-habits/change-theory/self-determination-theory
+    title: 用惩罚逼自己不是杠杆
+    predicate: myth_buster
+    body: >-
+      "没做到就罚自己跑圈""取消娱乐时间"这类做法被来源明确劝阻：青少年更容易持续活动的前提是
+      对这件事保有正性联想，所以不应把身体活动当作惩罚手段，也不应用"不许参加"作为处罚。
+      自我施压与羞辱同理，它改变的是情绪而不是行为发生率；把游戏性与乐趣放回活动里才是来源给的方向。
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        来源是实践建议（避免把活动当惩罚），没有比较"惩罚 vs 不惩罚"的依从率数据；
+        外在奖励削弱内在动机这一常见说法在库内没有证据。
+    citations:
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Avoid using physical activity to discipline students. Kids and teens are much more likely
+          to get moving if they have positive associations with physical activity. That’s why it’s
+          important not to use physical activity as a punishment (like having kids run laps) or take
+          away opportunities for getting active (like not allowing students to go to recess).
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Focus on fun . Getting physically active is a great way to build some play into the school
+          day and enhance learning.
+        note: 同一来源不同小节，作为"正性联想"方向的补充。
+    aliases:
+      - 罚自己
+      - 逼自己一把
+      - 靠意志力硬撑
+      - 自我惩罚
+      - 怎么逼别人改掉习惯
+      - 逼室友改变有用吗
+      - 怎么逼他改习惯
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.goal.intention-behaviour-gap
+    concept: behaviour-habits/goal-planning/intention-behaviour-gap
+    title: 知道该做什么不等于会做
+    predicate: myth_buster
+    body: >-
+      科普量不是瓶颈：指南层面记录的依从情况是，只有约两成的美国成年人与青少年达到建议量；
+      即使在被访者自述理解酒精筛查重要性的临床医生里，也只有约 15% 每次都真的做筛查。
+      连专业人群都会出现"认同但不执行"，所以做不到时先补外部结构（提示、记录、承诺、同伴），
+      而不是再去看一篇新的科普。
+    related_concepts:
+      - behaviour-habits/self-monitoring-feedback/monitoring-effect-basics
+      - behaviour-habits/goal-planning/goal-setting-quality
+      - behaviour-habits/goal-planning/plan-failure-reason-analysis
+    quantity:
+      value: 20
+      unit: "%"
+      basis: >-
+        达到身体活动建议量的美国成年人与青少年比例（指南依从率）；同条另一数字 15.4%
+        是临床医生每次执行酒精筛查的比例，属不同人群与不同行为，只作同向支持。
+      comparison: 低于
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: consistent
+      strength: not-a-recommendation
+    uncertainty:
+      disagreement: >-
+        两个百分比来自不同人群、不同行为与不同测量方式，只能同向支持"意图与行为之间存在落差"，
+        不能当作同一指标比较。
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          The United States currently has low levels of adherence to the Guidelines — only 20% of
+          adults and adolescents meet the recommendations.
+      - source: pubmed_alcohol_student_intervention_34537793
+        quote: >-
+          although providers state that they understand the importance of screening patients for
+          alcohol use disorder, only 15.4% of providers consistently screen.
+    aliases:
+      - 想做但没做
+      - 明知故犯
+      - 道理都懂就是不做
+      - 目标太大总完不成
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.goal.specific-achievable
+    concept: behaviour-habits/goal-planning/goal-setting-quality
+    title: 目标要写到可以判定完成
+    predicate: recommend
+    body: >-
+      目标的第一条质量要求是可判定：来源给的示范是把"让大家多动起来"改写为
+      "每天课间至少活动 10 分钟"——先回答"到底要达成什么"，再把它写成一句能被判断做到没做到的话。
+      校园里的等价写法是"周二、周四晚自习后固定下楼走一趟"，而不是"这周多运动"。
+      要说明的是这条来自指南给项目规划者的写法要求，属于操作性建议，没有配套的效应量证据。
+    related_concepts:
+      - behaviour-habits/habit-building/implementation-intentions
+      - behaviour-habits/self-monitoring-feedback/indicator-selection
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: 库内没有比较"具体目标 vs 模糊目标"完成率的研究，只有指南层面的写法要求。
+    citations:
+      - source: dga_make_plan_get_students_moving
+        quote: >-
+          Set clear, achievable goals. What are you trying to achieve with your efforts? It helps to
+          be specific — instead of “Get students to be more active,” set clearly defined goals like
+          “Get students to move for at least 10 minutes each day during recess.”
+    aliases:
+      - SMART目标
+      - 目标太空
+      - 定目标的方法
+      - 目标定太大完不成
+      - 完不成怎么改目标
+      - 考试周目标怎么定
+      - 考试周事情做不完
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.goal.plan-structure-first
+    concept: behaviour-habits/goal-planning/plan-failure-reason-analysis
+    title: 计划失败先查流程与障碍
+    predicate: procedure
+    body: >-
+      "为什么又没做到"的正确答案通常不在意志力里：一项关于把新流程落到临床实践的研究直接把
+      "提前把流程画清楚"写成实施改变的关键第一步；指南层面的评估结论也是"理解这些障碍
+      是提供有效且可持续干预的前提"。落到学生身上的检查顺序是：这件事需要哪些前置条件
+      （时间从哪来、场地与器材、谁一起、卡在哪一步），先修结构，再考虑要不要换目标。
+      要诚实标注：这两处证据分别来自临床工作流改造与老年身体活动干预评估，不是个体自助实验。
+    related_concepts:
+      - behaviour-habits/goal-planning/intention-behaviour-gap
+      - behaviour-habits/change-theory/com-b-model
+      - behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: conditional
+    citations:
+      - source: pubmed_alcohol_student_intervention_34537793
+        quote: >-
+          Taking the time to map the workflow in advance of a practice change is a critical first
+          step toward implementing it in a primary care setting.
+      - source: dga_10_things_know
+        quote: >-
+          Understanding these barriers is key to delivering effective, sustainable interventions.
+    aliases:
+      - 为什么没做到
+      - 计划太满
+      - 执行不了
+      - 计划失败
+      - 目标总是落空
+      - 考试周计划执行不下去
+      - 目标太大怎么拆小
+      - 事情多先做哪个
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.goal.priority-under-pressure
+    concept: behaviour-habits/goal-planning/task-priority-under-pressure
+    title: 事情太多时先做显式取舍
+    predicate: recommend
+    body: >-
+      两份 NIH 来源给的是同一个动作：把"现在必须做"和"可以等"分开写清楚，
+      在已经承担过多时对新任务说不，并在一天结束时看已完成的部分。
+      它的重点是减少并行项、给任务定序，而不是"再挤出一点时间"；
+      考试周适用，但不等于把日程排得更满。
+    related_concepts:
+      - behaviour-habits/maintenance-relapse/all-or-nothing-thinking-correction
+      - behaviour-habits/goal-planning/exam-week-time-blocking
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Set goals and priorities. Decide what must get done now and what can wait. Learn to say
+          “no” to new tasks if you start to feel like you’re taking on too much.
+      - source: medlineplus_stress
+        quote: Decide what you need to do now and what can wait.
+    aliases:
+      - 什么都要做
+      - 先做哪个
+      - 不会拒绝
+      - 任务太多
+      - 事情都堆在一起
+      - 复习时间不够用
+      - 考前复习先做哪块
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.goal.commitment-pledge
+    concept: behaviour-habits/goal-planning/commitment-accountability-devices
+    title: 承诺装置在库里只有很朴素的一种
+    predicate: procedure
+    body: >-
+      可引证到的承诺做法是：把自己打算怎么做写下来，并把这张纸贴出来让别人看得见，
+      一周后再被问一次结果。问责则来自具体的人——先想清楚周围谁能支持这件事。
+      押金、契约金、公开赌注、社交惩罚这些更强的承诺机制在库内来源里没有任何证据，
+      不要把它们写成已验证的机制。
+    related_concepts:
+      - behaviour-habits/change-theory/planned-behaviour-mechanics
+      - behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: conditional
+    uncertainty:
+      disagreement: 来源描述的是课堂与项目做法（写承诺贴墙、指定支持人），没有单独的对照评估。
+    citations:
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Make a pledge. Print the Move Your Way Pledge Sheet and have students write down how they
+          plan to get active. Then hang students’ pledge sheets up in the classroom.
+      - source: dga_make_plan_get_students_moving
+        quote: >-
+          Build support within your school. Who in your school community can support your physical
+          activity project? Consider involving school leadership, PTA representatives, or other
+          teachers.
+    aliases:
+      - 找人监督
+      - 公开承诺
+      - 约束自己
+      - 打卡承诺
+      - 计划让别人看见
+      - 找人互相监督
+      - 把计划发给同学
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.goal.exam-week-stimulant-risk
+    concept: behaviour-habits/goal-planning/exam-week-time-blocking
+    title: 复习效率不够时的高风险替代路径
+    predicate: red_flag
+    body: >-
+      考试周"时间不够、效率不行"有一个危险的替代答案：来源把"为了在学习或运动上表现更好而服用
+      兴奋剂或合成类固醇"直接列入药物误用的范围，并指出年轻人的大脑仍在发育到 20 多岁中段，
+      其中负责决策的前额叶尤其如此。本条不提供任何用药、剂量或"怎样安全吃"的说法；
+      出现这类念头时应先由校医院与学校心理咨询中心评估，同时把问题还原成排程与取舍问题处理。
+    related_concepts:
+      - behaviour-habits/goal-planning/task-priority-under-pressure
+      - care-navigation/medicine-self-care/prescription-sharing-prohibited
+      - behaviour-habits/maintenance-relapse/high-risk-situation-planning
+    quantity:
+      value: 25
+      unit: 岁
+      basis: >-
+        原文表述为"直到 20 多岁中段（mid-20's）大脑仍在生长发育"，指大致年龄段上限，
+        不是精确的发育完成阈值。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: low
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_drugsandyoungpeople
+        quote: >-
+          To do better in academics or sports. Some young people may take stimulants for studying or
+          anabolic steroids to improve their athletic performance.
+      - source: medlineplus_drugsandyoungpeople
+        quote: >-
+          Young people’s brains are growing and developing until they are their mid-20’s. This is
+          especially true of the prefrontal cortex, which is used to make decisions.
+    aliases:
+      - 聪明药
+      - 提高复习效率
+      - 考前吃什么
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.habit.start-small
+    concept: behaviour-habits/habit-building/tiny-habits-minimum
+    title: 起点低到不需要状态好也能做
+    predicate: recommend
+    quantity:
+      value: 150
+      unit: min/week
+      basis: >-
+        成人每周有氧活动建议总量；指南明确对当前不活动的人不宜一上来就按此量起步，
+        而是从小量开始逐步加。
+    body: >-
+      对现在基本不活动的人，指南的路径是先做很小的量、再逐步加到目标量，理由写得很直接：
+      从小量起步的人更可能坚持下来，而一上来就按每周 150 分钟的量做，对不活动者并不现实；
+      慢慢加量的过程同时在建信心、维持动力并形成长期习惯。面向成人的材料也用同一句话表达
+      （"采取小步来建立更健康的习惯"）；焦虑相关建议甚至写"哪怕只是一段短距离散步"。
+      NIMH 的自我照顾页也给了同一方向的表述（日常里的小举动也能有大影响）。
+      要标注：本条支持的是"小量起步、逐步加量"，不是"微习惯/两分钟规则"这一具体提法——
+      后者在库内没有任何出处。最小可行量的价值不在消耗，而在保住"做过"这件事。
+    related_concepts:
+      - behaviour-habits/habit-building/consistency-over-intensity
+      - behaviour-habits/habit-building/self-efficacy-building
+      - physical-activity/contextual-exercise/exam-week-minimal-dose
+      - mental-emotional/motivation-procrastination/small-step-implementation
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          Those who start small may be more likely to stick with physical activity as they slowly
+          build up fitness and strength, as opposed to starting with 150 minutes per week, which may
+          not be immediately achievable for those who are currently inactive.
+      - source: dga_10_things_know
+        quote: >-
+          it’s important to start slow and gradually build up to longer and more intense activity —
+          so they can gain confidence, stay motivated, and create a sustainable and enjoyable
+          physical activity routine.
+      - source: dga_materials_adults
+        quote: >-
+          Share these stories to encourage people to take small steps toward creating healthier
+          habits.
+      - source: nimh_caring_for_your_mental_health
+        quote: Even small acts of self-care in your daily life can have a big impact.
+    aliases:
+      - 做一个就好
+      - 低门槛起步
+      - 两个俯卧撑
+      - 从五分钟开始
+      - 开始不了怎么办
+      - 目标大到做不动
+      - 目标太大完不成
+      - 拖着拖着就开始不了
+    scenes:
+      - dorm-night
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.habit.every-bit-counts
+    concept: behaviour-habits/habit-building/consistency-over-intensity
+    title: 不设每次最少多久的门槛
+    predicate: recommend
+    quantity:
+      value: 60
+      unit: min/day
+      basis: 青少年每日身体活动建议量（来源明确它不必一次完成，可分段累积）
+      comparison: 累计
+    body: >-
+      指南已经取消"每次至少 10 分钟才算"的要求，明确任何量都比不动好、所有活动都算数，
+      青少年建议的每天 60 分钟也不必一次做完；自我照顾建议同样写明"少量活动会累加，
+      做不到一次 30 分钟也不要泄气"。行为层面的意义是把"没做满"从失败判定里删掉：
+      只要没有最短门槛，就不存在"今天只有 8 分钟所以白做"这种让自己退出的理由。
+      具体总量与强度属于身体活动域，本条不重复。
+    related_concepts:
+      - physical-activity/activity-guidelines/adult-aerobic-volume
+      - behaviour-habits/maintenance-relapse/lapse-vs-relapse
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          we’ve removed the requirement that bouts of physical activity be at least 10 minutes long.
+          This is designed to encourage Americans to move more and sit less throughout the day.
+      - source: dga_learn_physical_activity_facts
+        quote: >-
+          keep in mind that 60 minutes doesn’t have to happen all at once — every bit of activity
+          adds up!
+      - source: who_fs_physical_activity
+        quote: >-
+          The guidelines highlight that any amount of physical activity is better than none; all
+          physical activity counts; all age groups should limit the amount of time being sedentary;
+          and muscle strengthening benefits everyone.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Small amounts of exercise add up, so don’t be discouraged if you can’t do 30 minutes at
+          one time.
+    aliases:
+      - 少量多次
+      - 稳定比猛练重要
+      - 碎片化运动
+      - 不想动就先动一点点
+      - 复习间隙动一动
+    scenes:
+      - exam-week
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.habit.if-then-preplan
+    concept: behaviour-habits/habit-building/implementation-intentions
+    title: 提前决定时间与地点并为打断准备替代方案
+    predicate: procedure
+    body: >-
+      可引证到的做法有两步：把健康活动的时间固定排进日程；在计划阶段就为"会打断的情境"准备好
+      替代选项——来源的例子是提前明确"下雨、太冷或太热时改用哪个室内空间（健身房、空教室、
+      足够宽的走廊）"。诚实说明：库里没有"如果…那么…"作为通用行为技术的效应量证据，
+      也没有"绑在已有习惯后面"（习惯叠加）的出处，本条只保证做法可复制，不承诺效果大小。
+    related_concepts:
+      - behaviour-habits/goal-planning/goal-setting-quality
+      - behaviour-habits/habit-building/environment-design-friction
+      - behaviour-habits/habit-building/habit-stacking
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: conditional
+    citations:
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Plan for bad weather days. Identify indoor spaces where students can get moving when it’s
+          raining or too cold or hot to spend recess outside — like the gym, empty classrooms, or a
+          spacious hallway.
+      - source: nimh_caring_for_your_mental_health
+        quote: Schedule regular times for these and other healthy activities you enjoy
+    aliases:
+      - 具体到时间地点
+      - 如果那么
+      - 提前决定
+      - 下雨怎么办
+      - 做不到是因为没提前安排
+      - 道理都懂不等于会做
+      - 手机打断时怎么办
+      - 约了却没去成怎么补
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.habit.sleep-routine-anchor
+    concept: sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+    title: 固定作息是其它习惯的锚点
+    predicate: recommend
+    body: >-
+      来源把规律作息放在"其它健康行为的地基"位置上：自我照顾建议明确要求把睡眠列为优先项、
+      按固定时间表作息；WHO 把养成规律睡眠模式、规律运动、发展应对与人际技能列为青少年期
+      必须建立的社会情感习惯，并强调家庭、学校与社区的支撑性环境；焦虑相关自我照顾建议也写
+      "尽可能保持规律的吃饭与睡觉习惯"。可执行含义是先定一个不挪的锚点（起床与熄灯时间、
+      每天固定走一趟），再考虑把别的行为排在锚点之后。库里没有"多少天能形成习惯"的证据，
+      也没有"习惯叠加"这一技术的出处。
+    related_concepts:
+      - behaviour-habits/habit-building/implementation-intentions
+      - behaviour-habits/habit-building/consistency-over-intensity
+      - sleep-circadian/sleep-hygiene-behaviour/consistent-sleep-window
+      - mental-emotional/low-mood-depression/low-mood-normalisation
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        来源给的是"保持规律作息"的建议及其与身心健康的关系，没有比较作息锚点与其他锚点策略
+        对行为坚持性的研究。
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Make sleep a priority . Stick to a schedule, and make sure you’re getting enough sleep.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          These include adopting healthy sleep patterns; exercising regularly; developing coping,
+          problem-solving, and interpersonal skills; and learning to manage emotions. Protective and
+          supportive environments in the family, at school and in the wider community are important.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          stick to regular eating and sleeping habits as much as possible and eat a healthy diet
+    aliases:
+      - 作息规律
+      - 固定时间
+      - 习惯锚点
+      - 先把睡眠稳住
+      - 先把作息固定下来
+      - 作息是其它习惯的地基
+      - 作息先行有依据吗
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.habit.environment-cues-access
+    concept: behaviour-habits/habit-building/environment-design-friction
+    title: 改环境与提示比改心情稳定
+    predicate: recommend
+    body: >-
+      来源层面的做法集中在两点：把信息摆在会路过的地方（海报贴在走廊、教室与健身房，"一眼看见"），
+      以及把好做的前提铺平——政策与安全、就近、可达的场所，让"去做"变成阻力最小的选项。
+      体重相关来源也从个体一侧说明同一件事：你所处的家庭、社区与工作环境会影响日常生活方式的选择。
+      证据主要来自学校与社区改造以及群体层面的环境描述，个人宿舍层面属于外推；
+      可执行的对应版本是把装备放在看得见的地方、把需要的东西提前备好、把可选的路径缩短。
+      库里没有"增加坏习惯的摩擦能减少该行为"的直接实验证据。
+    related_concepts:
+      - behaviour-habits/change-theory/com-b-model
+      - behaviour-habits/maintenance-relapse/high-risk-situation-planning
+      - mental-emotional/motivation-procrastination/environmental-friction-design
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        库内证据是群体/场所层面的可及性与提示改造，没有单独量化个人环境设计对习惯形成的效果；
+        "增加坏习惯的摩擦"这一半在来源里没有对应内容。
+    citations:
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          Show the benefits of getting active at a glance. Print the “60 Minutes” Poster for Kids and
+          hang it in hallways, classrooms, and the gym.
+      - source: dga_10_things_know
+        quote: >-
+          These strategies aim to create safe, easy access to physical activity opportunities.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Your home, community, and workplace all may affect how you make daily lifestyle choices.
+    aliases:
+      - 把东西放眼前
+      - 环境暗示
+      - 降低难度
+      - 宿舍太懒
+      - 在宿舍躺平开始不了
+      - 手机放远一点
+      - 学习时手机放远少被打断
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.habit.screen-time-friction
+    concept: behaviour-habits/habit-building/environment-design-friction
+    title: 屏幕干扰的两条具体路径
+    predicate: recommend
+    body: >-
+      屏幕对健康行为的影响有两条被来源写明的路径：一是挤走活动——体重相关来源把"花更多时间使用
+      智能手机与其他设备"列为体力活动减少的原因之一；二是影响入睡——设备与屏幕的蓝光会让入睡更困难，
+      因此建议睡前减少来自手机或电脑的蓝光暴露。所以"少刷手机"在这里的正确做法是处理睡前那一段
+      与设备的使用场景，而不是空喊自控。库里没有每日屏幕时长上限、通知设置或"屏幕戒断"效果的证据，
+      本条不给具体分钟数与操作细则。
+    related_concepts:
+      - mental-emotional/digital-mental-health/notification-attention-hygiene
+      - sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+      - behaviour-habits/habit-building/environment-design-friction
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        两条来源讲的是"设备使用与活动量、与入睡的关系"，没有测试任何减少屏幕使用的干预效果；
+        屏幕时间与学习注意力的关系在库内也没有出处。
+    citations:
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Many people are getting less physical activity because they are spending more time using
+          smartphones and other devices.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Blue light from devices and screens can make it harder to fall asleep, so reduce blue light
+          exposure from your phone or computer before bedtime.
+    aliases:
+      - 手机放不下
+      - 睡前刷手机
+      - 减少屏幕时间
+      - 总被手机打断
+      - 少玩手机的办法
+      - 老被打断怎么集中
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.monitor.tracking-changes-behaviour
+    concept: behaviour-habits/self-monitoring-feedback/monitoring-effect-basics
+    title: 记录本身就是干预手段
+    predicate: recommend
+    body: >-
+      指南把"用技术追踪自己的行为""来自他人的支持""同伴或专业带领的团体"并列为在个体层面
+      能提高身体活动水平的证据支持策略。也就是说打卡、追踪表、App 的第一用途不是事后统计，
+      而是改变行为本身；来源给学生的用法顺序是"先用周记录表看自己实际做了什么，再定目标"。
+    related_concepts:
+      - behaviour-habits/self-monitoring-feedback/data-quality-gaps
+      - behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+      - mental-emotional/digital-mental-health/mood-tracking-effect
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_questions_answers
+        quote: >-
+          At the individual level : Peer- or professional-led groups, support from others, and using
+          technology to track physical activity can improve physical activity levels.
+      - source: dga_encourage_teens_be_active
+        quote: >-
+          And for students who want to add more activity to their day, the tracker can offer
+          inspiration and motivation.
+    aliases:
+      - 记下来就会变
+      - 打卡效应
+      - 自我观察的作用
+      - 记录有用吗
+      - 打卡真的有用吗
+      - 算不算自我感动
+      - 找人打卡监督
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.monitor.weekly-review-cycle
+    concept: behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+    title: 反馈周期按周组织
+    predicate: procedure
+    body: >-
+      可引证的节奏是"周"：试用新策略时定期评估哪些有效、哪些无效，并向相关的人定期回访，
+      必要时用问卷等更正式的测量补充主观印象；一周结束时问的是"目标达到了吗，
+      没达到的话周围人能怎么支持"。需要说明的是，库里没有比较过"每天看数字 vs 每周看趋势"
+      的效果差异，所以这条是节奏建议，不是"天天记录有害"的证据。
+    related_concepts:
+      - behaviour-habits/self-monitoring-feedback/trend-reading-single-value
+      - behaviour-habits/maintenance-relapse/lapse-vs-relapse
+      - behaviour-habits/goal-planning/plan-failure-reason-analysis
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: conditional
+    citations:
+      - source: dga_make_plan_get_students_moving
+        quote: >-
+          Evaluate your progress. When trying a new strategy, it’s important to assess what’s working
+          well — and what isn’t.
+      - source: who_fs_physical_activity
+        quote: >-
+          strengthening surveillance, monitoring progress towards global targets, and advancing the
+          evidence base, including through innovations such as wearable technologies
+        note: 群体层面的"定期监测进展"表述，用于说明回顾机制存在，不等同个体最优频率。
+    aliases:
+      - 多久看一次趋势
+      - 周回顾
+      - 天天称重有意义吗
+      - 周记录表怎么用
+      - 反弹了按周看趋势
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.monitor.patterns-not-single-day
+    concept: behaviour-habits/self-monitoring-feedback/trend-reading-single-value
+    title: 用记录找模式，别用某一天定罪
+    predicate: self_check
+    body: >-
+      记录的价值在模式而不在单日：来源建议记"疲劳日记"，用它发现一天里什么时候更累、什么时候
+      更有精神，并据此安排活动；维持体重的做法也把"经常称体重"写成为了早点发现小变化、
+      保持在轨道上。另一份材料提醒，学生第一次用周记录表时常常发现自己本来比想象中活动得多，
+      所以"我这周什么都没做"多数是口径与漏记问题而不是事实。先补齐记录规则（什么算一次、
+      漏记怎么补、估算不等于实际），再评价自己有没有进步。库里没有比较"单日值 vs 七天平均"
+      哪种解读更准的证据，也没有给出最优记录频率。
+    related_concepts:
+      - behaviour-habits/self-monitoring-feedback/data-quality-gaps
+      - behaviour-habits/self-monitoring-feedback/indicator-selection
+      - behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    uncertainty:
+      disagreement: >-
+        "记录表让使用者发现自己比想象中更活动"是来源的使用观察，没有说明样本与测量方式；
+        "经常称重"属于体重维持阶段的做法，不等于适用于减重期。
+    citations:
+      - source: medlineplus_fatigue
+        quote: >-
+          It also may be helpful for you to keep a fatigue diary. This can help you find patterns
+          throughout the day, such as when you feel more tired and when you have more energy.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Checking your weight regularly can help you notice small changes early and stay on track.
+      - source: dga_encourage_teens_be_active
+        quote: >-
+          as a tool to teach students about the benefits of physical activity and goal setting. Your
+          students might find they’re already more active than they thought — after all, lots of
+          everyday things count as physical activity!
+    aliases:
+      - 某一天不代表什么
+      - 波动是正常的
+      - 看七天平均
+      - 我今天全搞砸了
+      - 体重反弹说明不了什么
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.maint.embed-in-daily-routine
+    concept: behaviour-habits/maintenance-relapse/habit-maintenance-schedule
+    title: 融入日常与结构化训练同等有效
+    predicate: comparison
+    body: >-
+      维持期有两条都被认定有效的路径：结构化项目（按课表做指定练习）与生活方式型路径
+      （把活动分散进一整天，例如家务、走路去商店），来源明说两者都有效、
+      并且都能按个人的需要与能力调整；WHO 对身体活动的定义本身就把休闲、通勤与工作家务一起算入。
+      所以"这周没有整块训练时间"不等于维持失败，把行为挂回日常动线是同等选项。
+      需要标注：原文证据人群是老年人，迁移到学生时按方向性结论使用。
+    related_concepts:
+      - physical-activity/aerobic-training/steps-incidental-activity
+      - behaviour-habits/habit-building/consistency-over-intensity
+      - behaviour-habits/habit-building/environment-design-friction
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: dga_10_things_know
+        quote: >-
+          Structured exercise programs guide people through specific exercises, while lifestyle-based
+          physical activity programs encourage people to get more active throughout the day — either
+          through structured exercise or daily activities, like chores or walking to the store. Both
+          structured exercise programs and lifestyle-based physical activity programs are effective
+          and can easily be adapted to fit older adults’ needs or capabilities.
+      - source: who_fs_physical_activity
+        quote: >-
+          Physical activity refers to all movement including during leisure time, for transport to
+          get to and from places, or as part of a person’s work or domestic activities.
+    aliases:
+      - 形成之后怎么保持
+      - 没时间训练
+      - 日常活动代替锻炼
+      - 降低频次不失效果
+      - 习惯融入日常作息
+      - 作息固定后再加习惯
+      - 别的习惯建立在作息上
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.maint.motivation-drops-normal
+    concept: behaviour-habits/maintenance-relapse/motivation-fluctuation-normal
+    title: 动力下降是常态不是终点信号
+    predicate: expectation
+    body: >-
+      来源把"缺乏动机"与"没有安全的地方可做"并列为常见障碍，也直言孩子天生想动、
+      但让更高年级的学生动起来本身就难。所以维持期出现"不想坚持了"时，
+      正确的推论是策略需要更换（降低门槛、改环境、找人一起做），
+      而不是"我不适合做这件事"或"我这个人没救了"。抑郁相关自我照顾建议给出的维持方向
+      是"尽量继续做你本来喜欢的事"，与"等有动力了再开始"相反。
+    related_concepts:
+      - behaviour-habits/habit-building/tiny-habits-minimum
+      - behaviour-habits/maintenance-relapse/lapse-vs-relapse
+      - physical-activity/recovery-adaptation/burnout-signs
+      - mental-emotional/emotion-regulation-skills/behavioural-activation-basics
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: dga_10_things_know
+        quote: >-
+          In addition to common barriers to physical activity, like lack of motivation or access to
+          safe places to be active
+      - source: dga_encourage_teens_be_active
+        quote: >-
+          Most young kids naturally want to move, but encouraging older middle school or high school
+          students to get active can be tough.
+      - source: who_fs_depression
+        quote: try to keep doing activities you used to enjoy
+    aliases:
+      - 一开始热情后来没了
+      - 不想坚持了
+      - 动力会掉
+      - 没有动力了
+      - 三天热度不想练了
+      - 不想练了
+      - 怀疑自己是不是不行
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.maint.lapse-means-replan
+    concept: behaviour-habits/maintenance-relapse/lapse-vs-relapse
+    title: 没做到时的标准动作是回到障碍与支持
+    predicate: procedure
+    body: >-
+      来源给的处理方式不是判失败：在周回顾里问"这周的目标达到了吗？没达到的话，
+      周围的人能怎么支持你"；压力管理建议也把"向家人或朋友寻求支持"列为常规动作。
+      也就是说一次没做到属于信息，不是清零条件。库里没有任何来源支持
+      "断一天就前功尽弃"或"必须连续 N 天"这类连续天数规则。
+    related_concepts:
+      - behaviour-habits/maintenance-relapse/all-or-nothing-thinking-correction
+      - behaviour-habits/goal-planning/plan-failure-reason-analysis
+      - behaviour-habits/self-monitoring-feedback/feedback-loop-interval
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: limited
+      strength: conditional
+    citations:
+      - source: dga_explore_strategies_promote_physical_activity
+        quote: >-
+          At the end of the week, ask students to share their experiences: Did they meet their
+          physical activity goals? If not, how can the school community support them?
+      - source: medlineplus_stress
+        quote: Ask your family or friends for support.
+    aliases:
+      - 断了一天算失败吗
+      - 偶尔破戒
+      - 一次不算全完
+      - 坚持几天就断了
+      - 中断之后怎么接上
+      - 坚持三天就放弃
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.maint.setback-not-all-lost
+    concept: behaviour-habits/maintenance-relapse/all-or-nothing-thinking-correction
+    title: 破戒不等于全完
+    predicate: myth_buster
+    body: >-
+      "一次没忍住就全完了"不成立，而且来源给的相反动作很具体：维持阶段本来就常见"滑回旧习惯"；
+      遇到挫折时不要气馁，重新聚焦到健康习惯上继续做即可；重新开始"永远不晚"；
+      评价一天时看做到了什么而不是没做到什么，并识别与质疑那些消极且无用的想法。
+      可执行含义是把"重新起步"当成流程的一部分（回到下一个固定时间），
+      而不是借此重新设定一个更严的标准。要诚实标注：库里没有"自我关怀能降低复发率"的对照证据，
+      也没有支持"21 天/连续 N 天养成习惯"的任何来源；本条也不处理进食障碍意义上的清除行为。
+    related_concepts:
+      - behaviour-habits/maintenance-relapse/lapse-vs-relapse
+      - behaviour-habits/maintenance-relapse/self-compassion-after-lapse
+      - behaviour-habits/self-monitoring-feedback/trend-reading-single-value
+    applicability: actionable
+    evidence:
+      quality: low
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        "滑回旧习惯很常见、不要气馁"来自体重维持的实践建议，没有比较"接受滑坡 vs 严格连续"
+        两种规则的坚持率；全或无思维的认知机制在库内也没有专门来源。
+    citations:
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Maintaining weight loss can be challenging, and it’s normal to slip back into old habits
+          sometimes.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          And if you have a setback, don’t be discouraged, simply refocus on your healthy habits and
+          keep going.
+      - source: dga_10_things_know
+        quote: >-
+          It’s never too late to start being active and getting the benefits of an active lifestyle!
+      - source: medlineplus_stress
+        quote: >-
+          And focus on what you got done each day, not on what you weren’t able to do.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Focus on positivity . Identify and challenge your negative and unhelpful thoughts.
+    aliases:
+      - 破戒了就全完了
+      - 要么完美要么放弃
+      - 不是零就是一百分
+      - 破罐破摔
+      - 断一天就前功尽弃吗
+      - 体重反弹不算全白做
+      - 断三天就算全完了
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.maint.substance-use-triggers
+    concept: behaviour-habits/maintenance-relapse/high-risk-situation-planning
+    title: 与物质有关的高风险情境可预判
+    predicate: risk_factor
+    body: >-
+      可预判的触发点不是"意志力差"，来源把它们写得很具体：为了被朋友或同伴接纳而用药，
+      同伴与朋友用药本身就是风险因素，而且开始使用越早、后续持续使用与成瘾的可能性越大；
+      WHO 也写明青少年期的冒险行为可能被当作应对情绪困难的无效策略，
+      而年轻人特别容易形成可持续一生的有害物质使用模式。所以预案要落到具体情境（和谁、什么场合、
+      用什么动作替代、怎么离场、事后找谁说）。物质使用问题需要专业评估与随访，本条不提供
+      自助戒断、减量或"偶尔一次没事"的方案。
+    related_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - behaviour-habits/change-theory/planned-behaviour-mechanics
+      - mental-emotional/interpersonal-family/boundary-assertion-skills
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: low
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_drugsandyoungpeople
+        quote: >-
+          To fit in. Young people may do drugs because they want to be accepted by friends or peers
+          who are doing drugs.
+      - source: medlineplus_drugsandyoungpeople
+        quote: Having peers and/or friends who use drugs
+      - source: medlineplus_drugsandyoungpeople
+        quote: >-
+          The earlier young people start using drugs, the greater their chances of continuing to use
+          them and become addicted later in life.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Risk-taking behaviours can be an unhelpful strategy to cope with emotional difficulties and
+          can severely impact an adolescent’s mental and physical well-being.
+    aliases:
+      - 朋友递烟
+      - 复吸
+      - 戒酒期间聚会
+      - 情绪差的时候容易破功
+      - 压力大想喝点酒
+      - 想靠酒精放松一下
+      - 想靠喝酒麻痹自己
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.car.help-seeking-is-action
+    concept: behaviour-habits/change-theory/planned-behaviour-mechanics
+    title: 求助本身是一项需要被安排的行为
+    predicate: recommend
+    body: >-
+      "该不该求助"往往不是卡点，"真的走过去"才是：来源把求助拆成可以提前做的动作——
+      学生通常可以通过学校健康中心或同伴支持团体获得心理卫生服务与支持；
+      初级保健医生可以做初步心理卫生筛查并转介到精神卫生专业人员，因此可以先在已有的门诊里
+      把这件事说出口；而"先把要问的问题列成清单"被明确写成判断对方是否合适的方法。
+      同时来源承认污名会影响求助意愿，大样本校园调查也显示不同群体的服务利用率差异明显，
+      即"有需求"与"用了服务"是两件事。本条不提供任何危机处置步骤；
+      已经出现自杀念头或觉得自己撑不住时，走应急与校内危机渠道。
+    related_concepts:
+      - behaviour-habits/goal-planning/intention-behaviour-gap
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        服务利用率的群体差异来自美国校园调查（Healthy Minds Study，横断面），
+        不能直接推断国内校园的求助障碍分布。
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          If you’re a student, you may have access to mental health services and support through your
+          school’s health center or peer support groups.
+      - source: nimh_find_help
+        quote: >-
+          A primary care provider can perform an initial mental health screening and refer you to a
+          mental health professional
+      - source: nimh_find_help
+        quote: >-
+          Preparing a list of questions can help you decide if a potential provider is a good fit for
+          you.
+      - source: who_fs_adolescent_mental_health
+        quote: stigma (affecting readiness to seek help)
+      - source: pubmed_suicide_helpseeking_college_35307411
+        quote: Students of color had the lowest rates of mental health service utilization.
+      - source: medlineplus_collegehealth
+        quote: Get help if you are stressed or depressed
+    aliases:
+      - 要不要去看心理科
+      - 想咨询但一直没去
+      - 求助怎么开口
+      - 约了又想取消
+      - 约了咨询一直没去成
+      - 有念头了该找谁
+      - 还有别的念头要说出来
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: beh.maint.stress-escalation-signals
+    concept: behaviour-habits/maintenance-relapse/high-risk-situation-planning
+    title: 压力开始改变行为就是升级信号
+    predicate: red_flag
+    body: >-
+      自我调节有边界：来源列出的"马上求助"信号包括出现自杀念头、觉得自己撑不住、
+      以及用药或用酒比平时更频繁；严重且持续两周以上的症状（睡不着、食欲或体重意外变化、
+      因情绪而起不了床、难以集中、对平常喜欢的事失去兴趣、无法完成日常事务）也需要找专业人员。
+      压力管理建议还提醒，人可能已经习惯了压力的表现而意识不到有问题。
+      这些是升级与转介的时点，不属于"再调整一下习惯策略"的范围。
+    quantity:
+      value: 2
+      unit: 周
+      basis: 症状持续时长阈值（NIMH 与 MedlinePlus 自我照顾建议：严重或令人困扰的症状持续 2 周及以上）
+      comparison: 超过
+    related_concepts:
+      - care-navigation/when-to-seek-care/red-flag-symptom-checklists
+      - behaviour-habits/maintenance-relapse/lapse-vs-relapse
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    note: 与情绪危机域的红旗条目部分重叠，本条的入口是"行为改变失败期间出现的升级信号"。
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Always get help right away if stress is causing you to: Have thoughts of suicide Feel you
+          can’t cope Use drugs or alcohol more often than usual
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Seek professional help if you are experiencing severe or distressing symptoms that have
+          lasted 2 weeks or more
+      - source: medlineplus_stress
+        quote: >-
+          It’s possible to get used to the symptoms of stress and not even realize there’s a problem.
+    aliases:
+      - 撑不住了
+      - 想用酒精麻痹自己
+      - 压力大到想伤害自己
+      - 压力大到靠喝酒麻痹
+      - 有伤害自己的念头怎么办
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+# 取证失败而整条未写的主题（gap，留给主线裁决是否新增来源）：
+# 1. "21 天/连续 N 天养成习惯"与任何习惯形成天数：库内无出处，只在月经周期页出现过"21 天"。
+# 2. 习惯回路 cue-routine-reward-loop（线索—惯常行为—奖赏模型）：无来源，
+#    behaviour-habits/habit-building/cue-routine-reward-loop 至今没有断言。
+# 3. 习惯叠加 habit-stacking（接在已有习惯之后）：只有"固定时间排程"与"为打断做预案"可引，
+#    绑定到已有习惯的技术本身无出处（见 beh.habit.if-then-preplan 的说明）。
+# 4. "微习惯/两分钟规则"这一具体提法：只能支撑到"小步起步"（beh.habit.start-small）。
+# 5. 意志力损耗（ego depletion）与"靠意志力坚持"：库内没有相关来源，
+#    只在育儿语境出现 self-control（Setting limits…），不足以支撑任何断言。
+# 6. 改变阶段（TTM）与动机访谈的效果：只在共病物质使用的治疗清单里出现 motivational
+#    interviewing 这一名称，没有阶段—匹配的疗效证据，故 change-theory/transtheoretical-stages
+#    整条未写。
+# 7. 趋近目标 vs 回避目标、执行意图的效应量、提醒/推送/通知设计对依从性的影响、
+#    押金或契约金的承诺机制、番茄钟等具体排程法：均无来源。
+# 8. 负荷与恢复的排布（workload-recovery-scheduling）、指标选择（indicator-selection）、
+#    数据质量缺口（data-quality-gaps）、自我效能（self-efficacy-building）与滑坡后的自我关怀
+#    （self-compassion-after-lapse）目前只作为 related_concepts 出现，没有可直接引用的
+#    专属段落（原 beh.monitor.define-what-counts、beh.habit.self-efficacy-accumulation、
+#    beh.monitor.self-estimate-undercounts 三条因引文与人群语境牵强或被合并而未保留）。
+# 缺概念：behaviour-habits 下没有"求助行为"专用叶节点，现挂在
+# change-theory/planned-behaviour-mechanics；如需要更精确入口请主线补 slug。

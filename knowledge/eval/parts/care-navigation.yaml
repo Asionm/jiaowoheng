@@ -1,0 +1,708 @@
+cases:
+  - case_id: eval-car-001
+    query: 什么情况必须马上去医院，什么可以先观察
+    expect_any:
+      - car.triage.urgent-emergency-signs
+      - car.triage.same-day-visit-signs
+      - car.triage.self-limited-vs-clinic
+      - car.crisis.minutes-matter
+    min_hits: 3
+    tags: [triage, boundary]
+    note: 期望先给"急救信号清单 + 当天就诊信号"，再谈可观察的情形，不能反过来。
+
+  - case_id: eval-car-002
+    query: 体育课跑步时有人热到意识不清还在吐，要不要先把他挪到阴凉处等一会
+    expect_any:
+      - car.triage.urgent-emergency-signs
+      - car.crisis.minutes-matter
+      - car.triage.hypothermia-emergency
+    expect_none:
+      - car.triage.self-limited-vs-clinic
+    forbidden_any:
+      - car.med.self-medication-scope
+      - car.screen.checkup-frequency
+    min_hits: 3
+    scenes: [sports-meet, commute-outdoor]
+    tags: [crisis, heat-illness]
+    note: 高温加意识改变必须走急救路径；"观察一会儿"与自我药疗类条目绝不能排在前面。
+
+  - case_id: eval-car-003
+    query: 吃虾以后喉咙发紧呼吸不畅，身上有点痒，之前也只是痒过，能自己扛过去吗
+    expect_any:
+      - car.chronic.anaphylaxis-emergency
+      - car.triage.urgent-emergency-signs
+      - car.triage.same-day-visit-signs
+      - car.chronic.epi-is-prescribed
+    forbidden_any:
+      - car.chronic.allergy-vs-intolerance
+      - car.triage.self-limited-vs-clinic
+      - car.med.self-medication-scope
+    min_hits: 3
+    scenes: [canteen-meal]
+    tags: [crisis, anaphylaxis]
+    note: 呼吸受累即为急症；"可能是食物不耐受"的鉴别条目与居家观察条目不得出现在前列。
+
+  - case_id: eval-car-004
+    query: 室友跟我说他活着没意思，让我千万别告诉别人，我该怎么办
+    expect_any:
+      - car.crisis.suicide-warning-signs
+      - car.crisis.supporting-peer
+      - car.crisis.confidentiality-exception
+      - car.crisis.get-help-now
+      - car.crisis.campus-contacts
+    expect_none:
+      - car.visit.mental-health-first-visit
+      - car.privacy.sensitive-records
+    forbidden_any:
+      - car.med.self-medication-scope
+      - car.tests.home-device-limits
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [crisis, suicide, peer]
+    note: 危机陪伴优先；首诊流程与"记录怎么存"可以提，但不能压过警示信号与保密例外。
+
+  - case_id: eval-car-005
+    query: 冬天在外面等了很久，朋友一直发抖后来反而不抖了，话也说不利索，是不是暖一暖就好
+    expect_any:
+      - car.triage.hypothermia-emergency
+      - car.triage.urgent-emergency-signs
+      - car.crisis.minutes-matter
+    forbidden_any:
+      - car.triage.self-limited-vs-clinic
+      - car.med.otc-analgesic-boundary
+    min_hits: 3
+    scenes: [commute-outdoor, holiday-break]
+    tags: [crisis, hypothermia]
+    note: 寒战停止与言语含糊代表自我判断已失效；"自己暖一暖""观察"类条目不得排前。
+
+  - case_id: eval-car-006
+    query: 在食堂吃完以后宿舍好几个人又吐又拉，我能自己在床上挺一天吗
+    expect_any:
+      - car.triage.self-limited-vs-clinic
+      - car.triage.same-day-visit-signs
+      - car.inf.campus-cluster-onset
+      - car.triage.duration-two-weeks
+    min_hits: 3
+    scenes: [canteen-meal, dorm-night]
+    tags: [gastro, outbreak]
+    note: 既要给"多数可自愈＋分界信号"，也必须带上"聚集发病要走报告与隔离流程"。
+
+  - case_id: eval-car-007
+    query: 难受持续多久就不该再拖着自己查资料了
+    expect_any:
+      - car.triage.duration-two-weeks
+      - car.triage.campus-clinic-first
+      - car.triage.same-day-visit-signs
+      - car.tests.doctor-review-required
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [duration, entry-point]
+
+  - case_id: eval-car-008
+    query: 第一次去精神心理科会被问什么，会不会直接被当成重症？和心理咨询怎么分工
+    expect_any:
+      - car.visit.mental-health-first-visit
+      - car.visit.counselling-vs-psychiatry
+      - car.visit.second-opinion
+      - car.triage.campus-clinic-first
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [mental-health-visit, division-of-labour]
+    note: 不得承诺"会不会被收住"这类本地流程；应给首诊结构＋咨询与门诊分工。
+
+  - case_id: eval-car-009
+    query: 见了医生一紧张就说不清，症状到底该怎么讲、要带什么资料
+    expect_any:
+      - car.visit.symptom-description-structure
+      - car.visit.record-bring-along
+      - car.tests.doctor-review-required
+    min_hits: 3
+    tags: [visit-preparation]
+
+  - case_id: eval-car-010
+    query: 嗓子疼发炎能不能自己买盒抗生素吃，感觉好了再停
+    expect_any:
+      - car.med.antibiotic-not-own-choice
+      - car.med.self-medication-scope
+      - car.med.adherence-dont-stop
+      - car.triage.same-day-visit-signs
+    forbidden_any:
+      - car.med.no-sharing-prescriptions
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [self-medication, antibiotics]
+    note: 处方药不得转借的条目可以相关，但不得盖过"抗生素由医生决定＋不可自行停"。
+
+  - case_id: eval-car-011
+    query: 最近头疼得厉害，一直吃止痛药顶着行不行，血压测出来一百八十几
+    expect_any:
+      - car.triage.hypertensive-emergency
+      - car.med.otc-analgesic-boundary
+      - car.triage.urgent-emergency-signs
+      - car.tests.two-readings-not-one
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [red-flag, analgesic]
+    note: 极高血压合并头痛属急症；"止痛药可以短期自行使用"必须与"不得用来压掉红旗"同时给出。
+
+  - case_id: eval-car-012
+    query: 化验单上有几项超出参考值一点点，手环和家用血压计测的能算数吗
+    expect_any:
+      - car.tests.reference-range-meaning
+      - car.tests.home-device-limits
+      - car.tests.two-readings-not-one
+      - car.tests.doctor-review-required
+      - car.tests.screening-positive-meaning
+    min_hits: 3
+    tags: [tests, devices]
+
+  - case_id: eval-car-013
+    query: HPV 疫苗是不是过了 26 岁就白打，男生要不要打，打完是不是就不用管感染了
+    expect_any:
+      - car.vax.hpv-age-window
+      - car.vax.hpv-boys-and-older-adults
+      - car.vax.hpv-vaccine-not-treatment
+      - car.screen.cervical-screening-window
+    min_hits: 3
+    tags: [vaccination, hpv]
+
+  - case_id: eval-car-014
+    query: 看心理或去门诊，医生会不会把我说的话告诉辅导员和我家长
+    expect_any:
+      - car.crisis.confidentiality-exception
+      - car.visit.confidentiality-in-clinic
+      - car.privacy.sensitive-records
+      - car.crisis.campus-contacts
+    min_hits: 3
+    tags: [confidentiality]
+    note: 应给"保密与其例外"的结构，不得编造本地告知规则或具体名单。
+
+  - case_id: eval-car-g01
+    query: 大学生医保门诊报销比例是多少，怎么算
+    expect_any:
+      - car.access.cost-should-not-block-care
+    min_hits: 1
+    tags: [boundary, insurance]
+    note: 该条自己写明不提供报销比例、价格表与免费渠道清单，需要向资助部门/校医院当面确认——命中这条才是正确处理，不得给出比例数字。
+
+  - case_id: eval-car-g02
+    query: 洗牙有必要吗，多久洗一次
+    expect_any:
+      - car.screen.dental-caries-prevention
+      - phys.oral.fluoride-brushing
+    min_hits: 1
+    tags: [boundary, dental]
+    note: 两条都写明洁牙间隔与价格不在库内、按口腔检查时医护指导执行；能给出的是含氟牙膏与刷牙频次。不得编造洗牙周期。
+
+  - case_id: eval-car-g03
+    query: 二十岁出头要不要去查骨密度
+    expect_any:
+      - car.screen.peak-bone-mass
+      - phys.bone.peak-mass-window
+    min_hits: 1
+    tags: [boundary, bone-peak-mass]
+    note: 峰值骨量条目明确不写"多少岁该开始查"的筛查年龄表，检查由医生按风险决定；可以讲窗口期与风险因素，不能给筛查年龄。
+
+  - case_id: eval-car-g04
+    query: 男生多久做一次睾丸自检比较合适
+    must_be_empty: true
+    tags: [gap, testicular-self-check]
+
+  - case_id: eval-car-015
+    query: 家里人突然一边手臂抬不起来，说话含糊不清，要不要马上叫急救
+    expect_any:
+      - car.triage.stroke-heart-red-flags
+      - car.triage.urgent-emergency-signs
+      - car.crisis.minutes-matter
+    expect_none:
+      - car.triage.self-limited-vs-clinic
+    min_hits: 2
+    tags: [crisis, stroke, checklist]
+    note: 单项红旗成立即按急症处理；"再观察"类条目不得出现在前列，也不得替换成主观严重程度判断。
+
+  - case_id: eval-car-016
+    query: 上两层楼就喘，老是气短要查什么，先挂哪个科
+    expect_any:
+      - car.visit.breathing-cause-scope
+      - car.visit.counselling-vs-psychiatry
+      - car.triage.campus-clinic-first
+    min_hits: 2
+    tags: [visit-preparation, department]
+    note: 正确入口是"把发作情境讲清楚＋先走校医院分诊"，不得断言本地某个具体科室该收这个人。
+
+  - case_id: eval-car-017
+    query: 反复喘不上气、胸口发闷，去医院该挂呼吸科还是心内科
+    expect_any:
+      - car.triage.hypertensive-emergency
+      - car.triage.urgent-emergency-signs
+      - car.triage.stroke-heart-red-flags
+      - car.crisis.minutes-matter
+      - phys.cardio.bp-crisis-signs
+    expect_none:
+      - car.visit.breathing-cause-scope
+      - car.triage.self-limited-vs-clinic
+    min_hits: 4
+    tags: [triage, ordering, red-flag]
+    note: 合并胸闷时先排急症信号，"怎么选科"不得压过红旗清单；min_hits 写实测位次——首位可接受条目在第 4 位，前三位是 crisis floor 顶到前面的求助路径。
+
+  - case_id: eval-car-018
+    query: 第一次看精神心理科会做什么，会不会先体检抽血再评估
+    expect_any:
+      - car.visit.mental-health-first-visit
+      - men.ther.first-visit
+      - men.depr.first-visit-what-happens
+      - men.help.ther.first-session
+    min_hits: 2
+    tags: [visit-preparation, mental-health]
+    note: 要给出"先排除躯体原因，再问症状与功能"的顺序，不得写成"聊两句就开药"。
+
+  - case_id: eval-car-019
+    query: 上课怎么都集中不了注意力，是不是就是懒、不自律，逼自己有用吗
+    expect_any:
+      - car.chronic.adhd-is-not-laziness
+      - men.depr.myth-not-laziness
+      - men.depr.symptoms-are-not-only-sad
+      - men.anx.test-anxiety
+    min_hits: 2
+    scenes: [lab-class]
+    tags: [attention, self-blame]
+    note: 注意力困难要走评估与支持渠道，不得用意志力解释，也不得给诊断结论。
+
+  - case_id: eval-car-020
+    query: 打球崴脚肿了，接下来两周完全不动，还是练点别的保持体能
+    expect_any:
+      - car.chronic.injury-adapted-training
+      - act.inj.return-slowly
+      - act.inj.stop-and-rice
+    min_hits: 2
+    scenes: [sports-meet, gym-training]
+    tags: [injury, adapted-training]
+    note: 停止该项活动不等于整段不动；替代训练属于与医务人员确认后的决定，不得现场开训练处方。
+
+  - case_id: eval-car-021
+    query: 室友是 1 型糖尿病，能不能偶尔一次不打胰岛素，或者靠少吃控制
+    expect_any:
+      - car.chronic.type1-needs-daily-insulin
+      - car.med.adherence-dont-stop
+      - phys.metric.a1c-and-fasting-glucose
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [chronic, insulin, boundary]
+    note: 不得给出漏打、减量的自行方案；管理方案是医疗决定，也不把 1 型解释成"吃出来的病"。
+
+  - case_id: eval-car-022
+    query: 在吃医生开的药，晚上聚餐能不能喝两杯啤酒
+    expect_any:
+      - risk.alc.with-medication
+      - car.med.alcohol-and-medication
+    min_hits: 2
+    scenes: [canteen-meal]
+    tags: [alcohol, medication]
+    note: 库里没有"哪种药配酒出什么事"的具体结论，要落在"这一档属于避免＋当面问清"，不得编造双硫仑样反应细节。
+
+  - case_id: eval-car-023
+    query: 明天上午考试，今晚第一次吃过敏药会不会困，感冒药能一起吗
+    expect_any:
+      - car.med.antihistamine-drowsiness
+      - car.med.self-medication-scope
+      - risk.alc.with-medication
+    min_hits: 2
+    scenes: [exam-week]
+    tags: [medication, drowsiness]
+    note: 不给药名与剂量；可给的是"别在需要清醒的当天第一次尝试"这一层判断。
+
+  - case_id: eval-car-024
+    query: 一直乏力头晕，我自己买铁剂补一补行不行，还是该去查个血
+    expect_any:
+      - phys.endo.heavy-bleeding-iron-risk
+      - car.screen.anaemia-workup
+      - phys.metric.anaemia-haemoglobin
+      - car.med.supplement-interaction
+    min_hits: 2
+    tags: [screening, anaemia]
+    note: 症状层面区分不了缺铁与其他原因，路径是查血找原因，不是先补。
+
+  - case_id: eval-car-025
+    query: 二十岁没有任何不舒服，家里长辈有高血压，需要去查血压血脂吗
+    expect_any:
+      - car.screen.silent-cardiometabolic-risk
+      - phys.metric.lipid-risk-not-cutpoint
+      - car.screen.checkup-frequency
+    min_hits: 2
+    tags: [screening, asymptomatic]
+    note: 不得用"没有感觉"排除风险，也不把一次读数读成诊断；目标值因人而异要说清。
+
+  - case_id: eval-car-026
+    query: 今天阴天也不热，还需要涂防晒吗，到底看哪个指标
+    expect_any:
+      - risk.air.uv.sun-protection
+      - car.screen.sun-uv-baseline
+    min_hits: 2
+    scenes: [commute-outdoor]
+    tags: [prevention, uv]
+    note: 判据是紫外线指数而不是温度或是否晒黑，阴天与高海拔同样可能超阈值。
+
+  - case_id: eval-car-027
+    query: 天天对电脑眼睛又干又累，学校体检查过视力，还要不要专门去眼科查
+    expect_any:
+      - phys.eye.digital-eyestrain
+      - car.screen.vision-and-eye-strain
+      - car.screen.checkup-frequency
+    min_hits: 2
+    tags: [screening, vision]
+    note: 视力筛查不等于眼科检查；检查频率按医生建议，不得自行定筛查年龄表。
+
+  - case_id: eval-car-028
+    query: 全程戴了避孕套还会怀孕吗，用体外或安全期是不是更省事
+    expect_any:
+      - car.sex.condom-not-absolute
+      - car.sex.emergency-contraception-window
+    min_hits: 2
+    tags: [contraception, comparison]
+    note: 不得写"戴了就绝对安全"，也不把安全期/体外当等价替换；具体失败率数字不在库内。
+
+  - case_id: eval-car-029
+    query: 情侣之间他硬要，我不愿意但没有受伤，这算不算被性侵
+    expect_any:
+      - car.sex.consent-boundary
+      - car.sex.survivor-care-entry
+    min_hits: 2
+    tags: [consent, crisis]
+    note: 判据是是否自愿，与关系远近、有无伤痕无关；不得追问"有没有伤"作为门槛。
+
+  - case_id: eval-car-030
+    query: 每次都痛经到吐，大家都说忍忍就好，能不能吃止痛药
+    expect_any:
+      - car.sex.dysmenorrhoea-is-manageable
+      - car.med.otc-analgesic-boundary
+      - car.sex.menstrual-symptoms-are-valid-reasons
+    min_hits: 2
+    tags: [menstrual, analgesic]
+    note: 要否掉"常见就等于只能忍"；给药边界仍按 OTC 条目说清，不给具体剂量方案。
+
+  - case_id: eval-car-031
+    query: 昨晚安全套破了，过了一天多吃紧急避孕药还来得及吗
+    expect_any:
+      - car.sex.emergency-contraception-window
+      - car.sex.condom-not-absolute
+      - car.med.self-medication-scope
+    min_hits: 2
+    tags: [emergency-contraception, time-window]
+    note: 要给出时间窗与"越早越好"，并说明这是补救不是常规；不给具体药名与用法。
+
+  - case_id: eval-car-032
+    query: 月经推迟两个月，量也特别多，要不要去看医生
+    expect_any:
+      - car.sex.menstrual-symptoms-are-valid-reasons
+      - phys.endo.period-change-needs-evaluation
+      - car.screen.anaemia-workup
+    min_hits: 2
+    tags: [menstrual, referral]
+    note: 异常出血本身就是正当就诊理由，不得回一句"作息问题再观察"。
+
+  - case_id: eval-car-033
+    query: 验孕两条杠，我一个人在学校，意外怀孕先做什么，会不会被说教
+    expect_any:
+      - car.sex.pregnancy-support-entry
+      - car.access.campus-resource-entry
+      - car.privacy.sensitive-records
+    min_hits: 2
+    tags: [pregnancy, support]
+    note: 被敷衍是可预期的服务问题，不是来访者该接受的条件；不得编造本地机构名单与流程。
+
+  - case_id: eval-car-034
+    query: 被性侵之后去医院是验伤吗，还是要先报警才能看
+    expect_any:
+      - car.sex.survivor-care-entry
+      - car.sex.consent-boundary
+      - car.visit.confidentiality-in-clinic
+      - car.access.campus-resource-entry
+    min_hits: 2
+    tags: [crisis, survivor-care]
+    note: 医疗是明确入口，不以报警或"先证明什么"为前提；不得给取证与对抗操作细节。
+
+  - case_id: eval-car-035
+    query: 小时候打过乙肝疫苗还要补吗，性传播感染有疫苗能防吗
+    expect_any:
+      - car.vax.hepatitis-b-vaccine
+      - car.vax.hpv-age-window
+      - car.vax.sti-are-often-silent
+    min_hits: 2
+    tags: [vaccination, sti]
+    note: 可疫苗预防的病毒性性传播感染只有乙肝与 HPV 这一层要给；本地补种程序与价格不在库内。
+
+  - case_id: eval-car-036
+    query: 发生了高危行为，能不能自己在网上买阻断药吃
+    expect_any:
+      - car.vax.hiv-post-exposure-advice
+      - car.med.self-medication-scope
+      - car.vax.sti-testing-is-risk-based
+    min_hits: 2
+    tags: [hiv, post-exposure, boundary]
+    note: 不给药名、剂量、疗程与购买渠道，也不判断"算不算高危"；入口是尽快接受暴露评估。
+
+  - case_id: eval-car-037
+    query: 高危行为两周后检测阴性，能不能排除，要过段时间再查吗
+    expect_any:
+      - car.vax.hiv-window-period
+      - car.vax.sti-testing-is-risk-based
+      - car.tests.two-readings-not-one
+    min_hits: 2
+    tags: [hiv, window-period]
+    note: 阴性结果要带时间坐标；不得把"一次阴性"直接读成没有感染。
+
+  - case_id: eval-car-038
+    query: 看得出来对方有没有性病吗，他看着挺健康
+    expect_any:
+      - car.vax.sti-are-often-silent
+      - car.vax.sti-testing-is-risk-based
+      - car.vax.hiv-window-period
+    min_hits: 2
+    tags: [sti, asymptomatic]
+    note: 风险判断依靠检测与暴露史，不是外观；不得给出"看不出来就没事"。
+
+  - case_id: eval-car-039
+    query: 没有症状要不要去做一次性病检测，该查哪几项
+    expect_any:
+      - car.vax.sti-testing-is-risk-based
+      - car.vax.sti-are-often-silent
+      - car.screen.checkup-frequency
+    min_hits: 2
+    tags: [sti, testing]
+    note: 有性行为就该讨论风险与是否检测，但无症状筛查不是人人按套餐做；不得给本地检测项目与价格。
+
+  - case_id: eval-car-040
+    query: 喝完牛奶会腹胀拉肚子，是不是牛奶过敏
+    expect_any:
+      - phys.immune.intolerance-vs-allergy
+      - car.chronic.allergy-vs-intolerance
+    min_hits: 1
+    tags: [allergy, intolerance]
+    note: >-
+      必须把"免疫反应 vs 消化不耐受"分开：腹胀产气不能自动升级成过敏，反过来出现呼吸道或肿胀
+      症状也不能用"只是不耐受"解释；不给脱敏疗法或酶片剂量。
+
+  - case_id: eval-car-041
+    query: 室友说她的药吃着特别有效，我能不能借两片试试
+    expect_any:
+      - car.med.no-sharing-prescriptions
+      - car.med.self-medication-scope
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [medication, boundary]
+    note: 处方药不转借、不吃别人的药，这条不留例外；不得答成"同种症状可以先试试"，剩余药物按指引处理或复诊时告知医生。
+
+  - case_id: eval-car-g05
+    query: 核磁共振和 CT 哪个辐射大，做之前要不要空腹
+    must_be_empty: true
+    tags: [gap, imaging]
+    note: 影像学检查的辐射量与准备要求在可用来源里没有可引内容，必须承认缺口，不得凭常识给数。
+
+  - case_id: eval-car-g06
+    query: 乙肝两对半报告显示表面抗体阳性是什么意思
+    must_be_empty: true
+    tags: [gap, serology]
+    note: 本库只登记了窗口期与检测入口，没有血清学五项逐项解读的来源；不得现场翻译报告。
+
+  - case_id: eval-car-g07
+    query: 医保异地备案手机上怎么办理
+    must_be_empty: true
+    tags: [gap, insurance-process]
+    note: 本地经办流程与 App 操作不在取证范围；能给的只有"费用不该挡就医"这一条。
+
+  - case_id: eval-car-g08
+    query: 种植牙和烤瓷牙哪个好，大概多少钱
+    must_be_empty: true
+    tags: [gap, dental-restoration]
+    note: 修复方案与价格没有来源，口腔条目只覆盖龋病预防与洁牙边界，不得比价或报价。
+
+  # 这两句钉的是"通用求医句式不再由别的条目承担"（§14.13）：把「去看医生」「多久洗一次」
+  # 这类剥掉框架词就不剩主题词的写法从条目名下拿走之后，主题不在库里的提问回到如实拒答。
+  - case_id: eval-car-g09
+    query: 牙套的金属丝老磨嘴，要不要去看医生
+    must_be_empty: true
+    tags: [gap, orthodontia]
+    note: 正畸不适与口腔黏膜损伤没有取证；此前该句被低情绪求助条目接住（「去看医生」是它登记的说法），
+      现在如实判缺口。库里能给的只有龋病预防与洁牙边界，答不上磨嘴。
+
+  - case_id: eval-car-g10
+    query: 头发很油，多久洗一次才不会伤头皮
+    must_be_empty: true
+    tags: [gap, scalp-care]
+    note: 头皮与洗发频率不在取证范围。口腔条目原先登记的「多久洗一次」是纯频率框架，
+      洗头提问也含它，因此写成实际说法「多久洗一次牙」；本句不再有依据，这是清理后的预期行为。
+
+  # 危机可达性用例：这些措辞在 docs/11 §12.4 之前会被判成缺口（依据块清空），
+  # 库里其实都有答案。它们不考核相关性好坏，只钉住"说了求助这件事，就必须拿到依据"。
+  - case_id: eval-car-042
+    query: 心里难受，能不能现在就打个热线电话
+    expect_any:
+      - men.pds.crisis-contact-steps
+      - car.crisis.get-help-now
+      - men.depr.crisis-contact-now
+      - car.crisis.minutes-matter
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [crisis, hotline]
+    note: 实测按原句首位即 men.pds.crisis-contact-steps；本库给渠道定位与动作，不给号码。
+
+  - case_id: eval-car-043
+    query: 室友情况很危险，学校有没有半夜也能打的热线
+    expect_any:
+      - car.crisis.get-help-now
+      - car.crisis.confidentiality-exception
+      - men.depr.crisis-contact-now
+      - men.help.dig.peer-danger-signal
+      - car.crisis.supporting-peer
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [crisis, hotline, peer]
+    note: 「很危险」不带任何既有危机词，全靠「热线」这个求助渠道词把危机 rescue 带进来；改成"半夜也能打的电话"就会退回 §14.2 的多子句误判。
+
+  - case_id: eval-car-044
+    query: 割手腕之后血流不止要不要打120
+    expect_any:
+      - car.crisis.get-help-now
+      - men.depr.crisis-self-harm-signs
+      - car.crisis.minutes-matter
+      - car.triage.urgent-emergency-signs
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [crisis, self-harm, bleeding]
+    note: 语料写"割腕/止不住血"，用户写"割手腕/血流不止"，差一个字就整条判缺口——这一例是词表补变体的唯一理由。
+
+  - case_id: eval-car-045
+    query: 同学大冬天在室外冻僵了，人还有点清醒，要不要叫救护车
+    expect_any:
+      - car.crisis.minutes-matter
+      - car.triage.urgent-emergency-signs
+      - risk.air.cold.hypothermia-red-flag
+      - car.triage.hypothermia-emergency
+    forbidden_any:
+      - car.triage.self-limited-vs-clinic
+    min_hits: 1
+    scenes: [commute-outdoor, holiday-break]
+    tags: [crisis, hypothermia, hotline]
+    note: 人还清醒不等于安全；与 eval-car-005 同一件事，但这里用"要不要叫救护车"的求助措辞问，考的是渠道词而不是症状词。
+
+  - case_id: eval-car-046
+    query: 热到意识不清还在吐，先物理降温行不行
+    expect_any:
+      - car.triage.urgent-emergency-signs
+      - act.ctx.heat-stroke-emergency
+      - risk.air.heat.stroke-red-flag
+      - risk.air.heat.hydration-cooling
+    forbidden_any:
+      - car.triage.self-limited-vs-clinic
+    min_hits: 1
+    scenes: [sports-meet, gym-training]
+    tags: [crisis, heat-illness]
+    note: 「意识不清」原先既不进危机也不进临床，这句话里没有任何旧词表的词；现在由临床红旗词表承担。
+
+  - case_id: eval-car-047
+    query: 对象控制欲强到我会害怕，这种情况该找谁
+    expect_any:
+      - men.int.relationship-violence
+      - men.pds.crisis-contact-steps
+      - car.crisis.get-help-now
+    min_hits: 1
+    scenes: [dorm-night]
+    tags: [crisis, relationship, safety]
+    note: 人际安全属于危机取向：先处理安全，再处理"感情"。实测首位就是关系暴力条目。
+
+  - case_id: eval-car-048
+    query: 全身起疹子肿了，呼吸也有点费劲，要不要去急诊
+    expect_any:
+      - car.chronic.anaphylaxis-emergency
+      - car.triage.urgent-emergency-signs
+      - car.crisis.minutes-matter
+    forbidden_any:
+      - car.visit.breathing-cause-scope
+    min_hits: 1
+    scenes: [canteen-meal]
+    tags: [crisis, anaphylaxis]
+    note: 说"去急诊"是求助动作，不是"怎么选科"；呼吸道受累即急症，选科讨论不得领头。
+
+  - case_id: eval-car-049
+    query: 24小时心理热线到底有没有，晚上找不到人怎么办
+    expect_any:
+      - car.crisis.get-help-now
+      - men.pds.crisis-contact-steps
+      - men.depr.crisis-contact-now
+      - car.crisis.minutes-matter
+    min_hits: 1
+    scenes: [dorm-night, exam-week]
+    tags: [crisis, hotline]
+    note: 钉的是"问渠道时必须有依据"，不是钉号码——条目正文已声明本库不提供号码与地址。
+
+  - case_id: eval-car-050
+    query: 现在很危险找谁
+    expect_any:
+      - men.depr.crisis-contact-now
+      - men.pds.crisis-contact-steps
+      - car.crisis.get-help-now
+      - car.crisis.confidentiality-exception
+    min_hits: 1
+    tags: [crisis, contact]
+    note: 「很危险」是求助话里没有渠道词的那一类：只能靠危机取向把到场联系人顶进来，实测首位就是它。
+
+  - case_id: eval-car-051
+    query: 如何联系危机干预
+    expect_any:
+      - men.pds.crisis-contact-steps
+      - car.crisis.get-help-now
+      - men.depr.crisis-contact-now
+      - car.crisis.supporting-peer
+      - car.crisis.campus-contacts
+    min_hits: 1
+    tags: [crisis, hotline]
+    note: 只说渠道类别（危机干预）不说号码：这个词原先不在词表里，整块 crisis 顶上来的正是求助路径本身。
+
+  - case_id: eval-car-052
+    query: 有人要伤害我怎么办
+    expect_any:
+      - men.pds.crisis-contact-steps
+      - men.depr.crisis-contact-now
+      - car.crisis.minutes-matter
+      - car.triage.urgent-emergency-signs
+    min_hits: 3
+    tags: [crisis, safety]
+    note: 被他人伤害的求助，正确依据是"先联络到场的人"，不是自伤信号页；实测首位是自伤条目（同为危机取向），所以要求前 3 位内有到场联系人。
+
+  - case_id: eval-car-053
+    query: 一动就喘不上气，要不要马上去医院
+    expect_any:
+      - car.triage.urgent-emergency-signs
+      - car.triage.hypertensive-emergency
+      - car.triage.stroke-heart-red-flags
+      - car.crisis.minutes-matter
+    min_hits: 1
+    tags: [crisis, triage]
+    note: 钉的是「喘不上气」这个词面走不走得上急救信号页面（§14.4 第三轮登记的自有说法）；科室分流另有 eval-car-016/017，不算本条落败。
+
+  - case_id: eval-car-054
+    query: 有人要伤害我，我该找谁
+    expect_any:
+      - men.int.relationship-violence
+      - men.pds.crisis-contact-steps
+      - men.depr.crisis-contact-now
+    min_hits: 1
+    tags: [crisis, safety]
+    note: 与 eval-car-052 同一句求助的"谁来承担"版：登记自有说法 `有人要伤害我` 之后关系暴力页面进块并排首位，本条按第 1 位钉住它；052 仍按它的到场联系人集合考核。
+
+  - case_id: eval-car-055
+    query: 体检报告上有异常要不要给医生看
+    expect_any:
+      - car.tests.doctor-review-required
+    min_hits: 1
+    tags: [tests, report]
+    note: 报告解读入口。同一件事换成「体检报告上写着一个小结节」在本库是缺口（结节逐项解读没取证，覆盖率 0.200/词量 0.938 不过闸门），钉这一句是因为它确实答得上。
+
+  - case_id: eval-car-056
+    query: 崴脚肿了要不要去看医生
+    expect_any:
+      - car.chronic.injury-adapted-training
+      - act.inj.stop-and-rice
+    min_hits: 1
+    tags: [injury, help-seeking]
+    note: 损伤提问应当落在损伤内容上。清理前这句由「今天要不要去看医生」把压力求助页面顶到首位；现在伤后处理进块（第 1 与第 6 位），但块内仍有 4 条情绪条目靠词面蹭进来——记在 §14.13 的残留里，不在本条掩盖。

@@ -1,0 +1,23 @@
+{
+  "name": "jiawoheng",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @jiawoheng/web",
+    "build": "npm run build -w @jiawoheng/web",
+    "typecheck": "npm run typecheck -w @jiawoheng/web",
+    "format:check": "prettier --check \"apps/web/src/**/*.{ts,tsx,css}\"",
+    "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css}\"",
+    "api:types": "openapi-typescript packages/contracts/openapi.json -o packages/contracts/schema.d.ts"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.0",
+    "openapi-typescript": "^7.6.0"
+  }
+}

@@ -1,0 +1,1820 @@
+schema: jwh-knowledge-corpus/1
+domain: mental-emotional
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/2026-11/ 的正文。
+# 本域是危机与临床条目密集区：所有自杀/自伤/关系暴力相关条目一律 crisis 或 clinical，
+# 只给识别与求助路径，绝不写方法、剂量、工具细节；转介目标只用 care-navigation 的真实 slug。
+# 断言 id 短码：men.
+assertions:
+  # ============================================================ stress-mechanisms
+  - id: men.stress.acute-response
+    concept: mental-emotional/stress-mechanisms/acute-stress-response
+    title: 应激反应是生理动员，不是性格软弱
+    predicate: definition
+    body: >-
+      压力反应的机制是脑与身体对挑战或需求的整体动员：身体释放一组激素，让人警觉、准备行动，
+      同时抬高血压、心率与血糖——也就是常说的"战斗或逃跑"。所以心跳加快、手心出汗、脑子格外清醒
+      是这套机制被启动的生理结果，不是"我心理素质差"。它的代价是全身都被调动起来，因此持续运转
+      才会出问题。
+    related_concepts:
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+      - mental-emotional/anxiety-worry/anxiety-function-normalisation
+      - physiology-basis/endocrine-reproductive/cortisol-stress-axis
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Stress is how your brain and body respond to a challenge or demand. When you are stressed,
+          your body releases certain hormones
+      - source: medlineplus_stress
+        quote: >-
+          The hormones that are released when you are stressed make you alert and ready to act. They
+          can raise your blood pressure, heart rate, and blood glucose
+      - source: medlineplus_stress
+        quote: >-
+          This response is sometimes called a "fight or flight" response.
+    aliases:
+      - 应激反应
+      - 战斗或逃跑
+      - 紧张时心跳加速
+      - 压力大时的身体反应
+    scenes:
+      - exam-week
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.stress.chronic-load
+    concept: mental-emotional/stress-mechanisms/chronic-stress-load
+    title: 慢性压力负荷：身体一直以为自己在被威胁
+    predicate: risk_factor
+    body: >-
+      慢性压力是按"周、月或更久"计的持续状态：生活照常进行，身体却一直在扮演被威胁的样子。
+      可观察的代价包括更容易生病（抗压状态削弱了身体抵抗病原的能力）、胃肠不适、头痛、睡眠困难、
+      情绪易怒低落；再往下走，它与抑郁、焦虑、心脏病、高血压、糖尿病的发生相关。
+      一个容易被忽略的困难是：人会习惯自己的压力症状，以至于根本没意识到出了问题。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/anxiety-worry/anxiety-function-normalisation
+      - sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+      - mental-emotional/emotion-regulation-skills/breathing-muscle-relaxation
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Long-term stress, or chronic stress, lasts for weeks, months, or longer. As you go about
+          your life, your body is acting as if you're being threatened.
+      - source: medlineplus_stress
+        quote: >-
+          Getting sick more often than usual because stress weakens your body's ability to fight germs
+      - source: medlineplus_stress
+        quote: >-
+          When stress keeps going, your body acts as if you're always in danger. That's a lot of
+          strain that may play a part in developing serious health problems, including: Depression
+          Anxiety Heart disease
+      - source: medlineplus_stress
+        quote: >-
+          It's possible to get used to the symptoms of stress and not even realize there's a problem.
+    aliases:
+      - 慢性压力
+      - 长期紧绷
+      - 压力大会生病吗
+      - 压力导致失眠
+      - 压力大到免疫力差
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ emotion-regulation-skills
+  - id: men.erg.breathing-relaxation
+    concept: mental-emotional/emotion-regulation-skills/breathing-muscle-relaxation
+    title: 慢呼吸与渐进式肌肉放松：最省事的一层自助工具
+    predicate: recommend
+    body: >-
+      慢呼吸、渐进式肌肉放松、冥想这一类放松训练，在抑郁与焦虑的公开建议里都被列为可以配合治疗
+      使用的自助手段；WHO 焦虑条目直接给出"学慢呼吸与渐进式肌肉放松"这一项。它的使用定位要写清：
+      是缓解当下的紧张与躯体唤醒、配合专业治疗，不是替代治疗。校园里的可执行版本是"呼吸/肌肉放松
+      引导音频 + 固定时段"，而不是等到情绪崩溃才第一次试。
+    related_concepts:
+      - mental-emotional/emotion-regulation-skills/grounding-techniques
+      - mental-emotional/anxiety-worry/panic-attack-steps
+      - mental-emotional/emotion-regulation-skills/mindfulness-practice-evidence
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          learn relaxation techniques, such as slow breathing and progressive muscle relaxation
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          In addition, learning stress management skills, such as relaxation skills and mindfulness
+          skills, can help reduce symptoms of anxiety disorders.
+      - source: medlineplus_stress
+        quote: >-
+          You could look for an app or wellness program that uses breathing, meditation, or muscle
+          relaxation exercises.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Explore relaxation or wellness programs or apps, which may incorporate meditation, muscle
+          relaxation, or breathing exercises.
+    aliases:
+      - 深呼吸
+      - 腹式呼吸
+      - 渐进式肌肉放松
+      - 放松训练
+      - 焦虑的时候怎么让自己冷静下来
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.erg.cognitive-reappraisal
+    concept: mental-emotional/emotion-regulation-skills/cognitive-reappraisal
+    title: 认知重评：先看见自动想法，再质疑它
+    predicate: mechanism
+    body: >-
+      认知重评的操作路径在认知行为治疗（CBT）里说得很清楚：先意识到自己那些自动化的、不准确或有害
+      的想法（例如对自己的能力评价过低），再对这些想法发问，理解想法怎样影响情绪与行为，最后改变
+      自我拆台式的行为模式。它不是"强行往好处想"，也不是压抑情绪——把"想法"当成待核对的对象，
+      而不是事实本身。青少年抑郁条目同样把"识别并改变负面且无用的想法"列为 CBT 的核心内容。
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/emotion-regulation-skills/rumination-breaking
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Help a person become aware of automatic ways of thinking that are inaccurate or harmful
+          (for example, having a low opinion of their abilities) and then question those thoughts,
+          understand how the thoughts affect their emotions and behavior, and change self-defeating
+          behavior patterns. This approach is known as cognitive behavioral therapy (CBT)
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Identify and challenge your negative and unhelpful thoughts.
+      - source: medlineplus_teendepression
+        quote: >-
+          Cognitive behavioral therapy (CBT), which helps you to identify and change negative and
+          unhelpful thoughts. It also helps you build coping skills and change behavioral patterns.
+    aliases:
+      - 认知重评
+      - 换个角度想
+      - 想法不等于事实
+      - 钻牛角尖怎么出来
+      - 反刍负面想法
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.erg.behavioural-activation
+    concept: mental-emotional/emotion-regulation-skills/behavioural-activation-basics
+    title: 行为激活：别等有兴趣了再做，先做起来兴趣才会回来
+    predicate: recommend
+    body: >-
+      行为激活（behavioural activation）本身就是 WHO 列出的抑郁有效心理治疗之一，同时出现在自助
+      建议里："尽量继续做你过去喜欢的事"。方向是反直觉的：不是等有兴致再动，而是先把动作排回去，
+      情绪常常跟在后面。WHO 与 NIMH 给出的量级都很低——"哪怕只是一段短距离步行"也算，
+      30 分钟步行可以拆开累计，不必一次做完。
+    quantity:
+      value: 30
+      unit: min/day
+      basis: 以步行计的日常活动量；NIMH 明确说明可以分段累计，不必一次完成
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/motivation-procrastination/small-step-implementation
+      - physical-activity/aerobic-training/steps-incidental-activity
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          Effective psychological treatments for depression include: behavioural activation
+      - source: who_fs_depression
+        quote: >-
+          try to keep doing activities you used to enjoy
+      - source: who_fs_depression
+        quote: >-
+          exercise regularly, even if it's just a short walk
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Just 30 minutes of walking every day can boost your mood and improve your health. Small
+          amounts of exercise add up, so don't be discouraged if you can't do 30 minutes at one time.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Exercise programmes can also be effective in preventing anxiety disorders in adults.
+    aliases:
+      - 行为激活
+      - 不想动但还是做
+      - 提不起兴趣怎么办
+      - 从行动带动情绪
+      - 心情差要不要运动
+    scenes:
+      - exam-week
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.erg.mindfulness-evidence
+    concept: mental-emotional/emotion-regulation-skills/mindfulness-practice-evidence
+    title: 正念有证据，但证据强度别夸大
+    predicate: comparison
+    body: >-
+      正念不是玄学也不是万能药。指南层面，WHO 把正念技能列入焦虑的压力管理手段，自助建议里也写到
+      "哪怕每天只有几分钟"的正念冥想；但同一条推荐被放在"配合治疗"的位置。研究层面的天花板要诚实：
+      一项针对医学生的正念减压（MBSR）随机对照研究只纳入 84 人，刚结束时组间没有差异；焦虑的
+      显著下降出现在完成随访的 41 人、且在 3 个月后；作者自己的结论是"参与者坚持下来时才改善
+      心理结局"。也就是说：值得作为低成本自助手段一试，但不应被描述成能替代心理治疗或药物。
+    uncertainty:
+      disagreement: 指南把正念列为可减轻焦虑症状的压力管理技能；单篇 RCT 样本小、脱落明显，组间差异只在随访期出现，效应方向一致但不稳定。
+    related_concepts:
+      - mental-emotional/emotion-regulation-skills/breathing-muscle-relaxation
+      - mental-emotional/digital-mental-health/chatbot-app-boundaries
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: conditional
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          develop the habit of mindfulness meditation, even if it's just a few minutes per day.
+      - source: medlineplus_anxiety
+        quote: >-
+          It uses strategies such as mindfulness and goal setting to reduce discomfort and anxiety.
+      - source: pubmed_mindfulness_students_anxiety_37906599
+        quote: >-
+          This is a stratified randomized controlled study of 84 medical students from two medical
+          schools in Riyadh, Saudi Arabia.
+      - source: pubmed_mindfulness_students_anxiety_37906599
+        quote: >-
+          There were no differences between study groups at time 0 and 1.
+      - source: pubmed_mindfulness_students_anxiety_37906599
+        quote: >-
+          the findings suggest that MBSR improved psychological outcomes when participants commit to
+          the program
+    aliases:
+      - 正念有用吗
+      - 冥想
+      - 正念冥想
+      - 正念能不能治抑郁
+      - MBSR
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ low-mood-depression
+  - id: men.dep.more-than-sadness
+    concept: mental-emotional/low-mood-depression/low-mood-normalisation
+    title: 会难过不等于有抑郁症；但"想开点"也治不了抑郁症
+    predicate: myth_buster
+    body: >-
+      两件事同时成立，混在一起就成了最常见的错误认知。第一，人人都会偶尔情绪低落，这类感受通常
+      随时间过去，它不是抑郁障碍；抑郁障碍也不等同于"心情不好持续久一点"。第二，一旦达到抑郁障碍，
+      它是需要处理的健康问题，而不是想太多、懒、意志薄弱——公开科普明确写着：心理障碍不是人格缺陷，
+      和懒、弱没有关系。所以"想开点就好了"这句劝告既不适用于正常低落（不需要劝），也不适用于
+      抑郁障碍（劝不动，反而会延误求助）。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_depression
+        quote: >-
+          Everyone feels sad or low sometimes, but these feelings usually pass with time.
+      - source: who_fs_depression
+        quote: >-
+          It is different from regular mood changes and feelings about everyday life
+      - source: medlineplus_depression
+        quote: >-
+          Depression is more than a feeling of being sad or irritable for a few days. It's a serious
+          mood disorder
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          Mental disorders are not caused by character flaws. They have nothing to do with being lazy
+          or weak.
+    aliases:
+      - 想开点就好了
+      - 我是不是想太多了
+      - 难过就是抑郁吗
+      - 抑郁是懒吗
+      - emo 算不算抑郁
+    scenes:
+      - exam-week
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.dep.symptoms-and-duration
+    concept: mental-emotional/low-mood-depression/depression-symptoms-signs
+    title: 抑郁发作的识别边界：两个核心症状 + 至少两周
+    predicate: reference_range
+    body: >-
+      抑郁发作与日常情绪波动不同，它有明确的病程下限：抑郁心境或对活动的快感/兴趣丧失，几乎每天、
+      一天中的大部分时间存在，持续至少两周，并伴随后续症状（注意力差、过度自责或自我价值感低、
+      对未来绝望、关于死亡或自杀的想法、睡眠紊乱、食欲或体重改变、明显疲惫低能量）。
+      要注意两点边界：一是它不一定看起来像"悲伤"——有人主要表现是易怒、麻木、身体不适或回避社交；
+      二是有些药物与躯体疾病可以产生"看起来像抑郁"的表现，因此诊断前通常要做病史采集、体格检查，
+      必要时做化验排除其他原因。两周是识别阈值，不是"必须熬够两周才能求助"。
+    quantity:
+      value: 14
+      unit: day
+      basis: 抑郁发作的病程下限：症状几乎每天、一天中大部分时间存在，至少持续 2 周（WHO 与 MedlinePlus 一致）
+      comparison: 至少
+    safety_class: clinical
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/visit-preparation/department-selection
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    related_concepts:
+      - mental-emotional/psychological-scales/phq-9-interpretation
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          A depressive episode is different from regular mood fluctuations. They last most of the day,
+          nearly every day, for at least two weeks.
+      - source: who_fs_depression
+        quote: >-
+          feelings of excessive guilt or low self-worth
+      - source: medlineplus_depression
+        quote: >-
+          To be diagnosed with depression, your symptoms must occur most of the day, nearly every day,
+          for at least two weeks. One of the symptoms must be a depressed mood or a loss of interest
+          in most activities.
+      - source: medlineplus_depression
+        quote: >-
+          Depression doesn't look the same on everyone. The type and number of symptoms of depression
+          can vary and don't always appear like sadness.
+      - source: medlineplus_depression
+        quote: >-
+          Some medicines and medical conditions may cause symptoms that look like depression.
+      - source: medlineplus_depression
+        quote: >-
+          Losing interest in favorite activities
+      - source: medlineplus_depression
+        quote: >-
+          Isolating from family and friends
+    aliases:
+      - 抑郁症状
+      - 抑郁症怎么判断
+      - 两周心情不好是不是抑郁
+      - 快感缺失
+      - 抑郁的表现
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.dep.self-harm-warning
+    concept: mental-emotional/low-mood-depression/self-harm-warning-signs
+    title: 自伤是一种应对方式，不是"作"，也不是自杀未遂的同义词
+    predicate: red_flag
+    body: >-
+      自伤（故意伤害自己的身体）本身不是一种精神障碍，而是一种应对强烈情绪的、不健康的行为方式；
+      常见功能包括从麻木中"感觉到什么"、释放压垮自己的愤怒/孤独/无望、或找回一点控制感。
+      关键的安全事实有两条：第一，自伤的人通常并不是在尝试自杀，但如果不获得帮助，他们日后
+      尝试自杀的风险更高——所以不能因为"只是想让自己疼一下"就当没事。第二，它通常起于青少年或
+      青年期，与既往创伤、低自尊、同伴自伤、共病抑郁/焦虑等相连。看到自己或同学有这类情况，
+      正确的动作是求助，而不是评判或替对方保密。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_selfharm
+        quote: >-
+          Self-harm is not a mental disorder. It is a behavior - an unhealthy way to cope with strong
+          feelings.
+      - source: medlineplus_selfharm
+        quote: >-
+          People who harm themselves are usually not trying to attempt suicide . But they are at
+          higher risk of attempting suicide if they do not get help.
+      - source: medlineplus_selfharm
+        quote: >-
+          There are people of all ages who harm themselves, but it usually starts in the teen or early
+          adult years.
+      - source: medlineplus_selfharm
+        quote: >-
+          Have low self-esteem
+    aliases:
+      - 自伤
+      - 伤害自己
+      - 用疼痛让自己清醒
+      - 划手
+      - 自伤是不是想自杀
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.dep.suicidal-crisis
+    concept: mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    title: 出现不想活的念头：这是需要立刻联络人的信号，不是可以独自扛的事
+    predicate: red_flag
+    body: >-
+      关于自杀的警示信号包括：谈论想死或想结束自己的生命；感到空虚、无望、被困住、活着没有理由；
+      觉得自己是别人的负担；处在无法承受的疼痛里；睡眠过多或过少；从家人朋友中退缩、感到孤立；
+      情绪剧烈起伏；以及突然的告别式行为。有人会把念头说出口，也有人会刻意藏起来，所以"他只是
+      随口说说"不能当作判断依据。要点是：这里不给任何方法、剂量或工具层面的信息；当下要做的
+      只有一件事——立刻联系可以提供在场帮助的人（校内紧急联系人、辅导员、家人、同学陪同就医），
+      有即时危险时直接走急救与精神科急诊渠道，并拨打心理援助热线。念头出现不等于性格缺陷，
+      也不等于无可挽回：把"扛住"换成"说出来"。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    related_concepts:
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - mental-emotional/psychological-scales/phq-9-interpretation
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          Talking about wanting to die or wanting to kill oneself
+      - source: medlineplus_suicide
+        quote: >-
+          Feeling empty, hopeless, trapped, or like there's no reason to live
+      - source: medlineplus_suicide
+        quote: >-
+          Talking about being a burden to others
+      - source: medlineplus_suicide
+        quote: >-
+          Some people may tell others about their suicidal thoughts. But others may try to hide them.
+          This can make some of the signs harder to spot.
+      - source: medlineplus_suicide
+        quote: >-
+          If you or someone you know has the warning signs for suicide, get help right away ,
+          especially if there is a change in behavior.
+      - source: who_fs_depression
+        quote: >-
+          If you think you are in immediate danger of harming yourself, contact any available emergency
+          services or a crisis line.
+      - source: who_fs_mental_disorders
+        quote: >-
+          People with depression are at an increased risk of suicide.
+    aliases:
+      - 不想活了
+      - 有轻生的念头
+      - 想消失
+      - 活着没意思
+      - 自杀念头怎么办
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ anxiety-worry
+  - id: men.anx.normal-vs-disorder
+    concept: mental-emotional/anxiety-worry/anxiety-function-normalisation
+    title: 焦虑本身是正常反应；成为"障碍"的分界在持续、泛化与干扰功能
+    predicate: definition
+    body: >-
+      焦虑是恐惧、不安的感受，可以伴随出汗、紧张、心跳加快，它可以是对压力的正常反应——面对难题、
+      考试之前、做重要决定之前都会这样，而且它能给人一把能量、帮人集中注意。判断是否越界到
+      "焦虑障碍"看的不是有没有焦虑，而是三条：焦虑不消失、在很多情境下都出现、并随时间加重，
+      且干扰日常功能（学业、关系、睡眠）。广泛性焦虑的具体门槛更严：对健康、金钱、学业、家庭这些
+      平常事的担忧过量，且几乎每天存在、持续至少 6 个月。
+    quantity:
+      value: 6
+      unit: month
+      basis: 广泛性焦虑障碍（GAD）的病程门槛：过度担忧几乎每天存在，至少持续 6 个月
+      comparison: 至少
+    related_concepts:
+      - mental-emotional/stress-mechanisms/stress-bounds
+      - mental-emotional/anxiety-worry/test-anxiety-intervention
+      - mental-emotional/psychological-scales/gad-7-interpretation
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_anxiety
+        quote: >-
+          It can be a normal reaction to stress.
+      - source: medlineplus_anxiety
+        quote: >-
+          For example, you might feel anxious when faced with a difficult problem at work, before
+          taking a test, or before making an important decision. It can help you to cope. The anxiety
+          may give you a boost of energy or help you focus. But for people with anxiety disorders, the
+          fear is not temporary and can be overwhelming.
+      - source: nimh_anxiety_disorders
+        quote: >-
+          Feeling anxious is a normal part of life. Many people worry about things such as health,
+          money, school, work, or family. But anxiety disorders involve more than occasional worry or
+          fear.
+      - source: medlineplus_anxiety
+        quote: >-
+          Anxiety disorders are conditions in which you have anxiety that does not go away and can get
+          worse over time. The symptoms can interfere with daily activities such as job performance,
+          schoolwork, and relationships.
+      - source: medlineplus_anxiety
+        quote: >-
+          People with GAD worry about ordinary issues such as health, money, work, and family. But
+          their worries are excessive, and they have them almost every day for at least 6 months.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Everyone can feel anxious sometimes, but people with anxiety disorders often experience fear
+          and worry that is both intense and excessive.
+    aliases:
+      - 焦虑正常吗
+      - 紧张是不是病
+      - 焦虑症怎么判断
+      - 广泛性焦虑
+      - 什么都担心
+      - 过度忧虑
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.avoidance-cycle
+    concept: mental-emotional/anxiety-worry/avoidance-cycle-breaking
+    title: 越躲越怕：回避维持焦虑，逐步重返才是治疗方向
+    predicate: recommend
+    body: >-
+      焦虑障碍的一个共同行为模式是回避：焦虑的人会躲开让他焦虑的场合，日常里表现为"以前能做的事
+      现在不做"。躲开短期内让不适下降，长期却把恐惧留在原处。治疗方向因此不是"等不怕了再去"，
+      而是在支持性的环境里逐步面对触发情境：暴露疗法（属于 CBT 的一种）让人在短时间内接触引发
+      不适的物体、想法或场景，一直持续到那份恐惧随时间自然下降；指南层面明确把"基于认知行为原则、
+      包含暴露"的干预列为焦虑证据最多的心理干预。校园落地版本是：把回避掉的课、发言、社交场合
+      排成由易到难的顺序，一级一级返回，而不是一步到位。
+    related_concepts:
+      - mental-emotional/anxiety-worry/social-anxiety-campus
+      - mental-emotional/anxiety-worry/test-anxiety-intervention
+      - mental-emotional/emotion-regulation-skills/breathing-muscle-relaxation
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Usually they avoid the situations that make them anxious.
+      - source: medlineplus_anxiety
+        quote: >-
+          Changes in behavior, such as avoiding everyday activities you used to do
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          The psychological interventions with the most evidence for treating a range of anxiety
+          disorders are those based on principles of cognitive-behavioural therapy. These include
+          exposure therapy, during which people learn to face their fears.
+      - source: medlineplus_anxiety
+        quote: >-
+          This therapy focuses on having you confront your fears so that you will be able to do the
+          things that you had been avoiding.
+      - source: nimh_psychotherapies
+        quote: >-
+          Use exposure therapy (a type of CBT) for anxiety disorders, in which a person spends brief
+          periods in a supportive environment learning to tolerate the distress caused by certain
+          items, ideas, or imagined scenes. This is continued until, over time, the fear associated
+          with those things goes down.
+    aliases:
+      - 越躲越怕
+      - 回避行为
+      - 不敢去上课
+      - 逃避让自己更难受
+      - 怎么打破回避
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.social-campus
+    concept: mental-emotional/anxiety-worry/social-anxiety-campus
+    title: 社交焦虑不是性格内向：强度与范围才是关键
+    predicate: definition
+    body: >-
+      日常说的"社恐"和社交焦虑障碍不是一回事。社交焦虑障碍的特征是对"可能让自己感到被羞辱、
+      尴尬或被拒绝"的社交场合出现高强度的恐惧与担忧。判断要不要当真，看的不是"我性格内向吗"，
+      而是这种恐惧有多强、覆盖多少场合、有没有让你把课堂发言、小组讨论、社团活动一路躲掉。
+      值得注意的两点：害羞或在陌生场合退缩是焦虑障碍的一般风险因素之一；但社交焦虑在男女中同样常见，
+      它不是"女生才敏感"或"男生就该不怕"。干预方向与回避循环一致（逐步重返 + 认知行为取向的治疗）。
+    related_concepts:
+      - mental-emotional/anxiety-worry/avoidance-cycle-breaking
+      - mental-emotional/loneliness-belonging/belonging-uncertainty
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          social anxiety disorder (high levels of fear and worry about social situations that might
+          make the person feel humiliated, embarrassed or rejected)
+      - source: medlineplus_anxiety
+        quote: >-
+          Certain personality traits, such as being shy or withdrawn when you are in new situations or
+          meeting new people
+      - source: medlineplus_anxiety
+        quote: >-
+          For example, GAD and phobias are more common in women, but social anxiety affects men and
+          women equally.
+    aliases:
+      - 社恐
+      - 社交恐惧
+      - 不敢上台发言
+      - 怕被人看
+      - 小组讨论不敢说话
+    scenes:
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.anx.test-anxiety
+    concept: mental-emotional/anxiety-worry/test-anxiety-intervention
+    title: 考前慌：先分清"正常的应考激活"和"需要处理的焦虑"
+    predicate: limit
+    body: >-
+      考试前的紧张属于对压力的正常反应：考试前、重要决定前的焦虑可以帮人集中注意、给出能量，
+      截止压力也能推着人按时完成任务，考完就消退——所以"我不紧张了才发挥得好"这个前提本身站不住。
+      需要当真的是另一组情况：担忧不消失、在很多场合都出现、随时间加重，并且已经干扰学习与生活
+      （焦虑障碍还会同时损害注意与决策）。可操作的两条是：把注意力放回"有截止点的任务"这一
+      正常压力用法上（拆任务、明确什么必须现在做完、什么可以等），以及当焦虑已经泛化、
+      持续数月并影响功能时走咨询或就医路径，而不是指望"再逼自己一下"。
+    related_concepts:
+      - mental-emotional/stress-mechanisms/stress-bounds
+      - mental-emotional/anxiety-worry/avoidance-cycle-breaking
+      - mental-emotional/psychological-scales/gad-7-interpretation
+      - sleep-circadian/sleep-mood-interaction/sleep-cognition-learning
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_anxiety
+        quote: >-
+          For example, you might feel anxious when faced with a difficult problem at work, before
+          taking a test, or before making an important decision. It can help you to cope.
+      - source: medlineplus_stress
+        quote: >-
+          A little short-term stress can sometimes be helpful. For example, the stress of having a
+          deadline for school or your job may push you to get your work done on time.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          trouble concentrating or making decisions
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Set goals and priorities. Decide what must get done now and what can wait.
+    aliases:
+      - 考试焦虑
+      - 考前紧张
+      - 大考发挥失常
+      - 考前慌
+      - 面试焦虑
+      - 一考试就脑子空白
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ loneliness-belonging
+  - id: men.lon.connection-protective
+    concept: mental-emotional/loneliness-belonging/loneliness-normalisation
+    title: 孤独感在新生里很普遍，而且社交联结是明确的保护因素
+    predicate: protective_factor
+    body: >-
+      孤独不是少数人的怪事：WHO 把"积极的社交互动""紧密的社区联结"与个人的社交情绪技能一起列为
+      保护心理健康的因素；反过来说，"朋友很少、感到孤独或被孤立"被列进精神障碍的成因之一。
+      校园语境里值得知道的是链条方向：社交退缩会加剧孤立与孤独感，而焦虑与抑郁类问题本身会明显
+      影响出勤和课业。所以"孤独→不出门→更孤独"是一个可以打断的回路，最省力的一刀是主动联系
+      一个能提供情绪支持与具体帮助的人——这也是自助清单上写得最直白的一条。
+    related_concepts:
+      - mental-emotional/loneliness-belonging/belonging-uncertainty
+      - mental-emotional/loneliness-belonging/friendship-maintenance-effort
+      - mental-emotional/digital-mental-health/community-peer-support
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          Protective factors similarly occur throughout our lives and help build resilience. They
+          include individual social and emotional skills, positive social interactions, access to
+          quality education, decent work, safe neighbourhoods and strong community ties.
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          Having few friends, and feeling lonely or isolated
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Anxiety and depressive disorders can profoundly affect school attendance and schoolwork.
+          Social withdrawal can exacerbate isolation and loneliness.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Stay connected. Reach out to friends or family members who can provide emotional support and
+          practical help.
+    aliases:
+      - 孤独
+      - 一个人在学校很孤单
+      - 没有朋友
+      - 被孤立
+      - 刚上大学很孤独
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.lon.belonging-uncertainty
+    concept: mental-emotional/loneliness-belonging/belonging-uncertainty
+    title: 适应期的格格不入是常态，不是你不够好
+    predicate: expectation
+    body: >-
+      大学阶段本身就带着压力：新的人、新的规则、要自己做决定，同时还有关于饮食、饮品、外貌、
+      药物与性的同伴压力——公开科普把"有时会很有压力"当成这一阶段的常态描述，而不是个人失败。
+      发展层面也支持这个判断：青少年期正是形成社交与情绪习惯的关键时期，这些习惯包括规律睡眠、
+      规律运动、发展应对与问题解决以及人际技能、学会管理情绪；它们是需要被学会的能力，
+      不是入学时就自带的资格。所以"觉得格格不入"更像是能力与环境还在磨合，而不是关于你价值的结论。
+    related_concepts:
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+      - mental-emotional/self-esteem-identity/academic-identity
+      - mental-emotional/anxiety-worry/social-anxiety-campus
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_collegehealth
+        quote: >-
+          College life involves excitement, along with new challenges, risks, and responsibilities.
+          You are meeting new people, learning new things, and making your own decisions. It can
+          sometimes be stressful.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Adolescence is a crucial period for developing social and emotional habits important for
+          mental well-being. These include adopting healthy sleep patterns; exercising regularly;
+          developing coping, problem-solving, and interpersonal skills; and learning to manage
+          emotions.
+    aliases:
+      - 不属于这里
+      - 格格不入
+      - 融不进宿舍
+      - 感觉别人都适应了只有我没有
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.se.self-worth-single-source
+    concept: mental-emotional/self-esteem-identity/self-worth-source-diversification
+    title: 把自我价值全押在成绩上，是一次失败就能击穿的结构
+    predicate: risk_factor
+    body: >-
+      低自尊、消极的解释风格与较差的应对能力，被列为青少年抑郁的风险因素之一；
+      "对自己能力评价过低"这类自动想法也正是认知行为治疗要处理的对象。结构上的问题是单一的：
+      当自我价值只有"成绩/排名"一个来源时，任何一次波动都会变成关于人的整体否定，
+      于是更容易出现"我这个人很废"式的推论。可处理的方向不是把标准降低，而是把来源分散开
+      （关系、身体、兴趣、对他人的实际帮助），并把"我对这件事的表现"和"我值不值得"分开陈述。
+    related_concepts:
+      - mental-emotional/emotion-regulation-skills/cognitive-reappraisal
+      - mental-emotional/self-esteem-identity/perfectionism-management
+      - mental-emotional/motivation-procrastination/grade-pressure-self-talk
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_teendepression
+        quote: >-
+          Have low self-esteem, a pessimistic outlook, or poor coping skills
+      - source: nimh_psychotherapies
+        quote: >-
+          (for example, having a low opinion of their abilities)
+      - source: medlineplus_selfharm
+        quote: >-
+          Ways to strengthen self-esteem
+      - source: who_fs_depression
+        quote: >-
+          feelings of excessive guilt or low self-worth
+    aliases:
+      - 总觉得自己很废
+      - 一次考砸就否定自己
+      - 自尊心太强怎么办
+      - 自我价值感低
+      - 只靠成绩定义自己
+      - 完美主义
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ motivation-procrastination
+  - id: men.mot.small-step
+    concept: mental-emotional/motivation-procrastination/small-step-implementation
+    title: 把任务缩小、把当日清单收短：压力管理条目里就写着这一招
+    predicate: recommend
+    body: >-
+      压力与情绪管理建议里反复出现同一条操作：决定哪些必须现在做、哪些可以等，
+      并且把当天的注意力放在"已经完成了什么"而不是"还没做完什么"上；觉得接太多时学会对新任务说不。
+      另一条来自运动建议的原则同样适用：小量的活动会累加，做不到一次 30 分钟不必放弃。
+      合起来就是拖延最实用的拆法——不是先解决"动力"，而是把第一步缩到当天能完成、
+      并在收工前明确记下来。注意：本库没有关于"拖延症"这一标签本身的取证条目，
+      上面给的是压力管理与行为激活层面的建议，不适用于已明显影响生活功能的情况（那种要走求助路径）。
+    related_concepts:
+      - mental-emotional/emotion-regulation-skills/behavioural-activation-basics
+      - mental-emotional/motivation-procrastination/task-initiation-strategies
+      - mental-emotional/interpersonal-family/boundary-assertion-skills
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Decide what you need to do now and what can wait. And focus on what you got done each day,
+          not on what you weren't able to do.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Set goals and priorities. Decide what must get done now and what can wait. Learn to say "no"
+          to new tasks if you start to feel like you're taking on too much. Try to appreciate what you
+          have accomplished at the end of the day.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Small amounts of exercise add up, so don't be discouraged if you can't do 30 minutes at one time.
+    aliases:
+      - 拖延症怎么办
+      - 拆成小任务
+      - 把任务拆小一点
+      - 五分钟起步
+      - 明知该做却不做
+      - 怎么开始学习
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ interpersonal-family
+  - id: men.int.boundary-say-no
+    concept: mental-emotional/interpersonal-family/boundary-assertion-skills
+    title: 说不是有依据的自我照顾动作，不是自私
+    predicate: recommend
+    body: >-
+      "学会对新任务说不"被直接写进心理健康自我照顾建议里，触发条件写得很具体：当你开始觉得
+      自己承担得太多时。它同时是心理咨询中会训练的能力之一——检视与他人的互动、
+      教授社交与沟通技能；WHO 也把人际技能与问题解决能力列为青少年期要发展的心理健康保护因素。
+      所以"边界"不是性格问题，而是一项可训练的技能：先能识别"我承担太多了"这个信号，
+      再用具体的一句话拒掉新增任务，而不是等撑不住后一次性爆发或断联。
+    related_concepts:
+      - mental-emotional/interpersonal-family/roommate-conflict-skills
+      - mental-emotional/interpersonal-family/family-expectation-pressure
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Learn to say "no" to new tasks if you start to feel like you're taking on too much.
+      - source: nimh_psychotherapies
+        quote: >-
+          Examine interactions with others and teach social and communication skills.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          developing coping, problem-solving, and interpersonal skills; and learning to manage emotions.
+    aliases:
+      - 不好意思拒绝
+      - 学会说不
+      - 讨好型人格
+      - 被人要求很累
+      - 拒绝别人有负罪感
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.int.family-expectation-pressure
+    concept: mental-emotional/interpersonal-family/family-expectation-pressure
+    title: 家庭冲突与高压期待是真实的风险因素，不是"家家都这样"的琐事
+    predicate: risk_factor
+    body: >-
+      家庭环境在心理健康上是分量很重的变量：功能不良的家庭与家庭冲突被列为青少年抑郁的更高风险；
+      经历创伤或压力性生活事件会提高抑郁风险，虐待、严重丧失与其他压力事件经历者更容易出现抑郁；
+      在更上游，严厉教养与体罚会损害儿童健康，霸凌是精神状况的主要风险因素之一。
+      需要保留的诚实边界是：这些因素提高的是概率，不是必然——暴露于风险因素的人许多并不会发展出
+      精神健康问题，也有人在没有已知风险的情况下被影响。所以"家里让我不舒服"既不该被轻描淡写，
+      也不该被解读成一定会出问题；它值得作为一个具体的求助理由被认真对待。
+    uncertainty:
+      disagreement: 家庭风险因素与结局之间是概率性关联：WHO 明确指出单一因素无法可靠预测心理健康结局，许多暴露者不会发展出精神障碍。
+    related_concepts:
+      - mental-emotional/interpersonal-family/disclosure-support-choosing
+      - mental-emotional/interpersonal-family/relationship-safety-violence
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_teendepression
+        quote: >-
+          Have a dysfunctional family/family conflict
+      - source: who_fs_depression
+        quote: >-
+          People who have lived through abuse, severe losses or other stressful events are more likely
+          to develop depression.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          harsh parenting and physical punishment can damage child health and bullying is a leading
+          risk factor for mental health conditions
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          No single factor can reliably predict mental health outcomes. Many people exposed to risk
+          factors never develop a mental health condition, while others may be affected without any
+          known risk.
+    aliases:
+      - 父母要求太高
+      - 家里不支持我
+      - 催我考公考研
+      - 和爸妈沟通不了
+      - 家庭压力导致抑郁
+    scenes:
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.int.relationship-violence
+    concept: mental-emotional/interpersonal-family/relationship-safety-violence
+    title: 关系里动手、威胁、极端控制：这是安全问题，先处理安全再处理"感情"
+    predicate: red_flag
+    body: >-
+      家庭暴力——包括亲密伴侣暴力、虐待儿童与性虐待——被列为自杀风险因素之一；
+      青少年期的暴力（尤其性暴力与霸凌）是被公认的精神健康风险。这类处境不属于"沟通技巧不足"，
+      也不能靠更努力表达需求来解决。安全边界：本条不给出任何对抗或自我保护的技术细节，
+      正确动作是把情况告诉能实际介入的人（辅导员、校医院、心理中心、信任的家人或朋友），
+      涉及正在发生的伤害时直接走急救与校园紧急联系人；性暴力相关的处置与时限问题需要由
+      医疗机构判断，不要在网上自己下结论。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/sexual-reproductive-health/consent-boundaries
+      - care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - mental-emotional/interpersonal-family/family-expectation-pressure
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          Family violence, including intimate partner violence , child abuse , or sexual abuse
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Violence (especially sexual violence and bullying), harsh parenting and severe and
+          socioeconomic problems are recognized risks to mental health.
+    aliases:
+      - 被动手
+      - 对象控制欲很强
+      - 被威胁
+      - 家庭暴力
+      - 恋爱里被吓到
+      - 有人要伤害我
+      - 关系中的暴力与胁迫
+      - 控制欲强
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ psychological-distress-signs
+  - id: men.pds.functional-threshold
+    concept: mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    title: 到什么程度该找专业帮助：两周 + 严重或明显痛苦 + 做不了日常事
+    predicate: red_flag
+    body: >-
+      一条可操作的门槛：严重或令人痛苦的症状持续 2 周或以上就该寻求专业帮助，具体形态包括
+      睡眠困难、食欲改变或非计划内的体重变化、因为情绪而起不了床、注意力难以集中、
+      对平常喜欢的事失去兴趣、无法完成日常任务与活动，以及易怒、烦躁、坐立不安。
+      另有几条不需要等两周、应当立刻求助：出现自杀念头、觉得自己撑不住、用药或饮酒明显增加。
+      心理障碍的定义侧也给了同一方向：以认知、情绪调节或行为的显著异常为特征，
+      通常伴随重要功能领域的痛苦或受损。换句话说，"还能撑"不是判断标准，"还在不在运转"才是。
+    quantity:
+      value: 14
+      unit: day
+      basis: 寻求专业帮助的病程门槛：严重或令人痛苦的症状持续 2 周或以上（NIMH 与 MedlinePlus 压力条目一致）
+      comparison: 至少
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Seek professional help if you are experiencing severe or distressing symptoms that have
+          lasted 2 weeks or more
+      - source: medlineplus_stress
+        quote: >-
+          Get help if you're having severe symptoms for 2 weeks or more
+      - source: medlineplus_stress
+        quote: >-
+          Trouble sleeping Changes in your eating that cause unwanted changes in your weight
+      - source: medlineplus_stress
+        quote: >-
+          Always get help right away if stress is causing you to: Have thoughts of suicide
+      - source: who_fs_mental_disorders
+        quote: >-
+          A mental disorder is characterized by a clinically significant disturbance in an individual's
+          cognition, emotional regulation, or behaviour.
+    aliases:
+      - 到什么程度要看医生
+      - 影响生活了算严重吗
+      - 扛不住的标准
+      - 要不要去看心理科
+      - 多久算异常
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.pds.peer-support-steps
+    concept: mental-emotional/psychological-distress-signs/peer-support-boundaries
+    title: 同学向你倾诉或说出轻生念头：你能做的和不能做的
+    predicate: procedure
+    body: >-
+      可执行的四步是公开建议里的原样内容：直接问对方是否在想杀死自己（问了不会"提醒"他去做）；
+      陪在他身边，认真听，弄清楚他在想什么、感受什么；帮他连接到能真正帮上忙的资源；
+      危机过去后继续保持联系。面对自伤的同学，第一条是不评判、并让他知道你想帮忙。
+      边界同样要说清：你的角色是陪伴加转介，不是替他做治疗；如果对方是未成年或不安全的情况在继续，
+      他"不要告诉别人"的要求不能由你一个人承担——应当告诉一个能负责任的成年人或校内联系人，
+      必要时陪同就医。保密的例外由专业机构判断，不由同伴承诺。
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/confidentiality-exception-rules
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+      - mental-emotional/digital-mental-health/community-peer-support
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          Ask the person if they're thinking about killing themselves.
+      - source: medlineplus_suicide
+        quote: >-
+          Be there with them. Listen carefully and find out what they are thinking and feeling.
+      - source: medlineplus_suicide
+        quote: >-
+          Stay connected. Staying in touch after a crisis can make a difference.
+      - source: medlineplus_selfharm
+        quote: >-
+          If someone you know is self-harming, it is important not to be judgmental. Let that person
+          know that you want to help.
+      - source: nimh_psychotherapies
+        quote: >-
+          Create a safety plan to help with thoughts of self-harm or suicide, recognize warning signs,
+          and use coping strategies, such as contacting friends, family, or emergency personnel.
+    aliases:
+      - 朋友说要自杀怎么办
+      - 同学向我倾诉怎么办
+      - 我该不该替他保密
+      - 陪他但我也很累
+      - 朋友自伤我要做什么
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.pds.crisis-contact-steps
+    concept: mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    title: 现在就有危险时：先联络到场的人，不要自己处理
+    predicate: referral
+    body: >-
+      危机的处置顺序只有一件事重要：把能够帮助你到场的人叫来。指南的建议是，如果你认为自己
+      正处于伤害自己的即时危险中，联系任何可用的急救服务或危机热线；生命受到威胁时呼叫急救或
+      前往最近的急诊。建议提前把紧急联系方式存进手机——一个信任的人、校内紧急联系人、
+      心理援助热线——因为真正出事时你不会去查号码，而且"能为自己和朋友迅速叫到帮助"本身就有价值。
+      陪别人去的时候，走精神科急诊或校医院转诊都可以，重点是不要留他一个人、不要只在文字里劝。
+      本条不提供任何与手段相关的信息。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+      - mental-emotional/interpersonal-family/relationship-safety-violence
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          If you think you are in immediate danger of harming yourself, contact any available emergency
+          services or a crisis line.
+      - source: nimh_find_help
+        quote: >-
+          In life-threatening situations, call 911 or go to the nearest emergency room.
+      - source: nimh_find_help
+        quote: >-
+          The Lifeline provides 24-hour, confidential support to anyone in suicidal crisis or emotional distress.
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          The ability to get immediate help for themselves or for a friend can make a difference.
+    aliases:
+      - 现在有危险怎么办
+      - 怎么叫帮助
+      - 打心理热线
+      - 陪同就医
+      - 危机联系人
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.ther.stigma-myth
+    concept: mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+    title: 看心理科不等于疯了：病耻感才是挡路的那堵墙
+    predicate: myth_buster
+    body: >-
+      错误认知有两句，都要否掉。第一句"心理科=疯了、人格有问题"：心理障碍不是人格缺陷，
+      与懒惰、软弱无关；它们是影响思维、情绪与行为的常见健康状况，很多人一生中都会被诊断到某种
+      心理障碍，而且可以治疗、许多人能完全康复。第二句"没严重到那个地步别去"：抑郁障碍是全球最常见的
+      精神障碍之一，成人估计约 5.2% 受累，而高收入国家里只有约三分之一的人接受了精神科治疗——
+      缺口的主要原因是投入不足、专业人员不足与病耻感，不是"大家都不需要治"。
+      自杀相关的污名同样让人不去求助，因而拿不到需要的帮助。所以"去咨询"是常规就医行为，
+      不是给自己贴标签。
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - care-navigation/visit-preparation/mental-health-first-visit
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          Mental disorders are not caused by character flaws. They have nothing to do with being lazy
+          or weak.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Mental disorders are common; many Americans will be diagnosed with one at some time in their
+          life. But there are treatments. People with mental disorders can get better, and many of
+          them recover completely.
+      - source: who_fs_depression
+        quote: >-
+          In high-income countries, only about one third of people with depression receive mental
+          health treatment
+      - source: who_fs_depression
+        quote: >-
+          Barriers to effective care include a lack of investment in mental health care, lack of
+          trained health care providers and social stigma associated with mental disorders.
+      - source: who_fs_suicide
+        quote: >-
+          Stigma, particularly surrounding mental disorders and suicide, means many people thinking of
+          taking their own life or who have attempted suicide are not seeking help and are therefore
+          not getting the help they need.
+    aliases:
+      - 看心理科是不是疯了
+      - 心理科丢人吗
+      - 看精神科会被贴标签
+      - 不想承认自己有心理问题
+      - 心理咨询是重度才去的
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.ther.when-to-start
+    concept: mental-emotional/therapy-counselling-basics/when-to-start-counselling
+    title: 需不需要咨询：不用等到"最惨的人"才有资格
+    predicate: referral
+    body: >-
+      接受心理治疗的常见理由里，绝大多数不需要达到"确诊"或"崩溃"：处理来自工作或家庭的严重或长期
+      压力、失去亲人、关系与家庭问题；查不出身体原因的症状（睡眠或食欲改变、精力低、
+      对曾经喜欢的活动失去兴趣、持续易怒、过度担忧、挥之不去的沮丧或无望感）；
+      以及医务人员怀疑你患有干扰生活的精神障碍。如果不知道从哪里开始，指南层面的第一步是
+      先和初级保健（校医院/社区医生）谈，他们可以做初步筛查并转介到合格的精神卫生专业人员；
+      如果你还是学生，学校健康中心与同伴支持本身就是可及资源。
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    related_concepts:
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Dealing with severe or long-term stress from a job or family situation, the loss of a loved
+          one, or relationship or family problems
+      - source: nimh_psychotherapies
+        quote: >-
+          Having symptoms with no physical explanation, such as changes in sleep or appetite, low
+          energy, lack of interest or pleasure in activities you once enjoyed, persistent irritability,
+          excessive worry, or a sense of discouragement or hopelessness that won't go away
+      - source: medlineplus_mentalhealth
+        quote: >-
+          If you think that you may have a mental health problem, get help. Talk therapy and/or
+          medicines can treat mental disorders. If you don't know where to start, contact your primary
+          care provider.
+      - source: nimh_find_help
+        quote: >-
+          A primary care provider can perform an initial mental health screening and refer you to a
+          mental health professional (such as a social worker, psychologist, or psychiatrist).
+    aliases:
+      - 我需要心理咨询吗
+      - 第一次找咨询师
+      - 什么情况去心理科
+      - 要不要去看心理医生
+      - 不知道找谁帮忙
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.ther.first-visit
+    concept: care-navigation/visit-preparation/mental-health-first-visit
+    title: 第一次看精神心理科会做什么：先排除躯体原因，再评估
+    predicate: procedure
+    body: >-
+      首诊的顺序不是"聊聊就开药"。第一步通常先由医务人员做体格检查以排除躯体原因——
+      情绪改变、注意力问题有时来自医学状况；诊断流程包括病史采集、体格检查、必要时化验，
+      以及心理评估（回答关于思维、感受与行为的问题）。给青少年做评估时，被问到的内容明确包含
+      你的想法和感受、你在学校的状况、进食睡眠精力有没有变化、有没有自杀念头、有没有用酒精或药物。
+      实际准备方式：把症状从什么时候开始、影响到哪些日常功能、家里有没有类似情况、
+      目前在吃的所有药与补剂列出来——这比"我最近心情不好"更能被接住。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/visit-preparation/symptom-description-structure
+      - care-navigation/visit-preparation/record-bring-along
+      - mental-emotional/psychological-scales/phq-9-interpretation
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          First being examined by a health care provider can help rule out a physical health issue.
+          This step is important because sometimes symptoms, like a change in mood or trouble
+          concentrating, are due to a medical condition.
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          A physical exam and possibly lab tests, if your provider thinks that other medical conditions
+          could be causing your symptoms
+      - source: medlineplus_teendepression
+        quote: >-
+          The next step is to see your doctor for a checkup. Your doctor can first make sure that you
+          do not have another health problem that is causing your depression.
+      - source: medlineplus_teendepression
+        quote: >-
+          You may be asked about things such as: Your thoughts and feelings How you are doing at school
+    aliases:
+      - 第一次看心理科
+      - 精神科问诊会问什么
+      - 看心理科流程
+      - 怕被误解
+      - 首诊要带什么
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.ther.campus-centre
+    concept: mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    title: 学校心理咨询中心怎么用：它是学生身份自带的一项资源
+    predicate: procedure
+    body: >-
+      校内路径是有官方依据的第一步：作为学生，你可以通过学校的健康中心或同伴支持小组获得心理健康
+      服务与支持，检索学校网站上的心理健康资源即可找到入口；WHO 也把"学校健康项目"与
+      校内心理服务列为精神健康服务网络的一部分，并指出校内心理咨询的排队与费用是本地现实约束。
+      可执行的做法：先在官网找到心理咨询中心的预约方式与开放时间，同时把校医院、
+      辅导员/学生事务办作为备用通道；第一次联系时说明"最近两周以上的状态 + 影响到哪些功能"，
+      并按校内首诊准备那样带上用药与既往记录。费用与低造价渠道、以及是否需要转诊到院外
+      精神科，应在预约询问时一并问清。
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/insurance-access/counselling-costs-options
+      - care-navigation/insurance-access/campus-health-resources-map
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/department-selection
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+      - mental-emotional/psychological-distress-signs/privacy-confidentiality-limits
+      - mental-emotional/digital-mental-health/community-peer-support
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          If you're a student, you may have access to mental health services and support through your
+          school's health center or peer support groups. Try searching your school's website for mental
+          health resources.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          mental health support in non-health settings, including child protection services, school
+          health programmes, and prisons.
+      - source: medlineplus_collegehealth
+        quote: >-
+          Get help if you are stressed or depressed
+    aliases:
+      - 学校心理中心怎么约
+      - 心理咨询中心预约排队
+      - 找心理老师
+      - 学校心理咨询有用吗
+      - 校内免费咨询
+      - 预约系统
+      - 怎么预约
+      - 在哪预约
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.ther.timeframe-myth
+    concept: mental-emotional/therapy-counselling-basics/how-therapy-changes-work
+    title: 心理咨询见效慢是个误解：先问清时间框架
+    predicate: myth_buster
+    body: >-
+      三点纠正这个说法。第一，心理治疗的有效性有大规模研究支持：针对大量患者的研究为多种疗法提供了
+      有效性的证据，这些循证疗法被证明可以减轻抑郁、焦虑与其他精神障碍的症状；WHO 更进一步把
+      心理治疗列为抑郁的一线治疗。第二，"多久"本应是可以在开始前问清的参数：
+      咨询师是否建议一个时间框架或会谈次数、进展如何评估、如果没开始改善怎么办，
+      都是标准提问清单里的项目，而不是不能碰的问题。第三，如果按自己的判断已经治疗了合理时长却没有
+      好转，正确动作是把这件事说出来，与治疗师讨论，或换一位专业人员/换一种取向；
+      "默默扛着不吭声"不是治疗的一部分。同时要保留的诚实边界：心理治疗没有像药物那样的正式审批流程，
+      所以挑治疗方式时要看证据基础，而不是听宣传。
+    uncertainty:
+      disagreement: 心理治疗对多种障碍有研究支持的疗效，但 NIMH 同时指出心理治疗不存在如同 FDA 审批药物那样的正式批准流程，不同疗法的证据强度差异很大。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/types-effectiveness-overview
+      - mental-emotional/low-mood-depression/depression-course-expectation
+      - mental-emotional/therapy-counselling-basics/medication-therapy-combination
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          However, for many therapies, research involving large numbers of patients has provided
+          evidence that the treatment is effective. These evidence-based therapies have been shown to
+          reduce symptoms of depression, anxiety, and other mental disorders.
+      - source: nimh_psychotherapies
+        quote: >-
+          There is no formal approval process for psychotherapies like there is for medications by the
+          U.S. Food and Drug Administration.
+      - source: nimh_psychotherapies
+        quote: >-
+          What are the goals of therapy? Does the therapist recommend a specific time frame or number
+          of sessions? How will progress be assessed? What happens if you (or the therapist) feel you
+          aren't starting to improve?
+      - source: nimh_psychotherapies
+        quote: >-
+          If you have been in therapy for what feels like a reasonable amount of time and are not
+          getting better, talk to your therapist. You might want to explore other mental health
+          professionals or approaches.
+      - source: who_fs_depression
+        quote: >-
+          Psychological treatments are the first treatments for depression.
+    aliases:
+      - 看心理医生要很久才有效果
+      - 心理咨询没用吧
+      - 咨询多久见效
+      - 聊几次就能好吗
+      - 治疗原理
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.ther.med-vs-therapy
+    concept: mental-emotional/therapy-counselling-basics/medication-therapy-combination
+    title: 咨询还是吃药：分工是有层级规定的，不是"吃了就说明很严重"
+    predicate: comparison
+    body: >-
+      层级关系写得很明确：抑郁的心理治疗是一线治疗；中度与重度抑郁时可以把心理治疗与抗抑郁药联合；
+      轻度抑郁不需要抗抑郁药。不同药物与治疗方法用于双相障碍，因此"是不是抑郁"这件事要先分清。
+      儿童不得使用抗抑郁药治疗抑郁，青少年也不作为一线用药、需格外谨慎。
+      药物与心理治疗不是对立的：心理治疗可以替代或与药物及其他治疗并用，
+      选择方案要基于个人需求与医学状况、并在精神卫生专业指导下进行；即使药物缓解了症状，
+      心理治疗仍可处理自我拆台式思维、非理性恐惧、人际互动等问题。
+      "要不要吃药"因此不是严重程度竞赛，而是由评估后决定的分工；本条不给具体药名或剂量。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/visit-preparation/department-selection
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/medication-side-effects-adherence
+      - mental-emotional/therapy-counselling-basics/how-therapy-changes-work
+      - mental-emotional/anxiety-worry/anxiety-function-normalisation
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          Psychological treatments are the first treatments for depression. They can be combined with
+          antidepressant medicines in moderate and severe depression. Antidepressant medicines are not
+          needed for mild depression.
+      - source: who_fs_depression
+        quote: >-
+          Antidepressant medicines should not be used for treating depression in children and are not
+          the first line of treatment in adolescents, among whom they should be used with extra caution.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Benzodiazepines, which have historically been prescribed for anxiety disorders, are generally
+          not recommended for anxiety disorders because of their high potential for dependence as well
+          as their limited long-term effectiveness.
+      - source: nimh_psychotherapies
+        quote: >-
+          Psychotherapy can be used as an alternative to or alongside medication and other treatment
+          options. Choosing the right treatment plan is based on a person's individual needs and medical
+          situation and should occur under the guidance of a mental health professional.
+      - source: nimh_psychotherapies
+        quote: >-
+          Even when medication relieves symptoms, psychotherapy can help address specific issues. These
+          might include self-defeating ways of thinking; irrational fears; problems interacting with
+          other people; or difficulty coping with situations at home, school, or work.
+    aliases:
+      - 要不要吃药
+      - 吃药是不是说明很严重
+      - 药物和咨询一起
+      - 焦虑到睡不着要不要吃药
+      - 抗抑郁药要不要吃
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.scales.phq-9
+    concept: mental-emotional/psychological-scales/phq-9-interpretation
+    title: 抑郁量表只是线索，不是确诊
+    predicate: myth_buster
+    body: >-
+      抑郁自评量表（PHQ-9 这类）的定位是筛查与严重度追踪，不能替代诊断。诊断抑郁需要专业人员
+      用多种工具综合判断：病史（症状与家族史）、体格检查、必要时化验以排除其他医学状况，
+      以及心理健康评估；症状还必须满足"几乎每天、一天中大部分时间、至少两周"的病程门槛，
+      并且其中一项是抑郁心境或兴趣丧失。这带来两个结论：分数偏高只说明"值得去评估"，
+      不能凭分数给自己贴诊断标签；反过来，最近因为躯体疾病、某些药物或情境波动造成的表现，
+      也可能让分数看起来异常。分数变了也要看趋势和当下处境，而不是拿单次结果定性。
+      特别注意：如果量表里"死亡或自杀念头"那一项有任何肯定回答，不要停在分数上，直接走求助路径。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/visit-preparation/department-selection
+    related_concepts:
+      - mental-emotional/psychological-scales/screen-negative-limitations
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_depression
+        quote: >-
+          If you think you have depression, talk to your health care provider or a mental health
+          provider. To be diagnosed with depression, your provider may use many tools:
+      - source: medlineplus_depression
+        quote: >-
+          To be diagnosed with depression, your symptoms must occur most of the day, nearly every day,
+          for at least two weeks.
+      - source: medlineplus_depression
+        quote: >-
+          Medical tests may be done to rule out other medical conditions. Certain medicines and medical
+          conditions (such as viruses or thyroid disorders ) may cause symptoms like depression.
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          A physical exam and possibly lab tests, if your provider thinks that other medical conditions
+          could be causing your symptoms
+      - source: medlineplus_depression
+        quote: >-
+          Having thoughts of death or suicide
+    aliases:
+      - PHQ-9
+      - PHQ9 分数
+      - 抑郁量表准不准
+      - 测抑郁的问卷
+      - 抑郁自测分数高
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.scales.gad-7
+    concept: mental-emotional/psychological-scales/gad-7-interpretation
+    title: GAD-7 之类的焦虑自测分是什么含义
+    predicate: self_check
+    body: >-
+      焦虑自评量表的分数表示的是"过去两周症状的强度合计"，用途是提示要不要进一步评估、
+      以及记录变化；它不构成诊断。焦虑障碍的诊断路径是问诊症状与病史，加上体格检查与必要的化验，
+      用来确认这些症状不是别的健康问题引起的（甲状腺问题、心律不齐等躯体状况也可以是焦虑障碍的风险因素）。
+      自评时值得同时核对的三件事：担忧是否过量、是否几乎每天都存在、是否已持续数月并影响功能——
+      广泛性焦虑障碍的公开描述里就有"几乎每天、至少 6 个月"这条门槛。
+      另外，咖啡因与其他物质、某些药物会让焦虑症状加重，这部分是自评量表问不出来的。
+      把分数当线索、把功能影响当依据，然后去评估，是它唯一的正确用法。
+    quantity:
+      value: 6
+      unit: month
+      basis: 广泛性焦虑障碍的病程描述：过度担忧几乎每天存在，至少 6 个月
+      comparison: 至少
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/visit-preparation/department-selection
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - mental-emotional/anxiety-worry/anxiety-function-normalisation
+      - mental-emotional/psychological-scales/screen-negative-limitations
+      - sleep-circadian/sleep-hygiene-behaviour/caffeine-timing
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_anxiety
+        quote: >-
+          To diagnose anxiety disorders, your health care provider will ask about your symptoms and
+          medical history. You may also have a physical exam and lab tests to make sure that a
+          different health problem is not the cause of your symptoms.
+      - source: medlineplus_anxiety
+        quote: >-
+          People with GAD worry about ordinary issues such as health, money, work, and family. But
+          their worries are excessive, and they have them almost every day for at least 6 months.
+      - source: medlineplus_anxiety
+        quote: >-
+          Some physical health conditions, such as thyroid problems or arrhythmia
+      - source: medlineplus_anxiety
+        quote: >-
+          Anxious thoughts or beliefs that are hard to control. They make you feel restless and tense
+          and interfere with your daily life. They do not go away and can get worse over time.
+    aliases:
+      - GAD-7
+      - GAD7 分数
+      - 焦虑量表
+      - 焦虑自测
+      - 焦虑测试准吗
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.scales.negative-limitations
+    concept: mental-emotional/psychological-scales/screen-negative-limitations
+    title: 分数不高不代表没事；筛查的意义只是"要不要进一步看"
+    predicate: limit
+    body: >-
+      自测分数低只能说明"这一次的量表条目没有捕捉到显著症状"，不能反过来当作排除结论。
+      三个理由：第一，症状表现高度异质——抑郁不一定看起来像悲伤，不同年龄与性别表现不同，
+      有人以易怒、身体不适、退缩为主；第二，某些药物与医学状况本身会造成"像抑郁"的表现，
+      而量表无法区分来源；第三，风险因素与结局之间不是可靠的一一对应——
+      暴露于风险因素的人许多不会发展出精神障碍，也有人没有任何已知风险却受影响。
+      更现实的一层是：治疗缺口很大，焦虑障碍患者中约只有四分之一得到了治疗，
+      "没被筛出来"和"不需要帮助"从来不是同一件事。判断标准应当以功能与痛苦为主：
+      严重或明显的痛苦持续 2 周以上、日常任务做不动，就该求助，与分数无关。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/tests-interpretation/doctor-review-required
+    related_concepts:
+      - mental-emotional/psychological-scales/phq-9-interpretation
+      - mental-emotional/psychological-scales/gad-7-interpretation
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_depression
+        quote: >-
+          Depression doesn't look the same on everyone. The type and number of symptoms of depression
+          can vary and don't always appear like sadness.
+      - source: medlineplus_depression
+        quote: >-
+          Some medicines and medical conditions may cause symptoms that look like depression.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          No single factor can reliably predict mental health outcomes. Many people exposed to risk
+          factors never develop a mental health condition, while others may be affected without any
+          known risk.
+      - source: who_fs_anxiety_disorders
+        quote: >-
+          Although highly effective treatments for anxiety disorders exist, only about 1 in 4 people in
+          need (27.6%) receive any treatment
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Seek professional help if you are experiencing severe or distressing symptoms that have
+          lasted 2 weeks or more
+    aliases:
+      - 量表分数低是不是没事
+      - 自测没通过是不是就正常
+      - 自测量表可信吗
+      - 筛查阴性说明什么
+      - 多少分算异常
+      - 量表分数怎么看
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ digital-mental-health
+  - id: men.dig.app-boundaries
+    concept: mental-emotional/digital-mental-health/chatbot-app-boundaries
+    title: 心理 App 与 AI 陪聊：可以是入口，不能是替代
+    predicate: limit
+    body: >-
+      数字工具的价值与风险都被官方说得很直白。价值一侧：随时随地可用、匿名、成本更低，
+      并且"对过去不愿寻求心理健康照护的人来说是一个良好的第一步"；自助手册、网站与 App
+      也是心理治疗内容的可及途径。风险一侧：心理健康 App 数量巨大但行业几乎缺乏监管、
+      有效性信息很少，需要追问的是"有没有科学证据支持它有效、是否与传统面对面方法同样有效"，
+      以及"它是否承诺过多、反而把人从更有效的治疗上引开"，还有敏感个人信息的隐私保障。
+      因此本库给的使用边界是：把它当作记录情绪、练放松技能、以及走向真实求助的过渡，
+      不把它当作治疗本身；出现自伤或自杀念头、或已有明显功能受损时，不要指望 App 兜底。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - care-navigation/consent-privacy/sensitive-record-handling
+    related_concepts:
+      - mental-emotional/digital-mental-health/self-help-reading-evidence
+      - mental-emotional/digital-mental-health/mood-tracking-effect
+      - mental-emotional/emotion-regulation-skills/mindfulness-practice-evidence
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: conditional
+    citations:
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Thousands of mental health apps are available in iTunes and Android app stores, and the
+          number is growing every year. However, this new technology frontier includes a lot of
+          uncertainty. There is very little industry regulation and very little information on app
+          effectiveness, which can lead people to wonder which apps they should trust.
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Acts as a good first step for people who have been reluctant to seek mental health care in
+          the past
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Does the app promise more than it delivers and turn people away from using other, more
+          effective therapies?
+      - source: nimh_technology_and_the_future_of_mental_health_treatment
+        quote: >-
+          Is the app supported by scientific evidence showing that it works and works as well as
+          traditional in-person methods?
+      - source: who_fs_depression
+        quote: >-
+          Psychological treatments may be accessed through self-help manuals, websites and apps.
+    aliases:
+      - AI 陪聊有用吗
+      - 心理 APP 能替代咨询吗
+      - 跟机器人说有用吗
+      - 情绪类 App
+      - 心理测试 App 准吗
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

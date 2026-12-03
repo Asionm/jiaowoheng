@@ -1,0 +1,19 @@
+schema: jwh-knowledge-sources/1
+publisher: National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)
+publisher_slug: niddk
+license: Work of the U.S. federal government (NIH/HHS); not subject to copyright in the United States. NIH content
+  may be freely reused; attribution to the source institute requested.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: niddk_health_information_diabetes
+  title: diabetes - National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - glucose
+  raw: knowledge/raw/2026-11/niddk_health_information_diabetes.html
+  extracted: knowledge/extracted/2026-11/niddk_health_information_diabetes.txt

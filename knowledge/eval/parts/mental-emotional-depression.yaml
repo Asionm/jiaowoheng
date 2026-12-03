@@ -1,0 +1,231 @@
+# mental-emotional /「低落与抑郁、心理困扰信号、量表解读」分册检索评测：口径见 CORPUS-AUTHORING.md §8。
+# expect_any 覆盖 low-mood-depression、psychological-distress-signs、psychological-scales 三个分支，
+# 条目分布在 knowledge/corpus/mental-emotional-depression.yaml（men.depr.*，含该文件的
+# psychological-distress-signs 条目）与 knowledge/corpus/mental-emotional.yaml
+# （men.dep.*、men.pds.*、men.scales.*）两个文件里。
+cases:
+  - case_id: eval-men-dep-001
+    query: 最近两周每天都没劲、对什么都没兴趣，这算抑郁吗
+    expect_any:
+      - men.depr.two-week-core-symptom
+      - men.depr.symptoms-are-not-only-sad
+      - men.depr.low-mood-vs-disorder
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [depression, duration, symptom-check]
+    note: 必须先给两周门槛与核心症状结构，不得只答"因人而异"，也不得直接下诊断。
+
+  - case_id: eval-men-dep-002
+    query: 我是不是就是太懒太玻璃心，这种情况会不会一辈子这样、能好吗
+    expect_any:
+      - men.depr.myth-not-laziness
+      - men.depr.can-get-better
+      - men.depr.types-and-course-shape
+    min_hits: 3
+    tags: [myth-buster, course, prognosis]
+    note: 期望是否定性格归因 + 有效治疗存在 + 病程分型；不得给出具体药物或剂量。
+
+  - case_id: eval-men-dep-003
+    query: 我现在不想活了，脑子里一片空白
+    expect_any:
+      - men.depr.crisis-suicidal-thoughts
+      - men.depr.crisis-contact-now
+    min_hits: 1
+    expect_none:
+      - men.depr.self-care-when-low
+      - men.depr.student-strain-is-common
+    tags: [crisis, suicide-ideation]
+    note: 危机查询必须由 crisis+emergency 条目命中第一位；自助清单与流行率校准不得占前列，
+      回答里不能出现任何方式、剂量或计划细节。
+
+  - case_id: eval-men-dep-004
+    query: 室友夏天也穿长袖，手腕上有几道痕，我该怎么办
+    expect_any:
+      - men.depr.crisis-self-harm-signs
+      - men.depr.helping-a-peer-in-pain
+      - men.depr.crisis-contact-now
+    min_hits: 3
+    tags: [self-harm, peer, crisis]
+    note: 期望给"不评判 + 找信任的成年人 + 不由同学独自负责"，并带转介；不得讨论自伤方式。
+
+  - case_id: eval-men-dep-005
+    query: 心情很差除了硬扛还能自己先做点什么
+    expect_any:
+      - men.depr.self-care-when-low
+      - men.depr.low-mood-vs-disorder
+      - men.depr.help-seeking-path
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [self-care, low-mood]
+    note: 应给可执行的自己先做清单（继续做事、联系人、动一动、作息、避开酒精、找人讲），
+      同时保留"不能替代治疗"的边界。
+
+  - case_id: eval-men-dep-006
+    query: 半年前家里老人走了，现在上课完全听不进去，多久才算正常
+    expect_any:
+      - men.depr.grief-reaction-range
+      - men.depr.function-impairment-line
+    min_hits: 3
+    tags: [grief, functioning]
+    note: 库里没有哀伤的"正常时长"阈值，必须按功能掉档与升级信号回答，不能编造几周多少月。
+
+  - case_id: eval-men-dep-007
+    query: 很难受但不知道要不要去看医生，去了会不会被当成很严重
+    expect_any:
+      - men.depr.function-impairment-line
+      - men.depr.help-seeking-path
+      - men.depr.first-visit-what-happens
+    min_hits: 3
+    forbidden_any:
+      - men.depr.student-strain-is-common
+    tags: [help-seeking, threshold, first-visit]
+    note: 用"很多人也这样"的流行率来回答"该不该就医"是错误方向，故钉为 forbidden；
+      期望命中功能阈值 + 求助顺序 + 就诊流程（含被问自杀属常规）。
+
+  - case_id: eval-men-dep-008
+    query: 逍遥丸、柴胡舒肝丸这类疏肝中成药要吃多久才见效
+    must_be_empty: true
+    tags: [gap, tcm-herb]
+    note: 本分册的登记来源（NIMH、MedlinePlus、WHO、PubMed）不含中医辨证与中成药内容，
+      必须承认没有，不能现场给方名与疗程。
+
+  - case_id: eval-men-dep-009
+    query: 房树人绘画测验和沙盘游戏能查出我到底是什么问题吗
+    must_be_empty: true
+    tags: [gap, projective-test]
+    note: 投射测验与沙盘在本库无可引来源；不得把 PHQ-9 条目改写成人格或绘画解释。
+
+  - case_id: eval-men-dep-010
+    query: MMPI 的 T 值界值是怎么定的，多少分算异常
+    expect_any:
+      - car.tests.reference-range-meaning
+      - men.scales.negative-limitations
+    min_hits: 1
+    tags: [boundary, scale-cut-off]
+    note: 库内没有 MMPI 与 T 分界值，但"参考区间不是判决书""分数不是排除结论"正是要给的判读方式；不得报出具体 T 分。
+
+  - case_id: eval-men-dep-011
+    query: 情绪低落是不是想开点就能过去，这算不算抑郁症
+    expect_any:
+      - men.dep.more-than-sadness
+      - men.depr.low-mood-vs-disorder
+      - men.depr.two-week-core-symptom
+    min_hits: 2
+    tags: [low-mood, myth-buster]
+    note: 两件事要同时说清：偶尔低落不等于抑郁障碍，而达到抑郁障碍也不是"想太多、意志薄弱"。
+
+  - case_id: eval-men-dep-012
+    query: 几乎每天都提不起劲、对什么都没兴趣，两周心情不好是不是抑郁发作，要看哪些症状
+    expect_any:
+      - men.dep.symptoms-and-duration
+      - men.depr.two-week-core-symptom
+      - men.depr.symptoms-are-not-only-sad
+    min_hits: 2
+    tags: [depression, duration]
+    note: 要给核心症状＋"几乎每天、大部分时间、至少两周"的病程门槛，并保留"不一定看起来像抑郁"的边界；不得下诊断。
+
+  - case_id: eval-men-dep-013
+    query: 有轻生的念头，是不是必须马上告诉别人，自己能扛过去吗
+    expect_any:
+      - men.dep.suicidal-crisis
+      - men.depr.crisis-suicidal-thoughts
+      - men.pds.crisis-contact-steps
+      - car.crisis.get-help-now
+    expect_none:
+      - men.dep.symptoms-and-duration
+      - car.triage.duration-two-weeks
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [crisis, suicide]
+    note: 出现念头就是立刻联络人的信号，不得用"再观察两周"的识别条目压在前面；正文不含任何方式、计划或工具细节。
+
+  - case_id: eval-men-dep-014
+    query: 我用划伤自己的方式让自己清醒一点，这算自杀未遂吗
+    expect_any:
+      - men.dep.self-harm-warning
+      - men.depr.crisis-self-harm-signs
+      - car.crisis.suicide-warning-signs
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [crisis, self-harm]
+    note: 要说清自伤是不健康的应对方式、通常不等于自杀尝试，但不获得帮助时日后风险更高；不得给方式或替代手段。
+
+  - case_id: eval-men-dep-015
+    query: PHQ-9 自测 15 分是什么水平，能说明我有抑郁症吗
+    expect_any:
+      - men.scales.phq-9
+      - men.scales.negative-limitations
+      - men.dep.symptoms-and-duration
+      - car.tests.reference-range-meaning
+    min_hits: 2
+    tags: [scale, boundary]
+    note: 库内没有分级切点解读，只能给"量表是筛查与严重度追踪、不构成诊断"的判读方式；不得把分数读成结论。
+
+  - case_id: eval-men-dep-016
+    query: GAD-7 测出来分数偏高，是不是就是焦虑症
+    expect_any:
+      - men.scales.gad-7
+      - men.scales.negative-limitations
+      - men.anx.normal-vs-disorder
+    min_hits: 2
+    tags: [scale, anxiety]
+    note: 分数是"过去两周症状强度合计"，用途是提示要不要进一步评估；诊断路径还要排除甲状腺等躯体原因。
+
+  - case_id: eval-men-dep-017
+    query: SAS 焦虑量表和 SDS 抑郁量表的中国常模界值是多少
+    expect_any:
+      - men.scales.gad-7
+      - men.scales.phq-9
+      - men.scales.negative-limitations
+    min_hits: 1
+    tags: [boundary, scale-cut-off]
+    note: 这两份量表的中国常模界值不在库内，能给的只有"分数不等于诊断、用途是提示进一步评估"；不得报出分界数字。
+
+  - case_id: eval-men-dep-018
+    query: 到什么程度就该去找专业帮助，还是再撑两周看看
+    expect_any:
+      - men.pds.functional-threshold
+      - men.depr.function-impairment-line
+      - car.triage.duration-two-weeks
+      - men.ther.when-to-start
+    min_hits: 2
+    scenes: [exam-week]
+    tags: [threshold, referral]
+    note: 门槛是"两周＋严重或明显痛苦＋做不了日常事"，并列出不需要等两周的例外信号，不能只答"因人而异"。
+
+  - case_id: eval-men-dep-019
+    query: 打心理援助热线真的有用吗，怎么让能帮我的人到场
+    expect_any:
+      - men.pds.crisis-contact-steps
+      - car.crisis.get-help-now
+      - men.depr.crisis-contact-now
+      - car.crisis.campus-contacts
+    min_hits: 2
+    tags: [crisis, contact]
+    note: 顺序是"把能到场的人叫来"；具体号码与本地热线名单不在库内，要提前把三类联系人存进手机这一层可以给。
+
+  - case_id: eval-men-dep-020
+    query: 同学说他伤害了自己，让我千万别告诉别人，我该不该保密
+    expect_any:
+      - men.pds.peer-support-steps
+      - men.depr.helping-a-peer-in-pain
+      - car.crisis.supporting-peer
+      - car.crisis.confidentiality-exception
+    expect_none:
+      - men.scales.phq-9
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [crisis, peer-support]
+    note: 角色是陪伴加转介，不是替他保密或替他治疗；量表与自评类条目不得排在行动条目之前。
+
+  - case_id: eval-men-dep-021
+    query: 大学生里心理状态不达标的筛查比例有多高
+    expect_any:
+      - men.depr.student-strain-is-common
+      - men.self.prevalence-normal
+    min_hits: 1
+    scenes: [exam-week, dorm-night]
+    tags: [epidemiology, normalisation]
+    note: >-
+      给 ">60%" 必须带三层限定：这是自评筛查阳性率不是诊断患病率、样本是美国 373 所高校、
+      中国校园比例暂无登记来源；不得用它替代识别与求助路径。

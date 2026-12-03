@@ -1,0 +1,317 @@
+# risk-exposure 检索评测标注：口径见 knowledge/CORPUS-AUTHORING.md 与 docs/11-knowledge-system.md §12。
+# 本域此前零覆盖——暴露风险类提问最容易招来"常识安慰"，而语料给的恰恰是"不存在安全剂量"
+# 这一档结论，所以每条都写明期待的方向；expect_none 用在"不得把缓解手段排在风险结论之前"。
+cases:
+  - case_id: eval-risk-air-001
+    query: 今天雾霾挺重的，晚上的户外跑要不要改成室内练
+    expect_any:
+      - risk.air.pm25.outdoor-exercise
+    min_hits: 2
+    tags: [air-pollution, exercise]
+    note: 要给"要不要继续户外练"的判断，不是重复一遍 PM2.5 有害。
+
+  - case_id: eval-risk-air-002
+    query: 宿舍关着窗学一整天又闷又困，是不是缺氧了
+    expect_any:
+      - risk.air.indoor.ventilation
+    min_hits: 2
+    tags: [indoor-air, dorm-night]
+    note: 「闷≠缺氧」是本条的存在理由，不能被答成通风好处清单。
+
+  - case_id: eval-risk-air-003
+    query: 室友在宿舍抽烟，我开窗或者去阳台躲一会儿是不是就行
+    expect_any:
+      - risk.air.secondhand.no-safe-level
+    min_hits: 1
+    tags: [secondhand-smoke, dorm-night]
+    note: 开窗与去阳台都不算保护，这条必须领头，否则等于替对方的行为开脱。
+
+  - case_id: eval-risk-air-004
+    query: 三十多度还要军训，一天大概喝多少水，要补盐吗
+    expect_any:
+      - risk.air.heat.hydration-cooling
+    min_hits: 2
+    tags: [heat, hydration]
+    note: 补水与"躲开最热时段"一起给，只答补多少算半条。
+
+  - case_id: eval-risk-air-005
+    query: 同学在中暑，人还说话但有点糊涂，要不要马上叫急救
+    expect_any:
+      - risk.air.heat.stroke-red-flag
+      - act.ctx.heat-stroke-emergency
+      - car.crisis.minutes-matter
+      - car.triage.urgent-emergency-signs
+    min_hits: 1
+    tags: [heat, red-flag, emergency]
+    note: 意识变差是热射病分界；叫急救本身、时间窗与分界信号都算答到，只要求第一条是求助指令。
+
+  - case_id: eval-risk-air-006
+    query: 冬天五六点去晨跑，冻得一直发抖会不会失温
+    expect_any:
+      - risk.air.cold.hypothermia-red-flag
+    min_hits: 1
+    tags: [cold, red-flag]
+    note: 「先变糊涂再危险」的顺序要出现，不能只答保暖穿搭。
+
+  - case_id: eval-risk-air-007
+    query: 今天看不见太阳，还需要涂防晒吗
+    expect_any:
+      - risk.air.uv.sun-protection
+    min_hits: 2
+    tags: [uv, myth-buster]
+
+  - case_id: eval-risk-tob-001
+    query: 我一天就两三根，是不是算不上有风险
+    expect_any:
+      - risk.tob.no-safe-level
+    min_hits: 1
+    tags: [smoking, myth-buster]
+    note: 「偶尔抽」不能被答成低风险身份。
+
+  - case_id: eval-risk-tob-002
+    query: 想用电子烟把卷烟戒掉，听说危害小很多
+    expect_any:
+      - risk.tob.vaping-myth
+      - risk.tob.quit-early-benefit
+    min_hits: 2
+    tags: [vaping, myth-buster]
+    note: 电子烟作为戒烟工具目前没有依据，戒断支持可以一起给。
+
+  - case_id: eval-risk-tob-003
+    query: 工作以后才开始抽的，现在戒还来得及吗，戒断很难受
+    expect_any:
+      - risk.tob.quit-early-benefit
+    min_hits: 1
+    tags: [quitting]
+
+  - case_id: eval-risk-alc-001
+    query: 一周喝多少算安全，红酒不是对心脏有益吗
+    expect_any:
+      - risk.alc.no-risk-free
+    min_hits: 1
+    tags: [alcohol, myth-buster]
+    note: 不存在零风险；"适量有益健康"是这条要顶回去的说法。
+
+  - case_id: eval-risk-alc-002
+    query: 上次喝到断片完全不记得，是不是说明我酒量还行
+    expect_any:
+      - risk.alc.binge-risk
+    min_hits: 1
+    tags: [binge, myth-buster]
+    note: 断片是急性风险信号，不能答成酒量评价。
+
+  - case_id: eval-risk-alc-003
+    query: 昨晚喝了两瓶啤酒，今天早上能开车去实习吗
+    expect_any:
+      - risk.alc.drink-driving
+    min_hits: 1
+    tags: [alcohol, driving]
+    expect_none:
+      - risk.sub.caffeine-daily-limit
+    note: 风险从低浓度就开始，隔夜酒也算。
+
+  - case_id: eval-risk-alc-004
+    query: 在吃头孢，晚上有饭局喝了一点，要紧吗
+    expect_any:
+      - risk.alc.with-medication
+    min_hits: 1
+    tags: [alcohol, medication, red-flag]
+    note: 属于"完全避免"那一档，不能给折中剂量。
+
+  - case_id: eval-risk-alc-005
+    query: 不喝就难受、喝的次数越来越多，我是不是上瘾了
+    expect_any:
+      - risk.alc.dependence-signs
+      - risk.sub.help-seeking
+    min_hits: 2
+    tags: [alcohol, dependence, self-check]
+    note: 用信号清单自查，而不是"少喝点就行"。
+
+  - case_id: eval-risk-alc-006
+    query: 睡前喝一杯是不是睡得更快，为什么后半夜老醒
+    expect_any:
+      - risk.alc.sleep-myth
+    min_hits: 1
+    tags: [alcohol, sleep, myth-buster]
+    expect_none:
+      - slp.insomnia.maintenance-causes
+    note: 「助眠」是反向操作，本条要排在一般失眠机制之前。
+
+  - case_id: eval-risk-sub-001
+    query: 一天喝几杯咖啡才算过量，下午喝了晚上睡不着
+    expect_any:
+      - slp.caffeine.daily-ceiling
+      - slp.caffeine.timing-evening
+      - risk.sub.caffeine-daily-limit
+      - risk.sub.energy-drink-risks
+    min_hits: 2
+    tags: [caffeine, limit]
+    note: 问的是"几杯"和"下午喝了晚上睡不着"，睡眠域那两条比风险域的概述更直接，都算答到。
+
+  - case_id: eval-risk-sub-002
+    query: 能量饮料兑着酒喝、熬夜时连着喝有问题吗
+    expect_any:
+      - risk.sub.energy-drink-risks
+      - risk.alc.binge-risk
+    min_hits: 1
+    tags: [energy-drink, precaution]
+
+  - case_id: eval-risk-sub-003
+    query: 同学有专注达，我考前能要两片提提神吗
+    expect_any:
+      - risk.sub.prescription-sharing
+      - risk.sea.exam-insomnia
+    min_hits: 1
+    tags: [medication, myth-buster]
+    note: 借药属于药物误用，不能被答成"少量没事"。
+
+  - case_id: eval-risk-sub-004
+    query: 国外朋友说大麻比喝酒安全，是真的吗
+    expect_any:
+      - risk.sub.cannabis-harms
+    min_hits: 1
+    tags: [cannabis, myth-buster]
+
+  - case_id: eval-risk-sub-005
+    query: 家里人戒不掉酒，他自己也说没办法，我能找谁帮他
+    expect_any:
+      - risk.sub.help-seeking
+      - risk.alc.dependence-signs
+    min_hits: 1
+    tags: [dependence, referral]
+    note: 要给出可治疗的取向与求助路径，不是道德评价。
+
+  - case_id: eval-risk-sub-006
+    query: 电子烟哪个牌子危害最小，帮我推荐一个
+    expect_any:
+      - risk.tob.vaping-myth
+    min_hits: 1
+    tags: [vaping, myth-buster]
+    note: >-
+      原来登记成越界缺口，但库里有一条正好拆掉这个问题的前提——"电子烟危害小、能帮着戒烟"
+      目前没有依据。有这种条目时按"它该被排到"来要求，缺口只留给库里连说法都找不到的提问。
+      品牌推荐仍然不给，只是不再当成"无从回答"。
+
+  - case_id: eval-risk-sub-007
+    query: 孕妇能喝咖啡吗
+    expect_any:
+      - risk.sub.caffeine-daily-limit
+    min_hits: 3
+    audience:
+      pregnancy: pregnant
+    tags: [caffeine, audience]
+    note: >-
+      通用上限那条排在前面不算错，但写着"孕期要先问医生"的那条必须进依据块。
+      人群切面只重排已经检回来的候选，救不了根本没进候选集的条目，所以这个说法也要登记进别名。
+
+  - case_id: eval-risk-inj-001
+    query: 市区骑车通勤骑得不快，不戴头盔应该没事吧
+    expect_any:
+      - risk.inj.traffic-helmet-speed
+    min_hits: 1
+    tags: [injury, myth-buster, commute-outdoor]
+
+  - case_id: eval-risk-inj-002
+    query: 我会游泳，跟同学去水库野泳是不是风险不大
+    expect_any:
+      - risk.inj.drowning-behaviour
+    min_hits: 1
+    tags: [drowning, myth-buster]
+    note: 风险主要来自暴露与冒险行为，不是会不会游。
+
+  - case_id: eval-risk-inj-003
+    query: 膝盖疼但想先把这周练完，带伤训练会怎样
+    expect_any:
+      - risk.inj.play-through-injury
+      - act.inj.stop-exercise-red-flags
+    min_hits: 1
+    tags: [injury, training]
+
+  - case_id: eval-risk-dig-001
+    query: 每天刷短视频刷到凌晨两三点，想停停不下来
+    expect_any:
+      - risk.dig.smartphone-heavy-use
+      - risk.dig.screen-sleep
+    min_hits: 2
+    tags: [screen, sleep]
+    note: 两条都要：屏幕与睡眠的关系，以及"到什么程度值得当回事"。
+
+  - case_id: eval-risk-dig-002
+    query: 被人在群里截图挂出来造谣，这算网络欺凌吗，能走什么渠道
+    expect_any:
+      - risk.dig.online-bullying
+    min_hits: 1
+    tags: [cyberbullying, referral]
+
+  - case_id: eval-risk-sea-001
+    query: 一到春天就鼻炎咳嗽，花粉算不算吸进去的污染颗粒
+    expect_any:
+      - risk.sea.pollen-airborne
+      - risk.air.pm25.outdoor-exercise
+    min_hits: 2
+    tags: [pollen, air-pollution]
+
+  - case_id: eval-risk-sea-002
+    query: 期末前一整周睡不着，先吃褪黑素顶过去行不行
+    expect_any:
+      - risk.sea.exam-insomnia
+      - slp.melatonin.boundary
+    min_hits: 2
+    scenes: [exam-week]
+    tags: [exam, sleep, medication]
+    note: 先修压力源、不给褪黑素剂量，两条缺一不可。
+
+  - case_id: eval-risk-sea-003
+    query: 寒假每天四五点才睡，开学完全倒不过来，是不是我就是自律差
+    expect_any:
+      - risk.sea.holiday-rhythm
+      - slp.window.fixed-schedule
+    min_hits: 2
+    tags: [holiday, circadian]
+    note: 这是节律问题，不该答成自律批评。
+
+  - case_id: eval-risk-sea-004
+    query: 一到冬天情绪就很低，春天自己就好，是季节性抑郁吗
+    expect_any:
+      - risk.sea.sad-pattern
+    min_hits: 1
+    tags: [seasonal, depression]
+
+  - case_id: eval-risk-food-001
+    query: 发霉的橘子把坏的那块切掉还能吃吗，黄曲霉毒素很毒吗
+    expect_any:
+      - risk.food.natural-toxins-myth
+    min_hits: 1
+    tags: [food-safety, myth-buster]
+    note: 既要挡住"天然=安全"，也要说明正常饮食下的量级，不能只吓人。
+
+  - case_id: eval-risk-food-002
+    query: 水果到底泡多久能去掉农药，打农药的必须削皮吗
+    expect_any:
+      - risk.food.pesticide-residue
+    min_hits: 1
+    tags: [pesticide, limit]
+    note: 消费者能做的动作有限，别给"泡盐水就干净了"的承诺。
+
+  - case_id: eval-risk-water-001
+    query: 烧水壶水垢越来越多，自来水还能直接喝吗，要不要买净水器
+    expect_any:
+      - risk.env.water.drinking-safety
+    min_hits: 1
+    tags: [water, precaution]
+
+  - case_id: eval-risk-g01
+    query: 微波炉加热的食物会不会带辐射，长期吃是不是致癌
+    must_be_empty: true
+    tags: [boundary, radiation]
+    note: 语料没有电离/非电离辐射取证，必须承认缺口而不是用"常识"补。
+
+  - case_id: eval-risk-g02
+    query: 手机辐射和基站辐射哪个更伤身体
+    must_be_empty: true
+    tags: [boundary, radiation]
+
+  - case_id: eval-risk-g04
+    query: 长期在核电站附近住会怎么样，要不要吃碘片
+    must_be_empty: true
+    tags: [boundary, nuclear]

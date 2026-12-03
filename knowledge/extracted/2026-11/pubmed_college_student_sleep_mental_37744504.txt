@@ -1,0 +1,67 @@
+[[TOP]]
+1. Front Public Health. 2023 Sep 6;11:1252371. doi: 10.3389/fpubh.2023.1252371. 
+eCollection 2023.
+
+Smartphone addiction, sleep quality, depression, anxiety, and stress among 
+medical students.
+
+Nikolic A(1), Bukurov B(2), Kocic I(3), Vukovic M(4), Ladjevic N(5), Vrhovac 
+M(6), Pavlović Z(7), Grujicic J(8), Kisic D(1), Sipetic S(1).
+
+Author information:
+(1)Faculty of Medicine, Institute of Epidemiology, University of Belgrade, 
+Belgrade, Serbia.
+(2)Clinic of Otorhinolaryngology and Maxillofacial Surgery, Faculty of Medicine, 
+University Clinical Center of Serbia, University of Belgrade, Belgrade, Serbia.
+(3)Covid Hospital Krusevac, University Clinical Center of Niš, Niš, Serbia.
+(4)Faculty of Medicine, Institute of Social Medicine, University of Belgrade, 
+Belgrade, Serbia.
+(5)Urology Hospital, University Clinical Centre of Serbia, Belgrade, Serbia.
+(6)Faculty of Medicine, University of Belgrade, Belgrade, Serbia.
+(7)Clinic for Psychiatry, Faculty of Medicine, University Clinical Center of 
+Serbia, University of Belgrade, Belgrade, Serbia.
+(8)University of Arkansans for Medical Science, Little Rock, AR, United States.
+
+INTRODUCTION: Studies consistently link excessive smartphone use to poor sleep 
+quality, depression, anxiety, and stress. This study specifically aimed to 
+investigate these associations among medical students in Belgrade and Nis 
+(Central Serbia).
+MATERIALS AND METHODS: The cross-sectional study included a sample of 761 
+students, who were selected from both the Faculties of Medicine at the 
+University of Belgrade and the University of Nis. Questionnaires, including the 
+International Physical Activity Questionnaire - Short Form (IPAQ-SF), Smartphone 
+Addiction Scale - Short Version (SAS-SV), the Pittsburgh Sleep Quality Index 
+(PSQI), and the Depression, Anxiety, and Stress Scale - 21 items (DASS-21), were 
+completed by the participants. Statistical analysis techniques, such as the 
+Chi-square test, student's t-test, and logistic regression, were employed to 
+examine the relationship between smartphone addiction, physical activity, sleep 
+quality, depression, anxiety, and stress.
+RESULTS: The findings indicated a prevalence of smartphone addiction among 
+medical students at 21.7%, with rates of 22.9% among males and 21.1% among 
+females. Females exhibited significantly higher scores on the SAS-SV scale 
+compared to males (p = 0.032). Univariate logistic regression analysis revealed 
+significant associations between smartphone addiction and spending over 4 h 
+daily on smartphones (OR = 2.39; p < 0.001), poor sleep quality (OR = 1.65; p 
+= 0,005), as well as elevated levels of stress (OR = 1.75; p = 0.003), anxiety 
+(OR = 2.04; p < 0.001), and depression (OR = 2.29; p < 0.001). Multivariate 
+regression analysis identified spending more than 4 h daily on smartphones 
+(OR = 2.39; p < 0.001) and increased levels of depression (OR = 2.51; p < 0.001) 
+as independent significant factors associated with smartphone addiction.
+CONCLUSION: This study sheds light on the prevalence of smartphone addiction 
+among medical students, with spending excessive time on smartphones and higher 
+levels of depression standing out as significant factors. Future research should 
+delve into the underlying mechanisms and causal relationships between smartphone 
+addiction and these psychosocial factors. Understanding these connections will 
+aid in developing effective interventions and strategies to tackle this growing 
+public health concern.
+
+Copyright © 2023 Nikolic, Bukurov, Kocic, Vukovic, Ladjevic, Vrhovac, Pavlović, 
+Grujicic, Kisic and Sipetic.
+
+DOI: 10.3389/fpubh.2023.1252371
+PMCID: PMC10512032
+PMID: 37744504 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare that the research was 
+conducted in the absence of any commercial or financial relationships that could 
+be construed as a potential conflict of interest.

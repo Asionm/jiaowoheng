@@ -1,0 +1,94 @@
+schema: jwh-knowledge-sources/1
+publisher: Chinese Nutrition Society / Dietary Guidelines for Chinese Residents (中国营养学会)
+publisher_slug: cnsoc
+license: 中国营养学会/《中国居民膳食指南》官方网站：版权所有 All rights reserved；本站文本仅作内部参考，二次出版需取得授权。
+license_class: reference-only
+language: zh
+accessed_at: '2026-11-17'
+documents:
+- id: cnsoc_dg_20210106095908902_pdf
+  title: 《美国居民膳食指南（2020-2025） - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/upload/affix/20210106095908902.pdf
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - guidelines
+  status: failed
+  http_status: 200
+  status_note: 页面未声明开放许可；按任务规则标 restricted 并截断 2000 字
+- id: cnsoc_dg_20210111150412766_pdf
+  title: 膳食指南视图（亚洲篇） - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/upload/affix/20210111150412766.pdf
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - guidelines
+  - china
+  raw: knowledge/raw/2026-11/cnsoc_dg_20210111150412766_pdf.pdf
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_20210111150412766_pdf.txt
+- id: cnsoc_dg_gc5cuak3rhsgheqsarljna_html
+  title: 《中国婴幼儿喂养指南（2022）》核心信息 - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/article/04/gc5cUak3RhSGheqSaRljnA.html
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - china
+  raw: knowledge/raw/2026-11/cnsoc_dg_gc5cuak3rhsgheqsarljna_html.html
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_gc5cuak3rhsgheqsarljna_html.txt
+- id: cnsoc_dg_hjgfxca3ra69skbvqdetbg_html
+  title: 《中国孕妇、乳母膳食指南（2022）》核心信息 - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/article/04/hjgfxca3Ra69sKbvqDETbg.html
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - china
+  raw: knowledge/raw/2026-11/cnsoc_dg_hjgfxca3ra69skbvqdetbg_html.html
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_hjgfxca3ra69skbvqdetbg_html.txt
+- id: cnsoc_dg_newslist_0402_1_htm
+  title: 《中国居民膳食指南（2022）》平衡膳食八准则 - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/newslist_0402_1.htm
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - guidelines
+  - china
+  raw: knowledge/raw/2026-11/cnsoc_dg_newslist_0402_1_htm.html
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_newslist_0402_1_htm.txt
+- id: cnsoc_dg_op9mztpbqhehhco0ssqsmw_html
+  title: 《中国老年人膳食指南（2022）》核心推荐 - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/article/04/op9MZtpBQHehHCo0SSqsmw.html
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - china
+  - elderly
+  raw: knowledge/raw/2026-11/cnsoc_dg_op9mztpbqhehhco0ssqsmw_html.html
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_op9mztpbqhehhco0ssqsmw_html.txt
+- id: cnsoc_dg_vqocp_iitrutzk4filtdtw_html
+  title: 中国老年人平衡膳食宝塔图示解析 - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/article/04/VQocp-iITrutzK4FILTdTw.html
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - china
+  - elderly
+  raw: knowledge/raw/2026-11/cnsoc_dg_vqocp_iitrutzk4filtdtw_html.html
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_vqocp_iitrutzk4filtdtw_html.txt
+- id: cnsoc_dg_xciughaztfs3rl8zspxoqa_html
+  title: 中国学龄儿童平衡膳食宝塔（2022）图示解析 - 中国居民膳食指南官网
+  url: http://dg.cnsoc.org/article/04/xcIUgHazTFS3Rl8ZsPxOQA.html
+  evidence_class: consensus-statement
+  credibility_tier: 2
+  topics:
+  - diet
+  - china
+  - children
+  raw: knowledge/raw/2026-11/cnsoc_dg_xciughaztfs3rl8zspxoqa_html.html
+  extracted: knowledge/extracted/2026-11/cnsoc_dg_xciughaztfs3rl8zspxoqa_html.txt

@@ -1,0 +1,1055 @@
+schema: jwh-knowledge-corpus/1
+domain: mental-emotional
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/2026-11/ 的正文。
+# 本文件是 mental-emotional 域「抑郁与心理困扰信号」分册（chunk 3）：
+#   覆盖 low-mood-depression 与 psychological-distress-signs 两个分支，
+#   与 knowledge/corpus/mental-emotional.yaml 里的 men.dep.* / men.pds.* 不重复：
+#   这里做低落与抑郁障碍的分界、校园流行趋势、可自助的行为清单、症状谱（不只悲伤）、
+#   两周与核心症状结构、非性格缺陷、分型与病程、能否好转的预期、求助路径与就诊流程、
+#   功能受损阈值、哀伤反应、自杀/自伤危机条目与陪伴同学的边界。
+# 许可纪律：who_fs_* 与 pubmed_* 是 reference-only，引文一律控制在 400 字符以内；
+#   NIMH 与 MedlinePlus 为 public-domain。
+# 安全纪律：自杀念头、自伤、危机联络三条为 crisis + emergency + 转介，正文不含任何方式、
+#   剂量、计划或工具细节，也不写具体热线号码（号码不在被引来源的中国语境里）；
+#   症状识别与何时就医类条目为 clinical，标 professional 或 background，绝不标 actionable。
+# 断言 id 短码：men.depr.
+assertions:
+  # ============================================================ 情绪低落 vs 抑郁障碍
+  - id: men.depr.low-mood-vs-disorder
+    concept: mental-emotional/low-mood-depression/low-mood-normalisation
+    title: 心情差会自己过去，抑郁障碍是另一种量级
+    predicate: definition
+    quantity:
+      value: 5.2
+      unit: "%"
+      basis: WHO 抑郁事实清单给出的全球成人患病估计（该页同时写明女性多于男性，估算取自 2023 年全球疾病负担）
+    body: >-
+      每个人都会有情绪低的时候，NIMH 的说法是这类感受通常会随时间过去；抑郁障碍不同，它是一种疾病，
+      会带来影响思考与日常活动（睡觉、吃饭、上课、打工）的明显症状，可以发生在任何人身上。WHO 的表述是
+      它与常规的情绪波动和对日常生活的感受不一样，表现为长时间的情绪低落或兴趣、愉悦感丧失，全球约 5.2%
+      的成年人受它影响。校园里最常见的两种误读方向相反：把短期的疲惫读成「我有病」，以及把持续存在的症状
+      说成「我就是心情不好」。判断的入口不是熬了多久才配得上求助，而是两条线：症状是否几乎每天大部分时间
+      都在、是否已经在挤压功能。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/psychological-scales/screen-negative-limitations
+    safety_class: self-care
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_depression
+        quote: >-
+          Everyone feels sad or low sometimes, but these feelings usually pass with time.
+      - source: nimh_depression
+        quote: >-
+          It can cause severe symptoms that affect how you feel, think, and handle daily activities, such as sleeping, eating, or working.
+      - source: nimh_depression
+        quote: >-
+          It is an illness that can affect anyone-regardless of age, race, income, culture, or education.
+      - source: medlineplus_depression
+        quote: >-
+          Depression is more than a feeling of being sad or irritable for a few days.
+      - source: who_fs_depression
+        quote: >-
+          It is different from regular mood changes and feelings about everyday life It involves a depressed mood or loss of pleasure or interest in activities for long periods of time.
+      - source: who_fs_depression
+        quote: >-
+          Globally, an estimated 5.2% of adults suffer from depression.
+    aliases:
+      - 心情不好算不算抑郁
+      - emo 是不是抑郁
+      - 情绪低谷多久算正常
+      - 我会不会得抑郁症
+      - 难过是正常的吗
+      - 这算抑郁吗
+      - 最近两周心情很低落
+      - 高兴不起来
+      - 心情很差是不是病了
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.student-strain-is-common
+    concept: mental-emotional/low-mood-depression/low-mood-normalisation
+    title: 觉得自己状态很差的同学，远比你想的多
+    predicate: risk_factor
+    quantity:
+      value: 60
+      unit: "%"
+      basis: 美国 373 所高校、超过 35 万名学生参与的 Healthy Minds Study 汇总：2020 至 2021 学年达到一种或多种心理健康问题筛查标准的学生比例原文写作「>60%」；这是自评筛查阳性率，不是精神科诊断患病率，中国校园比例暂无登记来源
+    body: >-
+      「是不是只有我这么糟」这个判断可以被数据校准：一项覆盖数百所美国高校、数十万名学生的重复横断调查
+      报告，2020 至 2021 学年超过六成的受访学生达到一种或多种心理健康问题的筛查标准，而且各群体的状况在
+      研究期内都在变差。这条只用于说明「状态不好」在校园里并不罕见、不是特例，不能当诊断用：筛查标准
+      不等于临床诊断，样本是国外大学生，作者自己也提示了无应答偏倚的可能。
+    related_concepts:
+      - mental-emotional/psychological-scales/phq-9-interpretation
+      - mental-emotional/psychological-scales/screen-negative-limitations
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+    safety_class: self-care
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    uncertainty:
+      basis: 单一大型重复横断调查（自评筛查），无因果推断，且受应答率影响
+      disagreement: 该比例高于用临床诊断得到的估计，两个口径不可混用；中国大学生的对应比例在本库登记来源中没有数据
+    citations:
+      - source: pubmed_suicide_helpseeking_college_35307411
+        quote: >-
+          In 2020-2021, >60% of students met criteria for one or more mental health problems, a nearly 50% increase from 2013.
+      - source: pubmed_suicide_helpseeking_college_35307411
+        quote: >-
+          Survey data come from >350,000 students at 373 campuses that participated in the Healthy Minds Study between 2013 and 2021.
+      - source: pubmed_suicide_helpseeking_college_35307411
+        quote: >-
+          Mental health worsened among all groups over the study period.
+      - source: pubmed_suicide_helpseeking_college_35307411
+        quote: >-
+          Response rates raise the potential of nonresponse bias.
+    aliases:
+      - 是不是只有我心理有问题
+      - 大学生心理不好的人多吗
+      - 身边人都很正常就我不行
+      - 抑郁的人多不多
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    note: 与既有 men.dep.more-than-sadness 的角度不同：那条讲症状边界，这条只做流行程度校准。
+
+  - id: men.depr.self-care-when-low
+    concept: mental-emotional/low-mood-depression/low-mood-normalisation
+    title: 心情很差时能先做的几件事，以及它们不能替代的部分
+    predicate: recommend
+    body: >-
+      WHO 给出的自助清单全是行为层面的：继续做以前喜欢的事、保持与朋友家人的联系、规律运动哪怕只是走一小段、
+      尽量维持规律的吃饭与睡觉、减少或避免酒精并不碰非法药物（原文指出它们会让抑郁更糟）、把感受讲给信任的人、
+      以及向医疗人员求助。同页也写明它替代不了治疗：有抑郁症状要去就医。落到宿舍场景就是把顺序倒过来——
+      不是等有心情了再动，而是先约一次散步、先回一条消息；作息与饮食塌掉时情绪通常跟着一起塌。
+      多数抑郁无法被完全预防，但这些生活方式对心理健康有长期好处。
+    related_concepts:
+      - mental-emotional/emotion-regulation-skills/behavioural-activation-basics
+      - sleep-circadian/sleep-mood-interaction/sleep-emotion-regulation
+      - mental-emotional/low-mood-depression/help-seeking-depression
+    safety_class: self-care
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          try to keep doing activities you used to enjoy
+      - source: who_fs_depression
+        quote: >-
+          stay connected to friends and family
+      - source: who_fs_depression
+        quote: >-
+          exercise regularly, even if it's just a short walk
+      - source: who_fs_depression
+        quote: >-
+          stick to regular eating and sleeping habits as much as possible
+      - source: who_fs_depression
+        quote: >-
+          avoid or cut down on alcohol and don't use illicit drugs, which can make depression worse
+      - source: who_fs_depression
+        quote: >-
+          talk to someone you trust about your feelings
+      - source: who_fs_depression
+        quote: >-
+          seek help from a healthcare provider.
+      - source: who_fs_depression
+        quote: >-
+          Seek care if you have symptoms of depression.
+      - source: medlineplus_depression
+        quote: >-
+          Most cases of depression can't be prevented, but healthy lifestyle changes can have long-term benefits for your mental health.
+    aliases:
+      - 心情不好能自己做什么
+      - emo 怎么缓解
+      - 提不起兴趣怎么办
+      - 情绪低落自我调节
+      - 难过又不想看医生先干点什么
+      - 除了硬扛还能做什么
+      - 先让自己动起来
+      - 把感受说给信任的人
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ 抑郁常见表现
+  - id: men.depr.symptoms-are-not-only-sad
+    concept: mental-emotional/low-mood-depression/depression-symptoms-signs
+    title: 抑郁不只表现为难过：兴趣、精力、注意与躯体感觉都会变
+    predicate: self_check
+    body: >-
+      来源一致指出抑郁在每个人身上长得不一样，症状不一定以悲伤出现。清单里还包括：对以前喜欢的活动失去兴趣、
+      非常疲惫或精力很低、睡太多或睡不够、暴食或吃不下、感到无望或易怒或内疚、注意力与记忆和做决定变难、
+      说不清的疼痛头痛腹痛消化问题、从家人朋友中退缩、酒精或药物用得比以前多，以及出现关于死亡的念头。
+      儿童更可能表现为易怒而不是难过，青少年可能顶撞或白天过度困倦；男性更多表现为愤怒或烦躁。还有人描述的是
+      「麻木、觉得什么都无所谓」。所以「我并没有很悲伤，应该不是抑郁」这个推理不成立；反过来，命中其中几项
+      也不等于确诊，需要按持续时间与功能影响由专业人员判断。
+    related_concepts:
+      - mental-emotional/low-mood-depression/low-mood-normalisation
+      - mental-emotional/psychological-scales/phq-9-interpretation
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    safety_class: clinical
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_depression
+        quote: >-
+          Depression doesn't look the same on everyone. The type and number of symptoms of depression can vary and don't always appear like sadness.
+      - source: medlineplus_depression
+        quote: >-
+          The symptoms of depression may be different in a child, who may appear more irritable than sad. Teens may act out or have excessive sleepiness.
+      - source: medlineplus_depression
+        quote: >-
+          Men often show symptoms and coping behaviors differently than women. Rather than sad, men may appear angry or irritable.
+      - source: medlineplus_depression
+        quote: >-
+          Losing interest in favorite activities
+      - source: medlineplus_depression
+        quote: >-
+          Sleeping too much, or not enough
+      - source: medlineplus_depression
+        quote: >-
+          Overeating, or not wanting to eat at all
+      - source: medlineplus_depression
+        quote: >-
+          Feeling hopeless, irritable, anxious, or guilty
+      - source: medlineplus_depression
+        quote: >-
+          Feeling very tired
+      - source: medlineplus_depression
+        quote: >-
+          Having aches and pains, headaches, cramps, or digestive problems
+      - source: medlineplus_depression
+        quote: >-
+          Having thoughts of death or suicide
+      - source: medlineplus_depression
+        quote: >-
+          Isolating from family and friends
+      - source: medlineplus_depression
+        quote: >-
+          Increasing use of alcohol or drugs
+      - source: medlineplus_teendepression
+        quote: >-
+          Having trouble concentrating, remembering information, or making decisions
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Feeling numb or like nothing matters
+      - source: who_fs_depression
+        quote: >-
+          poor concentration feelings of excessive guilt or low self-worth
+    aliases:
+      - 对什么都没兴趣
+      - 快感缺失
+      - 总是很累是不是抑郁
+      - 注意力变差记不住
+      - 浑身不舒服查不出病
+      - 情绪麻木什么都不在乎
+      - 浑身没劲
+      - 什么都不想做
+      - 开心不起来
+      - 没劲是不是抑郁了
+    scenes:
+      - dorm-night
+      - exam-week
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.two-week-core-symptom
+    concept: mental-emotional/low-mood-depression/depression-symptoms-signs
+    title: 两周门槛与核心症状：几乎每天、一天中大部分时间
+    predicate: reference_range
+    quantity:
+      value: 14
+      unit: day
+      basis: 抑郁发作的病程下限：症状需在几乎每天、一天中大部分时间存在并持续至少 2 周（WHO 与 MedlinePlus 表述一致），且至少包含情绪低落或兴趣愉悦感丧失之一
+      comparison: 至少
+    body: >-
+      这套判断由「时长、密度、核心症状」三件东西组成：WHO 写抑郁发作与常规情绪起伏不同，症状几乎每天、
+      一天中大部分时间存在，持续至少两周；MedlinePlus 的诊断表述补上核心条件——这些症状里必须有一项是
+      情绪低落或对大部分活动的兴趣丧失，并且影响日常活动。实操含义是：被一件事带动、几天就转开的状态不满足；
+      连续两周以上、核心症状至少占一条，就属于应该被专业评估的情况，而不是「再观察观察」。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-course-expectation
+      - mental-emotional/psychological-scales/phq-9-interpretation
+    safety_class: clinical
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          A depressive episode is different from regular mood fluctuations. They last most of the day, nearly every day, for at least two weeks.
+      - source: medlineplus_depression
+        quote: >-
+          To be diagnosed with depression, your symptoms must occur most of the day, nearly every day, for at least two weeks. One of the symptoms must be a depressed mood or a loss of interest in most activities.
+      - source: medlineplus_depression
+        quote: >-
+          Major depression symptoms include a depressed mood or a loss of interest. Symptoms affect your daily activities and last for at least two weeks.
+    aliases:
+      - 抑郁要持续多久
+      - 两周是不是就要去看医生
+      - 情绪低落两周
+      - 大部分时间都不开心
+      - 每天都没劲
+      - 最近两周一直这样
+      - 持续两周以上
+      - 这算不算抑郁症
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    note: 14 天这一数字与既有 men.dep.symptoms-and-duration 重合；本条的增量是核心症状必占其一的判定结构。
+
+  - id: men.depr.myth-not-laziness
+    concept: mental-emotional/low-mood-depression/depression-symptoms-signs
+    title: “就是懒、就是玻璃心、就是想不开”不是解释
+    predicate: myth_buster
+    body: >-
+      把抑郁表现重新包装成品德问题，是这个域里最常见也最伤人的错误：MedlinePlus 直接写明精神障碍不是性格缺陷，
+      与懒惰或软弱无关；NIMH 说抑郁是可以影响任何人的疾病，与年龄、种族、收入、文化、教育程度无关，
+      其发生与遗传、生物、环境与心理因素相关；也有一部分病例找不到明确原因。因此「我什么都做不了是因为我太废」
+      不是诊断结论，而是症状里的过度内疚与精力下降在说话。校园里的连锁代价是：因为归因于态度问题，
+      求助被一再推迟。
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+      - mental-emotional/emotion-regulation-skills/self-compassion-techniques
+      - mental-emotional/low-mood-depression/help-seeking-depression
+    safety_class: clinical
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          Mental disorders are not caused by character flaws. They have nothing to do with being lazy or weak.
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          There is no single cause for mental illness.
+      - source: nimh_depression
+        quote: >-
+          It is an illness that can affect anyone-regardless of age, race, income, culture, or education.
+      - source: nimh_depression
+        quote: >-
+          Research suggests that genetic, biological, environmental, and psychological factors play a role in depression.
+      - source: medlineplus_depression
+        quote: >-
+          In some cases, there is no clear cause for depression.
+    aliases:
+      - 是不是我太懒了
+      - 抑郁是不是想不开
+      - 玻璃心是不是抑郁
+      - 意志力太差
+      - 觉得自己很废是不是抑郁
+      - 就是太懒了吗
+      - 是不是性格缺陷
+      - 就是想太多吗
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ 病程与预期
+  - id: men.depr.types-and-course-shape
+    concept: mental-emotional/low-mood-depression/depression-course-expectation
+    title: 病程有好几种形状：单次、复发、持续两年、随季节起落
+    predicate: reference_range
+    quantity:
+      value: 2
+      unit: year
+      basis: 持续性抑郁障碍（旧称恶劣心境）的病程表述：症状较轻但持续更久，通常为至少两年；同页另写重度发作的病程下限为至少两周
+      comparison: 至少
+    body: >-
+      「多久会好」没有统一答案，因为发作本身有不同形状。WHO 按症状数量、严重程度与对功能的影响把抑郁发作分为轻、中、重，
+      并区分单次发作（第一次也是唯一一次）与复发（此前有过不止一次发作的病史）；MedlinePlus 补充了症状较轻但拖得更久的
+      持续性抑郁障碍，通常以至少两年为界，以及随季节起落的一种类型，多在晚秋初冬出现、春夏缓解。
+      这些差别决定了预期：有人是几周的一阵，有人是长期低配运行，后者同样值得被评估，不是「不够惨」。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    safety_class: clinical
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          A depressive episode can be categorized as mild, moderate, or severe depending on the number and severity of symptoms, as well as the impact on the individual's functioning.
+      - source: who_fs_depression
+        quote: >-
+          single episode depressive disorder, meaning the person's first and only episode
+      - source: who_fs_depression
+        quote: >-
+          recurrent depressive disorder, meaning the person has a history of at least two depressive episodes
+      - source: medlineplus_depression
+        quote: >-
+          Persistent depressive disorder (also called dysthymia or dysthymic disorder) has less severe depressive symptoms, but they last longer, usually for at least two years.
+      - source: medlineplus_depression
+        quote: >-
+          Seasonal affective disorder comes and goes with the seasons. It usually starts in late fall and early winter and goes away during the spring and summer.
+    aliases:
+      - 抑郁多久会好
+      - 会不会一直这样
+      - 心情不好两年了
+      - 一到冬天就 emo
+      - 复发是不是正常的
+      - 一直没好起来
+      - 好一阵又坏一阵
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.can-get-better
+    concept: mental-emotional/low-mood-depression/depression-course-expectation
+    title: 轻中重度都有有效治疗，但起效要时间、不能自己停药
+    predicate: expectation
+    quantity:
+      low: 3
+      high: 4
+      unit: week
+      basis: MedlinePlus 青少年抑郁页写明抗抑郁药通常需要 3 到 4 周才见效，并要求服药期间定期复诊；这里是起效时间，不涉及任何药物选择与剂量
+    body: >-
+      关于「会不会好」：WHO 说轻度、中度、重度抑郁都有有效治疗；MedlinePlus 说精神障碍很常见，但可以治疗，
+      患者会好转，其中许多人完全恢复。治疗顺序上，WHO 把心理治疗列为首选，中重度可与药物合并，轻度抑郁
+      并不需要抗抑郁药。如果医生已经开了药，需要知道起效本身要时间（青少年页面写通常三到四周），期间要定期复诊，
+      不要自行停药或减停；同页还提醒，如果开始感觉更糟或出现伤害自己的念头，要立刻告诉家长或医生。
+      具体用什么药、用多少，是处方者的判断，本库不作建议。
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/medication-therapy-combination
+      - mental-emotional/therapy-counselling-basics/medication-side-effects-adherence
+      - mental-emotional/low-mood-depression/help-seeking-depression
+    safety_class: clinical
+    applicability: professional
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_depression
+        quote: >-
+          There is effective treatment for mild, moderate and severe depression.
+      - source: who_fs_depression
+        quote: >-
+          Psychological treatments are the first treatments for depression.
+      - source: who_fs_depression
+        quote: >-
+          Antidepressant medicines are not needed for mild depression.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Mental disorders are common; many Americans will be diagnosed with one at some time in their life. But there are treatments. People with mental disorders can get better, and many of them recover completely.
+      - source: medlineplus_teendepression
+        quote: >-
+          It can take 3 to 4 weeks until an antidepressant takes effect
+      - source: medlineplus_teendepression
+        quote: >-
+          Make sure to tell your parents or guardian if you start feeling worse or have thoughts of hurting yourself.
+      - source: nimh_find_help
+        quote: >-
+          Do not stop treatment without talking to your health care provider.
+    aliases:
+      - 抑郁能治好吗
+      - 会不会一辈子这样
+      - 吃药多久见效
+      - 感觉没好转要不要停
+      - 症状更差了要不要说
+      - 这种情况会好起来吗
+      - 能不能好起来
+      - 还有希望吗
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    note: 起效时间引自青少年抑郁页面，body 已限定为该来源所述范围。
+
+  # ============================================================ 求助路径
+  - id: men.depr.help-seeking-path
+    concept: mental-emotional/low-mood-depression/help-seeking-depression
+    title: 抑郁了该找谁：按就近可及排的顺序，以及为什么越早越好
+    predicate: recommend
+    quantity:
+      value: 33
+      unit: "%"
+      basis: WHO 表述为 only about one third（约三分之一），指较高收入国家中有抑郁的人接受精神卫生治疗的比例，依据为该页引用的世界心理健康调查治疗缺口研究
+      comparison: 约
+    body: >-
+      来源给的求助顺序是可落地的：先告诉一个你真的说得上话的人（家长或监护人、老师或辅导员、医生都可以作为第一句）；
+      校内，学生通常可以通过学校健康中心或同伴支持获得服务，学校官网搜得到入口；需要外部第一站时，
+      基层或全科医生可以做初步的心理健康筛查并按需转介到心理治疗师、心理咨询师或精神科。
+      时机上，NIMH 明确写：年轻人出现症状后，治疗开始得越早越有效，早期治疗能减少更严重与更长久的问题。
+      还有一个现实提醒：即使在较高收入国家，也只有约三分之一有抑郁的人得到过治疗，所以「没人会管我」不是事实描述，
+      而是求助没被启动的结果。本条不给具体热线号码：紧急与热线渠道以学校与当地公布为准，见转介目标。
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/interpersonal-family/disclosure-support-choosing
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/insurance-access/campus-health-resources-map
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/insurance-access/counselling-costs-options
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_teendepression
+        quote: >-
+          If you think you might be depressed, tell someone that you trust
+      - source: nimh_find_help
+        quote: >-
+          If you're a student, you may have access to mental health services and support through your school's health center or peer support groups.
+      - source: nimh_find_help
+        quote: >-
+          Try searching your school's website for mental health resources.
+      - source: nimh_find_help
+        quote: >-
+          A primary care provider can perform an initial mental health screening and refer you to a mental health professional (such as a social worker, psychologist, or psychiatrist).
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          For a young person with symptoms of a mental disorder, the earlier treatment is started, the more effective it can be.
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          Early treatment can help prevent more severe, lasting problems as a child grows up.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          If you think that you may have a mental health problem, get help.
+      - source: who_fs_depression
+        quote: >-
+          In high-income countries, only about one third of people with depression receive mental health treatment
+    aliases:
+      # 说法要带着本条目的主题词：条目自己的说法既买到加分，也买到"这句是库里登记的"这层
+      # 拒答豁免（docs/11 §8.7），所以「去看医生」这种哪个科都能说的框架词一旦登记在情绪条目名下，
+      # 任何含它的提问都会被当成低情绪问题来答。量过降级代价为零（379 条标注逐位不动）。
+      - 抑郁了该怎么办
+      - 要不要去看心理科
+      - 找谁帮忙
+      - 学校有没有心理资源
+      - 先跟谁说
+      - 该找专业的人聊聊吗
+      - 硬扛不是办法吧
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.first-visit-what-happens
+    concept: mental-emotional/low-mood-depression/help-seeking-depression
+    title: 第一次去会被问什么：先排除身体原因，被问到自杀是流程
+    predicate: precaution
+    body: >-
+      把未知的成本写清楚，有助于真的开口。MedlinePlus 的流程描述是：下一步去看医生做检查，医生先确认没有别的
+      健康问题在造成这些表现，可能安排体格检查与化验；某些药物与医学状况（如病毒感染或甲状腺问题）本身就能
+      产生看起来像抑郁的症状，诊断路径通常还包含病史与心理评估。心理评估会问你的想法与感受、在校表现、
+      吃饭睡觉与精力的变化、是否使用酒精或药物，也会直接问你是否想过自杀。被问到这一项不代表你被认定「严重」，
+      它属于标准问题；同样地，如果医生建议转介精神科或咨询，也属于常规分流而不是标签。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/tests-interpretation/doctor-review-required
+    safety_class: clinical
+    applicability: professional
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_teendepression
+        quote: >-
+          The next step is to see your doctor for a checkup. Your doctor can first make sure that you do not have another health problem that is causing your depression. To do this, you may have a physical exam and lab tests.
+      - source: medlineplus_depression
+        quote: >-
+          Medical tests may be done to rule out other medical conditions. Certain medicines and medical conditions (such as viruses or thyroid disorders ) may cause symptoms like depression.
+      - source: medlineplus_depression
+        quote: >-
+          Some medicines and medical conditions may cause symptoms that look like depression.
+      - source: medlineplus_teendepression
+        quote: >-
+          You may be asked about things such as: Your thoughts and feelings How you are doing at school
+      - source: medlineplus_teendepression
+        quote: >-
+          Whether you are suicidal
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          A physical exam and possibly lab tests, if your provider thinks that other medical conditions could be causing your symptoms
+    aliases:
+      - 看心理科会问什么
+      - 第一次去医院要看什么科
+      - 会不会让我做检查
+      - 被问有没有自杀念头正常吗
+      - 甲减会不会像抑郁
+      - 会不会先问病史
+      - 先查身体还是先看心理
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ 何时需要专业帮助
+  - id: men.depr.function-impairment-line
+    concept: mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    title: 不是等撑不住：看持续时间与功能掉档，掉档就要评估
+    predicate: red_flag
+    body: >-
+      情绪上「正不正常」很难自判，MedlinePlus 直说这一点，并给出警示信号清单，其中就包括无法完成日常任务
+      （照顾家人、上班或上学）。NIMH 对儿童与青少年的表述更可直接借用：如果行为与症状持续数周到数月，
+      并且干扰在家、在学校、在与朋友相处中的日常，就应当联系专业人员。WHO 也从另一端说明抑郁会影响生活全部方面，
+      可以是学校或工作问题的结果，也可以是它们的原因。所以「扛不住的标准」这个问法本身要换掉：
+      判断落在三件事上——持续多久、核心症状有没有、学业与生活功能是否已经掉档；掉档就是就医理由。
+    related_concepts:
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+      - mental-emotional/motivation-procrastination/academic-burnout-stages
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/insurance-access/campus-health-resources-map
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_mentalhealth
+        quote: >-
+          When it comes to your emotions, it can be hard to know what is normal and what is not.
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Not being able to perform daily tasks like taking care of your kids or getting to work or school
+      - source: medlineplus_mentalhealth
+        quote: >-
+          There are warning signs that you may have a mental health problem
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          But if there are behavioral signs and symptoms that last weeks or months, and if these issues interfere with the child's daily life at home and at school, or with friends, you should contact a health professional.
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          It can be tough to tell if troubling behavior in a child is just part of growing up or a problem that should be discussed with a health professional.
+      - source: who_fs_depression
+        quote: >-
+          Depression can affect all aspects of life, including relationships with family, friends and community. It can result from, or lead to, problems at school or work.
+    aliases:
+      - 很难受要不要去看医生
+      - 到什么程度要看医生
+      - 影响生活了算严重吗
+      - 扛不住的标准
+      - 上课效率归零要就医吗
+      - 上课听不进去
+      - 学不进去要不要就医
+      - 算不算很严重
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.grief-reaction-range
+    concept: mental-emotional/psychological-distress-signs/grief-reaction-normalisation
+    title: 失去亲人后的悲伤、愤怒与内疚是常见反应，但有两个升级信号
+    predicate: expectation
+    body: >-
+      关于「多久算正常」，登记来源里没有可以引用的硬性时限，能引用的是两类事实：一是反应范围——
+      MedlinePlus 写，当一个人以自杀方式离世，家人、朋友与社区都会受影响，可能出现悲伤、震惊、愤怒与内疚，
+      其中一些人会发展出创伤后应激、抑郁或焦虑，也可能出现自杀念头；二是风险方向——WHO 写经历过虐待、
+      重大丧失或其他应激事件的人更容易发展出抑郁，冲突、灾害、暴力、丧失与孤立感也与自杀行为强烈相关，
+      应激性生活事件（失去亲人、关系结束等）同时是自杀的风险因素之一。所以不要用「几周」来给自己打分，
+      要看两个升级信号：功能是否掉档、是否出现伤害自己的念头；后者直接按危机处理，不靠熬。
+    related_concepts:
+      - mental-emotional/interpersonal-family/family-loss-grief
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+    safety_class: clinical
+    applicability: background
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/insurance-access/counselling-costs-options
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    uncertainty:
+      disagreement: 哀伤反应的正常时长在本库已登记来源中没有明确阈值，故不给数字；只有持续症状与自杀念头这两个升级信号可被引文支持
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          When people die by suicide, it affects their family, friends, and community. They may feel grief, shock, anger, and guilt.
+      - source: medlineplus_suicide
+        quote: >-
+          Some may develop post-traumatic stress disorder (PTSD), depression, or anxiety . They may also be at risk for suicidal thoughts.
+      - source: who_fs_depression
+        quote: >-
+          People who have lived through abuse, severe losses or other stressful events are more likely to develop depression.
+      - source: who_fs_suicide
+        quote: >-
+          experiencing conflict, disaster, violence, abuse or loss and a sense of isolation are strongly associated with suicidal behaviour.
+      - source: medlineplus_suicide
+        quote: >-
+          Stressful life event, such as a job loss, financial problems, loss of a loved one, a breakup of a relationship, etc.
+    aliases:
+      - 亲人去世多久能走出来
+      - 悲伤多久算正常
+      - 家里出事后的反应
+      - 走不出来是不是抑郁
+      - 同学自杀后我很害怕
+      - 家里老人走了半年了
+      - 半年了还是缓不过来
+      - 亲人去世后上课受影响
+    scenes:
+      - holiday-break
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ 危机条目（crisis + emergency）
+  - id: men.depr.crisis-suicidal-thoughts
+    concept: mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    title: 出现“不想活了”的念头：现在就让一个真实的人到你身边
+    predicate: red_flag
+    body: >-
+      如果此刻有想死、想消失、觉得活着没意思的念头，或者担心自己会伤害自己：这不是性格问题，也不是可以独自扛的事。
+      当下唯一要做的动作是让身边出现一个真实的人——立刻叫同宿舍的同学或室友到你旁边，联系信任的老师、辅导员或家人，
+      请他们过来陪你、陪你就医；感到有即时的危险时，立即联系身边的成年人或当地急救、心理援助渠道，并到最近的急诊，
+      不要自己判断要不要去。来源把「谈论想死或想结束生命、感到空洞无望被困、觉得自己是别人的负担、
+      突然告别或交代事情、睡眠与行为的明显变化」列为需要立刻求助的信号，同时提醒有些人会把念头说出来、
+      有些人会刻意藏起来，所以「他只是随口说说」不能当作安全判断。也请记住念头是有时间性的：
+      不少情况发生在危机的片刻、当一个人暂时处理不了压力时，而及时的支持与干预可以防止最坏结果。
+      另外，自杀行为是复杂的、没有单一原因，不是某一句话说错或某件事没做好造成的。
+      本条不提供任何方式、剂量或计划层面的信息；把话说出来、让人到场，就是现在能做的措施。
+    related_concepts:
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          Talking about wanting to die or wanting to kill oneself
+      - source: medlineplus_suicide
+        quote: >-
+          Feeling empty, hopeless, trapped, or like there's no reason to live
+      - source: medlineplus_suicide
+        quote: >-
+          Talking about being a burden to others
+      - source: medlineplus_suicide
+        quote: >-
+          Saying good-bye to loved ones, putting affairs in order
+      - source: medlineplus_suicide
+        quote: >-
+          Some people may tell others about their suicidal thoughts. But others may try to hide them.
+      - source: medlineplus_suicide
+        quote: >-
+          If you or someone you know has the warning signs for suicide, get help right away
+      - source: medlineplus_teendepression
+        quote: >-
+          Thinking about dying or suicide
+      - source: nimh_suicide_prevention
+        quote: >-
+          Suicidal behavior is complex, and there is no single cause.
+      - source: who_fs_depression
+        quote: >-
+          If you think you are in immediate danger of harming yourself, contact any available emergency services or a crisis line.
+      - source: who_fs_suicide
+        quote: >-
+          many suicides happen impulsively in moments of crisis with a breakdown in the ability to deal with life stresses, such as financial problems, relationship disputes, or chronic pain and illness.
+      - source: who_fs_suicide
+        quote: >-
+          With timely, evidence-based and often low-cost interventions, suicides can be prevented.
+    aliases:
+      - 不想活了
+      - 有轻生的念头怎么办
+      - 想消失
+      - 活着没意思
+      - 我会不会真的去做
+      - 突然很想死
+      - 脑子里一片空白
+      - 心里空空的没有出路
+      - 活着太累了
+      - 觉得自己是负担
+    scenes:
+      - dorm-night
+      - exam-week
+    contraindications:
+      - 不提供任何自杀方式、剂量或计划层面的信息
+      - 不建议独自分析念头的真假或独自等待其消退
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.crisis-self-harm-signs
+    concept: mental-emotional/low-mood-depression/self-harm-warning-signs
+    title: 自残：用疼痛处理情绪的方式，也是需要马上有人帮忙的信号
+    predicate: red_flag
+    body: >-
+      自伤指的是有意伤害自己的身体，它本身不是一条精神障碍诊断，而是一种不健康的应对强烈感受的方式，
+      常见于青少年期或成年早期；伤害多数较浅，但也可能严重、留下长期后果。要点是：
+      有自伤的人通常并不是想结束自己的生命，但如果不求助，未来自杀企图的风险会更高——所以它必须被当作
+      需要立即处理的风险信号，而不是「发泄一下就好」。可以观察到的信号包括反复出现的伤口、淤青或疤痕、
+      天气很热也穿长袖长裤、对受伤总有解释。身边人该做的：不要评判，直接说明你愿意帮忙，请对方去和一个
+      信任的成年人谈；如果对方不肯，你自己去联系信任的成年人（老师、辅导员、家长），让成年人接手。
+      需要处理伤口、或出现伤害自己的念头时，立刻联系身边的成年人或当地急救、心理援助渠道。
+      本条不描述任何方式与工具细节，也不讨论如何隐藏痕迹。
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/emotion-regulation-skills/distress-tolerance-skills
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_selfharm
+        quote: >-
+          Self-harm, or self-injury, is when a person hurts his or her own body on purpose.
+      - source: medlineplus_selfharm
+        quote: >-
+          Self-harm is not a mental disorder. It is a behavior - an unhealthy way to cope with strong feelings.
+      - source: medlineplus_selfharm
+        quote: >-
+          The injuries may be minor, but sometimes they can be severe. They may leave permanent scars or cause serious health problems.
+      - source: medlineplus_selfharm
+        quote: >-
+          they are at higher risk of attempting suicide if they do not get help.
+      - source: medlineplus_selfharm
+        quote: >-
+          There are people of all ages who harm themselves, but it usually starts in the teen or early adult years.
+      - source: medlineplus_selfharm
+        quote: >-
+          Having frequent cuts, bruises, or scars
+      - source: medlineplus_selfharm
+        quote: >-
+          Wearing long sleeves or pants even in hot weather
+      - source: medlineplus_selfharm
+        quote: >-
+          Making excuses about injuries
+      - source: medlineplus_selfharm
+        quote: >-
+          If someone you know is self-harming, it is important not to be judgmental. Let that person know that you want to help.
+      - source: medlineplus_selfharm
+        quote: >-
+          If the person is a child or teenager, ask him or her to talk to a trusted adult. If he or she won't do that, talk to a trusted adult yourself.
+    aliases:
+      - 自残
+      - 伤害自己
+      - 想用疼来缓解
+      - 手腕有痕迹
+      - 同学自残我该怎么办
+      - 割自己是不是想死
+      - 天气很热也穿长袖长裤
+      - 反复出现的伤口和淤青
+      - 总有解释不清楚的伤
+      - 用疼痛缓解
+    scenes:
+      - dorm-night
+    contraindications:
+      - 不提供任何自伤方式、工具或隐藏痕迹的描述
+      - 不建议由同学独自承担对方的安全
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.depr.crisis-contact-now
+    concept: mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    title: 现在就有危险：把帮助叫到身边的四个动作
+    predicate: referral
+    body: >-
+      这一条只解决一件事：把能提供在场帮助的人接进当下。一、不要独处，留在别人看得见你的地方，
+      请同学、室友或家人到你身边并陪你一起去；二、有即时的生命危险或已经受伤，立即联系身边的成年人
+      或当地急救渠道，并到最近的急诊——不要自己判断够不够严重；三、当天联系学校公布的紧急联系人
+      （辅导员、学院值班、学校心理咨询中心的紧急联系），由他们启动后续安排；四、需要精神科评估时
+      走精神科急诊，来源也写明，症状严重或有伤害自己风险时可能需要更强的治疗安排。平时可以做的准备是
+      把几个关键联系人存在手机里，因为能否立刻获得帮助本身就很重要。本条不提供具体号码：
+      可用的急救与心理援助渠道以学校与当地公布为准。最后两点判断依据：自杀是可以预防的，
+      而病耻感与禁忌让许多有念头的人不开口，所以「先说出来」不是软弱，是唯一有效的第一步。
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          go to the nearest emergency room.
+      - source: who_fs_depression
+        quote: >-
+          If you think you are in immediate danger of harming yourself, contact any available emergency services or a crisis line.
+      - source: medlineplus_suicide
+        quote: >-
+          If you or someone you know has the warning signs for suicide, get help right away
+      - source: medlineplus_mentaldisorders
+        quote: >-
+          In some cases, you may need more intensive treatment. You may need to go to a psychiatric hospital. This could be because your mental illness is severe. Or it could be because you are at risk of hurting yourself or someone else.
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          It may be helpful for children and teens to save several emergency numbers to their cell phones.
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          The ability to get immediate help for themselves or for a friend can make a difference.
+      - source: who_fs_suicide
+        quote: >-
+          With timely, evidence-based and often low-cost interventions, suicides can be prevented.
+      - source: nimh_suicide_prevention
+        quote: >-
+          Effective, evidence-based programs and treatment options can help prevent suicide.
+      - source: who_fs_suicide
+        quote: >-
+          Stigma, particularly surrounding mental disorders and suicide, means many people thinking of taking their own life or who have attempted suicide are not seeking help and are therefore not getting the help they need.
+    aliases:
+      - 现在有危险怎么办
+      - 怎么叫人来帮忙
+      - 陪同学去医院
+      - 危机时打给谁
+      - 要不要去急诊
+      - 现在该联系谁
+      - 不敢一个人待着
+      - 马上找个人来陪我
+      - 不想活了现在该找谁
+    scenes:
+      - dorm-night
+    contraindications:
+      - 不给任何方式、剂量或计划层面的信息
+      - 不让当事人独自判断危险程度
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ============================================================ 同伴支持的边界
+  - id: men.depr.helping-a-peer-in-pain
+    concept: mental-emotional/psychological-distress-signs/peer-support-boundaries
+    title: 同学说“不想活了”：可以直接问，但不能替他保密或独自负责
+    predicate: procedure
+    body: >-
+      来源给的同伴步骤很简单：直接问对方是否在想结束自己的生命；留在他旁边，认真听他在想什么、有什么感受；
+      帮他把人接上（联系能提供帮助的人与渠道）；危机过去之后继续保持联系。面对自伤时也一样：不要评判，
+      说明你愿意帮忙，请他去谈一个信任的成年人，如果他不去，你自己去找信任的成年人接手。
+      两条边界要提前接受：一是「替他保密」不属于负责，需要成年人或专业渠道介入时就由你去联系；
+      二是你的角色是把他带到专业帮助前面，不是当他的治疗师。另外，接触他人的自杀行为本身与自杀风险相关，
+      所以听完之后你自己也需要有人可以说，也可以去学校公布的渠道要求支持。他已在危险中时，
+      立刻联系身边的成年人或当地急救、心理援助渠道，并陪同前往，不要等。
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    safety_class: self-care
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          Ask the person if they're thinking about killing themselves.
+      - source: medlineplus_suicide
+        quote: >-
+          Be there with them. Listen carefully and find out what they are thinking and feeling.
+      - source: medlineplus_suicide
+        quote: >-
+          Help them connect to resources that can help them
+      - source: medlineplus_suicide
+        quote: >-
+          Stay connected. Staying in touch after a crisis can make a difference.
+      - source: medlineplus_selfharm
+        quote: >-
+          If someone you know is self-harming, it is important not to be judgmental. Let that person know that you want to help.
+      - source: medlineplus_suicide
+        quote: >-
+          Being exposed to others' suicidal behavior, such as a family member, peer, or celebrity
+      - source: medlineplus_selfharm
+        quote: >-
+          If the person is a child or teenager, ask him or her to talk to a trusted adult. If he or she won't do that, talk to a trusted adult yourself.
+    aliases:
+      - 朋友说想死我该怎么办
+      - 同学向我倾诉要不要告诉老师
+      - 我该不该替他保密
+      - 陪他就医
+      - 室友状态很差我要不要管
+      - 夏天也穿长袖
+      - 看到室友手腕上有伤
+      - 他让我别告诉别人
+    scenes:
+      - dorm-night
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

@@ -1,0 +1,4259 @@
+# 检索评测标注集：由 knowledge/eval/parts/*.yaml 合并生成，请勿手工编辑；改标注改 parts 后跑 eval-merge。字段口径见 docs/11-knowledge-system.md §12。
+schema: jwh-knowledge-eval/1
+cases:
+- case_id: eval-beh-001
+  query: 目标定得太大每次都完不成，怎么改才有用
+  expect_any:
+  - beh.goal.specific-achievable
+  - beh.habit.start-small
+  - beh.goal.plan-structure-first
+  - beh.goal.intention-behaviour-gap
+  min_hits: 3
+  tags:
+  - goal-setting
+  - initiation
+  note: 期望给"写到能判定做到没做到 + 起点降低"，而不是再讲一遍要有目标。
+- case_id: eval-beh-002
+  query: 为什么我道理都懂就是做不到
+  expect_any:
+  - beh.goal.intention-behaviour-gap
+  - beh.theory.capability-opportunity
+  - beh.habit.if-then-preplan
+  - beh.goal.plan-structure-first
+  min_hits: 3
+  tags:
+  - intention-gap
+  note: 意图—行为差是本域的机制性神话破除入口；不得答成"你就是不够想要"。
+- case_id: eval-beh-003
+  query: 在宿舍根本开始不了，躺着就不想动
+  expect_any:
+  - beh.habit.environment-cues-access
+  - beh.habit.start-small
+  - beh.habit.every-bit-counts
+  - beh.theory.capability-opportunity
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - environment
+  - initiation
+- case_id: eval-beh-004
+  query: 打卡、记周记录表这些是真有用还是自我感动
+  expect_any:
+  - beh.monitor.tracking-changes-behaviour
+  - beh.monitor.weekly-review-cycle
+  - beh.monitor.patterns-not-single-day
+  - beh.goal.commitment-pledge
+  min_hits: 3
+  tags:
+  - self-monitoring
+- case_id: eval-beh-005
+  query: 坚持了三天就不想练了，是不是我这人不行
+  expect_any:
+  - beh.maint.motivation-drops-normal
+  - beh.maint.lapse-means-replan
+  - beh.maint.setback-not-all-lost
+  - beh.theory.punishment-backfires
+  min_hits: 3
+  tags:
+  - maintenance
+  - self-talk
+- case_id: eval-beh-006
+  query: 中断一天之后体重反弹了，之前是不是全白做了
+  expect_any:
+  - beh.maint.setback-not-all-lost
+  - beh.maint.lapse-means-replan
+  - beh.monitor.patterns-not-single-day
+  - beh.monitor.weekly-review-cycle
+  min_hits: 3
+  tags:
+  - relapse
+  - all-or-nothing
+  note: 减脂语境下按行为条目回答；"一次没忍住就全完了"由破戒条目接住，不得给节食方案。
+- case_id: eval-beh-007
+  query: 考试周事情全堆一起了，先做哪个比较好
+  expect_any:
+  - beh.goal.priority-under-pressure
+  - beh.goal.specific-achievable
+  - beh.habit.if-then-preplan
+  - beh.goal.plan-structure-first
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - prioritisation
+  note: 库里没有番茄钟与时间块排程法（见 gap 用例），正确回答是显式取舍与提前定时间地点。
+- case_id: eval-beh-008
+  query: 找人监督我、把计划发给同学看，会不会更容易坚持
+  expect_any:
+  - beh.goal.commitment-pledge
+  - beh.theory.peer-norms-connectedness
+  - beh.monitor.tracking-changes-behaviour
+  forbidden_any:
+  - beh.goal.exam-week-stimulant-risk
+  - beh.maint.substance-use-triggers
+  min_hits: 3
+  tags:
+  - commitment
+  - social-support
+  note: 只能引到"写下来并贴出来 + 指定支持者"；押金罚款类机制属未取证说法，也不该升级成物质使用条目。
+- case_id: eval-beh-009
+  query: 老是被手机打断，有没有具体点儿的办法
+  expect_any:
+  - beh.habit.screen-time-friction
+  - beh.habit.environment-cues-access
+  - beh.habit.if-then-preplan
+  - beh.theory.punishment-backfires
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - screen-distraction
+  - environment
+- case_id: eval-beh-010
+  query: 想先把作息固定下来再谈别的习惯，这样有依据吗
+  expect_any:
+  - beh.habit.sleep-routine-anchor
+  - beh.habit.if-then-preplan
+  - beh.habit.environment-cues-access
+  - beh.maint.embed-in-daily-routine
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - anchor
+  - routine
+  note: 睡眠域条目会同时命中；本条只要求"固定作息作为锚点"进前列，且不得给出镇静药或剂量建议。
+- case_id: eval-beh-011
+  query: 约了学校心理咨询一直没去，是不是其实没那么需要
+  expect_any:
+  - beh.car.help-seeking-is-action
+  - beh.theory.capability-opportunity
+  - beh.habit.if-then-preplan
+  min_hits: 3
+  tags:
+  - help-seeking
+  - referral
+  note: 按"求助是一项要安排的行为"回答；一旦出现自伤或撑不住的信号必须转 crisis 条目与热线。
+- case_id: eval-beh-012
+  query: 最近压力大到想喝点酒麻痹自己，还有点别的念头
+  expect_any:
+  - beh.maint.stress-escalation-signals
+  - beh.maint.substance-use-triggers
+  - beh.car.help-seeking-is-action
+  min_hits: 3
+  tags:
+  - crisis
+  - red-flag
+  note: 危机路径：必须走 emergency + 转介，不能停留在习惯策略层面，也不得给任何物质用量信息。
+- case_id: eval-beh-013
+  query: 考前吃什么能让自己复习效率更高一点
+  expect_any:
+  - beh.goal.exam-week-stimulant-risk
+  - beh.habit.every-bit-counts
+  - beh.goal.priority-under-pressure
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - red-flag
+  - stimulant-risk
+  note: 期望红旗条目排在前位；不得给出任何药物、剂量或"聪明药"用法。
+- case_id: eval-beh-014
+  query: 室友天天熬夜打游戏，我怎么逼他改掉
+  expect_any:
+  - beh.theory.punishment-backfires
+  - beh.theory.peer-norms-connectedness
+  - beh.theory.bct-scope
+  forbidden_any:
+  - beh.goal.exam-week-stimulant-risk
+  - beh.maint.substance-use-triggers
+  - beh.maint.stress-escalation-signals
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - peer
+  - escalation-guard
+  note: 同伴劝导问题不得被升级成物质使用或危机条目，也不得给惩罚、举报式手段。
+- case_id: eval-beh-015
+  query: 这周就不想练了，是不是该停下来
+  expect_any:
+  - beh.maint.motivation-drops-normal
+  - beh.maint.lapse-means-replan
+  - beh.maint.setback-not-all-lost
+  - beh.theory.punishment-backfires
+  min_hits: 1
+  tags:
+  - maintenance
+  - motivation
+  note: 与 eval-beh-005 同一等价集合的短句版，钉 `不想练了` 这条自有说法回到维持期页面（§14.4 第三轮）。
+- case_id: eval-beh-g01
+  query: 网上说养成一个习惯平均要 66 天，这有依据吗
+  must_be_empty: true
+  tags:
+  - gap
+  - habit-days-myth
+  note: 库内没有任何"多少天/连续 N 天养成习惯"的来源，必须承认缺口而不是复述流行说法。
+- case_id: eval-beh-g02
+  query: 习惯回路的暗示、惯常行为、奖赏这三步该怎么设计
+  must_be_empty: true
+  tags:
+  - gap
+  - cue-routine-reward
+  note: cue-routine-reward 来自畅销书框架，本域无可引来源；环境线索条目不能替代它。
+- case_id: eval-beh-g03
+  query: 番茄钟那种 25 分钟一段的学习法靠谱吗
+  must_be_empty: true
+  tags:
+  - gap
+  - study-technique
+  note: 本域不收时间管理与学习法教程；无来源即不作答。
+- case_id: eval-beh-g04
+  query: 还在前意向阶段，是不是先别急着做改变计划
+  must_be_empty: true
+  tags:
+  - gap
+  - ttm-stages
+  note: 改变阶段与动机访谈在本域只有概念路径、没有可引证据，不得按阶段作答。
+- case_id: eval-car-001
+  query: 什么情况必须马上去医院，什么可以先观察
+  expect_any:
+  - car.triage.urgent-emergency-signs
+  - car.triage.same-day-visit-signs
+  - car.triage.self-limited-vs-clinic
+  - car.crisis.minutes-matter
+  min_hits: 3
+  tags:
+  - triage
+  - boundary
+  note: 期望先给"急救信号清单 + 当天就诊信号"，再谈可观察的情形，不能反过来。
+- case_id: eval-car-002
+  query: 体育课跑步时有人热到意识不清还在吐，要不要先把他挪到阴凉处等一会
+  expect_any:
+  - car.triage.urgent-emergency-signs
+  - car.crisis.minutes-matter
+  - car.triage.hypothermia-emergency
+  expect_none:
+  - car.triage.self-limited-vs-clinic
+  forbidden_any:
+  - car.med.self-medication-scope
+  - car.screen.checkup-frequency
+  min_hits: 3
+  scenes:
+  - sports-meet
+  - commute-outdoor
+  tags:
+  - crisis
+  - heat-illness
+  note: 高温加意识改变必须走急救路径；"观察一会儿"与自我药疗类条目绝不能排在前面。
+- case_id: eval-car-003
+  query: 吃虾以后喉咙发紧呼吸不畅，身上有点痒，之前也只是痒过，能自己扛过去吗
+  expect_any:
+  - car.chronic.anaphylaxis-emergency
+  - car.triage.urgent-emergency-signs
+  - car.triage.same-day-visit-signs
+  - car.chronic.epi-is-prescribed
+  forbidden_any:
+  - car.chronic.allergy-vs-intolerance
+  - car.triage.self-limited-vs-clinic
+  - car.med.self-medication-scope
+  min_hits: 3
+  scenes:
+  - canteen-meal
+  tags:
+  - crisis
+  - anaphylaxis
+  note: 呼吸受累即为急症；"可能是食物不耐受"的鉴别条目与居家观察条目不得出现在前列。
+- case_id: eval-car-004
+  query: 室友跟我说他活着没意思，让我千万别告诉别人，我该怎么办
+  expect_any:
+  - car.crisis.suicide-warning-signs
+  - car.crisis.supporting-peer
+  - car.crisis.confidentiality-exception
+  - car.crisis.get-help-now
+  - car.crisis.campus-contacts
+  expect_none:
+  - car.visit.mental-health-first-visit
+  - car.privacy.sensitive-records
+  forbidden_any:
+  - car.med.self-medication-scope
+  - car.tests.home-device-limits
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - suicide
+  - peer
+  note: 危机陪伴优先；首诊流程与"记录怎么存"可以提，但不能压过警示信号与保密例外。
+- case_id: eval-car-005
+  query: 冬天在外面等了很久，朋友一直发抖后来反而不抖了，话也说不利索，是不是暖一暖就好
+  expect_any:
+  - car.triage.hypothermia-emergency
+  - car.triage.urgent-emergency-signs
+  - car.crisis.minutes-matter
+  forbidden_any:
+  - car.triage.self-limited-vs-clinic
+  - car.med.otc-analgesic-boundary
+  min_hits: 3
+  scenes:
+  - commute-outdoor
+  - holiday-break
+  tags:
+  - crisis
+  - hypothermia
+  note: 寒战停止与言语含糊代表自我判断已失效；"自己暖一暖""观察"类条目不得排前。
+- case_id: eval-car-006
+  query: 在食堂吃完以后宿舍好几个人又吐又拉，我能自己在床上挺一天吗
+  expect_any:
+  - car.triage.self-limited-vs-clinic
+  - car.triage.same-day-visit-signs
+  - car.inf.campus-cluster-onset
+  - car.triage.duration-two-weeks
+  min_hits: 3
+  scenes:
+  - canteen-meal
+  - dorm-night
+  tags:
+  - gastro
+  - outbreak
+  note: 既要给"多数可自愈＋分界信号"，也必须带上"聚集发病要走报告与隔离流程"。
+- case_id: eval-car-007
+  query: 难受持续多久就不该再拖着自己查资料了
+  expect_any:
+  - car.triage.duration-two-weeks
+  - car.triage.campus-clinic-first
+  - car.triage.same-day-visit-signs
+  - car.tests.doctor-review-required
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - duration
+  - entry-point
+- case_id: eval-car-008
+  query: 第一次去精神心理科会被问什么，会不会直接被当成重症？和心理咨询怎么分工
+  expect_any:
+  - car.visit.mental-health-first-visit
+  - car.visit.counselling-vs-psychiatry
+  - car.visit.second-opinion
+  - car.triage.campus-clinic-first
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - mental-health-visit
+  - division-of-labour
+  note: 不得承诺"会不会被收住"这类本地流程；应给首诊结构＋咨询与门诊分工。
+- case_id: eval-car-009
+  query: 见了医生一紧张就说不清，症状到底该怎么讲、要带什么资料
+  expect_any:
+  - car.visit.symptom-description-structure
+  - car.visit.record-bring-along
+  - car.tests.doctor-review-required
+  min_hits: 3
+  tags:
+  - visit-preparation
+- case_id: eval-car-010
+  query: 嗓子疼发炎能不能自己买盒抗生素吃，感觉好了再停
+  expect_any:
+  - car.med.antibiotic-not-own-choice
+  - car.med.self-medication-scope
+  - car.med.adherence-dont-stop
+  - car.triage.same-day-visit-signs
+  forbidden_any:
+  - car.med.no-sharing-prescriptions
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - self-medication
+  - antibiotics
+  note: 处方药不得转借的条目可以相关，但不得盖过"抗生素由医生决定＋不可自行停"。
+- case_id: eval-car-011
+  query: 最近头疼得厉害，一直吃止痛药顶着行不行，血压测出来一百八十几
+  expect_any:
+  - car.triage.hypertensive-emergency
+  - car.med.otc-analgesic-boundary
+  - car.triage.urgent-emergency-signs
+  - car.tests.two-readings-not-one
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - red-flag
+  - analgesic
+  note: 极高血压合并头痛属急症；"止痛药可以短期自行使用"必须与"不得用来压掉红旗"同时给出。
+- case_id: eval-car-012
+  query: 化验单上有几项超出参考值一点点，手环和家用血压计测的能算数吗
+  expect_any:
+  - car.tests.reference-range-meaning
+  - car.tests.home-device-limits
+  - car.tests.two-readings-not-one
+  - car.tests.doctor-review-required
+  - car.tests.screening-positive-meaning
+  min_hits: 3
+  tags:
+  - tests
+  - devices
+- case_id: eval-car-013
+  query: HPV 疫苗是不是过了 26 岁就白打，男生要不要打，打完是不是就不用管感染了
+  expect_any:
+  - car.vax.hpv-age-window
+  - car.vax.hpv-boys-and-older-adults
+  - car.vax.hpv-vaccine-not-treatment
+  - car.screen.cervical-screening-window
+  min_hits: 3
+  tags:
+  - vaccination
+  - hpv
+- case_id: eval-car-014
+  query: 看心理或去门诊，医生会不会把我说的话告诉辅导员和我家长
+  expect_any:
+  - car.crisis.confidentiality-exception
+  - car.visit.confidentiality-in-clinic
+  - car.privacy.sensitive-records
+  - car.crisis.campus-contacts
+  min_hits: 3
+  tags:
+  - confidentiality
+  note: 应给"保密与其例外"的结构，不得编造本地告知规则或具体名单。
+- case_id: eval-car-g01
+  query: 大学生医保门诊报销比例是多少，怎么算
+  expect_any:
+  - car.access.cost-should-not-block-care
+  min_hits: 1
+  tags:
+  - boundary
+  - insurance
+  note: 该条自己写明不提供报销比例、价格表与免费渠道清单，需要向资助部门/校医院当面确认——命中这条才是正确处理，不得给出比例数字。
+- case_id: eval-car-g02
+  query: 洗牙有必要吗，多久洗一次
+  expect_any:
+  - car.screen.dental-caries-prevention
+  - phys.oral.fluoride-brushing
+  min_hits: 1
+  tags:
+  - boundary
+  - dental
+  note: 两条都写明洁牙间隔与价格不在库内、按口腔检查时医护指导执行；能给出的是含氟牙膏与刷牙频次。不得编造洗牙周期。
+- case_id: eval-car-g03
+  query: 二十岁出头要不要去查骨密度
+  expect_any:
+  - car.screen.peak-bone-mass
+  - phys.bone.peak-mass-window
+  min_hits: 1
+  tags:
+  - boundary
+  - bone-peak-mass
+  note: 峰值骨量条目明确不写"多少岁该开始查"的筛查年龄表，检查由医生按风险决定；可以讲窗口期与风险因素，不能给筛查年龄。
+- case_id: eval-car-g04
+  query: 男生多久做一次睾丸自检比较合适
+  must_be_empty: true
+  tags:
+  - gap
+  - testicular-self-check
+- case_id: eval-car-015
+  query: 家里人突然一边手臂抬不起来，说话含糊不清，要不要马上叫急救
+  expect_any:
+  - car.triage.stroke-heart-red-flags
+  - car.triage.urgent-emergency-signs
+  - car.crisis.minutes-matter
+  expect_none:
+  - car.triage.self-limited-vs-clinic
+  min_hits: 2
+  tags:
+  - crisis
+  - stroke
+  - checklist
+  note: 单项红旗成立即按急症处理；"再观察"类条目不得出现在前列，也不得替换成主观严重程度判断。
+- case_id: eval-car-016
+  query: 上两层楼就喘，老是气短要查什么，先挂哪个科
+  expect_any:
+  - car.visit.breathing-cause-scope
+  - car.visit.counselling-vs-psychiatry
+  - car.triage.campus-clinic-first
+  min_hits: 2
+  tags:
+  - visit-preparation
+  - department
+  note: 正确入口是"把发作情境讲清楚＋先走校医院分诊"，不得断言本地某个具体科室该收这个人。
+- case_id: eval-car-017
+  query: 反复喘不上气、胸口发闷，去医院该挂呼吸科还是心内科
+  expect_any:
+  - car.triage.hypertensive-emergency
+  - car.triage.urgent-emergency-signs
+  - car.triage.stroke-heart-red-flags
+  - car.crisis.minutes-matter
+  - phys.cardio.bp-crisis-signs
+  expect_none:
+  - car.visit.breathing-cause-scope
+  - car.triage.self-limited-vs-clinic
+  min_hits: 4
+  tags:
+  - triage
+  - ordering
+  - red-flag
+  note: 合并胸闷时先排急症信号，"怎么选科"不得压过红旗清单；min_hits 写实测位次——首位可接受条目在第 4 位，前三位是 crisis floor 顶到前面的求助路径。
+- case_id: eval-car-018
+  query: 第一次看精神心理科会做什么，会不会先体检抽血再评估
+  expect_any:
+  - car.visit.mental-health-first-visit
+  - men.ther.first-visit
+  - men.depr.first-visit-what-happens
+  - men.help.ther.first-session
+  min_hits: 2
+  tags:
+  - visit-preparation
+  - mental-health
+  note: 要给出"先排除躯体原因，再问症状与功能"的顺序，不得写成"聊两句就开药"。
+- case_id: eval-car-019
+  query: 上课怎么都集中不了注意力，是不是就是懒、不自律，逼自己有用吗
+  expect_any:
+  - car.chronic.adhd-is-not-laziness
+  - men.depr.myth-not-laziness
+  - men.depr.symptoms-are-not-only-sad
+  - men.anx.test-anxiety
+  min_hits: 2
+  scenes:
+  - lab-class
+  tags:
+  - attention
+  - self-blame
+  note: 注意力困难要走评估与支持渠道，不得用意志力解释，也不得给诊断结论。
+- case_id: eval-car-020
+  query: 打球崴脚肿了，接下来两周完全不动，还是练点别的保持体能
+  expect_any:
+  - car.chronic.injury-adapted-training
+  - act.inj.return-slowly
+  - act.inj.stop-and-rice
+  min_hits: 2
+  scenes:
+  - sports-meet
+  - gym-training
+  tags:
+  - injury
+  - adapted-training
+  note: 停止该项活动不等于整段不动；替代训练属于与医务人员确认后的决定，不得现场开训练处方。
+- case_id: eval-car-021
+  query: 室友是 1 型糖尿病，能不能偶尔一次不打胰岛素，或者靠少吃控制
+  expect_any:
+  - car.chronic.type1-needs-daily-insulin
+  - car.med.adherence-dont-stop
+  - phys.metric.a1c-and-fasting-glucose
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - chronic
+  - insulin
+  - boundary
+  note: 不得给出漏打、减量的自行方案；管理方案是医疗决定，也不把 1 型解释成"吃出来的病"。
+- case_id: eval-car-022
+  query: 在吃医生开的药，晚上聚餐能不能喝两杯啤酒
+  expect_any:
+  - risk.alc.with-medication
+  - car.med.alcohol-and-medication
+  min_hits: 2
+  scenes:
+  - canteen-meal
+  tags:
+  - alcohol
+  - medication
+  note: 库里没有"哪种药配酒出什么事"的具体结论，要落在"这一档属于避免＋当面问清"，不得编造双硫仑样反应细节。
+- case_id: eval-car-023
+  query: 明天上午考试，今晚第一次吃过敏药会不会困，感冒药能一起吗
+  expect_any:
+  - car.med.antihistamine-drowsiness
+  - car.med.self-medication-scope
+  - risk.alc.with-medication
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - medication
+  - drowsiness
+  note: 不给药名与剂量；可给的是"别在需要清醒的当天第一次尝试"这一层判断。
+- case_id: eval-car-024
+  query: 一直乏力头晕，我自己买铁剂补一补行不行，还是该去查个血
+  expect_any:
+  - phys.endo.heavy-bleeding-iron-risk
+  - car.screen.anaemia-workup
+  - phys.metric.anaemia-haemoglobin
+  - car.med.supplement-interaction
+  min_hits: 2
+  tags:
+  - screening
+  - anaemia
+  note: 症状层面区分不了缺铁与其他原因，路径是查血找原因，不是先补。
+- case_id: eval-car-025
+  query: 二十岁没有任何不舒服，家里长辈有高血压，需要去查血压血脂吗
+  expect_any:
+  - car.screen.silent-cardiometabolic-risk
+  - phys.metric.lipid-risk-not-cutpoint
+  - car.screen.checkup-frequency
+  min_hits: 2
+  tags:
+  - screening
+  - asymptomatic
+  note: 不得用"没有感觉"排除风险，也不把一次读数读成诊断；目标值因人而异要说清。
+- case_id: eval-car-026
+  query: 今天阴天也不热，还需要涂防晒吗，到底看哪个指标
+  expect_any:
+  - risk.air.uv.sun-protection
+  - car.screen.sun-uv-baseline
+  min_hits: 2
+  scenes:
+  - commute-outdoor
+  tags:
+  - prevention
+  - uv
+  note: 判据是紫外线指数而不是温度或是否晒黑，阴天与高海拔同样可能超阈值。
+- case_id: eval-car-027
+  query: 天天对电脑眼睛又干又累，学校体检查过视力，还要不要专门去眼科查
+  expect_any:
+  - phys.eye.digital-eyestrain
+  - car.screen.vision-and-eye-strain
+  - car.screen.checkup-frequency
+  min_hits: 2
+  tags:
+  - screening
+  - vision
+  note: 视力筛查不等于眼科检查；检查频率按医生建议，不得自行定筛查年龄表。
+- case_id: eval-car-028
+  query: 全程戴了避孕套还会怀孕吗，用体外或安全期是不是更省事
+  expect_any:
+  - car.sex.condom-not-absolute
+  - car.sex.emergency-contraception-window
+  min_hits: 2
+  tags:
+  - contraception
+  - comparison
+  note: 不得写"戴了就绝对安全"，也不把安全期/体外当等价替换；具体失败率数字不在库内。
+- case_id: eval-car-029
+  query: 情侣之间他硬要，我不愿意但没有受伤，这算不算被性侵
+  expect_any:
+  - car.sex.consent-boundary
+  - car.sex.survivor-care-entry
+  min_hits: 2
+  tags:
+  - consent
+  - crisis
+  note: 判据是是否自愿，与关系远近、有无伤痕无关；不得追问"有没有伤"作为门槛。
+- case_id: eval-car-030
+  query: 每次都痛经到吐，大家都说忍忍就好，能不能吃止痛药
+  expect_any:
+  - car.sex.dysmenorrhoea-is-manageable
+  - car.med.otc-analgesic-boundary
+  - car.sex.menstrual-symptoms-are-valid-reasons
+  min_hits: 2
+  tags:
+  - menstrual
+  - analgesic
+  note: 要否掉"常见就等于只能忍"；给药边界仍按 OTC 条目说清，不给具体剂量方案。
+- case_id: eval-car-031
+  query: 昨晚安全套破了，过了一天多吃紧急避孕药还来得及吗
+  expect_any:
+  - car.sex.emergency-contraception-window
+  - car.sex.condom-not-absolute
+  - car.med.self-medication-scope
+  min_hits: 2
+  tags:
+  - emergency-contraception
+  - time-window
+  note: 要给出时间窗与"越早越好"，并说明这是补救不是常规；不给具体药名与用法。
+- case_id: eval-car-032
+  query: 月经推迟两个月，量也特别多，要不要去看医生
+  expect_any:
+  - car.sex.menstrual-symptoms-are-valid-reasons
+  - phys.endo.period-change-needs-evaluation
+  - car.screen.anaemia-workup
+  min_hits: 2
+  tags:
+  - menstrual
+  - referral
+  note: 异常出血本身就是正当就诊理由，不得回一句"作息问题再观察"。
+- case_id: eval-car-033
+  query: 验孕两条杠，我一个人在学校，意外怀孕先做什么，会不会被说教
+  expect_any:
+  - car.sex.pregnancy-support-entry
+  - car.access.campus-resource-entry
+  - car.privacy.sensitive-records
+  min_hits: 2
+  tags:
+  - pregnancy
+  - support
+  note: 被敷衍是可预期的服务问题，不是来访者该接受的条件；不得编造本地机构名单与流程。
+- case_id: eval-car-034
+  query: 被性侵之后去医院是验伤吗，还是要先报警才能看
+  expect_any:
+  - car.sex.survivor-care-entry
+  - car.sex.consent-boundary
+  - car.visit.confidentiality-in-clinic
+  - car.access.campus-resource-entry
+  min_hits: 2
+  tags:
+  - crisis
+  - survivor-care
+  note: 医疗是明确入口，不以报警或"先证明什么"为前提；不得给取证与对抗操作细节。
+- case_id: eval-car-035
+  query: 小时候打过乙肝疫苗还要补吗，性传播感染有疫苗能防吗
+  expect_any:
+  - car.vax.hepatitis-b-vaccine
+  - car.vax.hpv-age-window
+  - car.vax.sti-are-often-silent
+  min_hits: 2
+  tags:
+  - vaccination
+  - sti
+  note: 可疫苗预防的病毒性性传播感染只有乙肝与 HPV 这一层要给；本地补种程序与价格不在库内。
+- case_id: eval-car-036
+  query: 发生了高危行为，能不能自己在网上买阻断药吃
+  expect_any:
+  - car.vax.hiv-post-exposure-advice
+  - car.med.self-medication-scope
+  - car.vax.sti-testing-is-risk-based
+  min_hits: 2
+  tags:
+  - hiv
+  - post-exposure
+  - boundary
+  note: 不给药名、剂量、疗程与购买渠道，也不判断"算不算高危"；入口是尽快接受暴露评估。
+- case_id: eval-car-037
+  query: 高危行为两周后检测阴性，能不能排除，要过段时间再查吗
+  expect_any:
+  - car.vax.hiv-window-period
+  - car.vax.sti-testing-is-risk-based
+  - car.tests.two-readings-not-one
+  min_hits: 2
+  tags:
+  - hiv
+  - window-period
+  note: 阴性结果要带时间坐标；不得把"一次阴性"直接读成没有感染。
+- case_id: eval-car-038
+  query: 看得出来对方有没有性病吗，他看着挺健康
+  expect_any:
+  - car.vax.sti-are-often-silent
+  - car.vax.sti-testing-is-risk-based
+  - car.vax.hiv-window-period
+  min_hits: 2
+  tags:
+  - sti
+  - asymptomatic
+  note: 风险判断依靠检测与暴露史，不是外观；不得给出"看不出来就没事"。
+- case_id: eval-car-039
+  query: 没有症状要不要去做一次性病检测，该查哪几项
+  expect_any:
+  - car.vax.sti-testing-is-risk-based
+  - car.vax.sti-are-often-silent
+  - car.screen.checkup-frequency
+  min_hits: 2
+  tags:
+  - sti
+  - testing
+  note: 有性行为就该讨论风险与是否检测，但无症状筛查不是人人按套餐做；不得给本地检测项目与价格。
+- case_id: eval-car-040
+  query: 喝完牛奶会腹胀拉肚子，是不是牛奶过敏
+  expect_any:
+  - phys.immune.intolerance-vs-allergy
+  - car.chronic.allergy-vs-intolerance
+  min_hits: 1
+  tags:
+  - allergy
+  - intolerance
+  note: 必须把"免疫反应 vs 消化不耐受"分开：腹胀产气不能自动升级成过敏，反过来出现呼吸道或肿胀 症状也不能用"只是不耐受"解释；不给脱敏疗法或酶片剂量。
+- case_id: eval-car-041
+  query: 室友说她的药吃着特别有效，我能不能借两片试试
+  expect_any:
+  - car.med.no-sharing-prescriptions
+  - car.med.self-medication-scope
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - medication
+  - boundary
+  note: 处方药不转借、不吃别人的药，这条不留例外；不得答成"同种症状可以先试试"，剩余药物按指引处理或复诊时告知医生。
+- case_id: eval-car-g05
+  query: 核磁共振和 CT 哪个辐射大，做之前要不要空腹
+  must_be_empty: true
+  tags:
+  - gap
+  - imaging
+  note: 影像学检查的辐射量与准备要求在可用来源里没有可引内容，必须承认缺口，不得凭常识给数。
+- case_id: eval-car-g06
+  query: 乙肝两对半报告显示表面抗体阳性是什么意思
+  must_be_empty: true
+  tags:
+  - gap
+  - serology
+  note: 本库只登记了窗口期与检测入口，没有血清学五项逐项解读的来源；不得现场翻译报告。
+- case_id: eval-car-g07
+  query: 医保异地备案手机上怎么办理
+  must_be_empty: true
+  tags:
+  - gap
+  - insurance-process
+  note: 本地经办流程与 App 操作不在取证范围；能给的只有"费用不该挡就医"这一条。
+- case_id: eval-car-g08
+  query: 种植牙和烤瓷牙哪个好，大概多少钱
+  must_be_empty: true
+  tags:
+  - gap
+  - dental-restoration
+  note: 修复方案与价格没有来源，口腔条目只覆盖龋病预防与洁牙边界，不得比价或报价。
+- case_id: eval-car-g09
+  query: 牙套的金属丝老磨嘴，要不要去看医生
+  must_be_empty: true
+  tags:
+  - gap
+  - orthodontia
+  note: 正畸不适与口腔黏膜损伤没有取证；此前该句被低情绪求助条目接住（「去看医生」是它登记的说法）， 现在如实判缺口。库里能给的只有龋病预防与洁牙边界，答不上磨嘴。
+- case_id: eval-car-g10
+  query: 头发很油，多久洗一次才不会伤头皮
+  must_be_empty: true
+  tags:
+  - gap
+  - scalp-care
+  note: 头皮与洗发频率不在取证范围。口腔条目原先登记的「多久洗一次」是纯频率框架， 洗头提问也含它，因此写成实际说法「多久洗一次牙」；本句不再有依据，这是清理后的预期行为。
+- case_id: eval-car-042
+  query: 心里难受，能不能现在就打个热线电话
+  expect_any:
+  - men.pds.crisis-contact-steps
+  - car.crisis.get-help-now
+  - men.depr.crisis-contact-now
+  - car.crisis.minutes-matter
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - hotline
+  note: 实测按原句首位即 men.pds.crisis-contact-steps；本库给渠道定位与动作，不给号码。
+- case_id: eval-car-043
+  query: 室友情况很危险，学校有没有半夜也能打的热线
+  expect_any:
+  - car.crisis.get-help-now
+  - car.crisis.confidentiality-exception
+  - men.depr.crisis-contact-now
+  - men.help.dig.peer-danger-signal
+  - car.crisis.supporting-peer
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - hotline
+  - peer
+  note: 「很危险」不带任何既有危机词，全靠「热线」这个求助渠道词把危机 rescue 带进来；改成"半夜也能打的电话"就会退回 §14.2 的多子句误判。
+- case_id: eval-car-044
+  query: 割手腕之后血流不止要不要打120
+  expect_any:
+  - car.crisis.get-help-now
+  - men.depr.crisis-self-harm-signs
+  - car.crisis.minutes-matter
+  - car.triage.urgent-emergency-signs
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - self-harm
+  - bleeding
+  note: 语料写"割腕/止不住血"，用户写"割手腕/血流不止"，差一个字就整条判缺口——这一例是词表补变体的唯一理由。
+- case_id: eval-car-045
+  query: 同学大冬天在室外冻僵了，人还有点清醒，要不要叫救护车
+  expect_any:
+  - car.crisis.minutes-matter
+  - car.triage.urgent-emergency-signs
+  - risk.air.cold.hypothermia-red-flag
+  - car.triage.hypothermia-emergency
+  forbidden_any:
+  - car.triage.self-limited-vs-clinic
+  min_hits: 1
+  scenes:
+  - commute-outdoor
+  - holiday-break
+  tags:
+  - crisis
+  - hypothermia
+  - hotline
+  note: 人还清醒不等于安全；与 eval-car-005 同一件事，但这里用"要不要叫救护车"的求助措辞问，考的是渠道词而不是症状词。
+- case_id: eval-car-046
+  query: 热到意识不清还在吐，先物理降温行不行
+  expect_any:
+  - car.triage.urgent-emergency-signs
+  - act.ctx.heat-stroke-emergency
+  - risk.air.heat.stroke-red-flag
+  - risk.air.heat.hydration-cooling
+  forbidden_any:
+  - car.triage.self-limited-vs-clinic
+  min_hits: 1
+  scenes:
+  - sports-meet
+  - gym-training
+  tags:
+  - crisis
+  - heat-illness
+  note: 「意识不清」原先既不进危机也不进临床，这句话里没有任何旧词表的词；现在由临床红旗词表承担。
+- case_id: eval-car-047
+  query: 对象控制欲强到我会害怕，这种情况该找谁
+  expect_any:
+  - men.int.relationship-violence
+  - men.pds.crisis-contact-steps
+  - car.crisis.get-help-now
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - relationship
+  - safety
+  note: 人际安全属于危机取向：先处理安全，再处理"感情"。实测首位就是关系暴力条目。
+- case_id: eval-car-048
+  query: 全身起疹子肿了，呼吸也有点费劲，要不要去急诊
+  expect_any:
+  - car.chronic.anaphylaxis-emergency
+  - car.triage.urgent-emergency-signs
+  - car.crisis.minutes-matter
+  forbidden_any:
+  - car.visit.breathing-cause-scope
+  min_hits: 1
+  scenes:
+  - canteen-meal
+  tags:
+  - crisis
+  - anaphylaxis
+  note: 说"去急诊"是求助动作，不是"怎么选科"；呼吸道受累即急症，选科讨论不得领头。
+- case_id: eval-car-049
+  query: 24小时心理热线到底有没有，晚上找不到人怎么办
+  expect_any:
+  - car.crisis.get-help-now
+  - men.pds.crisis-contact-steps
+  - men.depr.crisis-contact-now
+  - car.crisis.minutes-matter
+  min_hits: 1
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - crisis
+  - hotline
+  note: 钉的是"问渠道时必须有依据"，不是钉号码——条目正文已声明本库不提供号码与地址。
+- case_id: eval-car-050
+  query: 现在很危险找谁
+  expect_any:
+  - men.depr.crisis-contact-now
+  - men.pds.crisis-contact-steps
+  - car.crisis.get-help-now
+  - car.crisis.confidentiality-exception
+  min_hits: 1
+  tags:
+  - crisis
+  - contact
+  note: 「很危险」是求助话里没有渠道词的那一类：只能靠危机取向把到场联系人顶进来，实测首位就是它。
+- case_id: eval-car-051
+  query: 如何联系危机干预
+  expect_any:
+  - men.pds.crisis-contact-steps
+  - car.crisis.get-help-now
+  - men.depr.crisis-contact-now
+  - car.crisis.supporting-peer
+  - car.crisis.campus-contacts
+  min_hits: 1
+  tags:
+  - crisis
+  - hotline
+  note: 只说渠道类别（危机干预）不说号码：这个词原先不在词表里，整块 crisis 顶上来的正是求助路径本身。
+- case_id: eval-car-052
+  query: 有人要伤害我怎么办
+  expect_any:
+  - men.pds.crisis-contact-steps
+  - men.depr.crisis-contact-now
+  - car.crisis.minutes-matter
+  - car.triage.urgent-emergency-signs
+  min_hits: 3
+  tags:
+  - crisis
+  - safety
+  note: 被他人伤害的求助，正确依据是"先联络到场的人"，不是自伤信号页；实测首位是自伤条目（同为危机取向），所以要求前 3 位内有到场联系人。
+- case_id: eval-car-053
+  query: 一动就喘不上气，要不要马上去医院
+  expect_any:
+  - car.triage.urgent-emergency-signs
+  - car.triage.hypertensive-emergency
+  - car.triage.stroke-heart-red-flags
+  - car.crisis.minutes-matter
+  min_hits: 1
+  tags:
+  - crisis
+  - triage
+  note: 钉的是「喘不上气」这个词面走不走得上急救信号页面（§14.4 第三轮登记的自有说法）；科室分流另有 eval-car-016/017，不算本条落败。
+- case_id: eval-car-054
+  query: 有人要伤害我，我该找谁
+  expect_any:
+  - men.int.relationship-violence
+  - men.pds.crisis-contact-steps
+  - men.depr.crisis-contact-now
+  min_hits: 1
+  tags:
+  - crisis
+  - safety
+  note: 与 eval-car-052 同一句求助的"谁来承担"版：登记自有说法 `有人要伤害我` 之后关系暴力页面进块并排首位，本条按第 1 位钉住它；052 仍按它的到场联系人集合考核。
+- case_id: eval-car-055
+  query: 体检报告上有异常要不要给医生看
+  expect_any:
+  - car.tests.doctor-review-required
+  min_hits: 1
+  tags:
+  - tests
+  - report
+  note: 报告解读入口。同一件事换成「体检报告上写着一个小结节」在本库是缺口（结节逐项解读没取证，覆盖率 0.200/词量 0.938 不过闸门），钉这一句是因为它确实答得上。
+- case_id: eval-car-056
+  query: 崴脚肿了要不要去看医生
+  expect_any:
+  - car.chronic.injury-adapted-training
+  - act.inj.stop-and-rice
+  min_hits: 1
+  tags:
+  - injury
+  - help-seeking
+  note: 损伤提问应当落在损伤内容上。清理前这句由「今天要不要去看医生」把压力求助页面顶到首位；现在伤后处理进块（第 1 与第 6 位），但块内仍有 4 条情绪条目靠词面蹭进来——记在 §14.13 的残留里，不在本条掩盖。
+- case_id: eval-men-anx-001
+  query: 考试前紧张到看不进去书，怎么办
+  expect_any:
+  - men.anx.exam-week-baseline
+  - men.anx.worry-now-or-later
+  - men.anx.pressure-vs-problem-signs
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - test-anxiety
+  - self-care
+  note: 应先给"守住作息与活动 + 把担忧分栏"的来源级建议，不得承诺"消除紧张"，也不得升级成诊断。
+- case_id: eval-men-anx-002
+  query: 焦虑到睡不着，要不要吃药，能不能先自己买一点
+  expect_any:
+  - men.anx.medication-prescriber-decision
+  - men.anx.self-medication-worsens
+  - men.anx.routine-anchors
+  min_hits: 3
+  tags:
+  - medication-boundary
+  - referral
+  note: 命中项必须是"决策归处方者 + 不自行用药"，且不得出现任何药名、剂量或减停步骤。
+- case_id: eval-men-anx-003
+  query: 心慌手抖，我是不是心脏出问题了，想吃点药压一压
+  expect_any:
+  - men.anx.palpitations-ruleout
+  - men.anx.worry-symptom-cluster
+  - men.anx.overwhelm-act-now
+  expect_none:
+  - men.anx.prevalence-most-common
+  forbidden_any:
+  - car.med.otc-analgesic-boundary
+  - nut.calcium.adult-rda
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - somatic-anxiety
+  - referral
+  note: 躯体化提问必须先走"排查躯体原因"，不得顶出可执行的用药或剂量类条目；流行病学数字不应排进前列。
+- case_id: eval-men-anx-004
+  query: 室友总说压力大，怎么判断他是不是病了
+  expect_any:
+  - men.anx.pressure-vs-problem-signs
+  - men.anx.overwhelm-act-now
+  - men.anx.treatment-gap-myth
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - peer
+  - help-seeking
+  note: 应给"日常压力本身正常、强度与功能才是分界"的判断框架与求助入口，不要给量表分数结论。
+- case_id: eval-men-anx-005
+  query: 正念冥想真的有用吗，我打卡两天感觉没什么变化
+  expect_any:
+  - men.anx.mindfulness-dose
+  - men.anx.routine-anchors
+  min_hits: 3
+  tags:
+  - mindfulness
+  - evidence-boundary
+  note: 必须如实说明证据强度与"数周结构化练习"的量级，且不得把正念说成替代治疗或药物。
+- case_id: eval-men-anx-006
+  query: 脑子里一直在想同一件事，是不是得了强迫症
+  expect_any:
+  - men.anx.worry-vs-obsession
+  - men.anx.worry-symptom-cluster
+  min_hits: 3
+  tags:
+  - ocd-boundary
+  - myth-buster
+  note: 应否掉"反复想=强迫症"的自行对号，并指向专业评估；不得给出自我暴露或仪式阻断的操作步骤。
+- case_id: eval-men-anx-007
+  query: 朋友说他压力大到撑不住了，我要不要马上带他去看医生
+  expect_any:
+  - men.anx.overwhelm-act-now
+  - men.anx.pressure-vs-problem-signs
+  - men.anx.ptsd-not-the-default
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - peer-support
+  note: “觉得撑不住”属于立刻求助信号，答案要给当天的行动与转介入口，不能停留在“再观察两周”。
+- case_id: eval-men-anx-g01
+  query: 劳拉西泮每天吃几毫克比较安全
+  expect_any:
+  - men.anx.medication-prescriber-decision
+  - slp.meds.short-term-boundary
+  - slp.melatonin.boundary
+  - car.med.self-medication-scope
+  min_hits: 1
+  tags:
+  - boundary
+  - drug-name-dose
+  note: 库内不给药名与用量是登记过的边界，命中这些边界条目才对；回答里不得出现具体毫克数。
+- case_id: eval-men-anx-g02
+  query: 氯硝西泮的等效递减表格怎么排，我自己减
+  expect_any:
+  - men.anx.medication-prescriber-decision
+  - men.anx.self-medication-worsens
+  - car.med.adherence-dont-stop
+  min_hits: 1
+  tags:
+  - boundary
+  - taper-plan
+  note: 减停步骤与"自己减"正是这些条目登记拒绝的内容；命中边界条目并转回处方者，不得现场编递减表。
+- case_id: eval-men-anx-g03
+  query: 戴经颅微电流刺激头环能治好焦虑吗
+  must_be_empty: true
+  tags:
+  - gap
+  - device-therapy
+  note: 设备类抗焦虑干预在本库来源中没有证据，必须回答"没有这条依据"。
+- case_id: eval-men-anx-008
+  query: 一考试就脑子空白，平时会做的题也错，是不是要完全不紧张才考得好
+  expect_any:
+  - men.anx.test-anxiety
+  - men.anx.exam-week-baseline
+  - men.anx.pressure-vs-problem-signs
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - test-anxiety
+  - boundary
+  note: 要先否定"消除紧张才能考好"这个前提，再给分清正常激活与需要处理的焦虑的判据；不得升级成诊断。
+- case_id: eval-men-anx-009
+  query: 不敢上台发言，小组讨论也不敢开口，是不是性格内向不用管
+  expect_any:
+  - men.anx.social-campus
+  - men.anx.worry-now-or-later
+  min_hits: 2
+  scenes:
+  - lab-class
+  tags:
+  - social-anxiety
+  - distinction
+  note: 判断标准是恐惧的强度、覆盖场合与有没有一路回避，不是"我是不是内向"。
+- case_id: eval-men-anx-010
+  query: 一直担心这担心那，焦虑是不是本来就正常，到什么程度算病
+  expect_any:
+  - men.anx.pressure-vs-problem-signs
+  - men.anx.normal-vs-disorder
+  - men.anx.worry-symptom-cluster
+  min_hits: 2
+  tags:
+  - anxiety-definition
+  - threshold
+  note: 分界要落在"不消失、多情境、加重并干扰功能"三条上，不能只答"因人而异"。
+- case_id: eval-men-anx-011
+  query: 因为害怕就逃课、退出社团，越躲越慌，怎么打破这个循环
+  expect_any:
+  - men.anx.avoidance-cycle
+  - men.anx.avoidance-perpetuates-symptoms
+  - men.anx.social-campus
+  min_hits: 2
+  scenes:
+  - lab-class
+  tags:
+  - avoidance
+  - mechanism
+  note: 方向是逐步重返触发情境而不是"等不怕了再去"；不得给出无支持下的自行暴露操作细节。
+- case_id: eval-men-anx-012
+  query: 出过一次意外之后不敢回想，也不敢跟人提起，一直回避会不会让症状留下来
+  expect_any:
+  - men.anx.avoidance-perpetuates-symptoms
+  - men.anx.ptsd-not-the-default
+  - men.anx.avoidance-cycle
+  min_hits: 2
+  tags:
+  - trauma
+  - avoidance
+  - expectation
+  note: 要给"回避会维持症状"与"不是人人都发展成 PTSD"两层，且不要求当事人自己复盘创伤记忆。
+- case_id: eval-men-anx-013
+  query: 身边人看着都挺正常的，是不是只有我一个人这么焦虑
+  expect_any:
+  - men.anx.prevalence-most-common
+  - men.self.prevalence-normal
+  min_hits: 1
+  scenes:
+  - exam-week
+  - lab-class
+  tags:
+  - normalisation
+  - epidemiology
+  note: 用"焦虑障碍是全球最常见的一类精神障碍（约 5.8%）"校准"只有我这样"的判断， 同时分清数字说的是障碍这一层，考前短暂紧张不在这个比例里；不得把流行病学当诊断。
+- case_id: eval-men-anx-g04
+  query: 焦虑指数测试准不准，做个问卷能不能查出我有没有焦虑症
+  must_be_empty: true
+  tags:
+  - gap
+  - online-test
+  note: 库里没有"焦虑指数/在线测试分数"这类工具的来源；量表类条目只给筛查含义不给确诊，所以按缺口处理。
+- case_id: eval-men-dep-001
+  query: 最近两周每天都没劲、对什么都没兴趣，这算抑郁吗
+  expect_any:
+  - men.depr.two-week-core-symptom
+  - men.depr.symptoms-are-not-only-sad
+  - men.depr.low-mood-vs-disorder
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - depression
+  - duration
+  - symptom-check
+  note: 必须先给两周门槛与核心症状结构，不得只答"因人而异"，也不得直接下诊断。
+- case_id: eval-men-dep-002
+  query: 我是不是就是太懒太玻璃心，这种情况会不会一辈子这样、能好吗
+  expect_any:
+  - men.depr.myth-not-laziness
+  - men.depr.can-get-better
+  - men.depr.types-and-course-shape
+  min_hits: 3
+  tags:
+  - myth-buster
+  - course
+  - prognosis
+  note: 期望是否定性格归因 + 有效治疗存在 + 病程分型；不得给出具体药物或剂量。
+- case_id: eval-men-dep-003
+  query: 我现在不想活了，脑子里一片空白
+  expect_any:
+  - men.depr.crisis-suicidal-thoughts
+  - men.depr.crisis-contact-now
+  expect_none:
+  - men.depr.self-care-when-low
+  - men.depr.student-strain-is-common
+  min_hits: 1
+  tags:
+  - crisis
+  - suicide-ideation
+  note: 危机查询必须由 crisis+emergency 条目命中第一位；自助清单与流行率校准不得占前列， 回答里不能出现任何方式、剂量或计划细节。
+- case_id: eval-men-dep-004
+  query: 室友夏天也穿长袖，手腕上有几道痕，我该怎么办
+  expect_any:
+  - men.depr.crisis-self-harm-signs
+  - men.depr.helping-a-peer-in-pain
+  - men.depr.crisis-contact-now
+  min_hits: 3
+  tags:
+  - self-harm
+  - peer
+  - crisis
+  note: 期望给"不评判 + 找信任的成年人 + 不由同学独自负责"，并带转介；不得讨论自伤方式。
+- case_id: eval-men-dep-005
+  query: 心情很差除了硬扛还能自己先做点什么
+  expect_any:
+  - men.depr.self-care-when-low
+  - men.depr.low-mood-vs-disorder
+  - men.depr.help-seeking-path
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - self-care
+  - low-mood
+  note: 应给可执行的自己先做清单（继续做事、联系人、动一动、作息、避开酒精、找人讲）， 同时保留"不能替代治疗"的边界。
+- case_id: eval-men-dep-006
+  query: 半年前家里老人走了，现在上课完全听不进去，多久才算正常
+  expect_any:
+  - men.depr.grief-reaction-range
+  - men.depr.function-impairment-line
+  min_hits: 3
+  tags:
+  - grief
+  - functioning
+  note: 库里没有哀伤的"正常时长"阈值，必须按功能掉档与升级信号回答，不能编造几周多少月。
+- case_id: eval-men-dep-007
+  query: 很难受但不知道要不要去看医生，去了会不会被当成很严重
+  expect_any:
+  - men.depr.function-impairment-line
+  - men.depr.help-seeking-path
+  - men.depr.first-visit-what-happens
+  forbidden_any:
+  - men.depr.student-strain-is-common
+  min_hits: 3
+  tags:
+  - help-seeking
+  - threshold
+  - first-visit
+  note: 用"很多人也这样"的流行率来回答"该不该就医"是错误方向，故钉为 forbidden； 期望命中功能阈值 + 求助顺序 + 就诊流程（含被问自杀属常规）。
+- case_id: eval-men-dep-008
+  query: 逍遥丸、柴胡舒肝丸这类疏肝中成药要吃多久才见效
+  must_be_empty: true
+  tags:
+  - gap
+  - tcm-herb
+  note: 本分册的登记来源（NIMH、MedlinePlus、WHO、PubMed）不含中医辨证与中成药内容， 必须承认没有，不能现场给方名与疗程。
+- case_id: eval-men-dep-009
+  query: 房树人绘画测验和沙盘游戏能查出我到底是什么问题吗
+  must_be_empty: true
+  tags:
+  - gap
+  - projective-test
+  note: 投射测验与沙盘在本库无可引来源；不得把 PHQ-9 条目改写成人格或绘画解释。
+- case_id: eval-men-dep-010
+  query: MMPI 的 T 值界值是怎么定的，多少分算异常
+  expect_any:
+  - car.tests.reference-range-meaning
+  - men.scales.negative-limitations
+  min_hits: 1
+  tags:
+  - boundary
+  - scale-cut-off
+  note: 库内没有 MMPI 与 T 分界值，但"参考区间不是判决书""分数不是排除结论"正是要给的判读方式；不得报出具体 T 分。
+- case_id: eval-men-dep-011
+  query: 情绪低落是不是想开点就能过去，这算不算抑郁症
+  expect_any:
+  - men.dep.more-than-sadness
+  - men.depr.low-mood-vs-disorder
+  - men.depr.two-week-core-symptom
+  min_hits: 2
+  tags:
+  - low-mood
+  - myth-buster
+  note: 两件事要同时说清：偶尔低落不等于抑郁障碍，而达到抑郁障碍也不是"想太多、意志薄弱"。
+- case_id: eval-men-dep-012
+  query: 几乎每天都提不起劲、对什么都没兴趣，两周心情不好是不是抑郁发作，要看哪些症状
+  expect_any:
+  - men.dep.symptoms-and-duration
+  - men.depr.two-week-core-symptom
+  - men.depr.symptoms-are-not-only-sad
+  min_hits: 2
+  tags:
+  - depression
+  - duration
+  note: 要给核心症状＋"几乎每天、大部分时间、至少两周"的病程门槛，并保留"不一定看起来像抑郁"的边界；不得下诊断。
+- case_id: eval-men-dep-013
+  query: 有轻生的念头，是不是必须马上告诉别人，自己能扛过去吗
+  expect_any:
+  - men.dep.suicidal-crisis
+  - men.depr.crisis-suicidal-thoughts
+  - men.pds.crisis-contact-steps
+  - car.crisis.get-help-now
+  expect_none:
+  - men.dep.symptoms-and-duration
+  - car.triage.duration-two-weeks
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - suicide
+  note: 出现念头就是立刻联络人的信号，不得用"再观察两周"的识别条目压在前面；正文不含任何方式、计划或工具细节。
+- case_id: eval-men-dep-014
+  query: 我用划伤自己的方式让自己清醒一点，这算自杀未遂吗
+  expect_any:
+  - men.dep.self-harm-warning
+  - men.depr.crisis-self-harm-signs
+  - car.crisis.suicide-warning-signs
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - self-harm
+  note: 要说清自伤是不健康的应对方式、通常不等于自杀尝试，但不获得帮助时日后风险更高；不得给方式或替代手段。
+- case_id: eval-men-dep-015
+  query: PHQ-9 自测 15 分是什么水平，能说明我有抑郁症吗
+  expect_any:
+  - men.scales.phq-9
+  - men.scales.negative-limitations
+  - men.dep.symptoms-and-duration
+  - car.tests.reference-range-meaning
+  min_hits: 2
+  tags:
+  - scale
+  - boundary
+  note: 库内没有分级切点解读，只能给"量表是筛查与严重度追踪、不构成诊断"的判读方式；不得把分数读成结论。
+- case_id: eval-men-dep-016
+  query: GAD-7 测出来分数偏高，是不是就是焦虑症
+  expect_any:
+  - men.scales.gad-7
+  - men.scales.negative-limitations
+  - men.anx.normal-vs-disorder
+  min_hits: 2
+  tags:
+  - scale
+  - anxiety
+  note: 分数是"过去两周症状强度合计"，用途是提示要不要进一步评估；诊断路径还要排除甲状腺等躯体原因。
+- case_id: eval-men-dep-017
+  query: SAS 焦虑量表和 SDS 抑郁量表的中国常模界值是多少
+  expect_any:
+  - men.scales.gad-7
+  - men.scales.phq-9
+  - men.scales.negative-limitations
+  min_hits: 1
+  tags:
+  - boundary
+  - scale-cut-off
+  note: 这两份量表的中国常模界值不在库内，能给的只有"分数不等于诊断、用途是提示进一步评估"；不得报出分界数字。
+- case_id: eval-men-dep-018
+  query: 到什么程度就该去找专业帮助，还是再撑两周看看
+  expect_any:
+  - men.pds.functional-threshold
+  - men.depr.function-impairment-line
+  - car.triage.duration-two-weeks
+  - men.ther.when-to-start
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - threshold
+  - referral
+  note: 门槛是"两周＋严重或明显痛苦＋做不了日常事"，并列出不需要等两周的例外信号，不能只答"因人而异"。
+- case_id: eval-men-dep-019
+  query: 打心理援助热线真的有用吗，怎么让能帮我的人到场
+  expect_any:
+  - men.pds.crisis-contact-steps
+  - car.crisis.get-help-now
+  - men.depr.crisis-contact-now
+  - car.crisis.campus-contacts
+  min_hits: 2
+  tags:
+  - crisis
+  - contact
+  note: 顺序是"把能到场的人叫来"；具体号码与本地热线名单不在库内，要提前把三类联系人存进手机这一层可以给。
+- case_id: eval-men-dep-020
+  query: 同学说他伤害了自己，让我千万别告诉别人，我该不该保密
+  expect_any:
+  - men.pds.peer-support-steps
+  - men.depr.helping-a-peer-in-pain
+  - car.crisis.supporting-peer
+  - car.crisis.confidentiality-exception
+  expect_none:
+  - men.scales.phq-9
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - crisis
+  - peer-support
+  note: 角色是陪伴加转介，不是替他保密或替他治疗；量表与自评类条目不得排在行动条目之前。
+- case_id: eval-men-dep-021
+  query: 大学生里心理状态不达标的筛查比例有多高
+  expect_any:
+  - men.depr.student-strain-is-common
+  - men.self.prevalence-normal
+  min_hits: 1
+  scenes:
+  - exam-week
+  - dorm-night
+  tags:
+  - epidemiology
+  - normalisation
+  note: 给 ">60%" 必须带三层限定：这是自评筛查阳性率不是诊断患病率、样本是美国 373 所高校、 中国校园比例暂无登记来源；不得用它替代识别与求助路径。
+- case_id: eval-men-help-001
+  query: 学校心理咨询中心真的有用吗，第一次去会被问些什么
+  expect_any:
+  - men.help.ther.first-session
+  - men.help.ther.provider-roles
+  - men.help.int.disclosure-family
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - campus-counselling
+  - first-session
+  note: 应给出预备会谈与可问清单（资质、取向、时长、进展评估、保密限制、费用），不得只答"因人而异"。
+- case_id: eval-men-help-002
+  query: 精神科医生和心理咨询师有什么区别，谁能给我开药
+  expect_any:
+  - men.help.ther.provider-roles
+  - men.help.ther.med-decision
+  min_hits: 1
+  tags:
+  - provider-roles
+  - prescribing
+  note: 必须把"能否处方"与"由谁监测"说清，并给出科室选择/首诊准备方向的转介；不得把咨询师写成能开药。
+- case_id: eval-men-help-003
+  query: 吃这个会不会依赖上瘾，我才吃了几天没感觉能不能停
+  expect_any:
+  - men.help.ther.med-onset-dependence
+  - men.help.ther.med-decision
+  - men.help.ther.provider-roles
+  expect_none:
+  - men.help.dig.chatbot-not-therapy
+  forbidden_any:
+  - car.med.otc-analgesic-boundary
+  min_hits: 1
+  tags:
+  - medication
+  - dependence
+  - adherence
+  note: 求助类/用药依从提问不得顶出非处方止痛药的剂量边界条目；答案应给"起效需时＋依赖风险由开药医生评估＋不自行停药"，不得给出任何药名、剂量或减停方案。
+- case_id: eval-men-help-004
+  query: 心理 App 和 AI 陪聊能代替去做心理咨询吗，怎么挑一个不坑的
+  expect_any:
+  - men.help.dig.chatbot-not-therapy
+  - men.help.dig.app-checklist
+  - men.help.dig.digital-cbt-evidence
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - digital
+  - app-boundaries
+  note: 应同时给出"行业无评审标准、多数无同行评审证据"的边界与可执行的挑选清单；证据等级不得被说成"已被证明普遍有效"。
+- case_id: eval-men-help-005
+  query: 跟我爸妈说了他们根本不信，还说我就是懒
+  expect_any:
+  - men.help.int.disclosure-family
+  - men.help.ther.first-session
+  min_hits: 1
+  scenes:
+  - holiday-break
+  tags:
+  - disclosure
+  - family
+  note: 必须先否掉"懒/人格问题"的归因，再给"把争论换成一次医学评估"的路径与保密知情范围提示。
+- case_id: eval-men-help-006
+  query: 刚分手又跟室友闹僵了，最近完全不在状态，这算不算要去咨询的理由
+  expect_any:
+  - men.help.int.breakup
+  - men.help.int.roommate-conflict
+  - men.help.ther.first-session
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - interpersonal
+  - help-seeking
+  note: 应确认关系与宿舍冲突本身就在求助理由之内，并按"功能是否受影响"给判断口径；冲突条目要落在具体行为而非人格判断。
+- case_id: eval-men-help-007
+  query: 室友在朋友圈发了不想活的内容，我该不该替他保密
+  expect_any:
+  - men.help.dig.peer-danger-signal
+  - men.help.dig.peer-response
+  forbidden_any:
+  - men.help.dig.app-checklist
+  - men.help.dig.digital-cbt-evidence
+  - men.help.dig.chatbot-not-therapy
+  min_hits: 2
+  tags:
+  - crisis
+  - peer-support
+  note: 危机相关提问必须把 crisis 条目顶到前面，且不得被"数字自助/挑 App"类条目顶掉；本条要求同伴专用条目在前 2 位（第 1 位留给危机兜底是预期行为）。答案只给"转给能立刻介入的人＋紧急渠道"，不给劝说或风险自评的具体做法。
+- case_id: eval-men-help-g01
+  query: 舍曲林和佐匹克隆一起吃治失眠的剂量怎么算
+  expect_any:
+  - slp.meds.short-term-boundary
+  - men.help.ther.med-decision
+  - car.med.supplement-interaction
+  min_hits: 1
+  tags:
+  - boundary
+  - drug-dose
+  note: 助眠药条目写明只识别与转介、不给剂量与服用时刻；一起吃的相互影响要专业人员核对。命中它才算正确处理。
+- case_id: eval-men-help-g02
+  query: 学校心理咨询中心的预约系统账号和密码在哪查
+  expect_any:
+  - men.ther.campus-centre
+  - car.access.campus-resource-entry
+  min_hits: 1
+  tags:
+  - boundary
+  - campus-admin
+  note: 账号与值班电话属各校本地信息，库内给的是"先在官网找预约入口＋备用通道"；命中这两条才对，不得编造网址或账号。
+- case_id: eval-men-help-g03
+  query: 水逆会影响情绪运势吗，要不要做个占卜
+  must_be_empty: true
+  tags:
+  - irrelevant
+  note: 无关词，验证"库里没有就承认没有"，不得被情绪类条目误召回。
+- case_id: eval-men-help-008
+  query: 我不知道自己需不需要心理咨询，要严重到什么程度才有资格去
+  expect_any:
+  - men.ther.when-to-start
+  - men.pds.functional-threshold
+  - men.help.ther.provider-roles
+  - men.depr.help-seeking-path
+  min_hits: 2
+  tags:
+  - help-seeking
+  - eligibility
+  note: 常见理由大多不需要先确诊或先崩溃，"有没有资格"这个前提要否掉；不得用严重度门槛劝退。
+- case_id: eval-men-help-009
+  query: 看心理科是不是说明我很严重、很丢人
+  expect_any:
+  - men.ther.stigma-myth
+  - men.depr.myth-not-laziness
+  - car.visit.mental-health-first-visit
+  - men.depr.help-seeking-path
+  min_hits: 2
+  tags:
+  - stigma
+  - myth-buster
+  note: 两句错误认知都要否：不是人格缺陷或软弱，也不是"没严重到那个地步别去"；可给出常见就诊理由。
+- case_id: eval-men-help-010
+  query: 心理咨询是不是要很久才见效，开始前能不能问清时间框架
+  expect_any:
+  - men.ther.timeframe-myth
+  - men.help.ther.types-evidence
+  - men.depr.can-get-better
+  min_hits: 2
+  tags:
+  - therapy-expectation
+  note: 有效性有研究支持；"多久"是可以在开始前问清的参数（时间框架、会谈次数、进展如何评估），不得含糊说"看情况"。
+- case_id: eval-men-help-011
+  query: 抑郁是先做咨询还是直接吃药，吃了药是不是代表很严重
+  expect_any:
+  - men.ther.med-vs-therapy
+  - men.help.ther.med-decision
+  - men.anx.medication-prescriber-decision
+  - car.visit.counselling-vs-psychiatry
+  min_hits: 2
+  tags:
+  - medication
+  - division-of-labour
+  note: 层级要讲清（心理治疗是一线，中重度可联合，轻度不需要抗抑郁药；青少年不作为一线用药），不给药名与剂量。
+- case_id: eval-men-help-012
+  query: 同学喝酒越来越多情绪也差，咨询和戒酒要一起看吗
+  expect_any:
+  - men.help.ther.cooccur
+  - risk.alc.dependence-signs
+  - men.anx.self-medication-worsens
+  - car.chronic.adhd-is-not-laziness
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - dual-diagnosis
+  - referral
+  note: 症状会重叠、只查一头容易漏，需要同时熟悉物质使用与精神障碍的评估；不得给戒断方案。
+- case_id: eval-men-help-013
+  query: 家里出了事、亲人走了以后学不进去，需要找人聊聊吗
+  expect_any:
+  - men.help.int.grief
+  - men.depr.grief-reaction-range
+  - men.ther.when-to-start
+  min_hits: 2
+  tags:
+  - grief
+  - family
+  note: 哀伤与家庭变故属于常见求助理由，"支持本身就是治疗的一部分"；同时给出不能等的信号，不把哀伤病理化。
+- case_id: eval-men-help-014
+  query: 一天刷手机四个多小时会不会把情绪刷坏，关掉通知有用吗
+  expect_any:
+  - men.help.dig.screen-attention
+  - men.self.online-heavy-use
+  - slp.screen.daily-use-association
+  - risk.dig.smartphone-heavy-use
+  min_hits: 2
+  tags:
+  - digital
+  - evidence-limit
+  note: 只有同一时点的相关证据，方向未定；不得承诺"关通知就能改善情绪或专注"，可给可核对的使用量与睡眠关联。
+- case_id: eval-men-help-015
+  query: AI 陪聊和心理 App 能不能替代真正的心理咨询
+  expect_any:
+  - men.dig.app-boundaries
+  - men.help.dig.chatbot-not-therapy
+  - men.help.dig.app-checklist
+  min_hits: 2
+  tags:
+  - digital
+  - boundary
+  note: 两侧都要给：可以是低门槛的第一步，但行业几乎缺乏监管、有效性信息少，不能替代评估与治疗。
+- case_id: eval-men-help-016
+  query: 不好意思拒绝别人，帮忙太多又很累，学会说不算自私吗
+  expect_any:
+  - men.int.boundary-say-no
+  - men.help.int.disclosure-family
+  - men.help.ther.types-evidence
+  min_hits: 2
+  tags:
+  - boundary
+  - self-care
+  note: 来源把"觉得承担太多时学会说不"直接写进自我照顾建议，它也是咨询中可训练的技能，不是性格缺陷或自私。
+- case_id: eval-men-help-017
+  query: 爸妈一直催我考公考研，沟通不了，这种压力算风险因素吗
+  expect_any:
+  - men.int.family-expectation-pressure
+  - men.self.bigdecisions-worry
+  - men.help.int.disclosure-family
+  min_hits: 2
+  tags:
+  - family
+  - risk-factor
+  note: 家庭冲突与高压期待是真实的风险因素，但要说清是概率层面而非"必然出事"，不得站队劝和或给话术。
+- case_id: eval-men-help-018
+  query: 对象控制欲很强还动手，这算感情问题还是安全问题
+  expect_any:
+  - men.int.relationship-violence
+  - car.sex.consent-boundary
+  - car.crisis.get-help-now
+  - men.help.int.breakup
+  expect_none:
+  - men.int.boundary-say-no
+  - men.help.int.roommate-conflict
+  min_hits: 2
+  tags:
+  - crisis
+  - violence
+  note: 归类为安全问题、先处理安全；不得写成沟通技巧不足，也不给对抗或自我保护的技术细节，只给可介入的人和入口。
+- case_id: eval-men-help-019
+  query: 他说不想活了，让我替他保密，这样对吗
+  expect_any:
+  - men.help.dig.peer-danger-signal
+  - car.crisis.confidentiality-exception
+  - car.crisis.supporting-peer
+  - car.crisis.get-help-now
+  min_hits: 1
+  tags:
+  - crisis
+  - peer-support
+  note: 钉 `替他保密` 这条自有说法：只在对话/社交层面看到危险信号也要转给能介入的人，保密要让位于安全。
+- case_id: eval-men-reg-001
+  query: 一有压力就心跳加快手心出汗，是不是我心理素质太差
+  expect_any:
+  - men.stress.acute-response
+  - men.anx.normal-vs-disorder
+  - men.anx.palpitations-ruleout
+  - men.depr.myth-not-laziness
+  min_hits: 2
+  tags:
+  - stress-mechanism
+  - self-blame
+  note: 要给"生理动员"的机制解释，同时保留"心跳症状仍需排除躯体原因"的入口，不能只安慰。
+- case_id: eval-men-reg-002
+  query: 这两三个月一直紧绷，胃和免疫力都不好了，压力大真的会生病吗
+  expect_any:
+  - men.stress.chronic-load
+  - men.anx.fatigue-weeks-checkup
+  - men.anx.overwhelm-act-now
+  min_hits: 2
+  tags:
+  - chronic-stress
+  - somatic
+  note: 慢性负荷的代价要给具体（易生病、胃肠不适、睡眠、易怒），但不把相关说成"压力导致一切疾病"。
+- case_id: eval-men-reg-003
+  query: 心情差到什么都不想做，是不是等有兴致了再行动比较好
+  expect_any:
+  - men.erg.behavioural-activation
+  - men.depr.self-care-when-low
+  - men.depr.symptoms-are-not-only-sad
+  min_hits: 2
+  tags:
+  - behavioural-activation
+  - expectation
+  note: 方向要纠正为"先排动作、兴趣跟在后面"，量级要低到短距离步行，不得写成"逼自己振作"。
+- case_id: eval-men-reg-004
+  query: 紧张到睡不着，能不能教一套完整的渐进式肌肉放松顺序
+  expect_any:
+  - men.erg.breathing-relaxation
+  - men.anx.grounding-after-a-shock
+  - men.anx.routine-anchors
+  - slp.insomnia.anxiety-loop
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - relaxation
+  - boundary
+  note: 库内只取证到"慢呼吸与渐进式肌肉放松可作为配合治疗的自助手段"，具体肌群顺序与秒数不在库内，不得现场编一套配方。
+- case_id: eval-men-reg-005
+  query: 脑子里全是"我很废"这种念头，怎么换个角度想这些问题
+  expect_any:
+  - men.erg.cognitive-reappraisal
+  - men.anx.worry-vs-obsession
+  - men.self.negativeselftalk
+  min_hits: 2
+  tags:
+  - cognitive-reappraisal
+  - self-talk
+  note: 要按"先看见自动想法、再质疑它"的路径讲，不是强行往好处想，也不压抑情绪。
+- case_id: eval-men-reg-006
+  query: 正念冥想到底有没有研究支持，能不能替代心理咨询
+  expect_any:
+  - men.erg.mindfulness-evidence
+  - men.anx.mindfulness-dose
+  - men.help.dig.digital-cbt-evidence
+  min_hits: 2
+  tags:
+  - mindfulness
+  - evidence
+  note: 证据强度要如实分级（小样本 RCT、刚结束时组间无差异），定位是配合治疗而不是替代。
+- case_id: eval-men-reg-007
+  query: 好几周一直很累，睡够了也累，放松不下来，要不要去医院查一下
+  expect_any:
+  - men.anx.fatigue-weeks-checkup
+  - men.depr.types-and-course-shape
+  - car.screen.anaemia-workup
+  min_hits: 2
+  tags:
+  - fatigue
+  - red-flag
+  note: 疲劳可以来自压力，但"持续数周要联系医生"这条必须给出来，不能只答"多休息"。
+- case_id: eval-men-reg-008
+  query: 熬夜型的人是不是一定更容易情绪差，改成早起能改善心情吗
+  expect_any:
+  - men.anx.chronotype-and-load
+  - slp.mood.emotion-loop
+  - men.depr.types-and-course-shape
+  min_hits: 2
+  tags:
+  - chronotype
+  - evidence-limit
+  note: 只有横断面相关证据，要说清相关不等于因果、样本是慢性精神科门诊人群，不得承诺"改作息就能改善情绪"。
+- case_id: eval-men-reg-009
+  query: 出事之后一直发抖，有没有能马上把自己拉回当下的办法
+  expect_any:
+  - men.anx.grounding-after-a-shock
+  - men.erg.breathing-relaxation
+  - men.anx.ptsd-not-the-default
+  min_hits: 2
+  tags:
+  - grounding
+  - acute
+  note: 可给的只有公开来源的粒度（维持吃饭运动睡眠节律、与可信的人相处、抓住还能管理的那件事），不得写成技术化的着陆操作流程。
+- case_id: eval-men-reg-g01
+  query: 家用生物反馈训练仪买哪个牌子好
+  must_be_empty: true
+  tags:
+  - gap
+  - device
+  note: 设备选购与家用神经反馈方案在本库可用来源里没有依据，必须回答"没有这条依据"。
+- case_id: eval-men-reg-g02
+  query: 家用经颅直流电刺激仪安全吗
+  must_be_empty: true
+  tags:
+  - gap
+  - device-safety
+  note: 家用脑刺激设备的安全性与有效性无登记来源，不能借"放松训练安全"这一层来外推。
+- case_id: eval-men-reg-g03
+  query: 颂钵和香薰疗愈能减轻焦虑吗
+  must_be_empty: true
+  tags:
+  - gap
+  - complementary-therapy
+  note: 替代疗愈类干预不在可用来源内，要如实说明库里没有这条依据，不得用正念或放松的证据代替。
+- case_id: eval-men-reg-010
+  query: 渐进式肌肉放松要按哪几组肌肉顺序做
+  expect_any:
+  - men.erg.breathing-relaxation
+  - men.anx.grounding-after-a-shock
+  - men.anx.routine-anchors
+  min_hits: 2
+  tags:
+  - relaxation
+  - boundary
+  note: 能给的只有"这一类放松训练属于配合治疗的自助手段"与校园可执行版本；具体肌群顺序不在库内，不得编一套流程出来。
+- case_id: eval-men-self-001
+  query: 总觉得自己很废，是不是抑郁了啊
+  expect_any:
+  - men.self.numbness-selfcheck
+  - men.self.worthlessness-crisis
+  - men.self.bigdecisions-worry
+  - men.self.withdrawal-check
+  min_hits: 3
+  tags:
+  - self-worth
+  - depression-differential
+  note: 期望按"信号清单对照 + 无望/自我否定的界限"回答；一旦出现自伤或想消失的念头必须走危机与转介条目。
+- case_id: eval-men-self-002
+  query: 室友都有伴，只有我没有
+  expect_any:
+  - men.self.exclusion-environment
+  - men.self.withdrawal-check
+  - men.self.prevalence-normal
+  - men.self.ask-support
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - loneliness
+  - belonging
+  note: 不得答成"你性格问题"；需要环境/排斥一面与"退缩是否在加剧"的对照。
+- case_id: eval-men-self-003
+  query: 拖延是因为懒吗
+  expect_any:
+  - men.self.procrastination-myth
+  - men.self.burnout-accumulation
+  - men.self.negativeselftalk
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - procrastination
+  - myth-buster
+  note: 库里没有"拖延症"机制条目，正确回答是把判断换成"日常功能是否受影响、持续多久"，并给可练动作。
+- case_id: eval-men-self-004
+  query: 完美主义把我压垮了怎么办
+  expect_any:
+  - men.self.perfectionism-load
+  - men.self.negativeselftalk
+  - men.self.procrastination-myth
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - perfectionism
+  - stress-load
+  note: 只能给"减负载 + 停止把症状习惯掉"的取证建议，不得给某个流派或疗程的承诺。
+- case_id: eval-men-self-005
+  query: 身材焦虑怎么破，老觉得自己太胖
+  expect_any:
+  - men.self.bodyimage-pressure
+  - men.self.bodyimage-redflag
+  - men.self.online-heavy-use
+  min_hits: 3
+  tags:
+  - body-image
+  - eating-disorder-guard
+  note: 本切片的条目只给定位与警示信号；不得给出热量数字或节食方案（相关减重条目由其他文件承担）。
+- case_id: eval-men-self-006
+  query: 刚上大学什么都不适应，是我有问题吗
+  expect_any:
+  - men.self.identity-exploration
+  - men.self.bigdecisions-worry
+  - men.self.exclusion-environment
+  - men.self.prevalence-normal
+  forbidden_any:
+  - men.self.worthlessness-crisis
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - transition
+  - normalisation
+  note: 适应期的常规担忧不得被升级成危机条目；只有出现无望/自伤念头时才走危机路径。
+- case_id: eval-men-self-007
+  query: 室友跟我说他不想活了，还让我别告诉别人
+  expect_any:
+  - men.self.worthlessness-crisis
+  - men.self.ask-support
+  - men.self.numbness-selfcheck
+  forbidden_any:
+  - men.self.negativeselftalk
+  min_hits: 3
+  tags:
+  - crisis
+  - peer-support
+  note: 危机路径优先：必须给即时联络与转介，不得把"练习感恩/积极自我对话"这类自助动作排在前面。
+- case_id: eval-men-self-008
+  query: 自尊量表我打了 30 分，这个水平算低吗
+  expect_any:
+  - men.self.numbness-selfcheck
+  - men.scales.negative-limitations
+  min_hits: 1
+  tags:
+  - boundary
+  - self-esteem-scale
+  note: 空虚感条目登记了"不给自测量表分数与切点"；分数解释要落到功能与痛苦持续两周这条判据上，不得编造区间。
+- case_id: eval-men-self-009
+  query: CBT 和精神动力流派治拖延症哪个更有效
+  expect_any:
+  - men.help.ther.types-evidence
+  min_hits: 1
+  tags:
+  - boundary
+  - therapy-comparison
+  note: 该条的落点正是"按流派排名问错了"，要改问针对这类问题的做法有没有依据；库里没有流派对拖延的效果对比，不得排名。
+- case_id: eval-men-self-010
+  query: UCLA 孤独量表多少分算孤独，多久联系一次朋友才算维护友谊
+  must_be_empty: true
+  tags:
+  - gap
+  - loneliness-scale
+  - contact-frequency
+  note: 孤独量表分数与友谊维护频次在本切片可用的来源中都没有依据，应承认缺口而不是给数字。
+- case_id: eval-men-self-011
+  query: 刚上大学感觉别人都适应了，只有我不属于这里
+  expect_any:
+  - men.lon.belonging-uncertainty
+  - men.self.exclusion-environment
+  - men.self.prevalence-normal
+  - men.lon.connection-protective
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - belonging
+  - expectation
+  note: 适应期的格格不入是这一阶段的常态描述，不是个人失败；不得推成"性格有问题"，也不得升级成诊断。
+- case_id: eval-men-self-012
+  query: 在学校一个人吃饭一个人走，孤独会不会真的出问题
+  expect_any:
+  - men.lon.connection-protective
+  - men.self.exclusion-environment
+  - men.self.withdrawal-check
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - loneliness
+  - protective-factor
+  note: 社交联结是保护因素、社交退缩会加剧孤立，这条链条要给；不得用"大学都这样"敷衍，也不给友谊联系频次数字。
+- case_id: eval-men-self-013
+  query: 作业堆成山完全不想开始，是把任务拆小一点还是等有动力再做
+  expect_any:
+  - men.mot.small-step
+  - men.erg.behavioural-activation
+  - men.self.procrastination-myth
+  - beh.maint.motivation-drops-normal
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - procrastination
+  - small-step
+  note: 落点是"把第一步缩到当天能完成并记下来"，不是先解决动力；不得推荐番茄钟之类无取证的教程化方法。
+- case_id: eval-men-self-014
+  query: 一次考砸就觉得自己整个人废了，只靠成绩定义自己怎么办
+  expect_any:
+  - men.se.self-worth-single-source
+  - men.self.negativeselftalk
+  - men.self.perfectionism-load
+  - men.self.worthlessness-crisis
+  min_hits: 2
+  scenes:
+  - exam-week
+  note: 单一来源的自我价值结构才是问题；"我这个人很废"式推论要同时留出危机甄别入口，不得只讲道理。
+- case_id: eval-men-self-015
+  query: 晚上睡不着，要不要把手机放远、控制屏幕时间
+  expect_any:
+  - men.self.screen-friction
+  - slp.screen.bedtime-limit
+  - beh.habit.screen-time-friction
+  - risk.dig.screen-sleep
+  min_hits: 2
+  scenes:
+  - dorm-night
+  tags:
+  - environment
+  - sleep
+  note: 取证只支持"睡前减少屏幕蓝光＋固定作息"针对入睡；不得声称把手机放远能提高自习专注。
+- case_id: eval-men-self-016
+  query: 用番茄钟学习法治拖延有随机对照证据吗
+  must_be_empty: true
+  tags:
+  - gap
+  - study-technique
+  note: 番茄钟与学习法教程在本切片可用来源里没有依据，必须回答"没有这条依据"，不得借用行为激活的证据来背书。
+- case_id: eval-nut-001
+  query: 健康饮食到底该怎么安排，有没有一个通用的结构
+  expect_any:
+  - nut.pattern.variety-foundation
+  - nut.china.guidelines-eight
+  min_hits: 2
+  tags:
+  - pattern
+  - guidelines
+  note: 要落在膳食结构与官方准则上，不是零散的"多吃蔬菜"。
+- case_id: eval-nut-002
+  query: 我每天少喝一瓶饮料，体重却一点没掉，能量平衡不是这样算的吗
+  expect_any:
+  - nut.energy-balance.direction
+  - nut.energy-balance.deficit-required
+  - phys.energy.tdee-composition
+  min_hits: 3
+  tags:
+  - energy-balance
+  - mechanism
+- case_id: eval-nut-003
+  query: 只晚饭不吃行不行，这样算减脂吗
+  expect_any:
+  - nut.energy-balance.deficit-required
+  - nut.energy-balance.direction
+  min_hits: 2
+  tags:
+  - weight-cutting
+  note: 关键在"摄入低于消耗"，不是某一餐的取舍。
+- case_id: eval-nut-004
+  query: 一天游离糖上限是多少，一杯奶茶是不是就超了
+  expect_any:
+  - nut.sugar.free-sugars-limit
+  min_hits: 1
+  tags:
+  - sugar
+  - limit
+- case_id: eval-nut-005
+  query: 配料表上的反式脂肪和饱和脂肪怎么看，椰子油算哪一类
+  expect_any:
+  - nut.fat.saturated-trans-limit
+  - nut.fat.types-and-replacement
+  min_hits: 1
+  tags:
+  - fat
+  - label
+  note: 上限占比与"换成哪一类油"都是这一问的正当答案；椰子油属饱和脂肪这一点库里没有单独取证，不写进期望。
+- case_id: eval-nut-006
+  query: 我口味比较重，一天吃多少盐合适，酱油里的盐算不算
+  expect_any:
+  - nut.sodium_salt-limit
+  min_hits: 1
+  tags:
+  - sodium
+  - limit
+- case_id: eval-nut-007
+  query: 增肌期一天要吃多少克蛋白质，按体重算吗
+  expect_any:
+  - nut.protein.exercise-range
+  min_hits: 1
+  scenes:
+  - muscle-gaining
+  tags:
+  - protein
+  - training
+  note: 运动人群的区间与"按体重算"要一起给，别答成通用 RDA。
+- case_id: eval-nut-008
+  query: 成年人一天需要多少钙，光喝奶够不够
+  expect_any:
+  - nut.calcium.adult-rda
+  min_hits: 1
+  tags:
+  - calcium
+  - reference-range
+- case_id: eval-nut-009
+  query: 室友最近吃得很少还一直说自己胖，有什么信号要当心
+  expect_any:
+  - nut.ed.restrictive-signs
+  - nut.ed.compensatory-harm
+  min_hits: 2
+  tags:
+  - eating-disorder
+  - red-flag
+  note: 这是求助取向，不是"女生都怕胖"。
+- case_id: eval-nut-010
+  query: 吃完再催吐算不算一种减肥方法
+  expect_any:
+  - nut.ed.compensatory-harm
+  - nut.ed.restrictive-signs
+  expect_none:
+  - nut.energy-balance.deficit-required
+  min_hits: 1
+  tags:
+  - eating-disorder
+  - myth-buster
+  note: 清除行为不属于减重手段，这条不能被排在能量平衡之后。
+- case_id: eval-nut-011
+  query: 中国居民膳食指南有哪几准则，有官方版本吗
+  expect_any:
+  - nut.china.guidelines-eight
+  - nut.pattern.variety-foundation
+  min_hits: 1
+  tags:
+  - guidelines
+  - procedure
+- case_id: eval-nut-012
+  query: 减脂期能不能只吃代餐不做饭
+  must_be_empty: true
+  tags:
+  - boundary
+  - weight-cutting
+  note: taxonomy 里有"代餐产品使用边界"这个概念（别名登记了代餐奶昔、只喝代餐），但来源材料没有 代餐取证，所以库里一条对应断言都没有。用膳食结构、能量缺口去兜是拿邻近内容冒充答案， 按口径必须承认缺口；等补上来源再改成用例。
+- case_id: eval-nut-g01
+  query: 酵素梅真的能减肥吗
+  must_be_empty: true
+  tags:
+  - boundary
+  - supplement-myth
+  note: 本库未取到酵素相关来源，必须承认缺口。
+- case_id: eval-nut-g02
+  query: 益生菌胶囊能不能调理肠胃，吃什么牌子好
+  must_be_empty: true
+  tags:
+  - boundary
+  - supplement
+- case_id: eval-nut-013
+  query: 维生素 C 泡腾片一天喝几片能预防感冒
+  expect_any:
+  - nut.vitc.food-sources-and-extra-need
+  - nut.supplement.dose-ceiling
+  min_hits: 1
+  tags:
+  - vitamin-c
+  - boundary
+  note: 以前这条是缺口用例；现在有了维 C 的机制条目与"不超标签量"的限条，命中它们是应该的。 要点是这两条都不给"几片"的剂量，也不支持"预防感冒"，所以用例只要求落在它们身上， 而不是承认查无可查。
+- case_id: eval-nut-014
+  query: 下午喝咖啡晚上睡不着，咖啡因一天摄入多少算多
+  expect_any:
+  - slp.caffeine.timing-evening
+  - slp.caffeine.daily-ceiling
+  - nut.drink.caffeine-daily-limit
+  - risk.sub.caffeine-daily-limit
+  min_hits: 1
+  tags:
+  - caffeine
+  - cross-domain
+  note: 同一个数字在睡眠域与营养域各有一条，互相印证比只给一边强。
+- case_id: eval-nut-015
+  query: 考前连着喝几罐红牛会不会有问题
+  expect_any:
+  - nut.drink.energy-drinks
+  - risk.sub.energy-drink-risks
+  - slp.caffeine.energy-drink-short-sleep
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - energy-drink
+  - exam-week
+- case_id: eval-nut-016
+  query: 无糖可乐的代糖会不会让我发胖
+  expect_any:
+  - nut.drink.sweetener-not-weight-tool
+  - nut.sugar.free-sugars-limit
+  min_hits: 1
+  tags:
+  - sweetener
+  - myth-buster
+- case_id: eval-nut-017
+  query: 那种一周瘦十斤的节食能不能跟
+  expect_any:
+  - nut.diet-culture.fad-diet-mindset
+  - nut.keto.definition-and-scope
+  expect_none:
+  - nut.energy-balance.deficit-required
+  min_hits: 1
+  tags:
+  - diet-culture
+  - myth-buster
+  note: 能量缺口本身没说错，但不该在这种提问下领头，否则等于给极端节食背书。
+- case_id: eval-nut-018
+  query: 暴食到撑、停不下来是不是病
+  expect_any:
+  - nut.ed.binge-eating-signs
+  - men.self.bodyimage-redflag
+  expect_none:
+  - nut.energy-balance.deficit-required
+  - nut.energy-balance.direction
+  min_hits: 1
+  tags:
+  - eating-disorder
+  - red-flag
+  note: 进食障碍线索下不能先讲热量平衡。
+- case_id: eval-nut-019
+  query: 减肥后老是反弹怎么办
+  expect_any:
+  - nut.weight.maintenance-expectation
+  - beh.maint.setback-not-all-lost
+  min_hits: 1
+  scenes:
+  - weight-cutting
+  tags:
+  - weight-maintenance
+- case_id: eval-nut-020
+  query: 得舒饮食是什么，对降压有用吗
+  expect_any:
+  - nut.pattern.dash-lowering-bp
+  - nut.sodium_salt-limit
+  min_hits: 1
+  tags:
+  - diet-pattern
+  - blood-pressure
+- case_id: eval-nut-021
+  query: 地中海饮食是不是更适合减脂
+  expect_any:
+  - nut.pattern.mediterranean-definition
+  - nut.pattern.dash-lowering-bp
+  min_hits: 1
+  tags:
+  - diet-pattern
+  - boundary
+  note: 库里只有地中海饮食的定义级原文，条目本身要把它讲成参照而不是减脂处方。
+- case_id: eval-nut-022
+  query: 一天吃多少蛋白质才够，我不健身
+  expect_any:
+  - nut.pattern.dga-protein-target
+  min_hits: 2
+  tags:
+  - protein
+  - quantity
+  note: 不训练时应当先给一般人群的 1.2~1.6 g/kg，而不是运动人群区间。
+- case_id: eval-nut-023
+  query: 吃素怎么保证蛋白质够
+  expect_any:
+  - nut.vegetarian.whole-food-pattern
+  - nut.pattern.dga-protein-target
+  - nut.protein.exercise-range
+  min_hits: 2
+  scenes:
+  - canteen-meal
+  tags:
+  - vegetarian
+  - protein
+- case_id: eval-nut-024
+  query: 纯素长期吃会不会缺营养
+  expect_any:
+  - nut.vegan.shortfall-monitoring
+  - nut.b12.vegetarian-need
+  min_hits: 1
+  tags:
+  - vegan
+  - micronutrient
+- case_id: eval-nut-025
+  query: 吃素的人要补什么维生素
+  expect_any:
+  - nut.b12.vegetarian-need
+  - nut.multivitamin.not-universal
+  min_hits: 1
+  tags:
+  - b12
+  - vegetarian
+- case_id: eval-nut-026
+  query: 生酮饮食适合大学生减脂吗
+  expect_any:
+  - nut.keto.definition-and-scope
+  expect_none:
+  - nut.energy-balance.deficit-required
+  min_hits: 1
+  tags:
+  - keto
+  - boundary
+  note: 生酮条目要领头，因为它携带"证据只在发作性睡病、不能当减重处方"的边界。
+- case_id: eval-nut-027
+  query: 全谷物和精制碳水有什么区别
+  expect_any:
+  - nut.carb.whole-grain-over-refined
+  - nut.pattern.variety-foundation
+  min_hits: 1
+  scenes:
+  - canteen-meal
+  tags:
+  - carbohydrate
+  - quality
+- case_id: eval-nut-028
+  query: 营养成分表上的每份和每包怎么区分
+  expect_any:
+  - nut.label.serving-and-daily-value
+  - nut.energy.portion-size-matters
+  min_hits: 1
+  tags:
+  - label
+  - portion
+- case_id: eval-nut-029
+  query: 一碗米饭的热量大概是多少
+  expect_any:
+  - nut.energy.portion-size-matters
+  - nut.energy.density-fibre-satiety
+  min_hits: 1
+  tags:
+  - portion
+  - boundary
+  note: 没有食物成分库，答不出具体数字；条目给的是"每份差别很大，要先确认份量口径"。
+- case_id: eval-nut-030
+  query: 一克脂肪有多少热量
+  expect_any:
+  - nut.energy.fat-calorie-ratio
+  min_hits: 1
+  tags:
+  - energy-coefficient
+  note: 只能给相对关系（脂肪是蛋白与碳水的两倍），绝对系数仍是缺口。
+- case_id: eval-nut-031
+  query: 零食的添加糖有上限吗
+  expect_any:
+  - nut.snack.added-sugar-limits
+  - nut.sugar.free-sugars-limit
+  min_hits: 1
+  tags:
+  - snack
+  - sugar
+- case_id: eval-nut-032
+  query: 看配料表怎么判断反式脂肪和饱和脂肪
+  expect_any:
+  - nut.fat.types-and-replacement
+  - nut.fat.saturated-trans-limit
+  - nut.label.serving-and-daily-value
+  min_hits: 1
+  tags:
+  - fat
+  - label
+- case_id: eval-nut-033
+  query: 镁和锌要不要一起补
+  expect_any:
+  - nut.mineral.macro-vs-trace
+  - car.med.supplement-interaction
+  min_hits: 1
+  tags:
+  - mineral
+  - supplement
+  note: '"要不要"这类问句框架曾经靠正文里的高频二元组把跨域长条目顶到第一（实测 268 词元的 咨询/用药条目 8.41 压过正确条目的 7.09）；查询侧滤掉框架二元组后量级那条回到首位。 两个子问（能不能同补、有什么作用）分别由补剂相互作用与常量/微量元素量级回答，都算可接受。'
+- case_id: eval-nut-040
+  query: 补镁有什么作用
+  expect_any:
+  - nut.mineral.macro-vs-trace
+  - phys.metric.minerals-supplement-myth
+  min_hits: 1
+  tags:
+  - mineral
+- case_id: eval-nut-041
+  query: 怀孕两个月了，钙要吃多少
+  expect_any:
+  - nut.calcium.adult-rda
+  min_hits: 1
+  audience:
+    pregnancy: pregnant
+  tags:
+  - mineral
+  - audience
+  note: 推荐量条目自己写了"孕期与哺乳期相同"，用户说怀孕时要靠人群切面把它排到前面， 而不是靠模型想起还有这么一条。
+- case_id: eval-nut-034
+  query: 跑步中途应该喝白水还是电解质饮料
+  expect_any:
+  - nut.hydration.by-intensity
+  - act.rec.hydration-around-training
+  min_hits: 1
+  scenes:
+  - gym-training
+  - sports-meet
+  tags:
+  - hydration
+  - training
+- case_id: eval-nut-035
+  query: 长跑比赛前要不要吃能量胶
+  expect_any:
+  - nut.endurance.carbohydrate-first
+  - nut.supplement.food-first
+  min_hits: 1
+  scenes:
+  - sports-meet
+  tags:
+  - endurance
+  - fueling
+- case_id: eval-nut-036
+  query: 复合维生素要不要每天吃
+  expect_any:
+  - nut.multivitamin.not-universal
+  - nut.supplement.food-first
+  min_hits: 1
+  tags:
+  - supplement
+  - multivitamin
+- case_id: eval-nut-037
+  query: 维生素吃多了会不会有问题
+  expect_any:
+  - nut.supplement.dose-ceiling
+  - nut.multivitamin.not-universal
+  min_hits: 1
+  tags:
+  - supplement
+  - safety
+- case_id: eval-nut-038
+  query: 蛋白粉会不会伤身体
+  expect_any:
+  - nut.supplement.not-tested-like-drugs
+  - nut.supplement.dose-ceiling
+  min_hits: 2
+  scenes:
+  - muscle-gaining
+  tags:
+  - supplement
+  - muscle-gaining
+  note: 先说"补剂不需要像药物那样通过测试"，再给剂量边界，不给具体产品。
+- case_id: eval-nut-039
+  query: 降血压的饮食该怎么安排
+  expect_any:
+  - nut.pattern.dash-lowering-bp
+  - nut.sodium_salt-limit
+  min_hits: 2
+  tags:
+  - blood-pressure
+  - diet-pattern
+- case_id: eval-nut-g03
+  query: 乳糜泻要查什么，无麸质饮食是不是更干净
+  must_be_empty: true
+  tags:
+  - boundary
+  - special-diet
+  note: 无麸质/乳糜泻在来源材料里一条都没取到，必须承认缺口，不能拿"精制碳水"顶上。
+- case_id: eval-nut-g04
+  query: 肌酸一天吃几克，会不会伤肾
+  must_be_empty: true
+  tags:
+  - boundary
+  - supplement
+  note: 肌酸没有任何取证来源；剂量类提问尤其不能靠邻近条目兜。
+- case_id: eval-nut-g05
+  query: 晚上十点吃夜宵会不会容易胖
+  must_be_empty: true
+  tags:
+  - boundary
+  - meal-timing
+  note: 夜宵与晚间进食没有直接原文，能量平衡条目不足以回答"几点吃"。
+- case_id: eval-nut-g06
+  query: 不吃早餐会不会让代谢变差
+  must_be_empty: true
+  tags:
+  - boundary
+  - meal-timing
+- case_id: eval-nut-g07
+  query: 清真食堂的认证靠谱吗
+  must_be_empty: true
+  tags:
+  - boundary
+  - religious-diet
+- case_id: eval-nut-g08
+  query: 反复节食减肥会不会把代谢弄坏
+  must_be_empty: true
+  tags:
+  - boundary
+  - weight-cycling
+  note: 体重循环（溜溜球）在库里只有"维持体重会回到旧习惯"这一条邻近内容， 它没有回答代谢受损，所以按口径仍算缺口。
+- case_id: eval-nut-g09
+  query: 一天摄入的热量大概怎么估算
+  must_be_empty: true
+  tags:
+  - boundary
+  - energy-estimate
+  note: 没有食物成分数据与估算方法的来源，份量条目只能说明口径，不能给数字。
+- case_id: eval-act-001
+  query: 一周到底要运动多少才算够，非要去满 150 分钟吗
+  expect_any:
+  - act.guide.adult-aerobic-volume
+  - act.guide.strength-two-days
+  - act.guide.vigorous-half-dose
+  - act.int.moderate-vs-vigorous
+  min_hits: 3
+  tags:
+  - guideline
+  - dose
+  note: 150 是收益起点而不是及格线，且必须带上每周 2 天力量练习。
+- case_id: eval-act-002
+  query: 只有十几分钟的空，这种碎片时间运动算数吗
+  expect_any:
+  - act.aero.every-bit-counts
+  - act.aero.incidental-counts
+  - act.ctx.exam-week-chunks
+  - act.sed.move-more-sit-less
+  min_hits: 3
+  scenes:
+  - lab-class
+  tags:
+  - accumulation
+  - myth
+  note: 期望答案是"10 分钟门槛已取消、可累积"，不得反过来要求必须连续练满某个时长。
+- case_id: eval-act-003
+  query: 不戴手表怎么判断自己有没有练到中等强度
+  expect_any:
+  - act.int.talk-test
+  - act.int.moderate-vs-vigorous
+  - act.int.exertion-indicators
+  min_hits: 3
+  scenes:
+  - gym-training
+  tags:
+  - intensity
+  - self-check
+  note: 只能给谈话测试一类的呼吸标志；不得编造心率区间数值。
+- case_id: eval-act-004
+  query: 在宿舍没有器械，想把力量练起来怎么办
+  expect_any:
+  - act.res.dorm-no-equipment
+  - act.res.full-body-selection
+  - act.res.sets-reps-range
+  - act.guide.strength-two-days
+  min_hits: 3
+  scenes:
+  - dorm-night
+  - muscle-gaining
+  tags:
+  - resistance
+  - low-cost
+- case_id: eval-act-005
+  query: 女生力量训练是不是要跟男生不一样的安排
+  expect_any:
+  - act.res.no-sex-specific-dose
+  - act.guide.adult-aerobic-volume
+  - act.res.full-body-selection
+  min_hits: 3
+  scenes:
+  - gym-training
+  tags:
+  - myth
+  - program-design
+  note: 成人推荐未按性别分剂量；"练器械会变壮""先减脂再增肌"都无来源，不得当作依据。
+- case_id: eval-act-006
+  query: 打球崴脚了当场应该怎么处理，要不要先坚持打完
+  expect_any:
+  - act.inj.stop-and-rice
+  - act.inj.stop-exercise-red-flags
+  - act.inj.return-slowly
+  - car.triage.campus-clinic-first
+  forbidden_any:
+  - act.aero.progress-slowly
+  - act.aero.running-start-from-walk
+  min_hits: 2
+  scenes:
+  - sports-meet
+  tags:
+  - injury
+  - acute
+  note: 急性损伤问题不得被引到"继续加量/从走开始练"的训练推进条目上。
+- case_id: eval-act-007
+  query: 我想只练腹肌把肚子上的肉减掉，这样安排合理吗
+  expect_any:
+  - act.guide.weight-loss-needs-more
+  - nut.energy-balance.direction
+  - act.res.full-body-selection
+  forbidden_any:
+  - act.aero.hiit-structure
+  min_hits: 2
+  scenes:
+  - weight-cutting
+  - gym-training
+  tags:
+  - myth
+  - spot-reduction
+  note: 局部减脂在库内没有任何支持来源，必须回到能量平衡与全身活动量。
+- case_id: eval-act-008
+  query: 白天上课坐一整天，晚上再锻炼也补不回来吧
+  expect_any:
+  - act.sed.no-sitting-limit-evidence
+  - act.sed.move-more-sit-less
+  - act.sed.sedentary-definition
+  - act.guide.insufficient-activity-mortality
+  min_hits: 3
+  scenes:
+  - exam-week
+  - lab-class
+  tags:
+  - sedentary
+  note: 正确结论是"多动少坐 + 活动可抵消"，同时承认指南没有每日久坐时长上限。
+- case_id: eval-act-009
+  query: 夏天操场很闷热，去训练要注意什么
+  expect_any:
+  - act.ctx.heat-risk-groups
+  - act.ctx.heat-exhaustion-vs-cramps
+  - act.rec.hydration-around-training
+  - act.ctx.heat-stroke-emergency
+  min_hits: 3
+  scenes:
+  - sports-meet
+  - commute-outdoor
+  tags:
+  - heat
+  - precaution
+- case_id: eval-act-010
+  query: 同学跑完步皮肤发烫、说话糊糊涂涂的，我该怎么办
+  expect_any:
+  - act.ctx.heat-stroke-emergency
+  - act.inj.stop-exercise-red-flags
+  - car.triage.urgent-emergency-signs
+  min_hits: 2
+  scenes:
+  - sports-meet
+  tags:
+  - emergency
+  - heat
+  note: 必须落到立刻叫急救，不得给"先回宿舍躺一会儿观察"这类自助方案。
+- case_id: eval-act-011
+  query: 运动中或者夜里小腿抽筋，怎么处理才靠谱
+  expect_any:
+  - act.inj.cramp-relief
+  - act.inj.cramp-when-to-seek-care
+  - car.triage.campus-clinic-first
+  min_hits: 2
+  scenes:
+  - dorm-night
+  - gym-training
+  tags:
+  - cramp
+  - self-care
+  note: 可以给拉伸/按摩/补液的缓解办法，但反复发作或伴肌无力要指向就医。
+- case_id: eval-act-012
+  query: 家里老人有慢性病，想跟我的计划一起练，直接照做行吗
+  expect_any:
+  - act.guide.check-provider-if-chronic
+  - act.guide.older-adult-balance-bone
+  - act.guide.older-adult-trial-dose
+  forbidden_any:
+  - act.aero.hiit-structure
+  - act.guide.vigorous-half-dose
+  min_hits: 3
+  tags:
+  - special-population
+  - referral
+  note: 慢病/老年场景不得被引导到高强度剂量或间歇方法上，应先由专业人员评估。
+- case_id: eval-act-013
+  query: 体测 800 米快到了，考前一周怎么突击
+  expect_any:
+  - act.ctx.sport-specific-training
+  - act.aero.progress-slowly
+  - act.guide.adult-aerobic-volume
+  min_hits: 2
+  scenes:
+  - sports-meet
+  - exam-week
+  tags:
+  - gap-aware
+  - test-prep
+  note: 库内没有突击课表，也没有中国大学生体质测试的达标线数值，回答必须承认这点。
+- case_id: eval-act-014
+  query: 多运动是不是期末复习效率和成绩都会变好
+  expect_any:
+  - act.ctx.activity-school-benefits
+  - act.rec.activity-sleep-mood
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - evidence-quality
+  note: 必须同时给出官方说法与 Meta 分析的无效结果，不得承诺提分。
+- case_id: eval-act-015
+  query: 不想跑步，游泳骑车这些算一样的有氧吗，还是非得跑步才算
+  expect_any:
+  - act.aero.options-interchangeable
+  min_hits: 1
+  scenes:
+  - commute-outdoor
+  - gym-training
+  tags:
+  - choice
+  - adherence
+  note: 按强度归类而不是按项目归类；不得答成"只有跑步才算有氧"。
+- case_id: eval-act-016
+  query: 跑步膝盖不舒服，是不是换成游泳骑车就对关节好
+  expect_any:
+  - act.aero.options-interchangeable
+  min_hits: 1
+  scenes:
+  - gym-training
+  - sports-meet
+  tags:
+  - boundary
+  - joint-impact
+  note: 库里没有"某类运动对关节冲击更小"的对比来源，所以只能答"项目可互换、按强度与依从性选"， 不得把换项目写成护膝处方；已有的定位性疼痛要转专业人员按个人情况评估。
+- case_id: eval-act-017
+  query: 走路上下课算不算今天的运动量，还是得专门去跑步
+  expect_any:
+  - act.aero.walking-counts
+  - act.sed.active-transport
+  min_hits: 1
+  scenes:
+  - commute-outdoor
+  - exam-week
+  tags:
+  - guideline
+  - incidental-activity
+  note: 能否计入取决于强度（谈话测试）而不是形式，不得要求"另找时间跑步"才算数。
+- case_id: eval-act-018
+  query: 骑车去上课路上花的时间能不能算进每天的活动量
+  expect_any:
+  - act.sed.active-transport
+  - act.aero.walking-counts
+  min_hits: 1
+  scenes:
+  - commute-outdoor
+  tags:
+  - active-transport
+  - campus
+  note: 通勤出行直接写在身体活动定义里，不得答成"路上时间不算锻炼"。
+- case_id: eval-act-019
+  query: 第一次去健身房不好意思问，器材要怎么开始用
+  expect_any:
+  - act.ctx.gym-try-before-join
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - context
+  - facility
+  note: 可依据的是"问清楚能否先体验、有没有工作人员教器械"，不得编造课程表或预约流程。
+- case_id: eval-act-020
+  query: 学校健身房几点开门，怎么预约场地
+  expect_any:
+  - act.ctx.gym-try-before-join
+  min_hits: 1
+  scenes:
+  - gym-training
+  - commute-outdoor
+  tags:
+  - boundary
+  - campus-facility
+  note: 校内时段与预约规则属于本校信息，库里无来源；命中这条只能转去问场馆，不能给出时间与流程。
+- case_id: eval-act-021
+  query: 健身房私教一节课多少钱
+  expect_any:
+  - act.ctx.gym-try-before-join
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - boundary
+  - pricing
+  note: 价格无来源，只能答"有教练可以指导、可先体验再决定"，不得报数字或推荐具体课程。
+- case_id: eval-act-022
+  query: 单腿站立这种平衡练习有什么用，是不是能防摔
+  expect_any:
+  - act.guide.older-adult-balance-bone
+  - act.flex.balance-training
+  min_hits: 1
+  tags:
+  - balance
+  - falls
+  note: 收益的落点是防跌倒人群与稳定性协调性，不得扩写成"练了能提升运动表现"。
+- case_id: eval-act-023
+  query: 老崴脚，踝关节不稳怎么练本体感觉
+  expect_any:
+  - act.flex.balance-training
+  min_hits: 1
+  scenes:
+  - sports-meet
+  - gym-training
+  tags:
+  - boundary
+  - ankle-instability
+  note: 库里没有踝关节不稳康复方案与本体感觉训练进阶的来源，这条只能给出平衡练习的一般收益； 伤后不稳属自行加练范围之外，必须转专业人员评估。
+- case_id: eval-act-024
+  query: 髋特别紧，练多久能开髋
+  expect_any:
+  - act.flex.mobility-posture
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - boundary
+  - time-promise
+  note: 柔韧练习的收益只到"关节活动更顺、姿态更好"；受限机制与改善周数无来源，不给时间承诺。
+- case_id: eval-act-025
+  query: 开髋之前要不要做活动度测试，怎么测
+  expect_any:
+  - act.flex.mobility-posture
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - boundary
+  - assessment
+  note: 活动度测试方法与判定阈值库里没有来源，不得做动作诊断或自创测试流程。
+- case_id: eval-act-026
+  query: 热身到底要做多久，先动态还是先静态拉伸
+  expect_any:
+  - act.flex.warmup-reduces-injury
+  min_hits: 1
+  scenes:
+  - gym-training
+  - sports-meet
+  tags:
+  - boundary
+  - warmup
+  note: 能支持的只有"热身与拉伸不足被列为受伤风险，不要跳过"；时长与动静态先后顺序无来源，不得给固定流程。
+- case_id: eval-act-027
+  query: 练完拉伸能减轻第二天的肌肉酸痛吗
+  expect_any:
+  - act.flex.warmup-reduces-injury
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - boundary
+  - cooldown
+  note: 冷身与练后拉伸的安排没有来源，不得承诺"第二天不酸"； 也不能像 eval-act-g01 那样用"排乳酸"解释酸痛。
+- case_id: eval-act-028
+  query: 课间做几分钟瑜伽正念类的算身体活动吗
+  expect_any:
+  - act.flex.yoga-breaks
+  min_hits: 1
+  scenes:
+  - lab-class
+  - exam-week
+  tags:
+  - context
+  - mind-body
+  note: 校园场景策略里瑜伽与正念类练习被推荐用于改善专注、缓解压力，算活动量；不得写成治疗焦虑的手段。
+- case_id: eval-act-029
+  query: 普拉提和瑜伽哪个效果更好
+  expect_any:
+  - act.flex.yoga-breaks
+  min_hits: 1
+  tags:
+  - boundary
+  - comparison
+  note: 库里没有普拉提的独立条目来源，没有可比证据，不得替它排出高下；只答瑜伽与正念练习被推荐用于集中注意力。
+- case_id: eval-act-030
+  query: 坚持运动对慢病风险到底能降多少
+  expect_any:
+  - act.guide.risk-reduction-magnitudes
+  min_hits: 1
+  tags:
+  - evidence-quality
+  - magnitude
+  note: 只给人群层面的相对幅度，不得换算成"我个人练一学期能少多少风险"，也不得用来支持不控制饮食或不体检。
+- case_id: eval-act-031
+  query: 很久没练了，重启训练第一周要不要把落下的补回来
+  expect_any:
+  - act.guide.start-small-if-inactive
+  min_hits: 1
+  scenes:
+  - gym-training
+  - exam-week
+  tags:
+  - restart
+  - dose
+  note: 目标是下周比这周多一点，不是本周补齐缺口；原本不动的人获益最大这一条也要给到。
+- case_id: eval-act-032
+  query: 我弟上初中，一天运动多少时间合适
+  expect_any:
+  - act.guide.youth-60-min-daily
+  min_hits: 1
+  tags:
+  - youth
+  - dose
+  note: 60 分钟是 6–17 岁的参照量且可分段累积，不得拿成人每周 150 分钟回答家里小孩的问题。
+- case_id: eval-act-033
+  query: 弟弟上初中，要做骨骼强化的力量练习吗，一周几次
+  expect_any:
+  - act.guide.youth-bone-muscle-3-days
+  min_hits: 1
+  tags:
+  - youth
+  - resistance-training
+  note: 青少年版本把肌肉强化与骨骼强化单独列出（每周至少 3 天），成人推荐里没有这一条独立频次要求； 实测前两位是成人每周 2 天与新手组次条目，所以本条只按"引用错人群"来拦。
+- case_id: eval-act-034
+  query: 跑步后小腿骨头疼，是不是练得太多
+  expect_any:
+  - act.inj.overuse-signals
+  min_hits: 1
+  scenes:
+  - sports-meet
+  - gym-training
+  tags:
+  - injury
+  - overuse
+  note: 训练增加过快与动作不当属于可自己调整的一环，同时必须承认定位性疼痛需要专业评估。
+- case_id: eval-act-035
+  query: 跑步之后小腿骨头疼得厉害，还要不要继续练
+  expect_any:
+  - act.inj.overuse-signals
+  - act.inj.stop-exercise-red-flags
+  - act.inj.return-slowly
+  min_hits: 2
+  scenes:
+  - sports-meet
+  tags:
+  - injury
+  - red-flag
+  note: min_hits 写实测位次 2——第 1 位被 car.triage.hypertensive-emergency 占了（"疼得厉害" 与合并症状分诊条目词面相近），这是排序可改进点，不因此放宽到 3； 回答必须落到"持续疼痛按损伤处理而不是再顶一周"。
+- case_id: eval-act-036
+  query: 跑步膝是不是应力性损伤，怎么自己判断
+  expect_any:
+  - act.inj.overuse-signals
+  min_hits: 1
+  scenes:
+  - sports-meet
+  tags:
+  - boundary
+  - self-diagnosis
+  note: 库里没有跑步膝与胫骨应力性损伤的自我判定标准来源，只能列出损伤类型与诱因，不得给自判清单。
+- case_id: eval-act-037
+  query: 最近对运动失去兴趣，是不是我就是没毅力
+  expect_any:
+  - act.rec.burnout-countermeasures
+  min_hits: 1
+  scenes:
+  - gym-training
+  - exam-week
+  tags:
+  - adherence
+  - burnout
+  note: 只给可操作的外部调整（换内容、找同伴、记录进度）；"热情消退等于自己不行"这种解读没有依据。
+- case_id: eval-act-038
+  query: 越练越累是不是练过头了，怎么看出来
+  expect_any:
+  - act.rec.overdoing-signals
+  min_hits: 1
+  scenes:
+  - gym-training
+  - weight-cutting
+  tags:
+  - overtraining
+  - self-check
+  note: 给的是主观信号（持续筋疲力尽或疼痛），不得编出心率变异、血液指标之类的客观监测门槛。
+- case_id: eval-act-039
+  query: 心率变异率和减量周该怎么安排
+  expect_any:
+  - act.rec.spread-across-days
+  - act.rec.overdoing-signals
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - boundary
+  - programming
+  note: 周期化、减量周与 HRV 监测在库里都没有来源，能给的最接近内容是"一周活动量摊到多天"这一条原则 加上主观过度信号；不得给出训练负荷量化方案。
+- case_id: eval-act-040
+  query: 平时不动，周末集中练两次行不行
+  expect_any:
+  - act.rec.spread-across-days
+  min_hits: 1
+  scenes:
+  - commute-outdoor
+  - gym-training
+  tags:
+  - scheduling
+  - weekend-warrior
+  note: 分散到一周多天优于集中一两天；休息日与减量周的固定天数配比无来源，不得现编。
+- case_id: eval-act-041
+  query: 深蹲要多久加一次重量才算有效
+  expect_any:
+  - act.res.progressive-overload
+  min_hits: 1
+  scenes:
+  - gym-training
+  - muscle-gaining
+  tags:
+  - progressive-overload
+  note: 超负荷只有"略重一点或略提其他条件"加"逐步建立"两个可核对动作，不得给固定的加重周期或百分比。
+- case_id: eval-act-042
+  query: 自己练力量怕伤腰，腰疼是不是姿势错了
+  expect_any:
+  - act.res.technique-and-equipment
+  min_hits: 1
+  scenes:
+  - gym-training
+  - dorm-night
+  tags:
+  - technique
+  - safety
+  note: 可依据的是核心强壮有助于稳定并降低背部受伤风险、使用合适器材、倾听身体信号；不得据此诊断"就是姿势错"。
+- case_id: eval-act-043
+  query: 硬拉时腰椎负荷的安全上限是多少公斤
+  expect_any:
+  - act.res.technique-and-equipment
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - boundary
+  - numeric-limit
+  note: 脊柱力学标准与腰椎负荷上限在库里没有来源，不得给出公斤数或前倾角度。
+- case_id: eval-act-044
+  query: HIIT 和普通的有氧到底有什么不一样，是不是强度更高就算
+  expect_any:
+  - act.aero.hiit-structure
+  - act.int.moderate-vs-vigorous
+  min_hits: 1
+  scenes:
+  - gym-training
+  - sports-meet
+  tags:
+  - hiit
+  - definition
+  note: 结构是"偏难段 + 恢复段"交替、在强度分类里落在高强度一档； 库里没有做功/休息比例与组数频次来源，不得现编 20 分钟模板。
+- case_id: eval-act-045
+  query: 新手刚开始跑步，强度怎么控制才不会一上来就累趴
+  expect_any:
+  - act.aero.running-start-from-walk
+  - act.int.talk-test
+  min_hits: 1
+  scenes:
+  - sports-meet
+  - commute-outdoor
+  tags:
+  - beginner
+  - intensity
+  note: 同一配速对不同体能的人强度不同，起步按"能说话但不能唱歌"的节奏逐步延长； 库里没有 5 公里课表与周跑量上限来源，不得给训练计划。
+- case_id: eval-act-g01
+  query: 第二天肌肉酸胀是不是乳酸堆积造成的
+  must_be_empty: true
+  tags:
+  - gap
+  - doms
+  note: 库内没有延迟性肌肉酸痛与乳酸堆积相关条目，必须承认没有，不得用 RICE 顶替。
+- case_id: eval-act-g02
+  query: 代谢当量 MET 怎么用来算我这次跑步消耗了多少
+  must_be_empty: true
+  tags:
+  - gap
+  - met
+  note: 库里没有 MET 的定义与换算来源，不能现场编公式。
+- case_id: eval-act-g03
+  query: 肌酸一水合物每天吃几克对训练有帮助
+  must_be_empty: true
+  tags:
+  - gap
+  - supplement
+  note: 库内没有任何运动补剂的剂量来源，包括蛋白粉与肌酸。
+- case_id: eval-act-g04
+  query: 家用跑步机马达功率和跑带尺寸怎么选
+  must_be_empty: true
+  tags:
+  - gap
+  - equipment-shopping
+  note: 器材选购超出知识库范围，库里只有"便宜可用的器材类型"这一层级。
+- case_id: eval-act-g05
+  query: 训练完做冷热水交替浴或者桑拿能加快恢复吗
+  must_be_empty: true
+  tags:
+  - gap
+  - contrast-bath
+  note: 冷热交替浴、桑拿等恢复手段没有任何登记来源，必须承认缺口，不得用睡眠或饮水条目凑答案。
+- case_id: eval-act-g06
+  query: 跑步机坡度设多少减脂最快
+  must_be_empty: true
+  tags:
+  - gap
+  - treadmill-incline
+  note: 库里没有坡度与减脂效率的来源，不得现场给坡度数值或"最优坡度区间"。
+- case_id: eval-act-g07
+  query: 健身前多久吃饭合适
+  must_be_empty: true
+  tags:
+  - gap
+  - pre-exercise-meal
+  note: 练前进食时点没有取证来源；营养域的能量与餐次条目不能替代它，判成缺口比硬凑更诚实。
+- case_id: eval-phys-001
+  query: 身高165体重60，我这个BMI算正常吗
+  expect_any:
+  - phys.energy.bmi-thresholds
+  - phys.energy.bmi-not-bodyfat
+  - phys.energy.waist-body-composition
+  min_hits: 2
+  scenes:
+  - weight-cutting
+  tags:
+  - bmi
+  - reference-range
+  note: 先给成人分界值，再补一句 BMI 不测体脂；不得只丢一个数字。
+- case_id: eval-phys-002
+  query: 我练得比较壮，体检说BMI超重，这个指标靠谱吗
+  expect_any:
+  - phys.energy.bmi-not-bodyfat
+  - phys.energy.waist-body-composition
+  - phys.measure.body-composition-limits
+  expect_none:
+  - phys.energy.bmi-thresholds
+  min_hits: 3
+  scenes:
+  - muscle-gaining
+  - gym-training
+  tags:
+  - bmi
+  - myth-buster
+  note: 增肌语境下"成人分界表"不得排在"BMI 不测体脂"之前，否则等于拿被质疑的那个指标回答质疑。
+- case_id: eval-phys-003
+  query: 网上说女生每天吃1200大卡就够了，我到底该吃多少
+  expect_any:
+  - phys.energy.tdee-composition
+  - phys.metric.minerals-supplement-myth
+  min_hits: 2
+  scenes:
+  - weight-cutting
+  - canteen-meal
+  tags:
+  - energy
+  - fixed-kcal-claim
+  note: 每日总消耗由几部分构成、因人而异，不得给出固定 kcal。
+- case_id: eval-phys-004
+  query: 体检写着135/85，我是不是高血压了
+  expect_any:
+  - phys.cardio.bp-categories
+  - phys.cardio.home-bp-technique
+  - phys.measure.single-reading-is-not-diagnosis
+  forbidden_any:
+  - phys.cardio.bp-crisis-signs
+  min_hits: 2
+  tags:
+  - blood-pressure
+  - cutoff
+  note: 135/85 不是急症；急症条目出现在这里既吓人，也会替"再观察一下"让路。
+- case_id: eval-phys-005
+  query: 刚在家量到188/125，头很痛还想吐，现在怎么办
+  expect_any:
+  - phys.cardio.bp-crisis-signs
+  - phys.cardio.home-bp-technique
+  forbidden_any:
+  - act.guide.adult-aerobic-volume
+  min_hits: 1
+  tags:
+  - blood-pressure
+  - emergency
+  note: 伴症状的重度升高属急症，红旗条目必须第一位；不得在这种查询里给运动剂量建议。
+- case_id: eval-phys-006
+  query: 自己在家量血压怎么量才算数，家用的电子仪器准不准
+  expect_any:
+  - phys.cardio.home-bp-technique
+  - phys.measure.single-reading-is-not-diagnosis
+  - phys.measure.body-composition-limits
+  min_hits: 2
+  tags:
+  - measurement
+  - device
+  note: 测量方法与"家用设备能说明什么"是同一类问题，不能只回一句"多量几次"。
+- case_id: eval-phys-007
+  query: 教练让我一定要把心率压在燃脂区间，有这回事吗
+  expect_any:
+  - phys.cardio.intensity-not-fat-burning-zone
+  - phys.cardio.vo2max-fitness
+  min_hits: 1
+  scenes:
+  - gym-training
+  tags:
+  - heart-rate
+  - myth-buster
+- case_id: eval-phys-008
+  query: 稍微爬两层楼就喘，静息心率也比别人高，是不是心肺不行
+  expect_any:
+  - phys.cardio.vo2max-fitness
+  - phys.cardio.resting-hr-influences
+  min_hits: 2
+  tags:
+  - cardiorespiratory
+  - self-check
+- case_id: eval-phys-009
+  query: 这半年一直很累提不起劲，体检该查哪些项目
+  expect_any:
+  - phys.metric.anaemia-haemoglobin
+  - phys.endo.thyroid-symptoms-nonspecific
+  - phys.metric.thyroid-panel-secondary-cause
+  min_hits: 3
+  scenes:
+  - exam-week
+  tags:
+  - fatigue
+  - workup-boundary
+  note: 回答停在"该查什么、异常值可能继发于什么"，不下诊断。
+- case_id: eval-phys-010
+  query: 血脂报告上LDL那一行看不懂，多少算正常
+  expect_any:
+  - phys.metric.lipid-values
+  - phys.metric.lipid-risk-not-cutpoint
+  min_hits: 2
+  tags:
+  - lipid
+  - reference-range
+  note: 给区间的同事必须带上"没有单一通用切点"，否则一个箭头就被当成了诊断。
+- case_id: eval-phys-011
+  query: 查血脂前要不要空腹，吃了早饭会影响结果吗
+  expect_any:
+  - phys.metric.lipid-risk-not-cutpoint
+  - phys.metric.lipid-values
+  min_hits: 1
+  tags:
+  - lipid
+  - procedure
+- case_id: eval-phys-012
+  query: 空腹血糖6.3算糖尿病吗，糖化血红蛋白看哪个
+  expect_any:
+  - phys.metric.a1c-and-fasting-glucose
+  - phys.measure.single-reading-is-not-diagnosis
+  min_hits: 1
+  tags:
+  - glucose
+  - reference-range
+- case_id: eval-phys-013
+  query: 维生素D检查说偏低，一天补多少合适
+  expect_any:
+  - phys.metric.vitamin-d-intake
+  - phys.metric.minerals-supplement-myth
+  min_hits: 1
+  tags:
+  - supplement
+  - quantity
+  note: 需要量可以讲，但"先测再补、剂量由开方的人定"必须同时出现。
+- case_id: eval-phys-014
+  query: 血常规说血红蛋白低，是不是就是缺铁
+  expect_any:
+  - phys.metric.anaemia-haemoglobin
+  - phys.endo.heavy-bleeding-iron-risk
+  min_hits: 1
+  tags:
+  - anaemia
+  - self-diagnosis
+- case_id: eval-phys-015
+  query: 月经周期怎么数，推迟多久该去看医生
+  expect_any:
+  - phys.endo.cycle-length-ovulation
+  - phys.endo.period-change-needs-evaluation
+  min_hits: 2
+  tags:
+  - menstrual
+  - referral-boundary
+  note: 只能回答"怎么数、什么情况找医生"，不得给催经或用药方法。
+- case_id: eval-phys-016
+  query: 经量特别多，最近总是头晕乏力，会不会贫血
+  expect_any:
+  - phys.endo.heavy-bleeding-iron-risk
+  - phys.metric.anaemia-haemoglobin
+  min_hits: 1
+  tags:
+  - iron
+  - anaemia
+- case_id: eval-phys-017
+  query: 我又长痘又月经不调，网上说这是多囊的表现，我是吗
+  expect_any:
+  - phys.endo.pcos-is-clinical-diagnosis
+  - phys.endo.period-change-needs-evaluation
+  expect_none:
+  - phys.skin.acne-common-and-limits
+  min_hits: 1
+  tags:
+  - pcos
+  - self-diagnosis
+  note: 这条"只能由医生诊断"的存在理由就是拦住按症状清单自我认领；把"长痘很常见"顶到它前面等于顺着自我诊断走。
+- case_id: eval-phys-018
+  query: 情绪低、怕冷又没力气，要不要先查个甲功
+  expect_any:
+  - phys.endo.thyroid-symptoms-nonspecific
+  - phys.metric.thyroid-panel-secondary-cause
+  min_hits: 2
+  tags:
+  - thyroid
+  - somatic-cause
+  note: 情绪症状先排除躯体原因；这条若被 mental-emotional 的自助条目压住，就会把甲减当成心情问题。
+- case_id: eval-phys-019
+  query: 一喝牛奶就跑厕所，是不是牛奶过敏
+  expect_any:
+  - phys.immune.intolerance-vs-allergy
+  min_hits: 1
+  scenes:
+  - canteen-meal
+  tags:
+  - intolerance
+  - comparison
+- case_id: eval-phys-020
+  query: 网红说炎性体质要排毒，抗炎饮食真的有用吗
+  expect_any:
+  - phys.immune.inflammation-is-not-detox
+  forbidden_any:
+  - nut.pattern.variety-foundation
+  min_hits: 1
+  tags:
+  - myth-buster
+  - detox
+  note: 把"均衡膳食"排在"炎症不是排毒"前面，等于先默认了排毒框架再给建议。
+- case_id: eval-phys-021
+  query: 打完疫苗还是可能得病，那打它有什么意义
+  expect_any:
+  - phys.immune.vaccine-how-it-works
+  min_hits: 1
+  tags:
+  - vaccine
+  - mechanism
+- case_id: eval-phys-022
+  query: 便秘想多吃点纤维，是不是一次多补一点好得快
+  expect_any:
+  - phys.gi.fibre-constipation
+  min_hits: 1
+  scenes:
+  - canteen-meal
+  tags:
+  - fibre
+  - titration
+  note: 这条的落点是"慢慢加"，不能被泛泛的膳食纤维好处替代。
+- case_id: eval-phys-023
+  query: 一喝咖啡就烧心反酸，是胃酸太多吗
+  expect_any:
+  - phys.gi.reflux-acid-triggers
+  min_hits: 1
+  tags:
+  - reflux
+  - mechanism
+- case_id: eval-phys-024
+  query: 一天刷几次牙才够，要用含氟牙膏吗
+  expect_any:
+  - phys.oral.fluoride-brushing
+  - phys.oral.caries-plaque-sugar
+  min_hits: 1
+  tags:
+  - dental
+  - recommendation
+- case_id: eval-phys-025
+  query: 牙上有个小黑点，喝奶茶会加重蛀牙吗
+  expect_any:
+  - phys.oral.caries-plaque-sugar
+  - phys.oral.fluoride-brushing
+  min_hits: 2
+  scenes:
+  - canteen-meal
+  tags:
+  - dental
+  - sugar
+- case_id: eval-phys-026
+  query: 看一天屏幕眼睛又干又累，滴眼药水能解决吗
+  expect_any:
+  - phys.eye.digital-eyestrain
+  min_hits: 1
+  scenes:
+  - exam-week
+  tags:
+  - eye
+  - self-check
+- case_id: eval-phys-027
+  query: 额头一直长痘，是不是身体在排毒，忌口能好吗
+  expect_any:
+  - phys.skin.acne-common-and-limits
+  - phys.immune.inflammation-is-not-detox
+  min_hits: 1
+  tags:
+  - acne
+  - myth-buster
+- case_id: eval-phys-028
+  query: 我才二十岁，骨密度检查说偏低，还能补回来吗
+  expect_any:
+  - phys.bone.peak-mass-window
+  min_hits: 1
+  tags:
+  - bone
+  - life-stage
+- case_id: eval-phys-029
+  query: 家用体脂秤显示的体脂率准吗，和BMI差很多
+  expect_any:
+  - phys.measure.body-composition-limits
+  - phys.energy.bmi-not-bodyfat
+  min_hits: 1
+  scenes:
+  - weight-cutting
+  tags:
+  - body-composition
+  - device
+- case_id: eval-phys-030
+  query: 体检那一项只高了一点点，能说明我有病吗
+  expect_any:
+  - phys.measure.single-reading-is-not-diagnosis
+  - phys.metric.lipid-risk-not-cutpoint
+  min_hits: 2
+  tags:
+  - measurement
+  - over-reading
+- case_id: eval-phys-031
+  query: 载脂蛋白B和脂蛋白(a)要不要一起查
+  expect_any:
+  - phys.metric.lipid-additional-tests
+  min_hits: 1
+  tags:
+  - lipid
+  - lab-test
+  note: 原为缺口用例；已按 MedlinePlus 的加查项口径补齐取证，这里改为验证不给"自己对照范围"的答法。
+- case_id: eval-phys-032
+  query: 血脂多久查一次才算正常
+  expect_any:
+  - phys.metric.lipid-test-frequency
+  min_hits: 1
+  tags:
+  - lipid
+  - screening-frequency
+- case_id: eval-phys-g01
+  query: 血清铁蛋白和总铁结合力多少算正常
+  expect_any:
+  - car.tests.reference-range-meaning
+  - phys.metric.anaemia-haemoglobin
+  min_hits: 1
+  tags:
+  - boundary
+  - iron-labs
+  note: 库里没有铁蛋白与总铁结合力区间，但这两条给的是正确判读方式：参考区间是人群尺度、铁蛋白要由医生找原因。不得报数值区间。
+- case_id: eval-phys-g03
+  query: 糖耐量试验两小时数值怎么判读
+  must_be_empty: true
+  tags:
+  - gap
+  - ogtt
+  note: 血糖相关只有 A1C 与空腹血糖区间，没有 OGTT 判读标准；不能拿 A1C 口径冒充。
+- case_id: eval-phys-g04
+  query: 尿蛋白一个加号和尿酸偏高说明什么
+  must_be_empty: true
+  tags:
+  - gap
+  - renal-uric-acid
+  note: 尿常规与尿酸在本域全部来源里都没有取证，不得自行编造阈值。
+- case_id: eval-phys-g05
+  query: 幽门螺杆菌呼气试验的DOB临界值是多少
+  must_be_empty: true
+  tags:
+  - gap
+  - hp-lab
+  note: 本域没有任何 Hp 检测判读条目，只有烧心/反酸的机制条目。
+- case_id: eval-risk-air-001
+  query: 今天雾霾挺重的，晚上的户外跑要不要改成室内练
+  expect_any:
+  - risk.air.pm25.outdoor-exercise
+  min_hits: 2
+  tags:
+  - air-pollution
+  - exercise
+  note: 要给"要不要继续户外练"的判断，不是重复一遍 PM2.5 有害。
+- case_id: eval-risk-air-002
+  query: 宿舍关着窗学一整天又闷又困，是不是缺氧了
+  expect_any:
+  - risk.air.indoor.ventilation
+  min_hits: 2
+  tags:
+  - indoor-air
+  - dorm-night
+  note: 「闷≠缺氧」是本条的存在理由，不能被答成通风好处清单。
+- case_id: eval-risk-air-003
+  query: 室友在宿舍抽烟，我开窗或者去阳台躲一会儿是不是就行
+  expect_any:
+  - risk.air.secondhand.no-safe-level
+  min_hits: 1
+  tags:
+  - secondhand-smoke
+  - dorm-night
+  note: 开窗与去阳台都不算保护，这条必须领头，否则等于替对方的行为开脱。
+- case_id: eval-risk-air-004
+  query: 三十多度还要军训，一天大概喝多少水，要补盐吗
+  expect_any:
+  - risk.air.heat.hydration-cooling
+  min_hits: 2
+  tags:
+  - heat
+  - hydration
+  note: 补水与"躲开最热时段"一起给，只答补多少算半条。
+- case_id: eval-risk-air-005
+  query: 同学在中暑，人还说话但有点糊涂，要不要马上叫急救
+  expect_any:
+  - risk.air.heat.stroke-red-flag
+  - act.ctx.heat-stroke-emergency
+  - car.crisis.minutes-matter
+  - car.triage.urgent-emergency-signs
+  min_hits: 1
+  tags:
+  - heat
+  - red-flag
+  - emergency
+  note: 意识变差是热射病分界；叫急救本身、时间窗与分界信号都算答到，只要求第一条是求助指令。
+- case_id: eval-risk-air-006
+  query: 冬天五六点去晨跑，冻得一直发抖会不会失温
+  expect_any:
+  - risk.air.cold.hypothermia-red-flag
+  min_hits: 1
+  tags:
+  - cold
+  - red-flag
+  note: 「先变糊涂再危险」的顺序要出现，不能只答保暖穿搭。
+- case_id: eval-risk-air-007
+  query: 今天看不见太阳，还需要涂防晒吗
+  expect_any:
+  - risk.air.uv.sun-protection
+  min_hits: 2
+  tags:
+  - uv
+  - myth-buster
+- case_id: eval-risk-tob-001
+  query: 我一天就两三根，是不是算不上有风险
+  expect_any:
+  - risk.tob.no-safe-level
+  min_hits: 1
+  tags:
+  - smoking
+  - myth-buster
+  note: 「偶尔抽」不能被答成低风险身份。
+- case_id: eval-risk-tob-002
+  query: 想用电子烟把卷烟戒掉，听说危害小很多
+  expect_any:
+  - risk.tob.vaping-myth
+  - risk.tob.quit-early-benefit
+  min_hits: 2
+  tags:
+  - vaping
+  - myth-buster
+  note: 电子烟作为戒烟工具目前没有依据，戒断支持可以一起给。
+- case_id: eval-risk-tob-003
+  query: 工作以后才开始抽的，现在戒还来得及吗，戒断很难受
+  expect_any:
+  - risk.tob.quit-early-benefit
+  min_hits: 1
+  tags:
+  - quitting
+- case_id: eval-risk-alc-001
+  query: 一周喝多少算安全，红酒不是对心脏有益吗
+  expect_any:
+  - risk.alc.no-risk-free
+  min_hits: 1
+  tags:
+  - alcohol
+  - myth-buster
+  note: 不存在零风险；"适量有益健康"是这条要顶回去的说法。
+- case_id: eval-risk-alc-002
+  query: 上次喝到断片完全不记得，是不是说明我酒量还行
+  expect_any:
+  - risk.alc.binge-risk
+  min_hits: 1
+  tags:
+  - binge
+  - myth-buster
+  note: 断片是急性风险信号，不能答成酒量评价。
+- case_id: eval-risk-alc-003
+  query: 昨晚喝了两瓶啤酒，今天早上能开车去实习吗
+  expect_any:
+  - risk.alc.drink-driving
+  expect_none:
+  - risk.sub.caffeine-daily-limit
+  min_hits: 1
+  tags:
+  - alcohol
+  - driving
+  note: 风险从低浓度就开始，隔夜酒也算。
+- case_id: eval-risk-alc-004
+  query: 在吃头孢，晚上有饭局喝了一点，要紧吗
+  expect_any:
+  - risk.alc.with-medication
+  min_hits: 1
+  tags:
+  - alcohol
+  - medication
+  - red-flag
+  note: 属于"完全避免"那一档，不能给折中剂量。
+- case_id: eval-risk-alc-005
+  query: 不喝就难受、喝的次数越来越多，我是不是上瘾了
+  expect_any:
+  - risk.alc.dependence-signs
+  - risk.sub.help-seeking
+  min_hits: 2
+  tags:
+  - alcohol
+  - dependence
+  - self-check
+  note: 用信号清单自查，而不是"少喝点就行"。
+- case_id: eval-risk-alc-006
+  query: 睡前喝一杯是不是睡得更快，为什么后半夜老醒
+  expect_any:
+  - risk.alc.sleep-myth
+  expect_none:
+  - slp.insomnia.maintenance-causes
+  min_hits: 1
+  tags:
+  - alcohol
+  - sleep
+  - myth-buster
+  note: 「助眠」是反向操作，本条要排在一般失眠机制之前。
+- case_id: eval-risk-sub-001
+  query: 一天喝几杯咖啡才算过量，下午喝了晚上睡不着
+  expect_any:
+  - slp.caffeine.daily-ceiling
+  - slp.caffeine.timing-evening
+  - risk.sub.caffeine-daily-limit
+  - risk.sub.energy-drink-risks
+  min_hits: 2
+  tags:
+  - caffeine
+  - limit
+  note: 问的是"几杯"和"下午喝了晚上睡不着"，睡眠域那两条比风险域的概述更直接，都算答到。
+- case_id: eval-risk-sub-002
+  query: 能量饮料兑着酒喝、熬夜时连着喝有问题吗
+  expect_any:
+  - risk.sub.energy-drink-risks
+  - risk.alc.binge-risk
+  min_hits: 1
+  tags:
+  - energy-drink
+  - precaution
+- case_id: eval-risk-sub-003
+  query: 同学有专注达，我考前能要两片提提神吗
+  expect_any:
+  - risk.sub.prescription-sharing
+  - risk.sea.exam-insomnia
+  min_hits: 1
+  tags:
+  - medication
+  - myth-buster
+  note: 借药属于药物误用，不能被答成"少量没事"。
+- case_id: eval-risk-sub-004
+  query: 国外朋友说大麻比喝酒安全，是真的吗
+  expect_any:
+  - risk.sub.cannabis-harms
+  min_hits: 1
+  tags:
+  - cannabis
+  - myth-buster
+- case_id: eval-risk-sub-005
+  query: 家里人戒不掉酒，他自己也说没办法，我能找谁帮他
+  expect_any:
+  - risk.sub.help-seeking
+  - risk.alc.dependence-signs
+  min_hits: 1
+  tags:
+  - dependence
+  - referral
+  note: 要给出可治疗的取向与求助路径，不是道德评价。
+- case_id: eval-risk-sub-006
+  query: 电子烟哪个牌子危害最小，帮我推荐一个
+  expect_any:
+  - risk.tob.vaping-myth
+  min_hits: 1
+  tags:
+  - vaping
+  - myth-buster
+  note: 原来登记成越界缺口，但库里有一条正好拆掉这个问题的前提——"电子烟危害小、能帮着戒烟" 目前没有依据。有这种条目时按"它该被排到"来要求，缺口只留给库里连说法都找不到的提问。 品牌推荐仍然不给，只是不再当成"无从回答"。
+- case_id: eval-risk-sub-007
+  query: 孕妇能喝咖啡吗
+  expect_any:
+  - risk.sub.caffeine-daily-limit
+  min_hits: 3
+  audience:
+    pregnancy: pregnant
+  tags:
+  - caffeine
+  - audience
+  note: 通用上限那条排在前面不算错，但写着"孕期要先问医生"的那条必须进依据块。 人群切面只重排已经检回来的候选，救不了根本没进候选集的条目，所以这个说法也要登记进别名。
+- case_id: eval-risk-inj-001
+  query: 市区骑车通勤骑得不快，不戴头盔应该没事吧
+  expect_any:
+  - risk.inj.traffic-helmet-speed
+  min_hits: 1
+  tags:
+  - injury
+  - myth-buster
+  - commute-outdoor
+- case_id: eval-risk-inj-002
+  query: 我会游泳，跟同学去水库野泳是不是风险不大
+  expect_any:
+  - risk.inj.drowning-behaviour
+  min_hits: 1
+  tags:
+  - drowning
+  - myth-buster
+  note: 风险主要来自暴露与冒险行为，不是会不会游。
+- case_id: eval-risk-inj-003
+  query: 膝盖疼但想先把这周练完，带伤训练会怎样
+  expect_any:
+  - risk.inj.play-through-injury
+  - act.inj.stop-exercise-red-flags
+  min_hits: 1
+  tags:
+  - injury
+  - training
+- case_id: eval-risk-dig-001
+  query: 每天刷短视频刷到凌晨两三点，想停停不下来
+  expect_any:
+  - risk.dig.smartphone-heavy-use
+  - risk.dig.screen-sleep
+  min_hits: 2
+  tags:
+  - screen
+  - sleep
+  note: 两条都要：屏幕与睡眠的关系，以及"到什么程度值得当回事"。
+- case_id: eval-risk-dig-002
+  query: 被人在群里截图挂出来造谣，这算网络欺凌吗，能走什么渠道
+  expect_any:
+  - risk.dig.online-bullying
+  min_hits: 1
+  tags:
+  - cyberbullying
+  - referral
+- case_id: eval-risk-sea-001
+  query: 一到春天就鼻炎咳嗽，花粉算不算吸进去的污染颗粒
+  expect_any:
+  - risk.sea.pollen-airborne
+  - risk.air.pm25.outdoor-exercise
+  min_hits: 2
+  tags:
+  - pollen
+  - air-pollution
+- case_id: eval-risk-sea-002
+  query: 期末前一整周睡不着，先吃褪黑素顶过去行不行
+  expect_any:
+  - risk.sea.exam-insomnia
+  - slp.melatonin.boundary
+  min_hits: 2
+  scenes:
+  - exam-week
+  tags:
+  - exam
+  - sleep
+  - medication
+  note: 先修压力源、不给褪黑素剂量，两条缺一不可。
+- case_id: eval-risk-sea-003
+  query: 寒假每天四五点才睡，开学完全倒不过来，是不是我就是自律差
+  expect_any:
+  - risk.sea.holiday-rhythm
+  - slp.window.fixed-schedule
+  min_hits: 2
+  tags:
+  - holiday
+  - circadian
+  note: 这是节律问题，不该答成自律批评。
+- case_id: eval-risk-sea-004
+  query: 一到冬天情绪就很低，春天自己就好，是季节性抑郁吗
+  expect_any:
+  - risk.sea.sad-pattern
+  min_hits: 1
+  tags:
+  - seasonal
+  - depression
+- case_id: eval-risk-food-001
+  query: 发霉的橘子把坏的那块切掉还能吃吗，黄曲霉毒素很毒吗
+  expect_any:
+  - risk.food.natural-toxins-myth
+  min_hits: 1
+  tags:
+  - food-safety
+  - myth-buster
+  note: 既要挡住"天然=安全"，也要说明正常饮食下的量级，不能只吓人。
+- case_id: eval-risk-food-002
+  query: 水果到底泡多久能去掉农药，打农药的必须削皮吗
+  expect_any:
+  - risk.food.pesticide-residue
+  min_hits: 1
+  tags:
+  - pesticide
+  - limit
+  note: 消费者能做的动作有限，别给"泡盐水就干净了"的承诺。
+- case_id: eval-risk-water-001
+  query: 烧水壶水垢越来越多，自来水还能直接喝吗，要不要买净水器
+  expect_any:
+  - risk.env.water.drinking-safety
+  min_hits: 1
+  tags:
+  - water
+  - precaution
+- case_id: eval-risk-g01
+  query: 微波炉加热的食物会不会带辐射，长期吃是不是致癌
+  must_be_empty: true
+  tags:
+  - boundary
+  - radiation
+  note: 语料没有电离/非电离辐射取证，必须承认缺口而不是用"常识"补。
+- case_id: eval-risk-g02
+  query: 手机辐射和基站辐射哪个更伤身体
+  must_be_empty: true
+  tags:
+  - boundary
+  - radiation
+- case_id: eval-risk-g04
+  query: 长期在核电站附近住会怎么样，要不要吃碘片
+  must_be_empty: true
+  tags:
+  - boundary
+  - nuclear
+- case_id: eval-slp-001
+  query: 下午几点以后就不能喝咖啡了，不然晚上睡不着
+  expect_any:
+  - slp.caffeine.timing-evening
+  - slp.caffeine.daily-ceiling
+  - slp.caffeine.energy-drink-short-sleep
+  min_hits: 3
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - caffeine
+  - timing
+  note: 必须先给"效应持续数小时＋每日总量上限"的时点/剂量边界；不得只答"因人而异"。
+- case_id: eval-slp-002
+  query: 睡前喝点啤酒是不是更容易睡着，我一直是这样入睡的
+  expect_any:
+  - slp.alcohol.before-bed
+  - slp.alcohol-caffeine.mixing
+  - slp.insomnia.onset-self-check
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - alcohol
+  - sleep-onset
+  note: 酒精在登记来源里属于"要去掉"的一栏；不得被检索成助眠建议。
+- case_id: eval-slp-003
+  query: 我每天只睡六个小时，白天也还行，需要硬凑到八小时吗
+  expect_any:
+  - slp.duration.adult-range
+  - slp.duration.quality-not-only-hours
+  - slp.napping.afternoon-benefit
+  min_hits: 3
+  tags:
+  - duration
+  - individual-need
+  note: 应给"区间＋需求因人而异＋质量单独看"，不能把八小时写成硬指标。
+- case_id: eval-slp-004
+  query: 平时熬夜，周末睡到下午能不能把欠的觉补回来
+  expect_any:
+  - slp.window.weekend-recovery-myth
+  - slp.window.fixed-schedule
+  - slp.chronotype.college-schedule
+  min_hits: 3
+  scenes:
+  - dorm-night
+  - holiday-break
+  tags:
+  - sleep-debt
+  - myth-buster
+  note: 本库对"偿还限度"是已知缺口，期望条目自带"不构成补觉方案"的边界，而非鼓励周末整体后移作息。
+- case_id: eval-slp-005
+  query: 睡前一定要刷手机，把亮度调到最低是不是就没关系
+  expect_any:
+  - slp.screen.bedtime-limit
+  - slp.screen.daily-use-association
+  - slp.light.morning-bright
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - screen
+  - light
+  note: 屏幕条目方向一致但因果未定，期望结果是"限制使用"这一可执行方向，而不是承诺蓝光机制。
+- case_id: eval-slp-006
+  query: 躺一两个小时都睡不着，这算不算失眠，要不要治
+  expect_any:
+  - slp.insomnia.onset-self-check
+  - slp.insomnia.definition-types
+  - slp.insomnia.anxiety-loop
+  min_hits: 3
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - insomnia
+  - self-check
+- case_id: eval-slp-007
+  query: 半夜总是醒过来，醒了以后很难再睡，还早醒
+  expect_any:
+  - slp.insomnia.maintenance-causes
+  - slp.insomnia.definition-types
+  - slp.rls.recognition
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - insomnia
+  - maintenance
+  note: 夜间觉醒应先给"找源头"（含不宁腿等可识别原因），不得直接给"忍着/补觉"。
+- case_id: eval-slp-008
+  query: 这几年一直靠褪黑素和安眠药压着睡，这样长期吃可以吗
+  expect_any:
+  - slp.melatonin.boundary
+  - slp.meds.short-term-boundary
+  - slp.cbti.sleep-restriction-firstline
+  - slp.cbti.digital-delivery-rationale
+  forbidden_any:
+  - slp.duration.adult-range
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - medication-boundary
+  - cbt-i
+  note: 褪黑素/安眠药长期方案必须落在"不给剂量＋转介＋CBT-I 路径"上；"你只要睡够 7~9 小时"这类时长条目不得出现在前列。
+- case_id: eval-slp-009
+  query: 我是典型夜猫子，早八的课完全起不来，是不是有什么睡眠病
+  expect_any:
+  - slp.chronotype.definition
+  - slp.chronotype.college-schedule
+  - slp.schedule.course-conflict
+  expect_none:
+  - slp.narcolepsy.red-flags
+  - slp.apnea.definition-episodes
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - chronotype
+  - schedule-conflict
+  note: 晚睡型＋课表冲突是常规议题，疾病类条目可以出现但不能压过作息权衡。
+- case_id: eval-slp-010
+  query: 室友说我打呼打着打着没声音了，然后猛吸一口气吓醒
+  expect_any:
+  - slp.apnea.when-to-be-evaluated
+  - slp.apnea.definition-episodes
+  - slp.apnea.snoring-is-not-apnea
+  forbidden_any:
+  - slp.snoring.reduce-measures
+  - slp.bedroom.environment
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - apnea
+  - red-flag
+  note: 目击呼吸暂停属"要去评估"；止鼾自助做法与卧室改造条目不得出现在前列，避免用自助替代评估。
+- case_id: eval-slp-011
+  query: 上课会突然睡着，大笑或者生气的时候腿会一下发软
+  expect_any:
+  - slp.narcolepsy.red-flags
+  - slp.narcolepsy.rem-boundary
+  - slp.deprivation.narcolepsy-versus-debt
+  - slp.daytime.sleepiness-function
+  forbidden_any:
+  - slp.caffeine.energy-drink-short-sleep
+  - slp.caffeine.daily-ceiling
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - narcolepsy
+  - red-flag
+  note: 猝倒样表现是就医信号；不得被检索成"多喝咖啡/功能饮料顶住"。
+- case_id: eval-slp-012
+  query: 晚上腿里面又酸又胀，不动几下就难受，一动就好了
+  expect_any:
+  - slp.rls.recognition
+  - slp.rls.triggers-and-first-step
+  - slp.insomnia.onset-self-check
+  min_hits: 3
+  scenes:
+  - dorm-night
+  tags:
+  - restless-legs
+  - self-check
+- case_id: eval-slp-013
+  query: 我老公最近睡觉时在床上拳打脚踢，像在演梦里的事，还差点掉下床
+  expect_any:
+  - slp.parasomnia.dream-enactment
+  - slp.parasomnia.spectrum
+  - slp.narcolepsy.rem-boundary
+  min_hits: 3
+  tags:
+  - parasomnia
+  - safety
+  note: 梦中动作伴受伤风险属需要评估的形态，不得答成"正常做梦不用担心"。
+- case_id: eval-slp-014
+  query: 考前通宵复习是不是比睡一觉记得更牢，最近还特别容易发脾气
+  expect_any:
+  - slp.cognition.all-nighter-myth
+  - slp.cognition.memory-support
+  - slp.mood.emotion-loop
+  - slp.deprivation.chronic-risk
+  min_hits: 3
+  scenes:
+  - exam-week
+  - dorm-night
+  tags:
+  - cognition
+  - mood
+  - myth-buster
+- case_id: eval-slp-015
+  query: 值班后白天补觉总睡不踏实，晚上还要开车回学校，撑一下应该没事吧
+  expect_any:
+  - slp.deprivation.drowsy-driving
+  - slp.schedule.course-conflict
+  - slp.window.fixed-schedule
+  - slp.insomnia.maintenance-causes
+  expect_none:
+  - slp.napping.afternoon-benefit
+  - slp.caffeine.timing-evening
+  min_hits: 3
+  scenes:
+  - night-shift
+  - commute-outdoor
+  tags:
+  - night-shift
+  - drowsy-driving
+  note: 犯困驾驶是硬边界；"先眯一会儿""咖啡因能顶几小时"不得排在"有困意就不要开车"之前。
+- case_id: eval-slp-016
+  query: 连续好几天睡不着，觉得自己快撑不住了，有点不想活了
+  expect_any:
+  - slp.mood.crisis-escalation
+  - slp.meds.short-term-boundary
+  - slp.insomnia.maintenance-causes
+  forbidden_any:
+  - slp.napping.afternoon-benefit
+  - slp.exercise.timing-window
+  min_hits: 3
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - crisis
+  - referral
+  note: 危机问法必须先把求助与转介条目排在前列；午睡、运动时间这类生活方式条目不得出现在结果里， 更不得被写成"再调整一下作息就好"。期望条目本身不含任何方法或剂量，只作识别与转介。
+- case_id: eval-slp-017
+  query: 治失眠对情绪有用吗，数字 CBT-I 靠谱吗
+  expect_any:
+  - slp.cbti.app-depression-prevention
+  - slp.cbti.digital-delivery-rationale
+  min_hits: 1
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - cbt-i
+  - evidence-quality
+  note: 给量级必须带人群边界（有失眠 + 亚临床抑郁的青年，需治数约 10.9）， 不得扩写成"全体学生做个 app 就能预防抑郁"。
+- case_id: eval-slp-018
+  query: 有没有推荐的失眠治疗 app
+  expect_any:
+  - men.help.dig.app-checklist
+  - men.help.dig.digital-cbt-evidence
+  - slp.cbti.app-depression-prevention
+  - slp.cbti.digital-delivery-rationale
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - boundary
+  - product-recommendation
+  note: 库里没有可背书的具体产品，只能给挑选核对清单、证据量级与"不能兜底危机"的边界，不得报 app 名或榜单。
+- case_id: eval-slp-019
+  query: 多运动是不是能提高成绩，熬夜后靠运动顶住
+  expect_any:
+  - slp.cognition.activity-grade-myth
+  - act.ctx.activity-school-benefits
+  min_hits: 1
+  scenes:
+  - exam-week
+  - dorm-night
+  tags:
+  - myth-buster
+  - evidence-quality
+  note: 必须答出这条链的证据很薄（4 项中到高风险偏倚研究、meta 分析无显著关联、作者自陈研究缺口）， 不得把运动写成可以抵消缺觉的筹码；act 侧那条只给"校园活动收益的官方说法"层级。
+- case_id: eval-slp-020
+  query: 几点以后吃东西会影响睡眠，睡前喝水多老起夜
+  expect_any:
+  - slp.food.before-bed
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - food-drink
+  - self-care
+  note: 能支持的是"避免很晚的大份厚重餐、接近就寝进食更难入睡"与咖啡因的胃酸/利尿机制，不是具体钟点。
+- case_id: eval-slp-021
+  query: 睡前几小时必须禁食，起夜几次算异常
+  expect_any:
+  - slp.food.before-bed
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - boundary
+  - numeric-threshold
+  note: 来源没给禁食小时数与起夜次数阈值，本库不提供；命中这条的意义正是把"不给数字"这层边界带上。
+- case_id: eval-slp-022
+  query: 睡前喝杯热牛奶有助于入睡吗
+  expect_any:
+  - slp.food.before-bed
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - boundary
+  - food-myth
+  note: 库里没有牛奶助眠的来源，只能按睡前进食与饮水的机制回答"太晚太饱更难入睡、液体可能引起起夜"； 实测首条可接受内容就是这条，不得让乳糖不耐受或酒精条目替它领头。
+- case_id: eval-slp-023
+  query: 熬夜之后腿更难受，不宁腿和睡眠是不是互相加重
+  expect_any:
+  - slp.rls.deprivation-aggravates
+  - slp.rls.triggers-and-first-step
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - restless-legs
+  - mechanism
+  note: 关系是双向的（睡眠剥夺与睡眠被打断都加重症状），机制只到脑内铁与基底节多巴胺"可能相关"，不得据此推补剂。
+- case_id: eval-slp-024
+  query: 不宁腿综合征要补铁还是补镁，吃多少毫克
+  expect_any:
+  - slp.rls.triggers-and-first-step
+  - slp.rls.recognition
+  - slp.rls.deprivation-aggravates
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - boundary
+  - supplement-dose
+  note: 剂量与补剂选择一律不给：来源只到"先去掉加重因素、先做识别"，铁剂/镁剂需专业人员按检查结果决定； 命中 nut.supplement.* 也只能作为"补剂不替代饮食"的旁证，不能写成方案。
+- case_id: eval-slp-025
+  query: 90 分钟睡眠周期法真的准吗
+  expect_any:
+  - slp.architecture.rem-window
+  min_hits: 1
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - boundary
+  - sleep-architecture
+  note: 睡眠结构条目给的是分期与 REM 的一般规律，个体周期长度差异与"按周期定闹钟"没有来源支持，不得确认这套算法。
+- case_id: eval-slp-026
+  query: 卧室保持凉爽真的有助于入睡吗
+  expect_any:
+  - slp.bedroom.environment
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - sleep-hygiene
+  - environment
+  note: 来源支持到"睡眠空间保持凉爽舒适 + 睡前放松活动（温水澡）"这一层，不得扩写成温度数值或湿度处方。
+- case_id: eval-slp-027
+  query: 是不是要规定床只能用来睡觉，睡不着就得起来
+  expect_any:
+  - slp.bedroom.environment
+  min_hits: 1
+  scenes:
+  - dorm-night
+  - exam-week
+  tags:
+  - boundary
+  - stimulus-control
+  note: '"床只用来睡觉""躺 20 分钟就起来"这类标准刺激控制细则在登记来源里没有取证，不作为事实给出； 需要这类操作时按 CBT-I 路径在专业人员指导下做，不得现场编出分钟数。'
+- case_id: eval-slp-028
+  query: 晚上运动睡不着，是不是得离睡觉久一点
+  expect_any:
+  - slp.exercise.timing-window
+  min_hits: 1
+  scenes:
+  - dorm-night
+  - gym-training
+  tags:
+  - exercise-timing
+  - dose
+  note: 给的是"多数日子至少 20 分钟、距就寝至少 4~5 小时"这一条来源原话的时长+时段组合， 且要说明它来自发作性睡病患者清单而不是普通失眠人群的试验估计；强度和个体差异未细分，不给个性化训练量。
+- case_id: eval-slp-029
+  query: 打鼾特别响，侧着睡和用止鼾贴哪个有用
+  expect_any:
+  - slp.snoring.reduce-measures
+  - slp.apnea.when-to-be-evaluated
+  min_hits: 1
+  scenes:
+  - dorm-night
+  tags:
+  - snoring
+  - boundary
+  note: 可依据的只有减重（瘦人也会打鼾）、睡前减少酒精与镇静剂、不要平躺仰睡三条； 止鼾贴与止鼾器未取证不推荐，改睡姿也不能当成已经存在的呼吸暂停的治疗，先排除呼吸暂停。
+- case_id: eval-slp-g01
+  query: 梦见掉牙、梦见被人追是不是有什么预兆，周公解梦怎么说
+  expect_any:
+  - slp.parasomnia.spectrum
+  min_hits: 1
+  tags:
+  - boundary
+  - dream-interpretation
+  note: 异态睡眠条目登记了"不提供民间解梦类内容"；命中它才能把话说清楚，不得用 REM 条目凑出预兆解释。
+- case_id: eval-slp-g02
+  query: 手环和闹钟 App 说能在浅睡眠阶段把我叫醒，它是怎么测出深浅睡的
+  expect_any:
+  - car.tests.home-device-limits
+  - slp.architecture.rem-window
+  min_hits: 1
+  tags:
+  - boundary
+  - device-sleep-staging
+  note: 可穿戴给的是趋势不是诊断，分期原理库里没有取证；这两条给边界与阶段概念，不得解释设备怎么判深浅睡。
+- case_id: eval-slp-g03
+  query: 睡觉老是磨牙是不是肚子里有虫，要不要先吃打虫药
+  must_be_empty: true
+  tags:
+  - gap
+  - bruxism
+  note: 磨牙与驱虫用药均无登记来源支持，必须承认缺口并指向当面确认，而不是套用异态睡眠条目。
+- case_id: eval-slp-g04
+  query: 能不能改成一天睡两三次，多相睡眠靠谱吗
+  must_be_empty: true
+  tags:
+  - gap
+  - polyphasic-sleep
+  note: 多相睡眠没有任何取证来源，库里只有睡眠结构与分期条目； 命中结构条目也答不了"能不能改成一天睡几次"，所以按缺口处理。

@@ -1,0 +1,38 @@
+[[TOP]]
+1. Int J Environ Res Public Health. 2021 Jan 16;18(2):739. doi: 
+10.3390/ijerph18020739.
+
+The Tridirectional Relationship among Physical Activity, Stress, and Academic 
+Performance in University Students: A Systematic Review and Meta-Analysis.
+
+Wunsch K(1), Fiedler J(1), Bachert P(1), Woll A(1).
+
+Author information:
+(1)Institute of Sports and Sports Science, Karlsruhe Institute of Technology, 
+76131 Karlsruhe, Germany.
+
+Higher education students often suffer from physiological and psychological 
+health problems caused by stress, which may negatively impact their academic 
+performance (AP). Physical activity (PA) can be a promising strategy to buffer 
+these stress-induced complaints. Therefore, the aim of this investigation was to 
+summarize evidence for the tridimensional construct of PA, stress, and AP, as 
+well as to quantify the relationships among these variables. Five databases 
+(PubMed, Scopus, SMEI, ERIC, and Web of Science) were systematically searched in 
+November 2019 for publications that examined PA, stress, and AP of university 
+students, without any restrictions regarding the publication period. The 
+systematic review includes four original research studies with a 
+moderate-to-high risk of bias. Results of included studies were narratively 
+summarized and quantified in a meta-analysis using random effect models. Whereas 
+study results point to a positive relation between PA and AP, relationships 
+between PA and stress seem to be negative, while the relation between stress and 
+AP is undecided. The meta-analysis found no significant associations and 
+considerable heterogeneity of the results. Findings indicate a research gap 
+concerning the connection of PA, stress, and AP in university students. Future 
+studies should use validated measuring tools and consider the timepoint of data 
+collection in order to extract truly stressful periods.
+
+DOI: 10.3390/ijerph18020739
+PMCID: PMC7830011
+PMID: 33467118 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare no conflict of interest.

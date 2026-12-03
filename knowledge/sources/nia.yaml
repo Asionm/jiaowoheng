@@ -1,0 +1,29 @@
+schema: jwh-knowledge-sources/1
+publisher: National Institute on Aging (NIA)
+publisher_slug: nia
+license: Work of the U.S. federal government (NIH/HHS); not subject to copyright in the United States. NIH content
+  may be freely reused; attribution to the source institute requested.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: nia_health_diabetes
+  title: diabetes - National Institute on Aging
+  url: https://www.nia.nih.gov/health/diabetes
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - glucose
+  raw: knowledge/raw/2026-11/nia_health_diabetes.html
+  extracted: knowledge/extracted/2026-11/nia_health_diabetes.txt
+- id: nia_health_sleep
+  title: sleep - National Institute on Aging
+  url: https://www.nia.nih.gov/health/sleep
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - sleep
+  - guidelines
+  raw: knowledge/raw/2026-11/nia_health_sleep.html
+  extracted: knowledge/extracted/2026-11/nia_health_sleep.txt

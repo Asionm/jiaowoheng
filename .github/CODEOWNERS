@@ -1,0 +1,5 @@
+# Two feature owners: Health and Planning. Add real accounts if code-owner review is enabled.
+# Agent, Mine/journal, and infrastructure are shared; both feature owners may modify them.
+# There are no fixed owners for underlying technical directories.
+# Optional: use '* @health-owner @planning-owner' with REAL accounts to request either review.
+# Comments do not activate code-owner rules. Configure branch protection on the remote.

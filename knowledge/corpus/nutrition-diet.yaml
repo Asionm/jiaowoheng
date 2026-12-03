@@ -1,0 +1,1444 @@
+schema: jwh-knowledge-corpus/1
+domain: nutrition-diet
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/ 的正文。
+# 编译器会逐条比对引文，对不上就丢弃该条出处并把断言降级为 draft，因此"写了来源"
+# 不等于"有来源"。locator 可以不写，编译器按引文实际落点自动定位。
+# 断言 id 约定：<域短码>.<主题短码>，短码见 docs/11-knowledge-system.md §3.3。
+assertions:
+  - id: nut.pattern.variety-foundation
+    concept: nutrition-diet/diet-patterns/plant-forward-variety
+    title: 健康膳食的结构性底座
+    predicate: definition
+    body: >-
+      健康饮食的判断起点不是单一"超级食物"，而是食物组合的加工程度与构成：
+      以未经精细加工、低不健康脂肪/游离糖/钠的多样食物为主，就构成了任何一版膳食建议的共同底座。
+      对学生来说，可执行的等价说法是"先决定组合，再决定分量"。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_healthy_diet
+        quote: >-
+          A variety of minimally processed and unprocessed foods low in unhealthy fats,
+          free sugars and sodium are the foundation of any healthy diet.
+    aliases:
+      - 健康饮食原则
+      - 膳食结构
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.energy-balance.direction
+    concept: physiology-basis/energy-metabolism/energy-balance
+    title: 能量平衡决定体重变化方向
+    predicate: mechanism
+    body: >-
+      摄入长期高于消耗则体重上升，反之下降；这是方向性规律，不是"喝凉水也胖"的体质借口。
+      同时它也只说明方向：睡眠、食物环境与家族习惯会改变实际摄入量，所以单靠意志力的解释通常失败。
+    related_concepts:
+      - sleep-circadian/sleep-deprivation-risk/chronic-short-sleep-risk
+      - sleep-circadian/sleep-mood-interaction/sleep-cognition-learning
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_weightcontrol
+        quote: >-
+          You gain weight when you take in more calories (through food and drinks) than you
+          use up from physical activity and daily living.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Not enough sleep. People who don't get enough sleep may eat more calories and snack more.
+    aliases:
+      - 能量平衡
+      - 热量赤字
+    scenes:
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.energy-balance.deficit-required
+    concept: nutrition-diet/weight-management/gradual-weight-loss-rate
+    title: 减重的必要条件是摄入低于消耗
+    predicate: recommend
+    body: >-
+      减重要求摄入低于消耗，路径是减少高热量食物饮品与提高活动量，而不是某种"燃脂"食物。
+      任何跳过这个约束的方案（局部减脂、排毒、快速脱水）在能量层面都不成立。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Getting to and staying at a healthy weight involves finding a balance of food and activity.
+          To lose weight, you need to take in fewer calories than you use up.
+    aliases:
+      - 怎么减脂
+      - 减重原理
+      - 晚饭不吃
+      - 不吃晚饭
+    scenes:
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.sugar.free-sugars-limit
+    concept: nutrition-diet/macronutrients/added-sugars-sweetened-drinks
+    title: 游离糖摄入上限
+    predicate: recommend
+    quantity:
+      low: 25
+      high: 50
+      unit: g/day
+      basis: 添加糖（游离糖），按 2000 kcal 摄入折算为 5%~10% 总能量
+    body: >-
+      游离糖控制在总能量 10% 以内（约 2000 kcal 时约 50 g，≈12 茶匙），压到 5% 以下健康收益更多。
+      奶茶、含糖饮料与"果汁"是多数学生最主要的来源，所以实操上先解决喝的，再解决吃的。
+    related_concepts:
+      - nutrition-diet/beverages/sugar-sweetened-beverage-limits
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_healthy_diet
+        quote: >-
+          The consumption of free sugars should be limited to less than 10% of total daily energy
+          intake, which is equivalent to 50 g (or about 12 level teaspoons) for a person of healthy
+          body weight consuming about 2000 calories per day. Limiting further to 5% or less of total
+          daily energy intake may provide additional health benefits.
+    aliases:
+      - 控糖
+      - 糖摄入上限
+    scenes:
+      - canteen-meal
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.fat.saturated-trans-limit
+    concept: nutrition-diet/macronutrients/saturated-fat-limit
+    title: 饱和脂肪与反式脂肪的能量占比上限
+    predicate: recommend
+    quantity:
+      high: 10
+      unit: "%energy"
+      basis: 饱和脂肪占总能量上限；反式脂肪另加上限 1%
+      comparison: 低于
+    body: >-
+      饱和脂肪不超过总能量 10%、反式脂肪不超过 1%，且工业反式脂肪不属于健康膳食、应当避免。
+      替换方向比"少吃油"更重要：用植物油、坚果、鱼类替代动物脂肪与油炸。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_healthy_diet
+        quote: >-
+          No more than 10% of total energy intake should come from saturated fat and no more than
+          1% of total energy from trans fat of any type. Lower intakes of saturated and trans fat
+          may have additional health benefits.
+    aliases:
+      - 饱和脂肪
+      - 反式脂肪
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.sodium_salt-limit
+    concept: nutrition-diet/micronutrients-water/sodium-intake
+    title: 成人食盐上限 5 g/天
+    predicate: recommend
+    quantity:
+      high: 5
+      unit: g/day
+      basis: 食盐（相当于钠 2 g/天）；儿童上限更低，需按能量摄入折算
+      comparison: 低于
+    body: >-
+      成人每天食盐不超过 5 g（约 2 g 钠），儿童更低。校园场景里钠的主要来源不是家里的盐勺，
+      而是外卖、加工肉、酱料与咸味零食，因此"少点重口味外食"比"煮菜少放盐"更有效。
+    related_concepts:
+      - nutrition-diet/meal-structure/eating-out-canteen-choices
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_healthy_diet
+        quote: >-
+          In adults, salt intake should be limited to less than 5 grams per day (2 grams per day
+          sodium). For children the maximum amount of sodium is less and needs to be estimated
+          based on energy intake.
+    aliases:
+      - 吃多少盐
+      - 低钠
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.protein.exercise-range
+    concept: nutrition-diet/macronutrients/protein-requirements
+    title: 运动人群的每日蛋白质摄入区间
+    predicate: reference_range
+    quantity:
+      low: 1.4
+      high: 2.0
+      unit: g/kg/day
+      basis: 健康成年人配合抗阻训练时的每日总蛋白摄入
+    body: >-
+      对配合抗阻训练的健康成年人，每日总蛋白 1.4~2.0 g/kg 体重足以维持正氮平衡与肌肉合成；
+      这是"总量优先"的结论，时机与补剂只在总量达标之后才有意义。
+    related_concepts:
+      - nutrition-diet/macronutrients/protein-distribution-timing
+      - physical-activity/resistance-training/progressive-overload-recovery
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: pubmed_protein_intake_bodycomp_28642676
+        quote: >-
+          positive muscle protein balance, an overall daily protein intake in the range of
+          1.4-2.0 g protein/kg body weight/day (g/kg/d) is sufficient for most exercising
+    aliases:
+      - 增肌吃多少蛋白
+      - 蛋白质需要量
+    scenes:
+      - muscle-gaining
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.calcium.adult-rda
+    concept: nutrition-diet/micronutrients-water/calcium-vitamin-d
+    title: 19~50 岁成人钙推荐摄入量
+    predicate: reference_range
+    quantity:
+      value: 1000
+      unit: mg/day
+      basis: 19~50 岁成年人（孕期与哺乳期同为 1000 mg）
+    body: >-
+      19~50 岁成人每日钙推荐量为 1000 mg，孕期与哺乳期相同。学生群体常见的缺口来自奶制品缺失
+      加上维生素 D 不足，单纯补钙而不处理日照与维生素 D 往往达不到效果。
+    related_concepts:
+      - physiology-basis/musculoskeletal/bone-health
+      - care-navigation/screening-prevention/bone-peak-mass-prevention
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_calcium
+        quote: "Adults 19-50 years: 1,000 mg"
+    aliases:
+      - 补钙
+      - 钙片
+      - 钙需要量
+      - 一天需要多少钙
+      - 钙要吃多少
+    audience:
+      pregnancy: pregnant
+      lactation: breastfeeding
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.ed.restrictive-signs
+    concept: nutrition-diet/disordered-eating/restrictive-eating-warning-signs
+    title: 神经性厌食的限制性表现
+    predicate: red_flag
+    body: >-
+      回避食物、严格限制食物种类或只吃极少量特定食物，并在体重已明显偏低时仍认为自己超重，
+      是神经性厌食的核心表现；该病在所有精神障碍中病死率最高，不能按"自制力强的节食"处理。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_eatingdisorders
+        quote: >-
+          People with anorexia nervosa avoid food, severely restrict food, or eat very small
+          quantities of only certain foods. They may see themselves as overweight, even when they
+          are dangerously underweight.
+    aliases:
+      - 厌食症
+      - 吃太少
+      - 吃得很少
+      - 说自己胖
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.ed.compensatory-harm
+    concept: nutrition-diet/disordered-eating/compensatory-behaviours-harm
+    title: 清除行为不属于减重手段
+    predicate: limit
+    body: >-
+      暴食后催吐、使用泻药、过度运动或断食属于神经性贪食的清除行为，不能被当作减重方案；
+      患者体重可能偏低、正常或偏高，因此"看着不瘦"不能作为排除依据。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_eatingdisorders
+        quote: >-
+          But afterwards, they purge, by making themselves throw up or using laxatives. They may
+          also over-exercise or fast.
+    aliases:
+      - 催吐
+      - 吃完吐
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.china.guidelines-eight
+    concept: nutrition-diet/diet-patterns/chinese-dietary-guidelines-core
+    title: 中国居民膳食指南（2022）的准则表达
+    predicate: procedure
+    body: >-
+      《中国居民膳食指南（2022）》把建议组织为八条准则，其中"少盐少油，控糖限酒"与国内饮食结构
+      （重油重盐外卖、汤与酱料）直接对应，是国内校园饮食建议的本地化表达入口。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: cnsoc_dg_newslist_0402_1_htm
+        quote: 准则五 少盐少油，控糖限酒
+    aliases:
+      - 膳食指南八准则
+      - 中国居民膳食指南
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-17"
+
+  - id: nut.drink.caffeine-daily-limit
+    concept: nutrition-diet/beverages/tea-coffee-caffeine
+    title: 成人每日咖啡因上限与常见饮品的含量
+    predicate: reference_range
+    quantity:
+      high: 400
+      unit: mg/day
+      basis: 健康成人每日咖啡因总量（"对大多数人不超过 400 mg 无害"）
+      comparison: 低于
+    body: >-
+      健康成人每天 400 mg 以内通常无害，但"一杯"含量差别很大：8 盎司咖啡 95~200 mg、12 盎司罐装可乐
+      35~45 mg、8 盎司能量饮料 70~100 mg、8 盎司茶 14~60 mg。咖啡因的作用可以持续四到六小时，
+      所以"下午三点那杯咖啡"完全可能推迟晚上入睡；想喝茶或咖啡提神，要按总量和时点一起算，不是按杯数。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_caffeine
+        quote: >-
+          For most people, it is not harmful to consume up to 400mg of caffeine a day.
+      - source: medlineplus_caffeine
+        quote: >-
+          The amount of caffeine in different drinks can vary a lot, but it is generally:
+          • An 8-ounce cup of coffee: 95-200 mg • A 12-ounce can of cola: 35-45 mg
+          • An 8-ounce energy drink: 70-100 mg • An 8-ounce cup of tea: 14-60 mg
+      - source: medlineplus_caffeine
+        quote: >-
+          You may continue to feel the effects of caffeine for four to six hours.
+    aliases:
+      - 咖啡因上限
+      - 每天能喝几杯咖啡
+      - 几点以后不喝咖啡
+      - 喝茶睡不着
+      - 咖啡提神
+    related_concepts:
+      - sleep-circadian/sleep-deprivation-risk/chronic-short-sleep-risk
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.drink.energy-drinks
+    concept: nutrition-diet/beverages/energy-drinks
+    title: 能量饮料是额外添加咖啡因的饮品，含量还可能标不准
+    predicate: limit
+    body: >-
+      能量饮料的本质是往饮品里加咖啡因，标签未必给出真实的咖啡因含量；"提神"只有临时改善警觉与耐力的
+      有限数据，增强力量或爆发力的证据不足，而它同时带来大量糖，会推动体重上升并让糖尿病更难控制。
+      考前连续灌能量饮料是把咖啡因与糖一起叠加，不划算。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_caffeine
+        quote: >-
+          Energy drinks are beverages that have added caffeine. The amount of caffeine in energy
+          drinks can vary widely, and sometimes the labels on the drinks do not give you the actual
+          amount of caffeine in them.
+      - source: medlineplus_caffeine
+        quote: >-
+          There's limited data showing that energy drinks might temporarily improve alertness and
+          physical endurance. There is not enough evidence to show that they enhance strength or
+          power.
+      - source: medlineplus_caffeine
+        quote: >-
+          But what we do know is that energy drinks can be dangerous because they have large amounts
+          of caffeine. And since they have lots of sugar, they can contribute to weight gain and
+          worsen diabetes.
+      - source: dga_pdf_dga2025
+        quote: >-
+          Avoid sugar-sweetened beverages, such as sodas, fruit drinks, and energy drinks.
+      - source: pubmed_caffeine_sleep_students_34366419
+        quote: >-
+          Nursing students at both universities who consumed energy drinks reported poorer sleep
+          quality, fewer sleep hours, and higher levels of perceived stress than caffeine-only
+          consumers and non-caffeine consumers.
+    uncertainty:
+      disagreement: 学生相关证据是自我报告的横断面研究，只能说明"伴随更差的睡眠与压力"，不能证明因果。
+    aliases:
+      - 红牛
+      - 魔爪
+      - 功能饮料
+      - 一天几罐能量饮料
+      - 考前喝能量饮料
+    scenes:
+      - exam-week
+      - dorm-night
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.drink.sweetener-not-weight-tool
+    concept: nutrition-diet/beverages/non-nutritive-sweeteners
+    title: 代糖不是减重工具
+    predicate: myth_buster
+    body: >-
+      "0 糖 0 卡"不等于可以用它来减肥：WHO 因代糖似乎无助于长期减重与体重维持、并可能增加慢性病风险，
+      对一般人群使用非糖甜味剂发布了不推荐的意见。把含糖饮料换成无糖饮料只是去掉一部分糖，
+      不构成"这样就能瘦"的方案。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_food_additives
+        quote: >-
+          WHO has issued a recommendation against the use of non-sugar sweeteners in general, based
+          on evidence that they don’t seem to benefit long term weight loss or maintenance and may
+          increase risk of noncommunicable diseases.
+    aliases:
+      - 代糖
+      - 赤藓糖醇
+      - 阿斯巴甜
+      - 零糖零卡
+      - 无糖饮料能喝吗
+    related_concepts:
+      - nutrition-diet/macronutrients/added-sugars-sweetened-drinks
+    scenes:
+      - canteen-meal
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.pattern.dash-lowering-bp
+    concept: nutrition-diet/diet-patterns/dash-pattern
+    title: 得舒饮食是为特定健康问题设计的降压型进食模式
+    predicate: definition
+    body: >-
+      得舒（DASH）饮食属于"为某些健康问题设计"的那一类进食模式，被用作可以帮助降低血压的例子；
+      它的结构是低脂食物加上足量水果、蔬菜与全谷物，而不是某样单独的降压食物。血压相关的建议要按
+      钠、体重与活动一起看，不要指望某一种食谱替代就诊。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_howtopreventhighbloodpressure
+        quote: >-
+          It is also important to eat foods that are lower in fat, as well as plenty of fruits,
+          vegetables, and whole grains. The DASH eating plan is an example of an eating plan that
+          can help you to lower your blood pressure.
+      - source: medlineplus_diets
+        quote: >-
+          Some, like the Mediterranean diet, describe a traditional way of eating from a specific
+          region. Others, like the DASH eating plan or a diet to lower cholesterol , were designed
+          for people who have certain health problems.
+    aliases:
+      - DASH
+      - 得舒饮食
+      - 控盐降压饮食
+      - 高血压吃什么
+      - 降压食谱
+    related_concepts:
+      - nutrition-diet/micronutrients-water/sodium-intake
+    audience:
+      condition: hypertension
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.pattern.mediterranean-definition
+    concept: nutrition-diet/diet-patterns/mediterranean-pattern
+    title: 地中海饮食指的是一个地区的传统吃法
+    predicate: definition
+    body: >-
+      地中海饮食与"描述某个地区传统吃法"的模式同类，和为特定健康问题设计的进食计划（如得舒饮食）
+      是两条不同的来路；因此它适合作为"以蔬果、全谷物、油类来源为主的整体吃法"的参照，
+      不能直接当成减重或降压的处方引用。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_diets
+        quote: >-
+          Some, like the Mediterranean diet, describe a traditional way of eating from a specific
+          region.
+    uncertainty:
+      disagreement: 库内关于地中海饮食只有这一句定义级原文，没有它对体重或血压结局的效果证据。
+    aliases:
+      - 地中海饮食
+      - 橄榄油坚果饮食
+      - 地中海饮食减肥
+      - 轻食模式
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.pattern.dga-protein-target
+    concept: nutrition-diet/diet-patterns/dietary-guidelines-pattern
+    title: 现行膳食指南的蛋白目标：1.2~1.6 g/kg/天
+    predicate: recommend
+    quantity:
+      low: 1.2
+      high: 1.6
+      unit: g/kg/day
+      basis: 按体重计的每日总蛋白目标（面向一般人群，不含抗阻训练人群的上限）
+    body: >-
+      美国膳食指南 2025~2030 把结构主线定为"每餐优先高质量、营养密集的蛋白（动物与植物来源都算），
+      搭配来自完整食物（蛋、海产、肉、全脂奶、坚果、种子、橄榄、牛油果）的健康脂肪"，
+      并给出 1.2~1.6 g/kg/天的蛋白目标。不训练的学生按这个区间就够，不必先买蛋白粉。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_2025_2030_page
+        quote: >-
+          Protein target: 1.2–1.6 grams of protein per kilogram of body weight per day
+      - source: dga_2025_2030_page
+        quote: >-
+          Every meal must prioritize high-quality, nutrient-dense protein from both animal and plant
+          sources, paired with healthy fats from whole foods such as eggs, seafood, meats, full-fat
+          dairy, nuts, seeds, olives, and avocados.
+    aliases:
+      - 一天吃多少蛋白质
+      - 蛋白质目标
+      - 不吃蛋白粉够吗
+      - 膳食指南饮食模式
+      - 美式膳食指南
+    related_concepts:
+      - nutrition-diet/macronutrients/protein-requirements
+      - nutrition-diet/supplements-sports-nutrition/protein-powder-use
+    scenes:
+      - canteen-meal
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.carb.whole-grain-over-refined
+    concept: nutrition-diet/macronutrients/carbohydrate-quality
+    title: 碳水比的是加工程度，不是吃不吃
+    predicate: recommend
+    quantity:
+      low: 2
+      high: 4
+      unit: servings/day
+      basis: 全谷物份数目标（按个人每日能量需要在此区间内调整）
+    body: >-
+      把碳水当成"敌人"是问错了问题：指南的目标是优先高纤维全谷物、把 2~4 份/天作为全谷物份数，
+      同时显著减少高度加工的精制碳水，白面包、即食与包装早餐、面粉玉米饼、饼干都在被点名的范围内。
+      解释层面同样落在种类上：吃谷物就以全谷物为主而非精制谷物，全谷物提供维生素、矿物质与纤维。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_2025_2030_page
+        quote: >-
+          Prioritize fiber-rich whole grains and significantly reduce the consumption of highly
+          processed, refined carbohydrates that displace real nourishment. Target: 2–4 servings per
+          day.
+      - source: dga_pdf_dga2025
+        quote: >-
+          Significantly reduce the consumption of highly processed, refined carbohydrates, such as
+          white bread, ready-to-eat or packaged breakfast options, flour tortillas, and crackers.
+      - source: medlineplus_carbohydrates
+        quote: >-
+          When eating grains, choose mostly whole grains and not refined grains: Whole grains are
+          foods like whole-wheat bread, brown rice, whole cornmeal, and oatmeal. They offer lots of
+          nutrients that your body needs, like vitamins , minerals , and fiber.
+    aliases:
+      - 精制碳水
+      - 全谷物
+      - 粗细搭配
+      - 控碳水
+      - 不吃主食
+    related_concepts:
+      - nutrition-diet/macronutrients/fibre-intake
+    scenes:
+      - canteen-meal
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.energy.density-fibre-satiety
+    concept: nutrition-diet/energy-balance-diet/energy-density-satiety
+    title: 饱腹感来自纤维与营养密度，而不是硬忍
+    predicate: mechanism
+    body: >-
+      人体大多无法分解纤维，所以含纤维的食物更容易让人有饱腹感、从而不容易吃过量——这是"低热量但吃得饱"
+      的机制入口。方向上不是单纯把量压到最低，而是多吃营养素密度高的食物（维生素、矿物质、纤维丰富），
+      同时少吃高热量、高盐、高糖、高脂的食物与饮品；现实问题恰恰是高度加工食物吃得多、蔬果与纤维不足。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_carbohydrates
+        quote: >-
+          Your body cannot break down most fibers, so eating foods with fiber can help you feel full
+          and make you less likely to overeat. Diets high in fiber have other health benefits.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Some ways to do this are: • Eating more nutrient-rich foods, such as foods with lots of
+          vitamins , minerals , and fiber . • Eating and drinking less of the foods and beverages
+          that have lots of calories, salt , sugar, and fat.
+      - source: who_fs_healthy_diet
+        quote: >-
+          People are now consuming more highly processed foods high in unhealthy fats, free sugars
+          and salt/sodium, and many people do not eat enough fruit and vegetables or consume
+          sufficient dietary fibre.
+    aliases:
+      - 低热量高饱腹
+      - 为什么总是饿
+      - 体积食物
+      - 能量密度
+      - 控制食欲
+    related_concepts:
+      - nutrition-diet/energy-balance-diet/portion-sizes
+    scenes:
+      - weight-cutting
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.energy.portion-size-matters
+    concept: nutrition-diet/energy-balance-diet/portion-sizes
+    title: 同一组食物的份量差别很大，先学估份
+    predicate: recommend
+    body: >-
+      同一食物组里不同选择的每份热量与营养含量都不同，所以指南要求把注意力放在份量上，热量高的食物与
+      饮品更要如此；热量需求较低的人（例如年幼儿童与部分老年人）适用更小的份量。落到减重上，
+      可执行的说法就是"通过份量控制让消耗大于摄入"，而不是把某样食物彻底剔除。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_pdf_daily_servings
+        quote: >-
+          Individual food choices within each food group vary in calorie and nutrient content per
+          serving, so attention to portion sizes is important. Smaller portions may be appropriate
+          for individuals with lower calorie needs, such as young children or some older adults.
+      - source: dga_pdf_dga2025
+        quote: >-
+          Pay attention to portion sizes, particularly for foods and beverages higher in calories.
+      - source: medlineplus_diets
+        quote: >-
+          The key to losing weight is to burn more calories than you eat and drink. A diet can help
+          you to do this through portion control.
+    aliases:
+      - 一份是多少
+      - 一碗米饭热量
+      - 手掌估量
+      - 分量太大
+      - 吃多少才算多
+    related_concepts:
+      - nutrition-diet/meal-structure/eating-out-canteen-choices
+    scenes:
+      - canteen-meal
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.label.serving-and-daily-value
+    concept: nutrition-diet/meal-structure/label-reading-energy-density
+    title: 看营养成分表先确认是每份还是每包
+    predicate: self_check
+    body: >-
+      同一张表读错顺序就会得出相反结论：份量是按"人们一次通常吃多少"定的，包装数值多数只按每份给出，
+      所以要先看每包有几份；一瓶果汁标两份而您喝完一瓶，摄入的糖就是标签数字的两倍。
+      营养素参考值（%DV）表示一份占每日推荐量的比例，用来判断这份食物在您整体饮食里的位置。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_foodlabeling
+        quote: >-
+          Before you read the food label, you should know a few things: • Serving size is based on
+          how much people usually eat and drink at one time • Number of servings tells you how many
+          servings are in the container.
+      - source: medlineplus_foodlabeling
+        quote: >-
+          For example, if a bottle of juice has two servings and you drink the whole bottle, then you
+          are getting twice the amount of sugar that is listed on the label.
+      - source: medlineplus_foodlabeling
+        quote: >-
+          Percent daily value (%DV) is a number that helps you understand how much of a nutrient is
+          in one serving.
+    aliases:
+      - 看营养成分表
+      - 每100克还是每份
+      - 配料表怎么看
+      - 营养素参考值
+      - 标签热量
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.snack.added-sugar-limits
+    concept: nutrition-diet/meal-structure/snack-selection
+    title: 零食与加餐的添加糖红线
+    predicate: recommend
+    quantity:
+      high: 10
+      unit: g/meal
+      basis: 单餐添加糖上限（DGA 2025~2030；谷物类零食另按每 ¾ 盎司全谷物当量 5 g、乳制品零食每 ⅔ 杯当量 2.5 g）
+      comparison: 低于
+    body: >-
+      挑零食看的是添加糖的绝对量：指南要求按 FDA"Healthy"声称的限值执行——谷物类零食（如饼干）每 ¾ 盎司
+      全谷物当量不超过 5 g，乳制品零食（如酸奶）每 ⅔ 杯当量不超过 2.5 g；同时明确添加糖与非营养性甜味剂
+      都不属于推荐的健康膳食组成，一餐不超过 10 g。食堂之外最容易一次超线的是奶茶与包装点心。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_pdf_dga2025
+        quote: >-
+          When selecting snack foods, added sugar limits should follow FDA “Healthy” claim limits.
+          For example, grain snacks (e.g., crackers) should not exceed 5 grams of added sugar per
+          ¾ ounce whole-grain equivalent, and dairy snacks (e.g., yogurt) should not exceed 2.5
+          grams of added sugar per ⅔ cup equivalent.
+      - source: dga_pdf_dga2025
+        quote: >-
+          While no amount of added sugars or non-nutritive sweeteners is recommended or considered
+          part of a healthy or nutritious diet, one meal should contain no more than 10 grams of
+          added sugars.
+    aliases:
+      - 零食吃什么
+      - 加餐
+      - 下午茶
+      - 薯片奶茶
+      - 晚上吃零食
+    related_concepts:
+      - nutrition-diet/macronutrients/added-sugars-sweetened-drinks
+    scenes:
+      - canteen-meal
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.fat.types-and-replacement
+    concept: nutrition-diet/macronutrients/fat-types-limit
+    title: 脂肪要分类型：避开饱和与反式，换成植物油
+    predicate: recommend
+    body: >-
+      "少油"不是唯一动作，换种类更有效：应避开黄油、固态起酥油、猪油这类饱和脂肪，以及部分氢化油带来的
+      反式脂肪——后者常见于起酥油、部分人造黄油、饼干、点心与咸味零食及用其油炸的食物。替换方向是芥花、
+      橄榄、红花、芝麻、葵花一类的油；但脂肪总量仍然决定热量，吃多照样发胖。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_dietaryfats
+        quote: >-
+          But not all fats are the same. You should try to avoid: • Saturated fats such as butter,
+          solid shortening, and lard • Trans fats. These are found in vegetable shortenings, some
+          margarines, crackers, cookies, snack foods, and other foods made with or fried in
+          partially hydrogenated oils (PHOs).
+      - source: medlineplus_dietaryfats
+        quote: >-
+          Try to replace them with oils such as canola, olive, safflower, sesame, or sunflower. Of
+          course, eating too much fat will put on the pounds.
+    aliases:
+      - 反式脂肪
+      - 植物油
+      - 油炸食品
+      - 黄油
+      - 椰子油健康
+    related_concepts:
+      - nutrition-diet/macronutrients/saturated-fat-limit
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.energy.fat-calorie-ratio
+    concept: nutrition-diet/energy-balance-diet/energy-coefficients
+    title: 单位能量：脂肪是蛋白与碳水的两倍
+    predicate: comparison
+    body: >-
+      能站得住的直接结论是相对关系：脂肪的每单位热量是蛋白质或碳水的两倍，所以同样一份菜多放油会把热量
+      成倍放大。至于"一克等于多少千卡"这类绝对系数与千卡/千焦换算，属于需要另行核对的教材口径，
+      不能凭印象给数字。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_dietaryfats
+        quote: >-
+          Fat has twice as many calories as proteins or carbohydrates.
+    uncertainty:
+      disagreement: 库内没有 4/4/9 绝对产能系数与千卡↔千焦换算的原文，只能给出相对倍数关系。
+    aliases:
+      - 一克脂肪多少热量
+      - 449系数
+      - 千卡与千焦换算
+      - 大卡怎么算
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.mineral.macro-vs-trace
+    concept: nutrition-diet/micronutrients-water/magnesium-zinc
+    title: 镁是常量元素、锌是微量元素，需要量级不同
+    predicate: definition
+    body: >-
+      矿物质分两类：常量元素需要量较大，包括钙、磷、镁、钠、钾、氯与硫；微量元素只需要少量，包括铁、锰、
+      铜、碘、锌、钴、氟与硒。因此"补镁"和"补锌"不是同一件事，不能套用同一个剂量思路。
+      在抽筋的可控因素里，镁、钾、钙这类电解质偏低被单独列为一条。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_minerals
+        quote: >-
+          There are two kinds of minerals: macrominerals and trace minerals. You need larger amounts
+          of macrominerals. They include calcium , phosphorus, magnesium, sodium , potassium ,
+          chloride and sulfur.
+      - source: medlineplus_minerals
+        quote: >-
+          You only need small amounts of trace minerals. They include iron , manganese, copper,
+          iodine, zinc, cobalt, fluoride and selenium.
+      - source: medlineplus_musclecramps
+        quote: >-
+          Low levels of electrolytes such as magnesium, potassium , or calcium
+    aliases:
+      - 缺镁
+      - 补镁
+      - 补锌
+      - 缺锌
+      - 镁和睡眠
+      - 锌与免疫
+      - 电解质不足
+      - 常量元素
+      - 微量元素
+    related_concepts:
+      - nutrition-diet/micronutrients-water/water-electrolyte-needs
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.vitc.food-sources-and-extra-need
+    concept: nutrition-diet/micronutrients-water/vitamin-c
+    title: 维生素 C 的作用与真正需要额外补的人群
+    predicate: mechanism
+    body: >-
+      维生素 C 是抗氧化物，对皮肤、骨骼与结缔组织重要，促进愈合并帮助铁吸收；它来自水果蔬菜，
+      好的来源包括柑橘、青红椒、番茄、西兰花与绿叶菜，部分果汁和谷物会额外添加。
+      需要额外摄入的是孕期与哺乳期、吸烟者、术后恢复者与烧伤者——把"感冒就吃维 C"当成常规做法
+      在这份依据里站不住。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_vitaminc
+        quote: >-
+          Vitamin C is an antioxidant . It is important for your skin, bones, and connective tissue.
+          It promotes healing and helps the body absorb iron.
+      - source: medlineplus_vitaminc
+        quote: >-
+          Good sources include citrus, red and green peppers, tomatoes, broccoli, and greens. Some
+          juices and cereals have added vitamin C.
+      - source: medlineplus_vitaminc
+        quote: >-
+          Some people may need extra vitamin C: • Pregnant/breastfeeding women • Smokers • People
+          recovering from surgery • Burn victims
+    aliases:
+      - 维C
+      - 维生素C
+      - 感冒吃维C
+      - 坏血病
+      - 口腔溃疡补维C
+    scenes:
+      - exam-week
+    audience:
+      pregnancy: pregnant
+      lactation: breastfeeding
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.b12.vegetarian-need
+    concept: nutrition-diet/micronutrients-water/vitamin-b-complex-b12
+    title: 吃素的人需要关注维生素 B12
+    predicate: recommend
+    safety_class: caution
+    body: >-
+      B 族是一组维生素（硫胺素、核黄素、烟酸、泛酸、生物素、B6、B12 与叶酸），通常可以从食物获得；
+      但吃素食的人可能需要补充维生素 B12。指南进一步要求对素食与纯素人群定期检查营养状态，
+      重点是铁、维生素 B12、维生素 D、钙与碘——所以"吃素要不要补"的答案是查具体指标，而不是跟风买一瓶。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_vitamins
+        quote: >-
+          People who eat a vegetarian diet may need to take a vitamin B12 supplement.
+      - source: dga_pdf_dga2025
+        quote: >-
+          Monitor nutrient status periodically, especially for iron, vitamin B12, vitamin D, calcium,
+          and iodine.
+    aliases:
+      - B12
+      - 维生素B
+      - 素食要补什么
+      - 口角炎
+      - 吃素缺什么
+    related_concepts:
+      - nutrition-diet/special-diets/vegan-planning
+    audience:
+      diet: vegetarian
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.vegan.shortfall-monitoring
+    concept: nutrition-diet/special-diets/vegan-planning
+    title: 纯素的风险点是微量营养素的覆盖面
+    predicate: recommend
+    body: >-
+      纯素要规划的不只是蛋白质：素食的常见缺口在维生素 D、E、胆碱与铁，纯素的缺口更宽，
+      覆盖维生素 A、D、E、B6、B12、核黄素、烟酸、胆碱、钙、铁、镁、磷、钾、锌与蛋白，
+      并且需要定期监测营养状态。另外铁的每日需要量本身会随年龄、性别以及是否以植物性饮食为主而变化，
+      所以纯素者的铁摄入要单独核对，不能照抄普通人的量。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_pdf_dga2025
+        quote: >-
+          Vegetarian diets often fall short in vitamins D and E, choline, and iron, whereas vegan
+          diets show broader shortfalls in vitamins A, D, E, B6, and B12; riboflavin; niacin;
+          choline; calcium; iron; magnesium; phosphorus; potassium; zinc; and protein. Monitor
+          nutrient status periodically, especially for iron, vitamin B12, vitamin D, calcium, and
+          iodine.
+      - source: medlineplus_iron
+        quote: >-
+          The amount that you need each day depends on your age, your sex, and whether you consume a
+          mostly plant-based diet.
+    aliases:
+      - 纯素
+      - vegan
+      - 全素
+      - 纯素要补什么
+      - 吃素贫血
+    related_concepts:
+      - nutrition-diet/micronutrients-water/iron-folate
+      - nutrition-diet/micronutrients-water/vitamin-b-complex-b12
+    scenes:
+      - canteen-meal
+    audience:
+      diet: vegan
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.vegetarian.whole-food-pattern
+    concept: nutrition-diet/special-diets/vegetarian-pattern
+    title: 素食模式的关键是蛋白来源与加工度
+    predicate: recommend
+    body: >-
+      吃素本身不构成方案，组合才构成：指南要求素食与纯素人群吃多样的完整食物，尤其是富含蛋白的那些
+      （奶、蛋、豆、豌豆、扁豆、豆类、坚果、种子、豆腐、天贝），并显著限制高度加工的素食或纯素成品，
+      因为它们常带添加脂肪、糖与盐。校园里的等价做法是"豆类加蛋奶打底，少买素肉和素零食"。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: dga_pdf_dga2025
+        quote: >-
+          Consume a variety of whole foods, especially protein-rich foods, such as dairy, eggs,
+          beans, peas, lentils, legumes, nuts, seeds, tofu, or tempeh.
+      - source: dga_pdf_dga2025
+        quote: >-
+          Significantly limit highly processed vegan or vegetarian foods that can include added fats,
+          sugars, and salt.
+    aliases:
+      - 吃素
+      - 素食
+      - 蛋奶素
+      - 茹素
+      - 素肉
+    related_concepts:
+      - nutrition-diet/macronutrients/protein-requirements
+    scenes:
+      - canteen-meal
+    audience:
+      diet: vegetarian
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.keto.definition-and-scope
+    concept: nutrition-diet/special-diets/ketogenic-high-fat
+    title: 生酮是高健康脂肪、低碳水，可用证据不在减重
+    predicate: definition
+    quantity:
+      low: 45
+      high: 65
+      unit: "%energy"
+      basis: 碳水占总能量的平均区间（随年龄、性别、健康状态与增重/减重目标变化）
+    body: >-
+      生酮饮食的结构就是高健康脂肪、低碳水；现有可核对的生酮结论只针对发作性睡病 1 型的日间嗜睡，
+      而且措辞是"新兴研究提示可能有帮助"，因此不能把它当成学生的减重处方。碳水总量本身没有统一数字：
+      平均口径是总能量的 45%~65%，并随年龄、性别、健康状态与增减排重目标变化。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    citations:
+      - source: ninds_health_information_disorders_narcolepsy
+        quote: >-
+          There is no specific diet for narcolepsy, but emerging research suggests that following a
+          ketogenic diet (high in healthy fats and low in carbohydrates) may help reduce EDS in
+          people with narcolepsy type 1.
+      - source: medlineplus_carbohydrates
+        quote: >-
+          There is no one-size-fits-all amount of carbohydrates that people should eat. This amount
+          can vary, depending on factors such as your age, sex, health, and whether or not you are
+          trying to lose or gain weight. On average, people should get 45 to 65% of their calories
+          from carbohydrates every day.
+    uncertainty:
+      disagreement: 生酮相关原文只针对发作性睡病人群，对健康学生减重没有直接证据。
+    aliases:
+      - 生酮
+      - 生酮饮食
+      - 断食减重
+      - 极低碳水
+      - 轻断食
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.ed.binge-eating-signs
+    concept: nutrition-diet/disordered-eating/binge-eating-episodes
+    title: 暴食发作是可控性丧失，不是"吃多了"
+    predicate: red_flag
+    body: >-
+      进食障碍的共同特征是进食行为的严重紊乱，其中暴食表现为失控地吃：已经吃饱仍继续吃，常常吃到明显不适。
+      它是最常见的进食障碍类型，属于需要专业评估的疾病，不能按"自制力差"或"今天吃多了"来处理，
+      也不能用体重是否正常来排除。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_eatingdisorders
+        quote: >-
+          Common types of eating disorders include: • Binge-eating , which is out-of-control eating.
+          People with binge-eating disorder keep eating even after they are full. They often eat
+          until they feel very uncomfortable.
+      - source: nimh_eating_disorders
+        quote: >-
+          Eating disorders are serious illnesses marked by severe disturbances in a person’s eating
+          behaviors.
+    aliases:
+      - 暴食
+      - 停不下来地吃
+      - 一口气吃很多
+      - 深夜暴食
+      - 控制不住吃
+    related_concepts:
+      - nutrition-diet/disordered-eating/compensatory-behaviours-harm
+      - nutrition-diet/disordered-eating/restrictive-eating-warning-signs
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.diet-culture.fad-diet-mindset
+    concept: nutrition-diet/disordered-eating/diet-culture-mindset
+    title: 速效饮食与"食物有罪"的限制很难长期成立
+    predicate: myth_buster
+    body: >-
+      把食物分成"能吃/有罪"两类并不科学：所谓速效或极端节食靠严重限制热量或禁止某些食物种类，
+      听起来有希望，但很少带来永久性的体重下降。合理的判断标准是能不能长期维持、有没有把份量与组合讲清楚；
+      而"具体怎么吃"本来就随年龄、性别、生活方式、活动量、文化背景与当地可得食物变化，
+      不存在一套适用于所有人的道德化清单。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_diets
+        quote: >-
+          There are also fad or crash diets that severely restrict calories or the types of food you
+          are allowed to eat. They may sound promising, but they rarely lead to permanent weight
+          loss.
+      - source: who_fs_healthy_diet
+        quote: >-
+          The exact make-up of a diversified, balanced and healthy diet will vary depending on
+          individual characteristics (e.g. age, gender, lifestyle and degree of physical activity),
+          cultural context, locally-available foods and dietary customs.
+    aliases:
+      - 速效减肥
+      - 排毒
+      - 干净饮食
+      - 放纵餐
+      - 罪恶感食物
+      - 极端节食
+      - 快速减肥
+      - 一周瘦十斤
+    related_concepts:
+      - nutrition-diet/weight-management/gradual-weight-loss-rate
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.weight.maintenance-expectation
+    concept: nutrition-diet/weight-management/weight-regain-maintenance
+    title: 维持体重比减下来更难，回到旧习惯是常态
+    predicate: expectation
+    body: >-
+      减下来之后的真正难点是维持：体重维持有挑战，偶尔回到旧习惯属于正常现象，关键是找到一个自己能长期坚持的
+      食物与活动平衡。定期称重的好处是早发现小变化、及时回到轨道；一旦出现反复，不必气馁，
+      重新聚焦健康习惯继续做即可。这不是"体质反弹"，而是行为与环境的回归。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Maintaining weight loss can be challenging, and it's normal to slip back into old habits
+          sometimes. The key is to keep a healthy balance of food and activity that works for you.
+      - source: medlineplus_weightcontrol
+        quote: >-
+          Checking your weight regularly can help you notice small changes early and stay on track.
+          And if you have a setback, don't be discouraged, simply refocus on your healthy habits and
+          keep going.
+    aliases:
+      - 反弹
+      - 减肥后复胖
+      - 溜溜球效应
+      - 维持体重
+      - 一停就胖
+    related_concepts:
+      - nutrition-diet/weight-management/scale-obsession-frequency
+      - sleep-circadian/sleep-deprivation-risk/chronic-short-sleep-risk
+    scenes:
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.hydration.by-intensity
+    concept: nutrition-diet/supplements-sports-nutrition/hydration-strategies
+    title: 补水按强度分层：日常白水，高温或剧烈运动才补电解质
+    predicate: recommend
+    body: >-
+      补水的默认选择是白水（含气泡水）与无糖饮品，因为水合本身就是整体健康的关键因素；只有在剧烈运动
+      或在高温环境下运动时，运动饮料才有意义，用它补回流失的电解质。高温风险的预防是三件事一起做：
+      喝够液体、补回流失的盐与矿物质、限制待在高温里的时间。体测与运动会当天不要把功能饮料当水喝。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: dga_pdf_dga2025
+        quote: >-
+          Hydration is a key factor in overall health. Choose water (still or sparkling) and
+          unsweetened beverages.
+      - source: medlineplus_musclecramps
+        quote: >-
+          If you do intense exercise or exercise in the heat, sports drinks can help you replace
+          electrolytes.
+      - source: medlineplus_heatillness
+        quote: >-
+          You can lower your risk of heat illness by drinking fluids to prevent dehydration ,
+          replacing lost salt and minerals, and limiting your time in the heat.
+    aliases:
+      - 运动中喝水
+      - 电解质水
+      - 长跑补水
+      - 出很多汗要喝什么
+      - 运动会补水
+    related_concepts:
+      - nutrition-diet/micronutrients-water/water-electrolyte-needs
+    scenes:
+      - sports-meet
+      - gym-training
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.endurance.carbohydrate-first
+    concept: nutrition-diet/supplements-sports-nutrition/endurance-fueling
+    title: 耐力项目先保证碳水，蛋白用于减损伤与恢复
+    predicate: recommend
+    body: >-
+      耐力项目的补给有明确顺序：先把碳水吃到足够以支持表现，蛋白是加上去抵消肌肉损伤、促进恢复的部分。
+      想靠能量饮料提高成绩并不成立；体测 1000/800 米或长跑前，按"碳水为主 + 适量蛋白"准备饮食，
+      比先买补剂更有效。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: pubmed_protein_intake_bodycomp_28642676
+        quote: >-
+          Endurance athletes should focus on achieving adequate carbohydrate intake to promote
+          optimal performance; the addition of protein may help to offset muscle damage and promote
+          recovery.
+    aliases:
+      - 长跑补给
+      - 能量胶
+      - 比赛要不要吃东西
+      - 糖原
+      - 体测前吃什么
+    related_concepts:
+      - nutrition-diet/supplements-sports-nutrition/pre-post-workout-nutrition
+    scenes:
+      - sports-meet
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.supplement.food-first
+    concept: nutrition-diet/supplements-sports-nutrition/supplement-necessity-principle
+    title: 补剂是补充，不替代饮食
+    predicate: recommend
+    body: >-
+      补维生素的正确顺序是先用均衡多样的饮食满足需要，只有在某些情况下才需要补剂；指南把强化食物或补剂
+      定位在"营养密集食物难以获得时"才需要，并强调在医疗指导下使用。校园推论很直接：先解决三餐结构，
+      再谈要不要花钱买补剂。
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_vitamins
+        quote: >-
+          The best way to get enough vitamins is to eat a balanced diet with a variety of foods.
+          In some cases, you may need to take vitamin supplements.
+      - source: dga_pdf_dga2025
+        quote: >-
+          When access to nutrient-rich foods is limited, fortified foods or supplements may be
+          needed under medical guidance.
+    aliases:
+      - 要不要吃补剂
+      - 保健品有用吗
+      - 食补优先
+      - 补剂能不能代替吃饭
+    related_concepts:
+      - nutrition-diet/supplements-sports-nutrition/multivitamin-evidence
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.supplement.dose-ceiling
+    concept: nutrition-diet/supplements-sports-nutrition/vitamin-excess-risk
+    title: 维生素不是"多吃总没坏处"
+    predicate: limit
+    safety_class: caution
+    body: >-
+      大剂量某些维生素会造成问题，所以补剂的安全用法是：把正在吃的补充剂告诉医生、不要超过标签推荐剂量、
+      手术前要单独确认，并且只读可信资料。"先问医生再吃"是常规动作，不是谨慎过头。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_vitamins
+        quote: >-
+          It's a good idea to ask your health care provider first. High doses of some vitamins can
+          cause problems.
+      - source: medlineplus_dietarysupplements
+        quote: >-
+          To take a supplement as safely as possible: • Tell your health care provider about any
+          dietary supplements you use • Do not take a bigger dose than the label recommends • Check
+          with your health care provider about the supplements you take if you are going to have any
+          type of surgery
+    aliases:
+      - 维生素中毒
+      - 脂溶性维生素过量
+      - 大剂量维C
+      - 补剂吃多了
+      - 过量补钙
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.supplement.not-tested-like-drugs
+    concept: nutrition-diet/disordered-eating/sports-supplement-risk
+    title: 补剂不需要像药物那样通过测试
+    predicate: precaution
+    safety_class: caution
+    body: >-
+      "蛋白粉/增肌粉安全吗"要先问对前提：补剂不必经历药物那样的测试，这并不意味着它们无效——同一份说明也承认
+      某些补剂确有重要作用，所以判断要落在具体产品、剂量与自身情况上。含咖啡因的饮品还会同时带入糖、
+      维生素、草药与补剂成分，叠加之后更难判断实际摄入量。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_dietarysupplements
+        quote: >-
+          Supplements do not have to go through the testing that drugs do. Some supplements can play
+          an important role in health.
+      - source: medlineplus_caffeine
+        quote: >-
+          Energy drinks may also contain sugars, vitamins, herbs, and supplements.
+    aliases:
+      - 蛋白粉安全吗
+      - 增肌粉
+      - 左旋肉碱
+      - 违禁增肌补剂
+      - 补剂伤肾吗
+    scenes:
+      - gym-training
+      - muscle-gaining
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: nut.multivitamin.not-universal
+    concept: nutrition-diet/supplements-sports-nutrition/multivitamin-evidence
+    title: 复合维生素不是人人都需要的保险
+    predicate: comparison
+    body: >-
+      维生素 A、B 族（硫胺素、核黄素、烟酸、泛酸、生物素、B6、B12、叶酸）、C、D、E、K 通常都能从食物中
+      全部获得，身体还能自己合成维生素 D 与 K；因此"人人每天一片多维"没有依据。需要额外补充的是特定情形，
+      例如素食者可能需要 B12，而不是靠一片补齐全套。
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_vitamins
+        quote: >-
+          You can usually get all your vitamins from the foods you eat. Your body can also make
+          vitamins D and K. People who eat a vegetarian diet may need to take a vitamin B12
+          supplement.
+    aliases:
+      - 多维片
+      - 复合维生素
+      - 维生素补充剂有没有用
+      - 过量维生素
+      - 要不要吃维生素片
+    related_concepts:
+      - nutrition-diet/supplements-sports-nutrition/supplement-necessity-principle
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

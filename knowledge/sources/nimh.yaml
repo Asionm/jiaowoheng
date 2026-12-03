@@ -1,0 +1,198 @@
+schema: jwh-knowledge-sources/1
+publisher: National Institute of Mental Health (NIMH)
+publisher_slug: nimh
+license: Work of the U.S. federal government (HHS/NIH/USDA); not subject to copyright. NIH materials may be used
+  without permission; attribution appreciated.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: nimh_anxiety_disorders
+  title: Anxiety Disorders - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/anxiety-disorders
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - anxiety
+  raw: knowledge/raw/2026-11/nimh_anxiety_disorders.html
+  extracted: knowledge/extracted/2026-11/nimh_anxiety_disorders.txt
+- id: nimh_attention_deficit_hyperactivity_disorder_adhd
+  title: Attention-Deficit/Hyperactivity Disorder (Adhd) - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/nimh_attention_deficit_hyperactivity_disorder_adhd.html
+  extracted: knowledge/extracted/2026-11/nimh_attention_deficit_hyperactivity_disorder_adhd.txt
+- id: nimh_bipolar_disorder
+  title: Bipolar Disorder - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/bipolar-disorder
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/nimh_bipolar_disorder.html
+  extracted: knowledge/extracted/2026-11/nimh_bipolar_disorder.txt
+- id: nimh_caring_for_your_mental_health
+  title: Caring For Your Mental Health - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - stress
+  - self-care
+  raw: knowledge/raw/2026-11/nimh_caring_for_your_mental_health.html
+  extracted: knowledge/extracted/2026-11/nimh_caring_for_your_mental_health.txt
+- id: nimh_child_and_adolescent_mental_health
+  title: Children & Adolescents - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/child-and-adolescent-mental-health
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - students
+  - adolescent-health
+  raw: knowledge/raw/2026-11/nimh_child_and_adolescent_mental_health.html
+  extracted: knowledge/extracted/2026-11/nimh_child_and_adolescent_mental_health.txt
+- id: nimh_coping_with_traumatic_events
+  title: Coping With Traumatic Events - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/coping-with-traumatic-events
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - stress
+  - ptsd
+  raw: knowledge/raw/2026-11/nimh_coping_with_traumatic_events.html
+  extracted: knowledge/extracted/2026-11/nimh_coping_with_traumatic_events.txt
+- id: nimh_depression
+  title: Depression - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/depression
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - depression
+  raw: knowledge/raw/2026-11/nimh_depression.html
+  extracted: knowledge/extracted/2026-11/nimh_depression.txt
+- id: nimh_eating_disorders
+  title: Eating Disorders - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/eating-disorders
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - eating-disorder
+  - diet
+  raw: knowledge/raw/2026-11/nimh_eating_disorders.html
+  extracted: knowledge/extracted/2026-11/nimh_eating_disorders.txt
+- id: nimh_find_help
+  title: Help For Mental Illnesses - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/find-help
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - help-seeking
+  raw: knowledge/raw/2026-11/nimh_find_help.html
+  extracted: knowledge/extracted/2026-11/nimh_find_help.txt
+- id: nimh_men_and_mental_health
+  title: Men - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/men-and-mental-health
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/nimh_men_and_mental_health.html
+  extracted: knowledge/extracted/2026-11/nimh_men_and_mental_health.txt
+- id: nimh_mental_health_medications
+  title: Medications - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/mental-health-medications
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - medication
+  raw: knowledge/raw/2026-11/nimh_mental_health_medications.html
+  extracted: knowledge/extracted/2026-11/nimh_mental_health_medications.txt
+- id: nimh_obsessive_compulsive_disorder_ocd
+  title: Obsessive-Compulsive Disorder (Ocd) - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/nimh_obsessive_compulsive_disorder_ocd.html
+  extracted: knowledge/extracted/2026-11/nimh_obsessive_compulsive_disorder_ocd.txt
+- id: nimh_older_adults_and_mental_health
+  title: Older Adults - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/older-adults-and-mental-health
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/nimh_older_adults_and_mental_health.html
+  extracted: knowledge/extracted/2026-11/nimh_older_adults_and_mental_health.txt
+- id: nimh_post_traumatic_stress_disorder_ptsd
+  title: Traumatic Events And Post-Traumatic Stress Disorder (Ptsd) - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/post-traumatic-stress-disorder-ptsd
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - ptsd
+  raw: knowledge/raw/2026-11/nimh_post_traumatic_stress_disorder_ptsd.html
+  extracted: knowledge/extracted/2026-11/nimh_post_traumatic_stress_disorder_ptsd.txt
+- id: nimh_psychotherapies
+  title: Psychotherapies - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/psychotherapies
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - cbt
+  raw: knowledge/raw/2026-11/nimh_psychotherapies.html
+  extracted: knowledge/extracted/2026-11/nimh_psychotherapies.txt
+- id: nimh_substance_use_and_mental_health
+  title: Finding Help For Co-Occurring Substance Use And Mental Disorders - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/substance-use-and-mental-health
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - substance-use
+  raw: knowledge/raw/2026-11/nimh_substance_use_and_mental_health.html
+  extracted: knowledge/extracted/2026-11/nimh_substance_use_and_mental_health.txt
+- id: nimh_suicide_prevention
+  title: Suicide Prevention - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/suicide-prevention
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - crisis
+  raw: knowledge/raw/2026-11/nimh_suicide_prevention.html
+  extracted: knowledge/extracted/2026-11/nimh_suicide_prevention.txt
+- id: nimh_technology_and_the_future_of_mental_health_treatment
+  title: Technology And The Future Of Mental Health Treatment - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/technology-and-the-future-of-mental-health-treatment
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - digital-cbt
+  raw: knowledge/raw/2026-11/nimh_technology_and_the_future_of_mental_health_treatment.html
+  extracted: knowledge/extracted/2026-11/nimh_technology_and_the_future_of_mental_health_treatment.txt
+- id: nimh_women_and_mental_health
+  title: Women - NIMH Health Topic
+  url: https://www.nimh.nih.gov/health/topics/women-and-mental-health
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - sexual-reproductive
+  raw: knowledge/raw/2026-11/nimh_women_and_mental_health.html
+  extracted: knowledge/extracted/2026-11/nimh_women_and_mental_health.txt

@@ -1,0 +1,2898 @@
+schema: jwh-knowledge-corpus/1
+domain: care-navigation
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/ 的正文。
+# 本域的可引用来源全部来自美国体系（MedlinePlus / NIMH / WHO / PubMed），因此这里只写
+# 跨体系成立的"结构性判断"：什么信号必须急救、什么当天就诊、怎么准备就诊、哪些能自己处理。
+# 明确不写：具体电话号码、地址、科室名称、报销比例、中国本地接种与检测流程——库里没有对应来源。
+# 断言 id 短码：car.
+assertions:
+  # ---------------------------------------------------------------- 何时就医 when-to-seek-care
+  - id: car.triage.urgent-emergency-signs
+    concept: care-navigation/when-to-seek-care/urgent-emergency-signs
+    title: 需要立刻叫急救的信号
+    predicate: red_flag
+    body: >-
+      判断"要不要立刻叫急救"的标准不是病情轻重的主观感觉，而是几类客观信号：体温失控伴意识改变
+      （热射病可在数分钟内出现干热皮肤、脉快而强、头晕恶心与意识混乱）、突发的视力丧失或伴眼痛的
+      视物模糊、看到闪光或黑点、呼吸困难、意识不清、胸痛。这类信号的处理顺序是"先呼叫急救、再考虑
+      要不要观察"，因为等下去的成本是不可逆的。本条不替代急救调度，也不提供具体电话号码——
+      紧急联系入口由 App 内与学校公布的渠道提供。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    quantity:
+      value: 41
+      unit: "°C"
+      basis: 热射病描述中的核心体温上限（原文同时给出 106 °F），可在数分钟内升至此水平
+      comparison: 高于
+    related_concepts:
+      - risk-exposure/air-quality-environment/extreme-heat-hydration
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_heatillness
+        quote: >-
+          Heat stroke - a life-threatening illness in which body temperature may rise above 106 °F
+          (41 °C) in minutes. Symptoms include dry skin, a rapid, strong pulse, dizziness, nausea,
+          and confusion. If you see any of these signs, get medical help right away.
+      - source: medlineplus_eyecare
+        quote: >-
+          See an eye care specialist right away if you have symptoms like sudden loss of vision,
+          double vision, blurred vision with eye pain, flashes of light, black spots or halos
+          around lights.
+    aliases:
+      - 什么情况要叫救护车
+      - 急症信号
+      - 中暑昏迷
+      - 什么情况马上去医院
+      - 立刻去医院
+      - 必须马上送医吗
+      - 喉咙发紧呼吸不畅
+      - 喘不上气
+      - 说话说不利索
+      - 冷到发抖
+      - 意识不清还在吐
+      - 有人热到意识不清
+    scenes:
+      - sports-meet
+      - exam-week
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.hypertensive-emergency
+    concept: care-navigation/when-to-seek-care/urgent-emergency-signs
+    title: 极高血压合并症状时必须立即就医
+    predicate: red_flag
+    body: >-
+      血压本身没有感觉，但"极高血压 + 症状"是另一回事：血压升到 180/120 及以上时可能出现剧烈头痛、
+      胸痛、呼吸困难、视物模糊、意识混乱、鼻出血等表现；同时出现这些症状与高血压就要立即就医。
+      校园场景里最容易犯的错是用止痛药或"睡一觉"压掉这些症状，而不测血压、不评估原因。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+    quantity:
+      value: 180
+      unit: "mmHg"
+      basis: 极高血压的描述阈值（原文写作 180/120 or higher，即收缩压与舒张压同时达到）
+      comparison: 达到或超过
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_hypertension
+        quote: >-
+          People with very high blood pressure (usually 180/120 or higher) can experience symptoms
+          including:
+      - source: who_fs_hypertension
+        quote: >-
+          If you are experiencing any of these symptoms and a high blood pressure, seek care
+          immediately.
+    aliases:
+      - 血压太高头疼
+      - 高血压危象
+      - 血压180
+      - 头疼得厉害
+      - 血压一百八
+      - 止痛药一直吃
+      - 血压测出来很高
+    audience:
+      condition: hypertension
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.hypothermia-emergency
+    concept: care-navigation/when-to-seek-care/red-flag-symptom-checklists
+    title: 低温症：自我判断本身失效的信号
+    predicate: red_flag
+    body: >-
+      低温症（核心体温低于 35 °C）是急症，但它的危险之处不只是体温：它让人困倦、混乱、动作迟钝，
+      而且是逐渐发生的，正好损害了"意识到自己需要帮助"的能力。因此这类红旗清单必须由旁人执行——
+      夜跑、军训拉练、户外湿冷环境下，同伴出现说话含糊、动作失控、异常嗜睡时应当立即呼救并保暖，
+      不能等他自己说"我还行"。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    quantity:
+      value: 35
+      unit: "°C"
+      basis: 原文给出 95 °F（35 °C）以下为医疗急症， untreated 可致死
+      comparison: 低于
+    related_concepts:
+      - risk-exposure/air-quality-environment/extreme-heat-hydration
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_hypothermia
+        quote: >-
+          A body temperature below 95 °F (35 °C) is a medical emergency and can lead to death if
+          not treated promptly.
+      - source: medlineplus_hypothermia
+        quote: >-
+          Because it happens gradually and affects your thinking, you may not realize you need
+          help. That makes it especially dangerous.
+    aliases:
+      - 冻僵
+      - 失温
+      - 户外冷到没知觉
+      - 冷到发抖
+      - 发抖后反而不抖
+      - 话也说不利索
+      - 在外面站了很久
+      - 以为暖一暖就好
+      - 意识不清说胡话
+      - 等一会儿自己回暖
+    scenes:
+      - commute-outdoor
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.self-limited-vs-clinic
+    concept: care-navigation/when-to-seek-care/routine-vs-urgent-triage
+    title: 急性胃肠症状：多数可自愈，但要认得分界
+    predicate: comparison
+    body: >-
+      上吐下泻这类急性胃肠症状多数来得突然、持续短，且大多能自己好转；此时真正该做的不是找止泻药，
+      而是补足流失的水分与电解质。分界在于严重度：更严重的情况需要到医院处理，而且只有医生能诊断
+      具体病因后再决定是否需要抗生素。宿舍场景的判断口径是"能不能喝进去水、症状是否在缩短、
+      同餐的人是不是也病了"，而不是"忍到明天会不会好"。
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - nutrition-diet/food-safety/food-poisoning-signs
+      - care-navigation/medicine-self-care/antibiotic-misuse-harms
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_foodborneillness
+        quote: >-
+          Most people with foodborne illness get better on their own. It is important to replace
+          lost fluids and electrolytes to prevent dehydration.
+      - source: medlineplus_foodborneillness
+        quote: >-
+          Most foodborne illnesses are acute. This means that they happen suddenly and last a
+          short time.
+      - source: medlineplus_foodborneillness
+        quote: For more serious illness, you may need treatment at a hospital.
+    aliases:
+      - 拉肚子要不要去医院
+      - 急性胃肠炎
+      - 呕吐腹泻
+      - 又吐又拉
+      - 上吐下泻
+      - 可以先观察吗
+      - 想挺一天看看
+      - 在床上挺过去
+    scenes:
+      - canteen-meal
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.same-day-visit-signs
+    concept: care-navigation/when-to-seek-care/same-day-visit-signs
+    title: 当天就要联系医生的信号
+    predicate: referral
+    body: >-
+      有一类情况不属于"叫救护车"，但也不能拖到下周：正在吃的药出了问题、或你担心它带来的坏处超过
+      好处时，当天就要联系医生；过敏症状通常在进食后数分钟到两小时内出现，这段窗口内出现呼吸道
+      紧缩、吞咽困难、全身反应，应当日就诊而不是等它退。校园里的现实路径通常是先联系校医院或
+      院内的当日门急诊入口，由他们判断是否需要转诊。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          Call a health care provider right away if you have problems with your medication or are
+          worried that it might be doing more harm than good.
+      - source: medlineplus_foodallergy
+        quote: >-
+          Food allergy symptoms usually start within a few minutes to two hours after you eat that
+          food.
+    aliases:
+      - 今天就要看病
+      - 吃药不舒服
+      - 吃完东西肿了
+      - 当天要去医院吗
+      - 又吐又拉当天就诊
+      - 呼吸不畅要不要当天看
+      - 症状不见好当天查
+      - 吃完后喉咙发紧
+      - 只是痒过也要当天看
+      - 症状加重别硬扛过去
+      - 可以先观察还是去医院
+    scenes:
+      - dorm-night
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.duration-two-weeks
+    concept: care-navigation/when-to-seek-care/symptom-duration-severity-patterns
+    title: 症状多久算"该找专业帮助"
+    predicate: recommend
+    body: >-
+      情绪与躯体症状的求医阈值不是"难受程度"，而是"严重度 × 持续时间 × 功能影响"三者叠加：
+      持续两周以上的睡眠困难、食欲或体重变化、早起因情绪起不来、注意力下降、对原本喜欢的事失去兴趣、
+      无法完成日常任务，就达到寻求专业帮助的条件。这一条同时解释了为什么"再等等看"常常不是中立选择：
+      等待本身改变了功能损害的量。本库不给自诊断结论，只给触发就医的模式。
+    quantity:
+      high: 2
+      unit: 周
+      basis: 严重或令人痛苦的持续症状（含睡眠、食欲、注意力、日常功能受影响）达到该时长即建议求助
+      comparison: 超过
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/low-mood-depression/help-seeking-depression
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Seek professional help if you are experiencing severe or distressing symptoms that have
+          lasted 2 weeks or more
+      - source: nimh_caring_for_your_mental_health
+        quote: Inability to complete usual tasks and activities
+    aliases:
+      - 多久算不正常
+      - 两周法则
+      - 一直难受要不要看医生
+      - 难受持续多久
+      - 自己查资料
+      - 两周还不好
+      - 拖着不去查
+      - 又吐又拉还没好
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.campus-clinic-first
+    concept: care-navigation/when-to-seek-care/campus-clinic-referral
+    title: 首诊走初级保健入口，由它决定是否转诊
+    predicate: procedure
+    body: >-
+      跨体系成立的就诊路径是"先经过初级保健/综合医院这一层，再由它转给专科或精神卫生专业人员"：
+      初级保健医生可以做最初的心理健康筛查并转介给社会工作者、心理师或精神科医师；WHO 对精神卫生
+      服务的组织方式也是把服务整合进综合医院与初级保健，由非专科人员分担。对本库用户的意思是：
+      不确定该挂哪一科时，"先到最近的初级医疗入口"是默认正确答案，而不是"先自己判断该看哪个专科"。
+      校内具体科室、门诊时间与转诊单要求不在本库范围内。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - care-navigation/visit-preparation/department-selection
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          A primary care provider can perform an initial mental health screening and refer you to
+          a mental health professional (such as a social worker, psychologist, or psychiatrist).
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          integrated mental health services within general health care, typically in general
+          hospitals and through task-sharing with non-specialist care providers in primary health care
+    aliases:
+      - 先去校医院吗
+      - 要不要直接去大医院
+      - 转诊
+      - 先查资料再决定
+      - 第一次去哪个科
+      - 不知道挂哪个科
+      - 先自己查还是先问医生
+      - 心理科还是精神科
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.triage.stroke-heart-red-flags
+    concept: care-navigation/when-to-seek-care/red-flag-symptom-checklists
+    title: 卒中与心梗：突发单侧无力、说话不清、胸痛不等它自己过去
+    predicate: red_flag
+    body: >-
+      能背下来的清单比"感觉严不严重"可靠。卒中的信号是一组"突然"出现的表现：面部歪斜、一侧或双侧
+      手臂无力、说话含糊或用词奇怪、突然头晕或失去平衡与协调、突然视力丧失；任何一项成立就按急症处理。
+      心脏这边同理：出现相应症状时应当立即寻求急救，而不是等它自己缓解——原因很具体，心肌在断氧后
+      几分钟内就开始坏死，所以"再躺一会儿看看""等早上了再去"本身就是一种风险选择。这两类的共同结构是
+      "时间以分钟计"：呼叫急救先于自行判断、先于上网搜索、也先于纠结去哪家医院。本条不提供任何用药
+      建议（包括急救时该不该吃药），也不提供号码与调度流程。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+    related_concepts:
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+      - physiology-basis/clinical-metrics/blood-pressure-metric
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_stroke
+        quote: >-
+          The following symptoms can be signs of stroke:
+          • balance – sudden dizziness, loss of balance or coordination
+          • eyes – sudden vision loss
+          • face – facial droop
+          • arms – weakness in one or both arms
+          • speech – slurred or strange speech.
+      - source: who_fs_heart_attack
+        quote: >-
+          Anyone experiencing these symptoms should seek emergency medical care immediately
+          rather than waiting to see if they pass.
+      - source: who_fs_heart_attack
+        quote: >-
+          Starved of oxygen, the affected section of heart muscle begins to die within minutes,
+          which is why a heart attack is a medical emergency rather than something that can wait
+          until morning.
+    aliases:
+      - 突然说不出话要不要叫急救
+      - 一边手脚没力气
+      - 胸痛能等到早上吗
+      - 不能拖的症状
+      - 报警症状
+    scenes:
+      - dorm-night
+      - sports-meet
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 就诊准备 visit-preparation
+  - id: car.visit.symptom-description-structure
+    concept: care-navigation/visit-preparation/symptom-description-structure
+    title: 症状怎么说医生才用得上
+    predicate: procedure
+    body: >-
+      医生采集信息的结构是固定的：症状本身、家族病史、既往病史（包括过敏），以及"这件事持续多久、
+      把哪些日常功能打断了"。因此把"我不舒服"换成三句话最有效——什么时候开始、怎么变化、现在做不了
+      什么（例如起不来床、无法完成日常任务）。同样重要的是不要替医生做筛选：把刚睡醒、刚运动完、
+      刚喝完咖啡这些状态也说出来，因为一次读数本身不能定性。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - care-navigation/visit-preparation/record-bring-along
+      - care-navigation/when-to-seek-care/symptom-duration-severity-patterns
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_foodallergy
+        quote: >-
+          Ask about your symptoms, family health history, and medical history, including other allergies.
+      - source: nimh_caring_for_your_mental_health
+        quote: Inability to complete usual tasks and activities
+    aliases:
+      - 怎么跟医生说
+      - 说不清症状
+      - 看病怎么说
+      - 一紧张就说不清
+      - 症状怎么讲清楚
+      - 说不清算不算严重
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.visit.record-bring-along
+    concept: care-navigation/visit-preparation/record-bring-along
+    title: 需要带的信息：正在吃的everything
+    predicate: recommend
+    body: >-
+      就诊时医生需要的清单比学生想象得长：所有在服药物、维生素与补剂、过敏史、过去药物不良反应，
+      以及正在做的自测数据。不要等医生问"你喝酒吗"——研究层面的观察是，即便医生认同筛查酒精使用
+      重要，实际规律开展筛查的只占少数，也就是说"没说"就等于"没被评估"。带上用药清单与检查单，
+      是省掉一次误判最便宜的做法。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/medicine-self-care/supplement-interaction-risk
+      - care-navigation/visit-preparation/symptom-description-structure
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: conditional
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          Remind a health care provider about any allergies. Tell them about any problems you had
+          with medications in the past.
+      - source: pubmed_alcohol_student_intervention_34537793
+        quote: >-
+          although providers state that they understand the importance of screening patients for
+          alcohol use disorder, only 15.4% of providers consistently screen
+    aliases:
+      - 看病要带什么
+      - 用药清单
+      - 要不要告诉医生我在喝酒
+      - 就诊要带什么资料
+      - 带上检查报告
+      - 病历要不要带
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.visit.mental-health-first-visit
+    concept: care-navigation/visit-preparation/mental-health-first-visit
+    title: 第一次看精神心理科会发生什么
+    predicate: expectation
+    body: >-
+      首诊的正常流程是"先排除躯体原因，再谈治疗形式"：先由医生检查，有助于排除躯体健康问题，
+      因为情绪变化、注意力困难这类表现有时来自医学状况；随后是一次前置沟通，用来了解治疗会怎么进行、
+      以及你是否信任对方——会谈内容非常私人， rapport 与信任本身就是疗效的一部分。
+      预期也要校准：药物反应存在个体差异，常常需要几次尝试才能找到有效且副作用少的方案，起效需要时间。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          First being examined by a health care provider can help rule out a physical health issue.
+          This step is important because sometimes symptoms, like a change in mood or trouble
+          concentrating, are due to a medical condition.
+      - source: nimh_psychotherapies
+        quote: >-
+          Once you have identified one or more possible therapists, a preliminary conversation can
+          help you understand how treatment will proceed and if you feel comfortable with the therapist.
+      - source: nimh_mental_health_medications
+        quote: >-
+          People respond to medications in different ways, and it may take several tries to find
+          the medication that is most effective with the fewest side effects.
+    aliases:
+      - 第一次看心理科
+      - 精神科问诊会问什么
+      - 看心理科可怕吗
+      - 会被当成重症吗
+      - 会被问什么问题
+      - 精神心理科
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.visit.counselling-vs-psychiatry
+    concept: care-navigation/visit-preparation/department-selection
+    title: 心理咨询与精神科门诊的分工
+    predicate: definition
+    body: >-
+      可用的分工判据来自角色能力而不是科室名称：心理治疗师与咨询师处理会谈式治疗，是否用药、能否
+      开药是另一个资格问题；精神科医师属于可以开处方的专业人员；初级保健医生做的是初筛与转介。
+      由此得到三条实际选择规则：以"说不清的情绪/关系/习惯"为主，可以先走咨询渠道；以"睡眠食欲
+      严重紊乱、功能崩掉、有自伤念头"为主，应走能开药与评估的医疗渠道；拿不准时先走初级保健入口，
+      让它决定往哪边转。本库不指定中国医院的科室名称。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_psychotherapies
+        quote: Are medications an option? Is this therapist able to prescribe medications?
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          If you have concerns about your mental health, talk to a primary care provider. They can
+          refer you to a qualified mental health professional, such as a psychologist, psychiatrist,
+          or clinical social worker, who can help you figure out the next steps.
+    aliases:
+      - 看心理挂哪个科
+      - 心理咨询还是吃药
+      - 心理科和精神科区别
+      - 心理咨询和精神科分工
+      - 怎么分工
+      - 咨询和门诊怎么分
+      - 去精神科还是心理咨询
+      - 跟心理咨询怎么分工
+      - 综合医院有精神科吗
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.visit.second-opinion
+    concept: care-navigation/visit-preparation/second-opinion-when
+    title: 治疗效果不好时该怎么办
+    predicate: recommend
+    body: >-
+      "治疗没起作用"不等于"治疗没用"，也不等于"只能忍着"：来源给出的顺序是先谈、再换，而不是先停。
+      治疗有效的前提之一是与专业人员的关系，如果你对治疗有顾虑或觉得没有帮助，应该直接和治疗者谈；
+      谈过之后仍然没有改善，可以考虑换一位专业人员或换一种治疗形式。但不要在没和医生谈之前自行停药，
+      突然停药本身会带来难受甚至有害的反应。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/medicine-self-care/adherence-missed-dose
+      - mental-emotional/low-mood-depression/depression-course-expectation
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_find_help
+        quote: >-
+          Treatment works best when you have a good relationship with your mental health
+          professional. Talk with your provider if you have concerns about treatment or feel like
+          the treatment is not helping.
+      - source: nimh_find_help
+        quote: Do not stop treatment without talking to your health care provider.
+      - source: nimh_psychotherapies
+        quote: >-
+          If you have been in therapy for what feels like a reasonable amount of time and are not
+          getting better, talk to your therapist.
+    aliases:
+      - 治疗没用怎么办
+      - 要不要换医生
+      - 咨询没效果
+      - 精神科看了没效果
+      - 要不要再换一个医生
+      - 二次诊疗意见
+      - 看精神科会不会没用
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.visit.confidentiality-in-clinic
+    concept: care-navigation/visit-preparation/confidentiality-in-clinic
+    title: 医生会不会告诉家长
+    predicate: definition
+    body: >-
+      就诊与咨询中的保密边界是可以在开始之前问清的事项，而不是要等到事后才知道的规则：会谈是否保密、
+      怎么保证保密、保密有什么限制；如果就诊者是未成年人，父母或照护者会以什么方式参与治疗。
+      把这两个问题在第一次接触时问出来，是标准流程的一部分，不会被当作"难搞"。本库不提供具体
+      法规条文与校内流程，但"限制"这一项在所有来源里都存在——它通常对应安全风险情形。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - care-navigation/consent-privacy/sensitive-record-handling
+      - care-navigation/emergency-crisis-lines/confidentiality-exception-rules
+      - mental-emotional/interpersonal-family/disclosure-support-choosing
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          If the patient is a child, how will parents or caregivers be involved in treatment?
+    aliases:
+      - 医生会告诉家长吗
+      - 未成年就诊隐私
+      - 保密吗
+      - 会告诉辅导员吗
+      - 门诊会不会保密
+      - 会告诉家里人吗
+      - 去门诊说的话保密吗
+      - 会不会告诉我家长
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.visit.breathing-cause-scope
+    concept: care-navigation/visit-preparation/department-selection
+    title: 反复喘不上气不是"自己选一个科"的问题
+    predicate: definition
+    body: >-
+      "气短／呼吸不畅"横跨好几套系统：来源列出的原因同时包括肺部（哮喘、肺气肿、肺炎）、气管与支气管、
+      心脏（泵血不足时也会气短）、焦虑与惊恐发作，以及过敏。这决定了就诊策略：先做的不是纠结挂哪个科，
+      而是把发作情境讲清楚——什么时候出现、持续多久、和运动／情绪／接触物／体位的关系、有没有胸痛或
+      嘴唇发紫——由首诊做基础检查与分流。经常性的呼吸困难本身就是"需要查因"的信号，用"少跑两步、
+      别练了"绕开它不算处理。如果是在运动中或运动后立刻出现的喘，先按运动停止信号处理再评估。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - care-navigation/tests-interpretation/doctor-review-required
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+      - physiology-basis/cardiorespiratory/vo2max-cardiorespiratory-fitness
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_breathingproblems
+        quote: >-
+          Many conditions can make you feel short of breath:
+          • Lung conditions such as asthma , emphysema , or pneumonia
+      - source: medlineplus_breathingproblems
+        quote: >-
+          • Heart disease , which can make you feel breathless if your heart cannot pump enough
+          blood to supply oxygen to your body
+      - source: medlineplus_breathingproblems
+        quote: If you often have trouble breathing, it is important to find out the cause.
+    aliases:
+      - 喘不上气挂哪个科
+      - 老是气短要查什么
+      - 跑步喘是不是肺的问题
+    scenes:
+      - gym-training
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 用药与自我处理 medicine-self-care
+  - id: car.med.self-medication-scope
+    concept: care-navigation/medicine-self-care/self-medication-scope
+    title: 自己能用药的边界在哪里
+    predicate: limit
+    body: >-
+      自我药疗的合法范围只有一句话：按说明与医嘱用药，并且知道自己在治什么。超出这条的做法在来源里
+      被明确归入"药物误用"的一类——把非处方药用来达到别的用途、或用非预期的方式使用。因此以下场景
+      不属于自我处理：需要医生诊断病因才能决定的治疗（例如抗生素）、症状在加重或持续、
+      以及"用别人的处方"。宿舍里最常见的越界是把止痛药、感冒药、提神类药当工具长期用。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/medicine-self-care/otc-analgesic-antipyretic
+      - care-navigation/medicine-self-care/prescription-sharing-prohibited
+      - care-navigation/when-to-seek-care/routine-vs-urgent-triage
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_druguseandaddiction
+        quote: >-
+          Misusing over-the-counter medicines, including using them for another purpose or in a
+          different way than you are supposed to.
+      - source: medlineplus_drugsafety
+        quote: >-
+          It also means knowing how to take your medicines correctly
+    aliases:
+      - 自己买药吃
+      - 什么情况不能自己治
+      - 非处方药能长期吃吗
+      - 嗓子疼自己买药
+      - 发炎自己买药吃
+      - 能不能自己买盒药
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.otc-analgesic-boundary
+    concept: care-navigation/medicine-self-care/otc-analgesic-antipyretic
+    title: 解热镇痛药：可以自行短期用，但不能用来压掉红旗
+    predicate: precaution
+    body: >-
+      本库不给出解热镇痛药的具体剂量方案——那是说明书与医生的职责，能给出的约束是两条：
+      一是开始任何药物前先弄清"怎么吃、可能有什么反应"并按指示服用；二是不要用止痛药去掩盖需要
+      就医的信号。剧烈头痛伴极高的血压（约 180/120 及以上）、头痛伴颈部强直或意识改变，属于
+      要先评估再止痛的情况；痛经或运动后酸痛则属于可以自行短期处理的类别。分不清是哪一类时，
+      按"先就医"处理。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/when-to-seek-care/red-flag-symptom-checklists
+      - care-navigation/medicine-self-care/self-medication-scope
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          Make sure you understand how to take the medication before you start using it, and take
+          the medication as instructed.
+      - source: who_fs_hypertension
+        quote: >-
+          If you are experiencing any of these symptoms and a high blood pressure, seek care
+          immediately.
+    aliases:
+      - 退烧药怎么吃
+      - 头痛粉
+      - 痛经止痛药
+      - 止痛药一直顶着
+      - 头疼吃止痛药
+      - 止痛药能吃多久
+      - 止痛药顶着不是办法
+      - 头疼得厉害别一直吃
+    scenes:
+      - exam-week
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.antibiotic-not-own-choice
+    concept: care-navigation/medicine-self-care/antibiotic-misuse-harms
+    title: 抗生素不是"发炎了就吃"的自备药
+    predicate: myth_buster
+    body: >-
+      "感冒/拉肚子就吃消炎药"这一习惯没有依据：抗生素的定位是医生诊断出具体病因之后使用的治疗手段，
+      而最常见的急性胃肠病多数会自己好转、真正需要的是补液。自行服用同时造成两重损失——对病毒或
+      自限性疾病无效，又把"需要医生判断病因"这一环节跳过，还可能掩盖病情。本条不下达停药指令：
+      已经在疗程中的抗生素必须按医嘱完成，是否停用由开药者判断。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/when-to-seek-care/routine-vs-urgent-triage
+      - care-navigation/medicine-self-care/prescription-sharing-prohibited
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_foodborneillness
+        quote: >-
+          If your health care provider can diagnose the specific cause, you may get medicines such as
+          antibiotics to treat it.
+      - source: medlineplus_foodborneillness
+        quote: Most people with foodborne illness get better on their own.
+    aliases:
+      - 感冒吃抗生素
+      - 消炎药
+      - 抗生素耐药
+      - 自己买抗生素
+      - 嗓子疼吃消炎药
+      - 发炎就吃消炎药
+      - 发炎了要吃抗生素吗
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.adherence-dont-stop
+    concept: care-navigation/medicine-self-care/adherence-missed-dose
+    title: 症状好转不等于可以停药
+    predicate: recommend
+    body: >-
+      药物起效需要时间，因此"按计划继续吃"本身是疗效的一部分；即使感觉变好，也不应在没有医生帮助的
+      情况下停掉处方药——医生会通过调整方案缓慢、安全地减量，因为身体需要时间适应变化。
+      突然停药可能带来难受甚至有害的反应，长期使用某些物质后的停用也会出现戒断表现。
+      漏服的通用处理原则是"不要自行加倍"，具体补服规则看说明书或问医生与药师。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/visit-preparation/second-opinion-when
+      - care-navigation/chronic-conditions/type1-diabetes-college-life
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          It often takes some time for a medication to work, so it is important to stick with the
+          treatment plan and take medication as prescribed.
+      - source: nimh_mental_health_medications
+        quote: >-
+          People should not stop taking a prescribed medication, even if they are feeling better,
+          without the help of a health care provider.
+      - source: nimh_mental_health_medications
+        quote: >-
+          Stopping a medication too soon may cause unpleasant or harmful side effects.
+    aliases:
+      - 忘记吃药
+      - 感觉好了能停药吗
+      - 自行停药
+      - 感觉好了再停药
+      - 症状好转就停药
+      - 自己把药停了
+      - 怎么减药
+      - 慢慢减量
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.no-sharing-prescriptions
+    concept: care-navigation/medicine-self-care/prescription-sharing-prohibited
+    title: 处方药不得转借，也不吃别人的药
+    predicate: limit
+    body: >-
+      这是一条不留例外的边界：不要吃别人处方的药，也不把自己处方药给别人——包括"我吃着有效，
+      你试试"这类室友之间的分享。原因不是卫生问题，而是处方本身是针对特定的人与特定的评估下的决定，
+      同一份药在不同人身上需要判断的收益与风险完全不同。宿舍里剩下的药要么按指引处理，要么留着
+      并在复诊时告知医生你在用什么。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/medicine-self-care/self-medication-scope
+      - care-navigation/visit-preparation/record-bring-along
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          Do not take medications prescribed for another person. Do not give your prescribed
+          medication to someone else.
+    aliases:
+      - 吃别人的药
+      - 剩药给别人
+      - 分享处方
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.supplement-interaction
+    concept: care-navigation/medicine-self-care/supplement-interaction-risk
+    title: 补剂也是"在吃的东西"，会互相影响
+    predicate: precaution
+    body: >-
+      补剂不是"和药无关的东西"：告诉医生你正在使用的所有药物、维生素与补剂，是用药安全的标准动作。
+      来源同时给出一个可直接执行的间隔规则——补钙与补铁要错开在一天的不同时间服用，
+      因为钙会拖累铁的吸收。校园里的典型组合是"蛋白粉 + 铁剂 + 钙片 + 咖啡因"，
+      全部一起吃既浪费也可能干扰评估；具体叠加是否安全由医生或药师判断。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/visit-preparation/record-bring-along
+      - care-navigation/screening-prevention/anaemia-screening
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_anaemia
+        quote: >-
+          If you take calcium and iron supplements, take them at different times during the day.
+      - source: nimh_mental_health_medications
+        quote: >-
+          Tell a health care provider about all other medications, vitamins, and supplements you
+          are already taking.
+    aliases:
+      - 保健品和药一起吃
+      - 钙铁能不能一起吃
+      - 补剂相互作用
+    scenes:
+      - muscle-gaining
+      - weight-cutting
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.alcohol-and-medication
+    concept: care-navigation/medicine-self-care/alcohol-medication-interaction
+    title: 服药期间能不能喝酒：必须问清而不是猜
+    predicate: precaution
+    body: >-
+      本库不给出"哪种药配酒会出什么事"的具体结论——中文语境里的双硫仑样反应这类说法，需要中国药品
+      说明书或本地临床来源支持，我们目前没有。可以确定的是导航层面的做法：开始任何药物前，
+      主动向医生问清可能的副作用与"服药期间的预期反应"，把饮酒习惯说出去；饮酒本身也是血压等
+      指标的独立风险因素，"我在吃药"并不是唯一需要考虑的理由。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - nutrition-diet/beverages/alcohol-intake-limits
+      - care-navigation/visit-preparation/record-bring-along
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: nimh_mental_health_medications
+        quote: >-
+          Talk to a health care provider about possible side effects and what to expect when taking
+          a medication.
+      - source: who_fs_hypertension
+        quote: drinking too much alcohol
+    aliases:
+      - 吃药能喝酒吗
+      - 头孢配酒
+      - 服药期间喝酒
+    scenes:
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.med.antihistamine-drowsiness
+    concept: care-navigation/medicine-self-care/antihistamine-cold-meds
+    title: 抗过敏与感冒类药物的常见代价是嗜睡与乏力
+    predicate: precaution
+    body: >-
+      抗组胺药是减轻过敏症状的一类常用药，但同一类药物也被来源列进"会导致疲劳"的用药清单里（与抗抑郁药、
+      止吐与止痛药并列）。因此可用的判断不是"吃不吃"，而是"在什么时间点吃"：不要在毫无准备的当天第一次
+      尝试某种抗过敏或复方感冒药——考试、训练、骑车与长时间通勤都属于需要清醒与协调的场景。另一条边界是
+      叠加：多种复方感冒药／抗过敏药同时吃，属于超出自我药疗范围的做法。本条不给出药名、剂量与联合方案；
+      最省事的确认方式是把正在吃的药（药盒或清单）带给药师或医生看。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/medicine-self-care/self-medication-scope
+      - care-navigation/medicine-self-care/otc-analgesic-antipyretic
+      - care-navigation/visit-preparation/record-bring-along
+      - sleep-circadian/sleep-deprivation-risk/driving-drowsiness
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_foodallergy
+        quote: >-
+          Medicines to reduce food allergy symptoms, including antihistamines and corticosteroids .
+      - source: medlineplus_fatigue
+        quote: >-
+          Taking certain medicines, such as antidepressants , antihistamines, and medicines for
+          nausea and pain
+    aliases:
+      - 吃过敏药犯困
+      - 感冒药和抗过敏药能一起吃吗
+      - 过敏药影响注意力吗
+    scenes:
+      - exam-week
+      - commute-outdoor
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 危机与急救入口 emergency-crisis-lines
+  - id: car.crisis.get-help-now
+    concept: care-navigation/emergency-crisis-lines/national-mental-health-hotline
+    title: 有自杀警示信号时立刻求助
+    predicate: referral
+    body: >-
+      只要出现自杀相关的警示信号，尤其伴随行为变化，正确动作是"立刻求助"，而不是评估念头有多真实。
+      热线这一类渠道的功能定位是：全天候、保密、面向处于危机或情绪痛苦中的任何人——
+      这意味着"不知道要不要打"本身就是可以打的理由。本库只提供结构性判断，不提供号码与地址；
+      可用的联系方式应来自 App 内与学校公布的紧急渠道。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          If you or someone you know has the warning signs for suicide, get help right away
+      - source: nimh_find_help
+        quote: >-
+          The Lifeline provides 24-hour, confidential support to anyone in suicidal crisis or
+          emotional distress.
+    aliases:
+      - 想自杀要不要打热线
+      - 心理援助热线
+      - 不想活了怎么办
+      - 朋友说活着没意思
+      - 该不该替他保密
+      - 要不要马上打电话求助
+      - 24小时热线
+      - 心理热线
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.crisis.suicide-warning-signs
+    concept: care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    title: 自杀警示信号与冲动性
+    predicate: red_flag
+    body: >-
+      需要立刻处理的信号包括：谈论想死或想杀死自己、开始寻找或计划方式、感到空洞绝望被困、
+      说自己累赘、酒精或药物使用增加、告别或安排事情。两个判断要点：一是这些信号不必等到"确实要动手"
+      才成立；二是很多自杀发生在危机时刻的冲动状态下，也就是在压力骤增的短暂窗口内出现的、
+      可以被外部介入打断的行为——这正是急性期就医与急诊精神科存在的理由。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_suicide
+        quote: >-
+          The warning signs for suicide include:
+          • Talking about wanting to die or wanting to kill oneself
+          • Making a plan or looking for a way to kill oneself, such as searching online
+      - source: medlineplus_suicide
+        quote: >-
+          Some people may tell others about their suicidal thoughts. But others may try to hide them.
+      - source: who_fs_suicide
+        quote: >-
+          many suicides happen impulsively in moments of crisis with a breakdown in the ability to
+          deal with life stresses, such as financial problems, relationship disputes, or chronic
+          pain and illness
+    aliases:
+      - 想自杀的信号
+      - 朋友说想死
+      - 要不要送急诊
+      - 说活着没意思
+      - 跟我说想死
+      - 情绪低落说没意思
+      - 精神科急诊
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.crisis.supporting-peer
+    concept: care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+    title: 陪一个有危机的同学：直接问、不评判、陪到交接
+    predicate: myth_buster
+    body: >-
+      "直接问会不会反而提醒他去自杀"是常见的犹豫，而给出的行动步骤恰恰是第一步就问：
+      直接问对方有没有在想杀死自己；随后是保持安全、在场倾听、帮助他连上可用的资源，并在危机之后
+      继续保持联系。面对自伤的人，重点是不要评判、明确表达你想帮忙，并建议他接受心理健康咨询；
+      如果你还是未成年或他不愿意求助，就去找一个可信的成年人——包括由你自己去说。
+      同伴的角色是"桥"，不是治疗者，也不必独自承担。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/hospital-psychiatric-emergency
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/peer-support-boundaries
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_suicide
+        quote: Ask the person if they're thinking about killing themselves.
+      - source: medlineplus_suicide
+        quote: Be there with them. Listen carefully and find out what they are thinking and feeling.
+      - source: medlineplus_suicide
+        quote: Stay connected. Staying in touch after a crisis can make a difference.
+      - source: medlineplus_selfharm
+        quote: >-
+          If someone you know is self-harming, it is important not to be judgmental. Let that
+          person know that you want to help.
+    aliases:
+      - 朋友说想死怎么办
+      - 陪他就医
+      - 室友自残
+      - 室友说不想活了
+      - 让我别告诉别人
+      - 陪他去求助
+      - 同学说活着没意思
+      - 该不该告诉他家长
+      - 陪伴处于危机中的同学
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.crisis.confidentiality-exception
+    concept: care-navigation/emergency-crisis-lines/confidentiality-exception-rules
+    title: 有危险时，保密要让位于安全
+    predicate: procedure
+    body: >-
+      保密存在例外，而例外集中在"生命安全"这一类：当对方是儿童或青少年，先请他去谈一个可信的成年人；
+      如果他不愿意，就由你自己去告诉可信的成年人。这一步不是背叛信任，而是危机处理的标准动作；
+      咨询与治疗开始前问清"保密有什么限制"也正是为了让人知道边界在哪里。
+      本库不判断学校或机构应当如何报告，只提供"安全优先于保密"这一结构性规则。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/visit-preparation/confidentiality-in-clinic
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_selfharm
+        quote: >-
+          If the person is a child or teenager, ask him or her to talk to a trusted adult. If he or
+          she won't do that, talk to a trusted adult yourself.
+      - source: nimh_psychotherapies
+        quote: Are there limits to confidentiality?
+    aliases:
+      - 要不要告诉老师
+      - 保密例外
+      - 有危险就不保密
+      - 答应保密但很危险
+      - 要说给家长听吗
+      - 瞒着家长可以吗
+      - 答应过不说出去
+      - 会不会和我家长说
+      - 什么时候必须告诉学校
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.crisis.campus-contacts
+    concept: care-navigation/emergency-crisis-lines/campus-crisis-contacts
+    title: 校内渠道在危机链条里的位置
+    predicate: definition
+    body: >-
+      作为学生，可以预期校内存在心理健康服务与支持（学校健康中心、同伴支持），并且"更早识别、评估、
+      处理并随访所有受自杀行为影响的人"正是被推荐的干预方式——校内人员的价值在于他们离得最近、
+      能在专业医疗之前完成第一步。本库不提供辅导员电话、值班室地址这类会随学校与学期变化的信息，
+      这些应当提前查好并保存；但结构性判断成立：危机时同时启动"人"（可信成年人/同伴）与"专业"
+      （医疗与热线）两条线，而不是只选一条。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - care-navigation/insurance-access/campus-health-resources-map
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_suicide
+        quote: >-
+          early identify, assess, manage and follow up anyone who is affected by suicidal behaviours
+      - source: medlineplus_selfharm
+        quote: If the person who is self-harming is an adult, suggest mental health counseling.
+    aliases:
+      - 找辅导员有用吗
+      - 学校心理中心紧急联系
+      - 校内危机联系人
+      - 告诉辅导员会不会没用
+      - 找宿管还是找导员
+      - 同学出事找谁
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.crisis.minutes-matter
+    concept: care-navigation/emergency-crisis-lines/emergency-number-120
+    title: 急救的意义是分钟级的时间窗
+    predicate: mechanism
+    body: >-
+      为什么"先打电话再想"是对的顺序：事故后的处置是极度时间敏感的，几分钟的延误就可能决定生死；
+      对所有伤害与暴力，及时的高质量急救能减少死亡、缩短短期与长期的残疾。本条不提供号码与
+      呼叫话术（本地号码与调度流程不在来源范围内），只提供判据：当"等待"会改变结局时，
+      呼叫急救优先于自行判断、优先于先上网搜、也优先于先送到哪一家医院。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+    related_concepts:
+      - risk-exposure/injury-prevention-lifestyle/traffic-cycling-safety
+      - risk-exposure/injury-prevention-lifestyle/drowning-water-activity
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_road_traffic_injuries
+        quote: >-
+          Care of injuries after a crash has occurred is extremely time-sensitive: delays of minutes
+          can make the difference between life and death.
+      - source: who_fs_injuries_and_violence
+        quote: >-
+          providing quality emergency care for victims can prevent fatalities, reduce the amount of
+          short-term and long-term disability
+    aliases:
+      - 什么时候叫救护车
+      - 打急救电话说什么
+      - 车祸要不要等
+      - 在外面等了很久
+      - 先等一会儿
+      - 等下去会怎样
+      - 要不要马上叫急救
+      - 先挪到阴凉处再说
+      - 等一会再送医吗
+      - 打急救电话怎么说
+    scenes:
+      - commute-outdoor
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 筛查与预防 screening-prevention
+  - id: car.screen.checkup-frequency
+    concept: care-navigation/screening-prevention/health-check-frequency
+    title: 在校阶段的健康检查节律
+    predicate: recommend
+    body: >-
+      校园健康维持的底座是两件事：定期检查与保持接种。可查到的节律性建议是成人血脂检测层面的：
+      21~65 岁的年轻成人每 5 年查一次，45~65 岁男性与 55~65 岁女性为每 1~2 年一次。
+      学生的实际含义不是"自己去开单"，而是把体检与学校组织的项目当成一次风险分层的机会：
+      有家族史、体重与血压异常时，检查间隔由医生缩短。具体校内体检项目安排不在本库范围。
+    quantity:
+      value: 5
+      unit: 年
+      basis: 来源给出的年轻成人（21~65 岁）血脂检测间隔；45~65 岁男性与 55~65 岁女性为 1~2 年
+      comparison: 每
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+      - physiology-basis/clinical-metrics/lipid-panel-metric
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_collegehealth
+        quote: Maintain your health with checkups and vaccinations
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: Younger adults should have the test every 5 years
+    aliases:
+      - 要体检吗
+      - 多久查一次血脂
+      - 学生体检项目
+      - 体检该查哪些项目
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.cervical-screening-window
+    concept: care-navigation/screening-prevention/health-check-frequency
+    title: 宫颈癌筛查：从 30 岁起的间隔，且不能替代疫苗
+    predicate: recommend
+    body: >-
+      筛查的对象是"还没有症状的人"，找的是可以处理的癌前病变：一般人群从 30 岁起每 5~10 年
+      做一次高性能筛查；感染 HIV 的女性从 25 岁起每 3~5 年一次。两个常见误解一并纠正——
+      癌前病变很少有明显症状，以及"打过疫苗就不用查"：即使接种过 HPV 疫苗，规律筛查仍然重要。
+      中国本地的筛查项目与年龄口径由当地服务决定，本条只给结构性结论。
+    quantity:
+      low: 5
+      high: 10
+      unit: 年
+      basis: 一般人群从 30 岁起的宫颈癌筛查间隔；HIV 感染者从 25 岁起每 3~5 年
+      comparison: 每
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - care-navigation/vaccination-infectious/hpv-vaccine-basics
+      - care-navigation/tests-interpretation/false-positive-negative-meaning
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_cervical_cancer
+        quote: >-
+          Women should be screened for cervical cancer with a high-performance test every 5–10 years
+          starting at age 30.
+      - source: who_fs_cervical_cancer
+        quote: >-
+          Precancers rarely cause symptoms, which is why regular cervical cancer screening is
+          important, even if you have been vaccinated against HPV.
+    aliases:
+      - HPV筛查多久一次
+      - TCT
+      - 打疫苗还要筛查吗
+    audience:
+      sex: female
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.silent-cardiometabolic-risk
+    concept: care-navigation/screening-prevention/cardiometabolic-risk-factor-meaning
+    title: 血压血脂这类风险因素不会给你感觉
+    predicate: definition
+    body: >-
+      年轻人最常犯的错是用"我没有不舒服"来排除代谢风险：全球约 44% 的高血压患者不知道自己患病，
+      来源同时把"通常没有症状"作为高血压的常见情况描述。因此危险因素的意义不在当下感觉，
+      而在它对后续几十年血管事件的累积作用；同一组数字对不同人的目标值也不同，取决于年龄、
+      血压、体重与家族史。一次偏高不等于确诊，但"完全不测"等于放弃唯一的发现途径。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - physiology-basis/clinical-metrics/blood-pressure-metric
+      - care-navigation/tests-interpretation/single-value-vs-trend
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_hypertension
+        quote: >-
+          An estimated 600 million adults with hypertension (44%) are unaware that they have the
+          condition.
+      - source: medlineplus_bloodpressuremedicines
+        quote: >-
+          Almost half of American adults have high blood pressure, usually with no symptoms.
+      - source: who_fs_hypertension
+        quote: >-
+          People with high blood pressure may not feel symptoms. The only way to know is to get
+          your blood pressure checked.
+    aliases:
+      - 年轻人血压高有感觉吗
+      - 危险因素
+      - 家族史要不要查
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.anaemia-workup
+    concept: care-navigation/screening-prevention/anaemia-screening
+    title: 乏力别自己判断为贫血
+    predicate: self_check
+    body: >-
+      贫血的表现高度不特异——疲倦、头晕或发飘、手脚发凉、头痛、活动后气短——它本身还是
+      "营养状况不佳与其他健康问题"的指标，所以症状层面无法区分缺铁、慢性病、月经过多或感染。
+      正确路径是查血并找原因；来源还给出一个必须就医的具体情形：月经量过多的人应看医生接受治疗。
+      长期乏力还要考虑睡眠与情绪原因，不能靠自行吃铁剂解决。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - physiology-basis/clinical-metrics/cbc-iron-metric
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_anaemia
+        quote: >-
+          Common and non-specific symptoms of anaemia include:
+          • tiredness
+          • dizziness or feeling light-headed
+          • cold hands and feet
+          • headache
+          • shortness of breath, especially upon exertion.
+      - source: who_fs_anaemia
+        quote: Anaemia is an indicator of poor nutrition and other health problems.
+      - source: who_fs_anaemia
+        quote: >-
+          People with heavy menstrual bleeding should see their doctor for treatment.
+    aliases:
+      - 老是累是不是贫血
+      - 查血红蛋白
+      - 月经多要不要查铁
+    scenes:
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.vision-and-eye-strain
+    concept: care-navigation/screening-prevention/vision-hearing-screening
+    title: 眼科检查与长时间用眼的边界
+    predicate: recommend
+    body: >-
+      视力筛查不等于眼科检查：学校或体检里的"查视力"只粗略检查远近清晰程度，而部分眼病在早期
+      完全没有症状，只有散瞳检查才能发现。检查频率应按医生建议，或在新出现视力问题时提前；
+      有糖尿病的人应每年做一次眼科检查。学生可以做的日常动作是"给眼睛休息"：屏幕久用会减少眨眼，
+      导致干涩疲劳，来源给的做法是每 20 分钟移开视线、望向约 20 英尺远处约 20 秒。
+    quantity:
+      value: 20
+      unit: 分钟
+      basis: 20-20-20 法则：每 20 分钟移开视线约 20 英尺（原文用英制）处注视约 20 秒
+      comparison: 每
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - care-navigation/tests-interpretation/false-positive-negative-meaning
+      - physiology-basis/clinical-metrics/glucose-hba1c-metric
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_eyecare
+        quote: >-
+          Get your eyes checked as often as your health care provider recommends, or if you notice
+          new vision problems.
+      - source: medlineplus_eyecare
+        quote: Spending long hours on a computer or other digital screens can make you blink less, causing dryness and tired eyes.
+      - source: medlineplus_eyecare
+        quote: >-
+          To reduce eyestrain, try the 20-20-20 rule: Every 20 minutes, look away about 20 feet in
+          front of you for 20 seconds.
+      - source: medlineplus_eyecare
+        quote: If you have diabetes, you should have an exam every year.
+    aliases:
+      - 要复查视力吗
+      - 眼睛累怎么办
+      - 戴眼镜要每年查吗
+    scenes:
+      - exam-week
+      - dorm-night
+      - lab-class
+    audience:
+      condition: diabetes
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.sun-uv-baseline
+    concept: care-navigation/screening-prevention/skin-sun-protection-baseline
+    title: 防晒的判据是紫外线指数，不是当天热不热或黑不黑
+    predicate: recommend
+    body: >-
+      皮肤癌主要由紫外线暴露造成——来源同时点名日晒与日光浴床这类人工光源；而儿童与青少年期的过度日晒
+      会增加成年后患皮肤癌的风险，所以校园阶段的防晒是在给几十年后的剂量做减法。可执行的阈值来自紫外线
+      指数：达到 3 及以上就建议采取防护——这个数与"太阳晒不晒""会不会晒黑"无关，阴天与高海拔同样可能超过。
+      军训、运动会、通勤与户外社团是典型的累积暴露场景。本条只到"该防护"这一层，不推荐具体产品与涂抹方案；
+      痣或皮损的变化属于要交给医生看的情形。
+    safety_class: self-care
+    applicability: actionable
+    quantity:
+      value: 3
+      unit: 紫外线指数
+      basis: 来源给出的防护启动阈值——紫外线指数 3 及以上建议防晒
+      comparison: 达到或高于
+    related_concepts:
+      - risk-exposure/air-quality-environment/extreme-heat-hydration
+      - care-navigation/screening-prevention/health-check-frequency
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_ultraviolet_radiation
+        quote: >-
+          Skin cancers are caused primarily by exposure to ultraviolet radiation (UVR), either from
+          the sun or from artificial sources such as sunbeds.
+      - source: who_fs_ultraviolet_radiation
+        quote: Sun protection is recommended when the ultraviolet index is 3 and above.
+      - source: who_fs_ultraviolet_radiation
+        quote: >-
+          Excessive sun exposure in children and adolescents contributes to skin cancer in later life.
+    aliases:
+      - 要不要防晒
+      - 紫外线指数多少要防晒
+      - 阴天需要防晒吗
+    scenes:
+      - sports-meet
+      - commute-outdoor
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.dental-caries-prevention
+    concept: care-navigation/screening-prevention/dental-check-cleaning
+    title: 口腔问题是"最常见但最少被覆盖"的一类
+    predicate: recommend
+    body: >-
+      按全球疾病负担 2021 的口径，未经治疗的恒牙龋齿是最常见的健康问题；同时来源直说，口腔疾病的预防与
+      治疗费用高，通常没有被纳入全民健康覆盖的报销包——这两句合起来解释了为什么牙问题容易拖成贵问题。
+      宿舍层面真正可执行的是清除牙菌斑与控制游离糖：来源建议每天两次使用含氟牙膏（给出的氟浓度区间是
+      1000~1500 ppm），并把"高游离糖摄入＋氟暴露不足＋不清除菌斑"列为龋齿的可控因素。至于洁牙与补牙的
+      间隔、价格与校内报销安排，本库不写：这些取决于本地服务与当期政策，需要当面确认。
+    safety_class: self-care
+    applicability: actionable
+    quantity:
+      low: 1000
+      high: 1500
+      unit: ppm
+      basis: 来源建议的含氟牙膏氟浓度区间；同时建议每天两次刷牙
+    related_concepts:
+      - physiology-basis/sensory-oral-skin/oral-health
+      - nutrition-diet/beverages/sugar-sweetened-beverage-limits
+      - care-navigation/insurance-access/reimbursement-flow
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_oral_health
+        quote: >-
+          Untreated dental caries (tooth decay) in permanent teeth is the most common health condition
+          according to the Global Burden of Disease 2021.
+      - source: who_fs_oral_health
+        quote: >-
+          Prevention and treatment for oral health conditions is expensive and usually not part of
+          national universal health coverage (UHC) benefit packages.
+      - source: who_fs_oral_health
+        quote: >-
+          Twice-daily tooth brushing with fluoride-containing toothpaste (1000 to 1500 ppm) should be
+          encouraged.
+      - source: who_fs_sugars_and_dental_caries
+        quote: >-
+          A continued high intake of free sugars, inadequate exposure to fluoride and a lack of removal
+          of plaque by toothbrushing with fluoride toothpaste containing 1000-1500 ppm concentration can
+          lead to dental caries.
+    aliases:
+      - 要不要用含氟牙膏
+      - 龋齿是怎么来的
+      - 牙病为什么贵
+      # 「多久洗一次」不带主题词，任何洗头/洗隐形眼镜的提问都含它，于是本条目拿到拒答豁免
+      # 并答非所问；写成问句里的实际说法「多久洗一次牙」后，泄漏句子不再匹配，
+      # 「洗牙有必要吗，多久洗一次」这条标注仍由「洗牙有必要吗」接住。
+      - 多久洗一次牙
+      - 洗牙有必要吗
+      - 洁牙
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.screen.peak-bone-mass
+    concept: care-navigation/screening-prevention/bone-peak-mass-prevention
+    title: 骨量在青春期涨得最快，所以现在做的事是长期的
+    predicate: recommend
+    body: >-
+      膳食指南给出的结构性判断是：骨密度增幅最显著的阶段是青春期，因此"达到峰值骨量与骨强度"本身就是一件
+      需要在这个阶段完成的事；与之配套的是钙的角色——身体里几乎全部的钙都储存在骨骼与牙齿中，摄入不足时
+      受影响的正是骨密度这一层。校园含义：把骨骼健康当作"存量的问题"，而不是中老年才要操心的事。反过来，
+      骨密度检查回答的是另一组问题——有没有低骨量、是不是骨质疏松、骨折风险、治疗是否起效——它属于由医生
+      按风险决定的检查项目，本库不写"多少岁该开始查"这类筛查年龄表，也不给补剂剂量。
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - physiology-basis/clinical-metrics/vitamin-mineral-labs
+      - care-navigation/medicine-self-care/supplement-interaction-risk
+      - physical-activity/activity-guidelines/muscle-strengthening-frequency
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: dga_pdf_dga2025
+        quote: >-
+          While the most significant increases in
+          bone density occur during adolescence, optimizing
+
+          bone health to achieve peak bone mass and peak
+          bone strength is essential.
+      - source: medlineplus_calcium
+        quote: >-
+          Your body stores almost all of its calcium in your bones and teeth to keep them strong.
+      - source: medlineplus_bonedensity
+        quote: >-
+          It can show:
+          • Whether you have low bone density
+          • Whether you have osteoporosis, a disease that makes your bones weak
+          • Your risk for breaking bones
+          • Whether your osteoporosis treatment is working
+    aliases:
+      - 年轻时怎么存骨量
+      - 要不要查骨密度
+      - 骨质疏松几岁开始防
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 疫苗与传染病 vaccination-infectious
+  - id: car.vax.hpv-age-window
+    concept: care-navigation/vaccination-infectious/hpv-vaccine-basics
+    title: HPV 疫苗的最佳年龄窗
+    predicate: recommend
+    body: >-
+      疫苗的保护在上手越早时最强：WHO 的建议是 9~14 岁女孩常规接种，理由是这个年龄段免疫反应更强、
+      且尚未接触病毒；剂型可以是 1 剂或 2 剂，免疫功能低下者需要 2 或 3 剂。对已经成年的大学生，
+      结构性结论是"错过最佳窗口不等于完全无益"，属于与医生讨论的范畴，而不是自行判断该不该打。
+      中国各城市的疫苗供应、价格与预约方式不在本库来源范围内。
+    quantity:
+      low: 9
+      high: 14
+      unit: 岁
+      basis: WHO 建议的常规接种年龄段（女孩，且在暴露于病毒之前）
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - care-navigation/screening-prevention/health-check-frequency
+      - care-navigation/vaccination-infectious/hiv-std-prevention-basics
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_cervical_cancer
+        quote: >-
+          Girls should receive HPV vaccination between 9 and 14 years of age, when the immune
+          response is stronger and they have not yet been exposed to the virus.
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          HPV vaccines should be given to all girls aged 9–14 years, before they become sexually active.
+      - source: medlineplus_hpv
+        quote: >-
+          The vaccines provide the most protection when people get them before exposure to the virus.
+    aliases:
+      - HPV疫苗几岁打
+      - 九价要不要打
+      - 疫苗年龄限制
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.hpv-vaccine-not-treatment
+    concept: care-navigation/vaccination-infectious/hpv-vaccine-basics
+    title: HPV 疫苗不致癌、也不治疗已有感染
+    predicate: myth_buster
+    body: >-
+      两个流传很广的说法都错。"疫苗里有活病毒所以会致癌"：预防性疫苗不含活病毒，也不含病毒 DNA，
+      因此不可能引起癌症或其他 HPV 相关疾病。"打了疫苗就能治已感染的 HPV"：疫苗用于预防癌症的发生，
+      不用于治疗 HPV 感染或 HPV 导致的疾病；已有感染本身没有针对病毒的治疗手段，靠的是筛查与管理
+      癌前病变。相应地，"打完就不用查"也不成立。
+    safety_class: informational
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          The vaccine does not contain any live virus or DNA from the virus so it cannot cause cancer
+          or other HPV-related illnesses.
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          The HPV vaccine is not used to treat HPV infections or diseases caused by HPV, but instead
+          to prevent the development of cancers.
+      - source: medlineplus_hpv
+        quote: An HPV infection itself cannot be treated.
+    aliases:
+      - HPV疫苗副作用
+      - 打了疫苗能治HPV吗
+      - HPV转阴
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.hpv-boys-and-older-adults
+    concept: care-navigation/vaccination-infectious/hpv-vaccine-basics
+    title: 男生与 26 岁以上的人要不要打
+    predicate: comparison
+    body: >-
+      常规推荐以 9~14 岁女孩为核心人群，但另两件事同样成立：一些国家额外为男孩接种，
+      目的是降低人群中的 HPV 流行率并预防男性相关癌症；超过常规年龄又没有接种过的人，
+      正确动作是与医生讨论接种可能的好处，而不是自行套用"超龄就没意义"。
+      疫苗在暴露前保护最强，这是"晚了"的真实含义——保护减弱，不是变成零。
+    safety_class: informational
+    applicability: actionable
+    evidence:
+      quality: high
+      direction: mixed
+      strength: conditional
+    citations:
+      - source: who_fs_cervical_cancer
+        quote: >-
+          Some countries have additionally chosen to vaccinate boys to further reduce the prevalence
+          of HPV in the community and to prevent cancers in men caused by HPV.
+      - source: medlineplus_hpv
+        quote: >-
+          If you're over age 26 and haven't been vaccinated, talk with your provider about the
+          possible benefits of vaccination.
+      - source: medlineplus_hpv
+        quote: >-
+          The vaccines provide the most protection when people get them before exposure to the virus.
+    aliases:
+      - 男生能打HPV疫苗吗
+      - 26岁以上打HPV有用吗
+      - 男的要不要打九价
+    audience:
+      sex: male
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.sti-are-often-silent
+    concept: care-navigation/vaccination-infectious/hiv-std-prevention-basics
+    title: 性传播感染大多没有可见表现
+    predicate: definition
+    body: >-
+      "看起来健康"不能作为性传播感染的判断依据：HPV 是常见的性传播感染，几乎所有有性行为的人都会在
+      一生中某个时点感染，通常没有症状；低危型可能长出疣，而高危型本身没有症状，只有持续多年后
+      出现细胞变化才可能有表现。由此得到的行动结论是：风险判断依靠检测与暴露史，而不是外观、
+      对方是否"干净"或有没有不适。具体的检测地点与流程属于本地服务信息，本库不给。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - care-navigation/vaccination-infectious/std-testing-access
+      - care-navigation/sexual-reproductive-health/contraception-methods-efficacy
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          Human papillomavirus (HPV) is a common sexually transmitted infection. Almost all sexually
+          active people will be infected at some point in their lives, usually without symptoms.
+      - source: medlineplus_hpv
+        quote: >-
+          Some people get warts from certain low-risk HPV infections, but the other types (including
+          the high-risk types) have no symptoms.
+    aliases:
+      - 怎么知道对方有没有性病
+      - 无症状感染
+      - 要不要检测
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.inf.campus-cluster-onset
+    concept: care-navigation/vaccination-infectious/infectious-outbreak-campus-response
+    title: 宿舍里陆续出现相同症状意味着什么
+    predicate: precaution
+    body: >-
+      食源性与接触性传播在集体生活中的表现方式不同但判断一致：食源性疾病来得突然、持续短，
+      同一餐的人相继出现呕吐腹泻提示共同暴露；某些类型的红眼病（感染性结膜炎）本身极易传播，
+      同宿舍接连出现红眼、分泌物增多不是巧合。这类聚集起病改变了个体决策的默认值——
+      "自己扛两天"不再合适，应当日就医并把"同班同宿舍还有谁病了、一起吃过什么"说给医生。
+      是否构成需要报告的疫情由机构与疾控判断，本库不提供报告流程。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+    related_concepts:
+      - physiology-basis/immune-inflammation/common-infection-prevention
+      - nutrition-diet/food-safety/food-handling-hygiene
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_eyediseases
+        quote: >-
+          It can cause pink or red itchy eyes. Some types of pink eye can spread very easily.
+      - source: medlineplus_foodborneillness
+        quote: >-
+          Most foodborne illnesses are acute. This means that they happen suddenly and last a
+          short time.
+    aliases:
+      - 宿舍都拉肚子
+      - 红眼病传染
+      - 一起吃饭后呕吐
+      - 宿舍好几个人
+      - 在食堂吃完
+      - 陆续有人上吐下泻
+      - 一起吃饭后腹泻
+      - 有人又吐又拉
+    scenes:
+      - canteen-meal
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.hepatitis-b-vaccine
+    concept: care-navigation/vaccination-infectious/hepatitis-b-vaccine
+    title: 可用疫苗预防的性传播病毒感染只有两种
+    predicate: recommend
+    body: >-
+      来源点名得很清楚：在病毒性性传播感染里，已有安全且高效疫苗的是乙肝与 HPV 两种，这被视为 STI 预防的
+      重大进展；在"怎么降低感染风险"的清单中，"接种 HPV 与乙肝疫苗"与安全套、检测并列，属于同一层级的
+      预防手段，而不是可选项。结构性结论：乙肝属于"靠疫苗而不是靠观察行为"预防的一类，所以"我到底接种过
+      没有"是一个值得查清的问题——依据是接种记录，而不是"小时候好像打过"。本条不写针次、补种程序与
+      抗体检测安排：这些按接种门诊与校医院的口径来，库里没有对应来源。
+    safety_class: self-care
+    applicability: actionable
+    related_concepts:
+      - care-navigation/vaccination-infectious/hpv-vaccine-basics
+      - care-navigation/vaccination-infectious/std-testing-access
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_sexually_transmitted_infections_stis
+        quote: >-
+          Safe and highly effective vaccines are available for 2 viral STIs: hepatitis B and HPV.
+      - source: medlineplus_sexuallytransmittedinfections
+        quote: Getting vaccinated against HPV and hepatitis B
+    aliases:
+      - 乙肝疫苗要不要补打
+      - 性传播感染有疫苗吗
+      - 接种史不清楚怎么办
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.sti-testing-is-risk-based
+    concept: care-navigation/vaccination-infectious/std-testing-access
+    title: 要不要检测取决于风险史，不是有没有症状
+    predicate: referral
+    body: >-
+      两条规则叠在一起才是检测的正确入口。第一条：有性行为就应该和医务人员讨论自己的感染风险、以及是否
+      需要检测——因为许多 STI 通常不引起症状。第二条：针对无症状者的筛查并不是"人人按套餐做"，来源把它
+      限定在选定的优先人群与场景（风险较高的人群、部分高负担地区的青少年、孕妇等）。所以正确做法是把
+      "最近的暴露与性伴情况"讲给医生，让项目由暴露史决定，而不是自己在网上拼一张筛查清单；"完全没有
+      症状"既不能证明没有感染，也不等于不用问。去哪里检测、能否匿名属于本地服务信息，本库不列。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - care-navigation/vaccination-infectious/hiv-std-prevention-basics
+      - care-navigation/tests-interpretation/false-positive-negative-meaning
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_sexuallytransmittedinfections
+        quote: >-
+          If you are sexually active, you should talk to your health care provider about your risk for
+          STIs and whether you need to be tested.
+      - source: who_fs_sexually_transmitted_infections_stis
+        quote: STIs are often asymptomatic. When symptoms occur, they can be non-specific.
+      - source: who_fs_sexually_transmitted_infections_stis
+        quote: >-
+          Screening of asymptomatic STIs is recommended in selected priority populations and settings.
+    aliases:
+      - 要不要去做性病检测
+      - 没有症状需要查吗
+      - 检测项目怎么选
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.hiv-post-exposure-advice
+    concept: care-navigation/vaccination-infectious/post-exposure-care
+    title: 暴露后有没有得选：有，但要由临床医生决定
+    predicate: referral
+    body: >-
+      把抗病毒药用在可能接触病毒之前叫暴露前预防（PrEP），用在接触之后叫暴露后预防（PEP）；来源的表述是
+      风险较高时可以使用，并且"在考虑使用前应当寻求临床医生的建议"。因此这件事的正确入口是尽快接受一次
+      暴露评估，而不是自己搜方案：本条不提供药名、剂量、疗程与购买渠道，也不判断"算不算高危"——那需要
+      结合暴露方式与时间由专业人员评估。可以确定的只有结构：这类干预存在、以高风险暴露为对象、且需要
+      医生参与，所以"先挂号再说"优先于"先观察有没有症状"。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/vaccination-infectious/std-testing-access
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+      - care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+    related_concepts:
+      - care-navigation/vaccination-infectious/hiv-std-prevention-basics
+      - care-navigation/tests-interpretation/false-positive-negative-meaning
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_hiv_aids
+        quote: >-
+          When given before possible exposures to HIV it is called pre-exposure prophylaxis (PrEP) and
+          when given after an exposure it is called post-exposure prophylaxis (PEP). People can use
+          PrEP or PEP when the risk of contracting HIV is high; people should seek advice from a
+          clinician when thinking about using PrEP or PEP.
+    aliases:
+      - 高危行为后怎么办
+      - 暴露后预防要不要问医生
+      - 事后阻断能不能自己买
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.vax.hiv-window-period
+    concept: care-navigation/vaccination-infectious/hiv-std-prevention-basics
+    title: 阴性结果要带时间坐标：窗口期与复查
+    predicate: definition
+    body: >-
+      最常用的 HIV 检测查的是人体对病毒产生的抗体，而不是病毒本身；多数人在感染后一定时间内才产生抗体，
+      这段时间就是"窗口期"——抗体水平低到许多快速检测查不出来，但已经可能把病毒传给别人。由此得到两条
+      读结果的规则：有过高危暴露而检测阴性的人，可以在窗口期过后再测一次；把"一次阴性"直接读成"没有感染"
+      或"绝对安全"，是漏掉了检测的时间前提。这条不只适用于 HIV：任何"查的是身体反应而不是病原体本身"的
+      检测，都要先问距离暴露多久。本条不涉及自测产品与操作流程。
+    safety_class: caution
+    applicability: actionable
+    quantity:
+      value: 28
+      unit: 天
+      basis: 来源给出多数人在感染后产生抗体所需的时间上限，并对高危暴露后阴性者建议同样间隔后复测
+    related_concepts:
+      - care-navigation/tests-interpretation/false-positive-negative-meaning
+      - care-navigation/vaccination-infectious/std-testing-access
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_hiv_aids
+        quote: >-
+          In most cases, people develop antibodies to HIV within 28 days of infection.
+      - source: who_fs_hiv_aids
+        quote: >-
+          People who have had a recent high-risk exposure and test negative can have a further test
+          after 28 days.
+    aliases:
+      - 窗口期是多久
+      - HIV 一次阴性能排除吗
+      - 高危后几天可以再测
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 性与生殖健康 sexual-reproductive-health
+  - id: car.sex.consent-boundary
+    concept: care-navigation/sexual-reproductive-health/consent-boundaries
+    title: 什么构成性胁迫：以"同意"为界
+    predicate: definition
+    body: >-
+      判据不取决于关系远近，而取决于是否自愿：性暴力被定义为以胁迫手段针对他人性征实施的任何性行为、
+      获取性行为的企图或其他行为，施害者可以是任何人、发生在任何场合；亲密伴侣关系中的性行为胁迫
+      同样在定义之内。青年群体的暴力形式里也明确包含性强迫与身体攻击。因此"不愿意"与"被迫"就是
+      边界本身，与是否发生插入、是否有伤痕、双方是否认识无关。这是概念边界，不是取证或法律意见。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - mental-emotional/interpersonal-family/relationship-safety-violence
+      - mental-emotional/interpersonal-family/boundary-assertion-skills
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_violence_against_women
+        quote: >-
+          any sexual act, attempt to obtain a sexual act, or other act directed against a person’s
+          sexuality using coercion, by any person regardless of their relationship to the victim,
+          in any setting
+      - source: who_fs_youth_violence
+        quote: >-
+          It includes a range of acts including bullying, technology-facilitated violence, physical
+          fighting, sexual and physical assault, gang-related violence and homicide.
+    aliases:
+      - 性同意是什么
+      - 不愿意算不算
+      - 算不算被性侵
+      - 被强迫
+      - 强制发生关系
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.sex.survivor-care-entry
+    concept: care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+    title: 遭遇性暴力后，医疗是明确入口
+    predicate: referral
+    body: >-
+      卫生系统对性暴力的角色不只是"验伤"：被点名的服务是综合性照顾，特别是性与生殖健康服务与
+      心理健康服务，并配合向司法、社会服务与儿童保护机构的协调与转介（survivor-care）。
+      对提问者的意义是：难以启齿的健康问题（性行为相关的疼痛、出血、妊娠担忧、感染担忧）
+      有正当的就诊理由，不需要"先证明发生了什么"。本库不提供本地机构名单；
+      具体用药与时限（如阻断与紧急避孕）属于医生判断，需要尽快面诊。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/visit-preparation/confidentiality-in-clinic
+    related_concepts:
+      - mental-emotional/interpersonal-family/relationship-safety-violence
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_violence_against_women
+        quote: >-
+          provide comprehensive services, particularly sexual and reproductive health and mental
+          health care, and train health workers to provide survivor-care
+      - source: who_fs_violence_against_women
+        quote: >-
+          support coordination and referrals between health and, justice, social services, and child
+          protection services
+    aliases:
+      - 被性侵后去医院
+      - 难以启齿的问题问谁
+      - 匿名咨询
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.sex.condom-not-absolute
+    concept: care-navigation/sexual-reproductive-health/contraception-methods-efficacy
+    title: 安全套的保护上限取决于正确使用与覆盖范围
+    predicate: comparison
+    body: >-
+      "戴了就一定安全"不成立：正确使用乳胶安全套能大幅降低、但不能完全消除 HPV 的获得或传播风险；
+      原因之一是它没有覆盖全部生殖器皮肤。反过来，"安全套太麻烦所以用安全期或体外"也不是等价替换——
+      安全套同时是来源明确点名的 HPV 预防措施之一。本库不给出具体失败率数字（缺少本地统计来源），
+      给的是判据：需要同时避孕与降低感染风险时，屏障方法是唯一一类两者都做的手段。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - care-navigation/vaccination-infectious/hiv-std-prevention-basics
+      - care-navigation/sexual-reproductive-health/emergency-contraception-window
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_hpv
+        quote: >-
+          Correct usage of latex condoms greatly reduces, but does not completely eliminate, the
+          risk of catching or spreading HPV.
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          Using condoms during sex is an important way to prevent HPV infection.
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: >-
+          Condoms help prevent HPV but do not offer total protection because they do not cover all
+          the genital skin.
+    aliases:
+      - 安全套靠谱吗
+      - 体外安全吗
+      - 会不会怀孕
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.sex.emergency-contraception-window
+    concept: care-navigation/sexual-reproductive-health/emergency-contraception-window
+    title: 紧急避孕是补救措施，而且有时间窗
+    predicate: recommend
+    body: >-
+      先说定位：紧急避孕不是常规避孕方式，它用在无保护性行为之后，或安全套破裂这类避孕失败之后。再说
+      时间：来源给的时间窗是无保护性行为后 120 小时以内，并要求"越早使用越好"；同一来源还给出器械途径的
+      窗口——在 120 小时内放置含铜宫内节育器的避孕有效率超过九成九，属于这一类里最高的一档，但它需要
+      由医务人员操作。可执行的结论只有两条：一是"先等等看"不是策略，越早联系专业入口越好；二是选口服
+      还是放置、能不能用，需要医生或药师判断，本库不写药名、剂量与购买步骤。校内实际渠道属于本地服务信息。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    quantity:
+      value: 120
+      unit: 小时
+      basis: 来源对口服紧急避孕药与含铜宫内节育器放置给出的共同时间窗（均相对于无保护性行为）
+      comparison: 以内
+    related_concepts:
+      - care-navigation/sexual-reproductive-health/contraception-methods-efficacy
+      - care-navigation/medicine-self-care/self-medication-scope
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_birthcontrol
+        quote: >-
+          Emergency contraception is not a regular method of birth control. But it can be used to
+          prevent pregnancy after unprotected intercourse or if a condom breaks.
+      - source: who_fs_emergency_contraception
+        quote: >-
+          ECPs with UPA, ECPs with LNG or COCs should be taken as early as possible after unprotected
+          intercourse, within 120 hours.
+      - source: who_fs_emergency_contraception
+        quote: >-
+          When inserted within 120 hours of unprotected intercourse, a copper-bearing IUD is more than
+          99% effective in preventing pregnancy.
+    aliases:
+      - 事后避孕药有用吗
+      - 安全套破了怎么办
+      - 紧急避孕多久内有效
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.sex.menstrual-symptoms-are-valid-reasons
+    concept: care-navigation/sexual-reproductive-health/menstrual-irregularity-causes
+    title: 月经的异常表现本身就是一个正当的就诊理由
+    predicate: referral
+    body: >-
+      来源把"不可预测、稀少、非常疼痛、量大，或伴随明显情绪与其他症状、干扰日常活动"的出血列为可能提示
+      底层健康问题的表现，并点名了几类需要排除的情况（内异症、腺肌症、肌瘤、凝血障碍、以多囊卵巢综合征
+      为代表的代谢与内分泌问题、PMS/PMDD、卵巢功能提前下降）。更关键的是态度层面：WHO 明确说这些困扰
+      值得被健康与照护工作者听取并评估，也明确把疼痛、大量出血、抑郁或焦虑情绪、月经缺失或稀少列为
+      寻求医疗的理由。同时要有心理准备——并非所有医护都受过月经健康训练，被轻描淡写时应当把症状对功能
+      的影响讲得更具体，而不是就此得出"没什么"的结论。本条不做诊断，也不给用药方案。
+    safety_class: caution
+    applicability: actionable
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/visit-preparation/symptom-description-structure
+    related_concepts:
+      - physiology-basis/endocrine-reproductive/menstrual-cycle-physiology
+      - care-navigation/sexual-reproductive-health/dysmenorrhoea-management
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_menstrual_health
+        quote: >-
+          Menstrual bleeding that is unpredictable, infrequent, very painful, heavy, and/or which occurs
+          with upsetting mood changes or other symptoms that disrupt normal activities, could suggest an
+          underlying health condition such as
+      - source: who_fs_menstrual_health
+        quote: >-
+          Concerns about menstruation deserve to be heard and evaluated by health and care workers
+          because they can greatly reduce quality of life and increase the risk of long-term illness.
+      - source: who_fs_menstrual_health
+        quote: >-
+          inform them that worrisome symptoms such as pain, heavy bleeding, depressed or anxious mood,
+          and absent or infrequent menstruation are valid reasons to seek health care;
+    aliases:
+      - 月经推迟要不要看医生
+      - 经期紊乱可能是什么原因
+      - 月经量多要查吗
+    audience:
+      sex: female
+      cycle_phase: menstruation
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.sex.dysmenorrhoea-is-manageable
+    concept: care-navigation/sexual-reproductive-health/dysmenorrhoea-management
+    title: 痛经很常见，但"常见"不等于只能忍
+    predicate: myth_buster
+    body: >-
+      术语上，dysmenorrhea 指的是伴随严重痉挛的经期疼痛，而来源给出的比例说明它并不罕见——超过三分之二
+      来月经的人会有经期疼痛，少数人的疼痛非常剧烈，甚至不出血时也会发生。但"很多人都有"从来不是"只能
+      忍着"的理由：来源的说法是，多数人的经期疼痛可以用止痛药与其他方法（比如热水袋或热敷垫）管理。
+      因此合理的期望是"把疼痛控制到不影响上课与睡眠"，而不是"忍过去就好"。本条不指定药名与剂量——
+      解热镇痛药的一般边界与"不能用止痛药压掉红旗信号"这条限制同样适用；疼痛模式明显改变、止痛无效、
+      或经量与周期同时异常时，按月经异常的理由去就诊。
+    safety_class: caution
+    applicability: actionable
+    quantity:
+      value: 66
+      unit: "%"
+      basis: 来源表述为"超过 2 out of 3"，即三分之二以上的来月经者经历经期疼痛
+      comparison: 超过
+    related_concepts:
+      - care-navigation/medicine-self-care/otc-analgesic-antipyretic
+      - care-navigation/sexual-reproductive-health/menstrual-irregularity-causes
+      - physiology-basis/endocrine-reproductive/menstrual-cycle-physiology
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_menstruation
+        quote: Dysmenorrhea refers to painful periods that may include severe cramps.
+      - source: who_fs_menstrual_health
+        quote: While more than 2 out of 3 people who menstruate experience menstrual pain
+      - source: who_fs_menstrual_health
+        quote: >-
+          it is often manageable with pain medicines and other therapies such as a hot water bottle or
+          heat pads.
+    aliases:
+      - 痛经怎么办
+      - 痛经要忍吗
+      - 痛经能不能吃止痛药
+    audience:
+      sex: female
+      cycle_phase: dysmenorrhoea
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.sex.pregnancy-support-entry
+    concept: care-navigation/sexual-reproductive-health/pregnancy-options-support
+    title: 意外妊娠时，被认真对待是可以要求的
+    predicate: expectation
+    body: >-
+      来源指出，即使医疗资源并不短缺，青少年获得的临床照护质量与人际支持也低于成年女性——也就是说
+      "被敷衍、被评判"是可预期的风险，是服务的问题，不是来访者该接受的条件。因此第一条是：可以、也应当
+      要求适龄、保密、不带评判的沟通。第二条是结构：确认妊娠与之后的照护在医学上是连续过程（产检同时
+      监测本人的健康与妊娠状态），所以无论最终如何选择，尽早获得一次专业评估都不属于"决定之后才需要"的
+      步骤。本条不提供任何自行处置的方法、药物或流程细节；涉及胁迫或性的暴力时，走对应的求助入口。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/sexual-reproductive-health/sexual-health-question-clarity
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    related_concepts:
+      - care-navigation/sexual-reproductive-health/consent-boundaries
+      - physiology-basis/endocrine-reproductive/sex-hormones
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_adolescent_pregnancy
+        quote: >-
+          Even where access is not limited, adolescents appear to receive a lower quality of both
+          clinical care and interpersonal support than adult women do.
+      - source: medlineplus_pregnancy
+        quote: >-
+          During prenatal care visits your provider checks your health and carefully monitors your
+          pregnancy until you deliver a healthy baby.
+    aliases:
+      - 意外怀孕先做什么
+      - 检查会不会被骂
+      - 怀孕咨询找谁
+    audience:
+      sex: female
+      pregnancy: pregnant
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 隐私与同意 consent-privacy
+  - id: car.privacy.sensitive-records
+    concept: care-navigation/consent-privacy/sensitive-record-handling
+    title: 咨询与就诊记录属于必须问清的敏感信息
+    predicate: precaution
+    body: >-
+      心理健康会谈的内容是"高度私人"的，因此保密问题应当在开始之前而不是事后才问：是否保密、
+      如何保证、有什么限制。这条同样适用于你自己保存的记录（情绪日记、就诊单、检查结果）：
+      判断依据是"谁会看到"，而不是"我设了密码"。本库不对数据保留、导出与被模型读取的规则下结论，
+      这些属于产品与合规层面的说明，需要在应用内明确告知；知识层面只承担一件事：
+      敏感记录应该被当作需要授权才能共享的东西。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - care-navigation/visit-preparation/confidentiality-in-clinic
+      - care-navigation/emergency-crisis-lines/confidentiality-exception-rules
+      - mental-emotional/digital-mental-health/chatbot-app-boundaries
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_psychotherapies
+        quote: >-
+          Are meetings confidential? How is confidentiality assured? Are there limits to confidentiality?
+      - source: nimh_psychotherapies
+        quote: >-
+          Discussions in therapy are deeply personal, and it’s important that you feel comfortable
+          with the therapist and have confidence in their expertise.
+    aliases:
+      - 咨询记录保密吗
+      - 敏感记录怎么放
+      - 病历给别人看
+      - 说的话会不会传出去
+      - 记录会不会给家长看
+      - 记录会被谁看到
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 费用与资源 insurance-access
+  - id: car.access.cost-should-not-block-care
+    concept: care-navigation/insurance-access/counselling-costs-options
+    title: 费用是首诊前该问清的正常问题
+    predicate: definition
+    body: >-
+      两件事同时成立：许多精神健康问题可以以相对低的成本被有效治疗，但卫生系统资源不足、
+      治疗缺口在世界各地都很宽——所以"一直没被治好"更多是可及性问题，而不是"你的情况没救"。
+      费用属于可以在预约前直接问的问题（是否接受某种保险、一次治疗多少钱），不必等到崩溃才问。
+      本库不提供报销比例、价格表与免费渠道清单：这些依赖本地政策与学期安排，需要向学校资助部门、
+      校医院或心理中心当面确认。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - care-navigation/insurance-access/campus-health-resources-map
+      - care-navigation/insurance-access/financial-hardship-support-channel
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          Many mental health conditions can be effectively treated at relatively low cost, yet
+          health systems remain significantly under-resourced and treatment gaps are wide all over
+          the world.
+      - source: nimh_find_help
+        quote: How much will treatment cost?
+      - source: nimh_find_help
+        quote: Preparing a list of questions can help you decide if a potential provider is a good fit for you.
+    aliases:
+      - 心理咨询多少钱
+      - 太贵了怎么办
+      - 有没有免费心理咨询
+      - 报销比例
+      - 门诊报销
+      - 多少钱一次
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.access.campus-resource-entry
+    concept: care-navigation/insurance-access/campus-health-resources-map
+    title: 校园健康与心理服务在服务体系里的位置
+    predicate: definition
+    body: >-
+      学校场景不是"额外选项"：WHO 描述的精神卫生服务网络里，学校健康项目属于与健康服务之外的
+      支持场景之一，与学生应当能通过学校健康中心或同伴支持获得服务这一表述一致。
+      可用的结构性结论是：校园渠道负责识别、初步支持与转介，而不是负责全部治疗；
+      它不能提供精神科处方或住院评估时，正确的下一步是外部医疗入口。本库不列具体地址、
+      开放时间或部门名称——这些应以学校当期公布为准，建议每学期确认一次。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          mental health support in non-health settings, including child protection services,
+          school health programmes, and prisons
+      - source: nimh_find_help
+        quote: >-
+          If you’re a student, you may have access to mental health services and support through
+          your school’s health center or peer support groups.
+    aliases:
+      - 学校心理中心有什么用
+      - 校园健康资源
+      - 校医院能看什么
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 慢性病 chronic-conditions
+  - id: car.chronic.anaphylaxis-emergency
+    concept: care-navigation/chronic-conditions/allergy-anaphylaxis-emergency
+    title: 过敏性休克是急症，且常从"轻一点"开始
+    predicate: red_flag
+    body: >-
+      食物过敏可能只是皮疹或口唇发麻，但严重时会走向气道变窄、喉部肿胀导致呼吸困难、
+      血压骤降与意识丧失，这是医疗急症。关键的判断点是时间演化：严重反应可以先以较轻的症状开始，
+      然后在短时间内变重。所以"只是嘴巴有点麻"出现在已知过敏原暴露之后，
+      属于要立刻准备急救路径的情况，不是观察等它退的情况。本条不提供号码与用药剂量。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/when-to-seek-care/urgent-emergency-signs
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+    related_concepts:
+      - nutrition-diet/special-diets/allergy-management-campus
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_foodallergy
+        quote: >-
+          In rare cases, a food allergy can cause a life-threatening reaction called
+      - source: medlineplus_foodallergy
+        quote: >-
+          It may start out with some milder symptoms, but then it becomes more serious.
+      - source: medlineplus_foodallergy
+        quote: Severe trouble breathing because of swelling in the throat
+      - source: medlineplus_foodallergy
+        quote: This is a medical emergency.
+    aliases:
+      - 过敏性休克
+      - 吃完呼吸困难
+      - 全身肿了
+      - 喉咙发紧
+      - 呼吸不畅
+      - 身上有点痒
+      - 痒过一次
+      - 吃海鲜过敏
+    scenes:
+      - canteen-meal
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+    note: >-
+      引文止于 "a life-threatening reaction called" 之后，是因为抽取正文中该术语被链接锚点单独断开；
+      编译器按归一化子串匹配，此处不跨标点拼接。
+
+  - id: car.chronic.epi-is-prescribed
+    concept: care-navigation/chronic-conditions/allergy-anaphylaxis-emergency
+    title: 急救肾上腺素是处方决定，随身携带是配套要求
+    predicate: recommend
+    body: >-
+      肾上腺素是治疗严重过敏反应的药物，由医生决定是否给你开自动注射器；一旦处方给你，
+      要求是学会如何使用并且随身携带。校园含义很具体：这是"个人装备 + 他人知情"的组合——
+      同宿舍与常一起活动的人需要知道它在哪、怎么用，而不是只在你自己身上。
+      本条不给剂量与操作步骤，那属于处方教育与培训的范畴。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/chronic-conditions/allergy-anaphylaxis-emergency
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_foodallergy
+        quote: >-
+          Epinephrine, a medicine to treat anaphylaxis. Your provider may give you a prescription
+          for an epinephrine auto-injector.
+      - source: medlineplus_foodallergy
+        quote: >-
+          If you have been prescribed one, it's important to learn how to use it and to carry it
+          with you at all times.
+    aliases:
+      - 肾上腺素笔
+      - 过敏急救针
+      - 要不要带急救针
+      - 急救针要不要随身带
+      - 严重过敏要不要打急救针
+      - 医生开的急救针
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.chronic.allergy-vs-intolerance
+    concept: care-navigation/chronic-conditions/allergy-anaphylaxis-emergency
+    title: 食物过敏与不耐受不是一回事
+    predicate: myth_buster
+    body: >-
+      过敏是免疫系统把某种食物误判为有害；不耐受也会出现症状，但通常是腹胀、产气这类消化表现，
+      并且不是免疫反应。这个区别决定风险等级：过敏存在"再次暴露可出现全身反应"的可能，
+      因此管理原则不同——目前没有根治办法，预防反应的唯一办法是不吃该食物。
+      所以"我喝牛奶不舒服"不能自动升级成"牛奶过敏"，反过来"只是不耐受"也不该被用来解释
+      出现呼吸道或肿胀症状的情况。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - nutrition-diet/special-diets/allergy-management-campus
+      - physiology-basis/gastrointestinal/digestion-absorption
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_foodallergy
+        quote: >-
+          A food intolerance is different than a food allergy. If you have a food intolerance,
+          you also have symptoms when you eat that food.
+      - source: medlineplus_foodallergy
+        quote: >-
+          But these are typically just digestive symptoms such as bloating
+      - source: medlineplus_foodallergy
+        quote: >-
+          There is no cure for food allergies. The only way to prevent a reaction is to avoid
+          eating the food that you are allergic to.
+      - source: medlineplus_foodallergy
+        quote: >-
+          But if you have a food allergy, your immune system mistakenly reacts to certain foods as
+          if they were harmful.
+    aliases:
+      - 乳糖不耐和过敏
+      - 是不是过敏
+      - 食物过敏怎么办
+    scenes:
+      - canteen-meal
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.chronic.type1-needs-daily-insulin
+    concept: care-navigation/chronic-conditions/type1-diabetes-college-life
+    title: 1 型糖尿病不是可以自行调整的生活方式病
+    predicate: definition
+    body: >-
+      1 型糖尿病的特征是胰岛素生成不足，需要每天给予胰岛素，患者依赖注射胰岛素才能存活；
+      它的病因未知，也没有已知的预防方法。这三点决定了校园生活的边界：不能自行停药或跳过，
+      不能靠"少吃点"替代，也不能被解释成"吃出来的病"。作息混乱、饮食不规律与饮酒会让血糖管理
+      更困难，但管理方案属于医疗决定；同时血糖异常的处理需要医生评估，而不是自我诊断。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+    related_concepts:
+      - physiology-basis/endocrine-reproductive/glucose-insulin
+      - care-navigation/tests-interpretation/single-value-vs-trend
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: who_fs_diabetes
+        quote: >-
+          Type 1 diabetes (previously known as insulin-dependent, juvenile or childhood-onset) is
+          characterized by deficient insulin production and requires daily administration of insulin.
+      - source: who_fs_diabetes
+        quote: People with type 1 diabetes need insulin injections for survival.
+      - source: who_fs_diabetes
+        quote: Neither its cause nor the means to prevent it are known.
+    aliases:
+      - 一型糖尿病
+      - 胰岛素能停吗
+      - 糖尿病学生
+    audience:
+      condition: diabetes
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.chronic.adhd-is-not-laziness
+    concept: care-navigation/chronic-conditions/adhd-accommodation-clarification
+    title: 注意缺陷不是"不自律"，未处理还会连带风险
+    predicate: risk_factor
+    body: >-
+      把注意力问题解释成意志力不足，既不利于学业也不利于健康：来源把"未经处理的精神健康问题"
+      （举例包含抑郁、焦虑与注意缺陷/多动障碍）列为更容易出现物质使用问题的情况，机制上是
+      药物使用与精神健康问题作用于相同的脑区，而且有些人是为了"感觉好一点"才开始用。
+      因此学业上的注意力困难应当走评估与支持的渠道，而不是自我批评；是否需要用药、
+      以及学业支持的申请方式，分别属于医疗与校内流程，本库不给流程细节。
+    safety_class: informational
+    applicability: background
+    related_concepts:
+      - care-navigation/visit-preparation/department-selection
+      - mental-emotional/motivation-procrastination/task-initiation-strategies
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_druguseandaddiction
+        quote: >-
+          People who have untreated mental health problems
+      - source: medlineplus_druguseandaddiction
+        quote: >-
+          This can happen because drug use and mental health problems affect the same parts of the
+          brain.
+      - source: medlineplus_druguseandaddiction
+        quote: Also, people with these problems may use drugs to try to feel better.
+    aliases:
+      - ADHD怎么办
+      - 注意力不集中是不是病
+      - 学习支持
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.chronic.injury-adapted-training
+    concept: care-navigation/chronic-conditions/injury-adapted-training
+    title: 受伤后"练什么"要重新决定，而不是照原计划硬撑
+    predicate: recommend
+    body: >-
+      运动损伤处理的第一步很朴素：受了伤就停止该项活动。但"停止"不等于"整段时间不动"，替代训练怎么排
+      不属于自评范围——来源的说法是，开始之前先与医务人员确认，尤其是当你移动或平衡有困难、或担心运动
+      对你不安全时；由他们按你当前的体能与健康状况选择合适的活动类型与量。校园里的两个典型误判：一是
+      用止痛药把疼痛压下去再上场（疼痛是提示，不是干扰），二是体测或比赛临近就自行恢复原负荷。另外，
+      热身与拉伸不足本身就是损伤的常见原因之一，所以恢复期的方案里应当包含这一层。本条不给具体康复动作、
+      负荷与时间表示。
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - physical-activity/injury-recovery/return-to-activity-after-injury
+      - physical-activity/injury-recovery/red-flags-exercise-cessation
+      - care-navigation/medicine-self-care/otc-analgesic-antipyretic
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_sportsinjuries
+        quote: If you get hurt, stop playing.
+      - source: medlineplus_sportsinjuries
+        quote: Not warming up or stretching enough can also lead to injuries.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Before you start, check with your health care provider, especially if you have trouble moving,
+          balancing, or worry that exercise might not be safe for you.
+      - source: medlineplus_exerciseandphysicalfitness
+        quote: >-
+          Your provider can help you choose the best type or amount of activity for you based on your
+          fitness level and health.
+    aliases:
+      - 受伤了还能练什么
+      - 崴脚后要不要完全不动
+      - 崴脚肿了
+      - 带着伤跑步行不行
+    scenes:
+      - gym-training
+      - sports-meet
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  # ---------------------------------------------------------------- 检查与指标解读 tests-interpretation
+  - id: car.tests.reference-range-meaning
+    concept: care-navigation/tests-interpretation/reference-range-definition
+    title: 参考区间不是"正常/异常"的判决书
+    predicate: definition
+    body: >-
+      参考区间是人群尺度的描述，不是个体诊断：同一份化验单上"最合适的数字"因人而异，
+      取决于年龄、种族、血压、体重与家族史。以糖化血红蛋白为例，低于 5.7% 为正常、
+      5.7%~6.4% 为糖尿病前期（此时可能需要每年复查）、6.5% 以上提示 2 型糖尿病——
+      区间边界给出的是行动方向（复查、评估），不是"你有没有病"的结论。超出一点就焦虑
+      与低于边界就放心，是同一种误读。
+    quantity:
+      low: 5.7
+      high: 6.4
+      unit: "%"
+      basis: 糖化血红蛋白 A1C 的糖尿病前期区间；正常为低于 5.7%，高于 6.5% 提示 2 型糖尿病
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - physiology-basis/clinical-metrics/glucose-hba1c-metric
+      - physiology-basis/clinical-metrics/lipid-panel-metric
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: medlineplus_cholesterollevelswhatyouneedtoknow
+        quote: >-
+          The numbers that are best for you may depend on your age, race, blood pressure, weight,
+          family history, and more.
+      - source: medlineplus_a1c
+        quote: A normal A1C level is below 5.7%
+      - source: medlineplus_a1c
+        quote: >-
+          Prediabetes is between 5.7 to 6.4%. Having prediabetes is a risk factor for getting type
+          2 diabetes.
+    aliases:
+      - 超出参考范围一点
+      - 正常值怎么定
+      - 指标异常要紧吗
+      - 多少算正常
+      - 参考区间
+      - 数值怎么看
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.tests.two-readings-not-one
+    concept: care-navigation/tests-interpretation/single-value-vs-trend
+    title: 一次读数不能定性：诊断需要重复测量与时间窗口
+    predicate: recommend
+    body: >-
+      高血压的诊断要求在两个不同日子测量、两次的收缩压读数都达到或超过 140 mmHg，
+      和/或舒张压都达到或超过 90 mmHg；糖化血红蛋白反映的是过去 3 个月的平均血糖，
+      已经确诊糖尿病的人至少每半年查一次。两条来源指向同一个规则：单次读数与长期水平
+      之间隔着"重复"和"时间窗"，凭一次数据做自我诊断或自我安慰都不成立。
+    quantity:
+      value: 140
+      unit: "mmHg"
+      basis: 收缩压诊断阈值；要求不同两天测量均达到，和/或舒张压两天均达到 90 mmHg
+      comparison: 达到或超过
+    safety_class: caution
+    applicability: actionable
+    related_concepts:
+      - physiology-basis/clinical-metrics/blood-pressure-metric
+      - physiology-basis/measurement-methods/variability-interpretation
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: who_fs_hypertension
+        quote: >-
+          Hypertension is diagnosed if, when it is measured on two different days, the systolic
+          blood pressure readings on both days is ≥140 mmHg and/or the diastolic blood pressure
+          readings on both days is ≥90 mmHg.
+      - source: medlineplus_a1c
+        quote: >-
+          It measures your average blood glucose
+      - source: medlineplus_a1c
+        quote: If you have diabetes, you should have the A1C test at least twice a year.
+    aliases:
+      - 一次血压高算高血压吗
+      - 复查几次
+      - 看趋势还是看单点
+      - 血压测出来一百八
+      - 单次读数不算数
+      - 复测几次才能定
+      - 不同两天测两次
+      - 血压一次高行不行
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.tests.home-device-limits
+    concept: care-navigation/tests-interpretation/at-home-device-limits
+    title: 家用设备与自测：能监测，不能替代评估
+    predicate: comparison
+    body: >-
+      可穿戴与家用设备提供的是趋势，不是诊断。三个来源同一方向的表述：自动设备测血压是可以自己做的，
+      但由专业人员评估风险与相关情况仍然重要；糖化血红蛋白与糖尿病人每天做的血糖检查是不同的检查；
+      家用血糖自测不能替代用来确诊的那类检测。因此手环的血氧、体脂、心率数据可以用来观察变化，
+      涉及诊断与用药决定的数字必须由专业测量与医生解读支持。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - physiology-basis/measurement-methods/self-measurement-technique
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_hypertension
+        quote: >-
+          Although individuals can measure their own blood pressure using automated devices,
+          an evaluation by a health professional is important for assessment of risk and associated conditions.
+      - source: medlineplus_a1c
+        quote: >-
+          This test is different from the blood sugar checks that people with diabetes do every day.
+    aliases:
+      - 手环血氧准吗
+      - 家用血压计准不准
+      - 体脂秤误差
+      - 手环测睡眠
+      - 睡眠监测准不准
+      - 怎么测出深浅睡
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.tests.doctor-review-required
+    concept: care-navigation/tests-interpretation/doctor-review-required
+    title: 哪些结果必须交给医生判断
+    predicate: referral
+    body: >-
+      三类专业判断不可自行替代：诊断性结论——医生可能单独用 A1C，也可能与其他糖尿病检查结合才能
+      下诊断；早期无症状疾病——部分眼病没有症状却可能导致永久视力丧失，只有散瞳检查能在早期发现；
+      以及"便宜的检测"层面，早期发现靠的是血糖检测这类相对低成本检查，但检查项目的选择与解读
+      仍需专业人员。规则化的说法是：只要结果指向"要不要治疗/要不要用药"，就不能由自评决定。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/campus-clinic-referral
+      - care-navigation/when-to-seek-care/same-day-visit-signs
+      - care-navigation/screening-prevention/vision-hearing-screening
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    citations:
+      - source: medlineplus_a1c
+        quote: >-
+          Doctors may use the A1C alone or in combination with other diabetes tests to make a diagnosis.
+      - source: medlineplus_eyediseases
+        quote: >-
+          Some eye conditions and diseases do not always have symptoms. Early detection through a
+          comprehensive dilated eye exam could help your eye care provider detect diseases in the
+          early stages.
+      - source: who_fs_diabetes
+        quote: >-
+          Early diagnosis can be accomplished through relatively inexpensive testing of blood glucose.
+    aliases:
+      - 哪些结果要给医生看
+      - 自己能判断化验单吗
+      - 检查异常要不要就诊
+      - 别拖着不看
+      - 化验单要不要给医生看
+      - 检查结果谁来解读
+      - 拖着自己看化验单
+      - 资料要带哪些给医生
+      - 带什么检查结果给医生
+      - 报告自己看还是给医生
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: car.tests.screening-positive-meaning
+    concept: care-navigation/tests-interpretation/false-positive-negative-meaning
+    title: 筛查阳性说明的是"需要随访"，不是"已经得病"
+    predicate: myth_buster
+    body: >-
+      以 HPV 为例：九成感染者身体可自行控制感染，感染本身通常没有症状；筛查的目的不是"查有没有病毒"，
+      而是发现可能发展成癌的癌前细胞变化。因此阳性筛查结果的定义是下一步——由医务人员查看宫颈
+      是否已出现癌前病变并处理。反过来，阴性也只说明这次没发现问题。把筛查结果直接读成确诊，
+      是把概率流程当成二元判决，这正是学生最容易在化验单上犯的错。
+    safety_class: informational
+    applicability: actionable
+    related_concepts:
+      - care-navigation/vaccination-infectious/hpv-vaccine-basics
+      - care-navigation/tests-interpretation/doctor-review-required
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: who_fs_human_papilloma_virus_and_cancer
+        quote: In 90% of people the body controls the infection by itself.
+      - source: who_fs_cervical_cancer
+        quote: >-
+          After a positive screen, a health-care provider can look for changes on the cervix (such as
+          precancers) which may develop into cervical cancer if left untreated.
+      - source: medlineplus_hpv
+        quote: >-
+          Screening can prevent cancer by finding out if you need treatment for changes that might
+          happen before cancer, called precancer.
+    aliases:
+      - 筛查阳性是不是癌
+      - HPV阳性怎么办
+      - 假阳性
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

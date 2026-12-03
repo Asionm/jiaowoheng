@@ -1,0 +1,66 @@
+[[TOP]]
+1. Sports Med. 2023 Dec;53(Suppl 1):85-96. doi: 10.1007/s40279-023-01938-6. Epub 
+2023 Oct 7.
+
+A Perspective on High-Intensity Interval Training for Performance and Health.
+
+Coates AM(1), Joyner MJ(2), Little JP(3), Jones AM(4), Gibala MJ(5).
+
+Author information:
+(1)Department of Kinesiology, McMaster University, 1280 Main St West, Hamilton, 
+ON, L8S 4K1, Canada.
+(2)Department of Anesthesiology and Perioperative Medicine, Mayo Clinic, 
+Rochester, MN, USA.
+(3)School of Health and Exercise Sciences, University of British Columbia, 
+Kelowna, BC, Canada.
+(4)Sport and Health Sciences, University of Exeter, Exeter, UK.
+(5)Department of Kinesiology, McMaster University, 1280 Main St West, Hamilton, 
+ON, L8S 4K1, Canada. gibalam@mcmaster.ca.
+
+Interval training is a simple concept that refers to repeated bouts of 
+relatively hard work interspersed with recovery periods of easier work or rest. 
+The method has been used by high-level athletes for over a century to improve 
+performance in endurance-type sports and events such as middle- and 
+long-distance running. The concept of interval training to improve health, 
+including in a rehabilitative context or when practiced by individuals who are 
+relatively inactive or deconditioned, has also been advanced for decades. An 
+important issue that affects the interpretation and application of interval 
+training is the lack of standardized terminology. This particularly relates to 
+the classification of intensity. There is no common definition of the term 
+"high-intensity interval training" (HIIT) despite its widespread use. We contend 
+that in a performance context, HIIT can be characterized as intermittent 
+exercise bouts performed above the heavy-intensity domain. This categorization 
+of HIIT is primarily encompassed by the severe-intensity domain. It is 
+demarcated by indicators that principally include the critical power or critical 
+speed, or other indices, including the second lactate threshold, maximal lactate 
+steady state, or lactate turnpoint. In a health context, we contend that HIIT 
+can be characterized as intermittent exercise bouts performed above moderate 
+intensity. This categorization of HIIT is primarily encompassed by the 
+classification of vigorous intensity. It is demarcated by various indicators 
+related to perceived exertion, oxygen uptake, or heart rate as defined in 
+authoritative public health and exercise prescription guidelines. A particularly 
+intense variant of HIIT commonly termed "sprint interval training" can be 
+distinguished as repeated bouts performed with near-maximal to "all out" effort. 
+This characterization coincides with the highest intensity classification 
+identified in training zone models or exercise prescription guidelines, 
+including the extreme-intensity domain, anaerobic speed reserve, or near-maximal 
+to maximal intensity classification. HIIT is considered an essential training 
+component for the enhancement of athletic performance, but the optimal intensity 
+distribution and specific HIIT prescription for endurance athletes is unclear. 
+HIIT is also a viable method to improve cardiorespiratory fitness and other 
+health-related indices in people who are insufficiently active, including those 
+with cardiometabolic diseases. Research is needed to clarify responses to 
+different HIIT strategies using robust study designs that employ best practices. 
+We offer a perspective on the topic of HIIT for performance and health, 
+including a conceptual framework that builds on the work of others and outlines 
+how the method can be defined and operationalized within each context.
+
+© 2023. The Author(s).
+
+DOI: 10.1007/s40279-023-01938-6
+PMCID: PMC10721680
+PMID: 37804419 [Indexed for MEDLINE]
+
+Conflict of interest statement: Alexandra M. Coates, Michael J. Joyner, Jonathan 
+P. Little, Andrew M. Jones, and Martin J. Gibala declare that they have no 
+conflicts of interest with the content of this article.

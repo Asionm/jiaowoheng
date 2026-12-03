@@ -1,0 +1,18 @@
+{
+  "name": "交我衡",
+  "short_name": "交我衡",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f8faf6",
+  "theme_color": "#285d4b",
+  "description": "个人学习与健康生活助手",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "brand.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

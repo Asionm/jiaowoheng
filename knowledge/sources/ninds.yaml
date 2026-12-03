@@ -1,0 +1,27 @@
+schema: jwh-knowledge-sources/1
+publisher: National Institute of Neurological Disorders and Stroke (NINDS)
+publisher_slug: ninds
+license: Work of the U.S. federal government (NIH/HHS); not subject to copyright in the United States. NIH content
+  may be freely reused; attribution to the source institute requested.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: ninds_health_information_disorders_narcolepsy
+  title: narcolepsy - National Institute of Neurological Disorders and Stroke
+  url: https://www.ninds.nih.gov/health-information/disorders/narcolepsy
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - sleep
+  raw: knowledge/raw/2026-11/ninds_health_information_disorders_narcolepsy.html
+  extracted: knowledge/extracted/2026-11/ninds_health_information_disorders_narcolepsy.txt
+- id: ninds_health_information_disorders_restless_legs_syndrome
+  title: restless legs syndrome - National Institute of Neurological Disorders and Stroke
+  url: https://www.ninds.nih.gov/health-information/disorders/restless-legs-syndrome
+  evidence_class: authoritative-website
+  credibility_tier: 1
+  topics:
+  - sleep
+  raw: knowledge/raw/2026-11/ninds_health_information_disorders_restless_legs_syndrome.html
+  extracted: knowledge/extracted/2026-11/ninds_health_information_disorders_restless_legs_syndrome.txt

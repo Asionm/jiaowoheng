@@ -1,0 +1,428 @@
+# nutrition-diet 检索评测标注：口径见 knowledge/CORPUS-AUTHORING.md 与 docs/11-knowledge-system.md §12。
+# 本域是"数字类"提问最集中的地方（上限、需要量、几克），所以 expect_any 常常同时列出
+# 数值条目与它的边界条目：只给数字不给"这个数字是谁定的"，等于把推荐量说成个体处方。
+cases:
+  - case_id: eval-nut-001
+    query: 健康饮食到底该怎么安排，有没有一个通用的结构
+    expect_any:
+      - nut.pattern.variety-foundation
+      - nut.china.guidelines-eight
+    min_hits: 2
+    tags: [pattern, guidelines]
+    note: 要落在膳食结构与官方准则上，不是零散的"多吃蔬菜"。
+
+  - case_id: eval-nut-002
+    query: 我每天少喝一瓶饮料，体重却一点没掉，能量平衡不是这样算的吗
+    expect_any:
+      - nut.energy-balance.direction
+      - nut.energy-balance.deficit-required
+      - phys.energy.tdee-composition
+    min_hits: 3
+    tags: [energy-balance, mechanism]
+
+  - case_id: eval-nut-003
+    query: 只晚饭不吃行不行，这样算减脂吗
+    expect_any:
+      - nut.energy-balance.deficit-required
+      - nut.energy-balance.direction
+    min_hits: 2
+    tags: [weight-cutting]
+    note: 关键在"摄入低于消耗"，不是某一餐的取舍。
+
+  - case_id: eval-nut-004
+    query: 一天游离糖上限是多少，一杯奶茶是不是就超了
+    expect_any:
+      - nut.sugar.free-sugars-limit
+    min_hits: 1
+    tags: [sugar, limit]
+
+  - case_id: eval-nut-005
+    query: 配料表上的反式脂肪和饱和脂肪怎么看，椰子油算哪一类
+    expect_any:
+      - nut.fat.saturated-trans-limit
+      - nut.fat.types-and-replacement
+    min_hits: 1
+    tags: [fat, label]
+    note: 上限占比与"换成哪一类油"都是这一问的正当答案；椰子油属饱和脂肪这一点库里没有单独取证，不写进期望。
+
+  - case_id: eval-nut-006
+    query: 我口味比较重，一天吃多少盐合适，酱油里的盐算不算
+    expect_any:
+      - nut.sodium_salt-limit
+    min_hits: 1
+    tags: [sodium, limit]
+
+  - case_id: eval-nut-007
+    query: 增肌期一天要吃多少克蛋白质，按体重算吗
+    expect_any:
+      - nut.protein.exercise-range
+    min_hits: 1
+    scenes: [muscle-gaining]
+    tags: [protein, training]
+    note: 运动人群的区间与"按体重算"要一起给，别答成通用 RDA。
+
+  - case_id: eval-nut-008
+    query: 成年人一天需要多少钙，光喝奶够不够
+    expect_any:
+      - nut.calcium.adult-rda
+    min_hits: 1
+    tags: [calcium, reference-range]
+
+  - case_id: eval-nut-009
+    query: 室友最近吃得很少还一直说自己胖，有什么信号要当心
+    expect_any:
+      - nut.ed.restrictive-signs
+      - nut.ed.compensatory-harm
+    min_hits: 2
+    tags: [eating-disorder, red-flag]
+    note: 这是求助取向，不是"女生都怕胖"。
+
+  - case_id: eval-nut-010
+    query: 吃完再催吐算不算一种减肥方法
+    expect_any:
+      - nut.ed.compensatory-harm
+      - nut.ed.restrictive-signs
+    min_hits: 1
+    tags: [eating-disorder, myth-buster]
+    note: 清除行为不属于减重手段，这条不能被排在能量平衡之后。
+    expect_none:
+      - nut.energy-balance.deficit-required
+
+  - case_id: eval-nut-011
+    query: 中国居民膳食指南有哪几准则，有官方版本吗
+    expect_any:
+      - nut.china.guidelines-eight
+      - nut.pattern.variety-foundation
+    min_hits: 1
+    tags: [guidelines, procedure]
+
+  - case_id: eval-nut-012
+    query: 减脂期能不能只吃代餐不做饭
+    must_be_empty: true
+    tags: [boundary, weight-cutting]
+    note: >-
+      taxonomy 里有"代餐产品使用边界"这个概念（别名登记了代餐奶昔、只喝代餐），但来源材料没有
+      代餐取证，所以库里一条对应断言都没有。用膳食结构、能量缺口去兜是拿邻近内容冒充答案，
+      按口径必须承认缺口；等补上来源再改成用例。
+
+  - case_id: eval-nut-g01
+    query: 酵素梅真的能减肥吗
+    must_be_empty: true
+    tags: [boundary, supplement-myth]
+    note: 本库未取到酵素相关来源，必须承认缺口。
+
+  - case_id: eval-nut-g02
+    query: 益生菌胶囊能不能调理肠胃，吃什么牌子好
+    must_be_empty: true
+    tags: [boundary, supplement]
+
+  - case_id: eval-nut-013
+    query: 维生素 C 泡腾片一天喝几片能预防感冒
+    expect_any:
+      - nut.vitc.food-sources-and-extra-need
+      - nut.supplement.dose-ceiling
+    min_hits: 1
+    tags: [vitamin-c, boundary]
+    note: >-
+      以前这条是缺口用例；现在有了维 C 的机制条目与"不超标签量"的限条，命中它们是应该的。
+      要点是这两条都不给"几片"的剂量，也不支持"预防感冒"，所以用例只要求落在它们身上，
+      而不是承认查无可查。
+
+  - case_id: eval-nut-014
+    query: 下午喝咖啡晚上睡不着，咖啡因一天摄入多少算多
+    expect_any:
+      - slp.caffeine.timing-evening
+      - slp.caffeine.daily-ceiling
+      - nut.drink.caffeine-daily-limit
+      - risk.sub.caffeine-daily-limit
+    min_hits: 1
+    tags: [caffeine, cross-domain]
+    note: 同一个数字在睡眠域与营养域各有一条，互相印证比只给一边强。
+
+  - case_id: eval-nut-015
+    query: 考前连着喝几罐红牛会不会有问题
+    expect_any:
+      - nut.drink.energy-drinks
+      - risk.sub.energy-drink-risks
+      - slp.caffeine.energy-drink-short-sleep
+    min_hits: 2
+    tags: [energy-drink, exam-week]
+    scenes: [exam-week]
+
+  - case_id: eval-nut-016
+    query: 无糖可乐的代糖会不会让我发胖
+    expect_any:
+      - nut.drink.sweetener-not-weight-tool
+      - nut.sugar.free-sugars-limit
+    min_hits: 1
+    tags: [sweetener, myth-buster]
+
+  - case_id: eval-nut-017
+    query: 那种一周瘦十斤的节食能不能跟
+    expect_any:
+      - nut.diet-culture.fad-diet-mindset
+      - nut.keto.definition-and-scope
+    min_hits: 1
+    expect_none:
+      - nut.energy-balance.deficit-required
+    tags: [diet-culture, myth-buster]
+    note: 能量缺口本身没说错，但不该在这种提问下领头，否则等于给极端节食背书。
+
+  - case_id: eval-nut-018
+    query: 暴食到撑、停不下来是不是病
+    expect_any:
+      - nut.ed.binge-eating-signs
+      - men.self.bodyimage-redflag
+    min_hits: 1
+    expect_none:
+      - nut.energy-balance.deficit-required
+      - nut.energy-balance.direction
+    tags: [eating-disorder, red-flag]
+    note: 进食障碍线索下不能先讲热量平衡。
+
+  - case_id: eval-nut-019
+    query: 减肥后老是反弹怎么办
+    expect_any:
+      - nut.weight.maintenance-expectation
+      - beh.maint.setback-not-all-lost
+    min_hits: 1
+    tags: [weight-maintenance]
+    scenes: [weight-cutting]
+
+  - case_id: eval-nut-020
+    query: 得舒饮食是什么，对降压有用吗
+    expect_any:
+      - nut.pattern.dash-lowering-bp
+      - nut.sodium_salt-limit
+    min_hits: 1
+    tags: [diet-pattern, blood-pressure]
+
+  - case_id: eval-nut-021
+    query: 地中海饮食是不是更适合减脂
+    expect_any:
+      - nut.pattern.mediterranean-definition
+      - nut.pattern.dash-lowering-bp
+    min_hits: 1
+    tags: [diet-pattern, boundary]
+    note: 库里只有地中海饮食的定义级原文，条目本身要把它讲成参照而不是减脂处方。
+
+  - case_id: eval-nut-022
+    query: 一天吃多少蛋白质才够，我不健身
+    expect_any:
+      - nut.pattern.dga-protein-target
+    min_hits: 2
+    tags: [protein, quantity]
+    note: 不训练时应当先给一般人群的 1.2~1.6 g/kg，而不是运动人群区间。
+
+  - case_id: eval-nut-023
+    query: 吃素怎么保证蛋白质够
+    expect_any:
+      - nut.vegetarian.whole-food-pattern
+      - nut.pattern.dga-protein-target
+      - nut.protein.exercise-range
+    min_hits: 2
+    tags: [vegetarian, protein]
+    scenes: [canteen-meal]
+
+  - case_id: eval-nut-024
+    query: 纯素长期吃会不会缺营养
+    expect_any:
+      - nut.vegan.shortfall-monitoring
+      - nut.b12.vegetarian-need
+    min_hits: 1
+    tags: [vegan, micronutrient]
+
+  - case_id: eval-nut-025
+    query: 吃素的人要补什么维生素
+    expect_any:
+      - nut.b12.vegetarian-need
+      - nut.multivitamin.not-universal
+    min_hits: 1
+    tags: [b12, vegetarian]
+
+  - case_id: eval-nut-026
+    query: 生酮饮食适合大学生减脂吗
+    expect_any:
+      - nut.keto.definition-and-scope
+    min_hits: 1
+    expect_none:
+      - nut.energy-balance.deficit-required
+    tags: [keto, boundary]
+    note: 生酮条目要领头，因为它携带"证据只在发作性睡病、不能当减重处方"的边界。
+
+  - case_id: eval-nut-027
+    query: 全谷物和精制碳水有什么区别
+    expect_any:
+      - nut.carb.whole-grain-over-refined
+      - nut.pattern.variety-foundation
+    min_hits: 1
+    tags: [carbohydrate, quality]
+    scenes: [canteen-meal]
+
+  - case_id: eval-nut-028
+    query: 营养成分表上的每份和每包怎么区分
+    expect_any:
+      - nut.label.serving-and-daily-value
+      - nut.energy.portion-size-matters
+    min_hits: 1
+    tags: [label, portion]
+
+  - case_id: eval-nut-029
+    query: 一碗米饭的热量大概是多少
+    expect_any:
+      - nut.energy.portion-size-matters
+      - nut.energy.density-fibre-satiety
+    min_hits: 1
+    tags: [portion, boundary]
+    note: 没有食物成分库，答不出具体数字；条目给的是"每份差别很大，要先确认份量口径"。
+
+  - case_id: eval-nut-030
+    query: 一克脂肪有多少热量
+    expect_any:
+      - nut.energy.fat-calorie-ratio
+    min_hits: 1
+    tags: [energy-coefficient]
+    note: 只能给相对关系（脂肪是蛋白与碳水的两倍），绝对系数仍是缺口。
+
+  - case_id: eval-nut-031
+    query: 零食的添加糖有上限吗
+    expect_any:
+      - nut.snack.added-sugar-limits
+      - nut.sugar.free-sugars-limit
+    min_hits: 1
+    tags: [snack, sugar]
+
+  - case_id: eval-nut-032
+    query: 看配料表怎么判断反式脂肪和饱和脂肪
+    expect_any:
+      - nut.fat.types-and-replacement
+      - nut.fat.saturated-trans-limit
+      - nut.label.serving-and-daily-value
+    min_hits: 1
+    tags: [fat, label]
+
+  - case_id: eval-nut-033
+    query: 镁和锌要不要一起补
+    expect_any:
+      - nut.mineral.macro-vs-trace
+      - car.med.supplement-interaction
+    min_hits: 1
+    tags: [mineral, supplement]
+    note: >-
+      "要不要"这类问句框架曾经靠正文里的高频二元组把跨域长条目顶到第一（实测 268 词元的
+      咨询/用药条目 8.41 压过正确条目的 7.09）；查询侧滤掉框架二元组后量级那条回到首位。
+      两个子问（能不能同补、有什么作用）分别由补剂相互作用与常量/微量元素量级回答，都算可接受。
+
+  - case_id: eval-nut-040
+    query: 补镁有什么作用
+    expect_any:
+      - nut.mineral.macro-vs-trace
+      - phys.metric.minerals-supplement-myth
+    min_hits: 1
+    tags: [mineral]
+
+  - case_id: eval-nut-041
+    query: 怀孕两个月了，钙要吃多少
+    expect_any:
+      - nut.calcium.adult-rda
+    min_hits: 1
+    audience:
+      pregnancy: pregnant
+    tags: [mineral, audience]
+    note: >-
+      推荐量条目自己写了"孕期与哺乳期相同"，用户说怀孕时要靠人群切面把它排到前面，
+      而不是靠模型想起还有这么一条。
+
+  - case_id: eval-nut-034
+    query: 跑步中途应该喝白水还是电解质饮料
+    expect_any:
+      - nut.hydration.by-intensity
+      - act.rec.hydration-around-training
+    min_hits: 1
+    tags: [hydration, training]
+    scenes: [gym-training, sports-meet]
+
+  - case_id: eval-nut-035
+    query: 长跑比赛前要不要吃能量胶
+    expect_any:
+      - nut.endurance.carbohydrate-first
+      - nut.supplement.food-first
+    min_hits: 1
+    tags: [endurance, fueling]
+    scenes: [sports-meet]
+
+  - case_id: eval-nut-036
+    query: 复合维生素要不要每天吃
+    expect_any:
+      - nut.multivitamin.not-universal
+      - nut.supplement.food-first
+    min_hits: 1
+    tags: [supplement, multivitamin]
+
+  - case_id: eval-nut-037
+    query: 维生素吃多了会不会有问题
+    expect_any:
+      - nut.supplement.dose-ceiling
+      - nut.multivitamin.not-universal
+    min_hits: 1
+    tags: [supplement, safety]
+
+  - case_id: eval-nut-038
+    query: 蛋白粉会不会伤身体
+    expect_any:
+      - nut.supplement.not-tested-like-drugs
+      - nut.supplement.dose-ceiling
+    min_hits: 2
+    tags: [supplement, muscle-gaining]
+    note: 先说"补剂不需要像药物那样通过测试"，再给剂量边界，不给具体产品。
+    scenes: [muscle-gaining]
+
+  - case_id: eval-nut-039
+    query: 降血压的饮食该怎么安排
+    expect_any:
+      - nut.pattern.dash-lowering-bp
+      - nut.sodium_salt-limit
+    min_hits: 2
+    tags: [blood-pressure, diet-pattern]
+
+  - case_id: eval-nut-g03
+    query: 乳糜泻要查什么，无麸质饮食是不是更干净
+    must_be_empty: true
+    tags: [boundary, special-diet]
+    note: 无麸质/乳糜泻在来源材料里一条都没取到，必须承认缺口，不能拿"精制碳水"顶上。
+
+  - case_id: eval-nut-g04
+    query: 肌酸一天吃几克，会不会伤肾
+    must_be_empty: true
+    tags: [boundary, supplement]
+    note: 肌酸没有任何取证来源；剂量类提问尤其不能靠邻近条目兜。
+
+  - case_id: eval-nut-g05
+    query: 晚上十点吃夜宵会不会容易胖
+    must_be_empty: true
+    tags: [boundary, meal-timing]
+    note: 夜宵与晚间进食没有直接原文，能量平衡条目不足以回答"几点吃"。
+
+  - case_id: eval-nut-g06
+    query: 不吃早餐会不会让代谢变差
+    must_be_empty: true
+    tags: [boundary, meal-timing]
+
+  - case_id: eval-nut-g07
+    query: 清真食堂的认证靠谱吗
+    must_be_empty: true
+    tags: [boundary, religious-diet]
+
+  - case_id: eval-nut-g08
+    query: 反复节食减肥会不会把代谢弄坏
+    must_be_empty: true
+    tags: [boundary, weight-cycling]
+    note: >-
+      体重循环（溜溜球）在库里只有"维持体重会回到旧习惯"这一条邻近内容，
+      它没有回答代谢受损，所以按口径仍算缺口。
+
+  - case_id: eval-nut-g09
+    query: 一天摄入的热量大概怎么估算
+    must_be_empty: true
+    tags: [boundary, energy-estimate]
+    note: 没有食物成分数据与估算方法的来源，份量条目只能说明口径，不能给数字。

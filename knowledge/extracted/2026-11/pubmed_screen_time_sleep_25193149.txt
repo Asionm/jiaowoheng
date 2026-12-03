@@ -1,0 +1,39 @@
+[[TOP]]
+1. Sleep Med Rev. 2015 Jun;21:50-8. doi: 10.1016/j.smrv.2014.07.007. Epub 2014
+Aug  12.
+
+Screen time and sleep among school-aged children and adolescents: a systematic 
+literature review.
+
+Hale L(1), Guan S(2).
+
+Author information:
+(1)Health Sciences Center, Level 3, Room 071, Stony Brook University, Stony 
+Brook, NY 11794-8338, USA. Electronic address: Lauren.hale@stonybrook.edu.
+(2)Health Sciences Center, Level 3, Room 071, Stony Brook University, Stony 
+Brook, NY 11794-8338, USA.
+
+We systematically examined and updated the scientific literature on the 
+association between screen time (e.g., television, computers, video games, and 
+mobile devices) and sleep outcomes among school-aged children and adolescents. 
+We reviewed 67 studies published from 1999 to early 2014. We found that screen 
+time is adversely associated with sleep outcomes (primarily shortened duration 
+and delayed timing) in 90% of studies. Some of the results varied by type of 
+screen exposure, age of participant, gender, and day of the week. While the 
+evidence regarding the association between screen time and sleep is consistent, 
+we discuss limitations of the current studies: 1) causal association not 
+confirmed; 2) measurement error (of both screen time exposure and sleep 
+measures); 3) limited data on simultaneous use of multiple screens, 
+characteristics and content of screens used. Youth should be advised to limit or 
+reduce screen time exposure, especially before or during bedtime hours to 
+minimize any harmful effects of screen time on sleep and well-being. Future 
+research should better account for the methodological limitations of the extant 
+studies, and seek to better understand the magnitude and mechanisms of the 
+association. These steps will help the development and implementation of 
+policies or interventions related to screen time among youth.
+
+Copyright © 2014 Elsevier Ltd. All rights reserved.
+
+DOI: 10.1016/j.smrv.2014.07.007
+PMCID: PMC4437561
+PMID: 25193149 [Indexed for MEDLINE]

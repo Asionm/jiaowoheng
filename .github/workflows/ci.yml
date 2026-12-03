@@ -1,0 +1,102 @@
+name: CI
+on:
+  push:
+    branches: [main, 'integration/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: jiawoheng_test
+          POSTGRES_USER: jiawoheng
+          POSTGRES_PASSWORD: ci-test-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U jiawoheng -d jiawoheng_test"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://jiawoheng:ci-test-only@localhost:5432/jiawoheng_test
+      APP_ENV: development
+      COOKIE_SECURE: 'false'
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: pip install -r apps/api/requirements-dev.txt
+      - run: python scripts/check_architecture.py
+      - run: python scripts/check_migration_history.py
+      - run: ruff check apps/api scripts
+      - run: ruff format --check apps/api scripts
+      - run: python -m app.migrate up
+        working-directory: apps/api
+      - run: python -m app.migrate up
+        working-directory: apps/api
+      # 知识门与 31 条端到端用例都要求语料已激活：没有 load，pytest 会把它们整批静默跳过。
+      - run: python scripts/build_knowledge.py validate --strict
+      - run: python scripts/build_knowledge.py load --activate
+      - run: python scripts/build_knowledge.py eval --strict
+      - run: python scripts/build_knowledge.py alias-check --strict
+      - run: python scripts/build_knowledge.py landing-check --strict
+      - run: python scripts/build_knowledge.py governance-check --strict
+      - run: pytest apps/api/tests
+      - run: python scripts/export_openapi.py
+      - run: npm ci
+      - run: npm run api:types
+      - run: git diff --exit-code -- packages/contracts
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run build
+  flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: python scripts/export_dart_contracts.py
+        working-directory: .
+      - run: dart format lib/shared/api/contracts.dart
+      - run: git diff --exit-code -- lib/shared/api/contracts.dart
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --no-web-resources-cdn
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-android-debug-and-web
+          path: |
+            apps/client/build/app/outputs/flutter-apk/app-debug.apk
+            apps/client/build/web/

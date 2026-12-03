@@ -1,0 +1,206 @@
+schema: jwh-knowledge-sources/1
+publisher: Office of Disease Prevention and Health Promotion (ODPHP), HHS
+publisher_slug: dga
+license: Work of the U.S. federal government (HHS/NIH/USDA); not subject to copyright. NIH materials may be used
+  without permission; attribution appreciated.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: dga_10_things_know
+  title: 10 Things To Know - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines/midcourse-report/10-things-know
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_10_things_know.html
+  extracted: knowledge/extracted/2026-11/dga_10_things_know.txt
+- id: dga_2020_edition
+  title: 2020 Dietary Guidelines - previous edition page
+  url: https://www.dietaryguidelines.gov/about-dietary-guidelines/previous-editions/2020-dietary-guidelines
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  - sugar
+  - sodium
+  - alcohol
+  raw: knowledge/raw/2026-11/dga_2020_edition.html
+  extracted: knowledge/extracted/2026-11/dga_2020_edition.txt
+- id: dga_2025_2030_page
+  title: Dietary Guidelines for Americans 2025-2030
+  url: https://realfood.gov/dietary-guidelines/2025-2030/
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_2025_2030_page.html
+  extracted: knowledge/extracted/2026-11/dga_2025_2030_page.txt
+- id: dga_about_physical_activity_guidelines
+  title: About The Physical Activity Guidelines - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/about-physical-activity-guidelines
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_about_physical_activity_guidelines.html
+  extracted: knowledge/extracted/2026-11/dga_about_physical_activity_guidelines.txt
+- id: dga_current_guidelines
+  title: Current Guidelines - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_current_guidelines.html
+  extracted: knowledge/extracted/2026-11/dga_current_guidelines.txt
+- id: dga_dietary_guidelines
+  title: Dietary Guidelines - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_dietary_guidelines.html
+  extracted: knowledge/extracted/2026-11/dga_dietary_guidelines.txt
+- id: dga_encourage_teens_be_active
+  title: Encourage Teens To Be Active - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/toolkit-schools/encourage-teens-be-active
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - students
+  raw: knowledge/raw/2026-11/dga_encourage_teens_be_active.html
+  extracted: knowledge/extracted/2026-11/dga_encourage_teens_be_active.txt
+- id: dga_explore_strategies_promote_physical_activity
+  title: Explore Strategies To Promote Physical Activity - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/toolkit-schools/explore-strategies-promote-physical-activity
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - students
+  raw: knowledge/raw/2026-11/dga_explore_strategies_promote_physical_activity.html
+  extracted: knowledge/extracted/2026-11/dga_explore_strategies_promote_physical_activity.txt
+- id: dga_food_medicine
+  title: Food Is Medicine - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/food-medicine
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  raw: knowledge/raw/2026-11/dga_food_medicine.html
+  extracted: knowledge/extracted/2026-11/dga_food_medicine.txt
+- id: dga_learn_physical_activity_facts
+  title: Learn Physical Activity Facts - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/toolkit-schools/learn-physical-activity-facts
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_learn_physical_activity_facts.html
+  extracted: knowledge/extracted/2026-11/dga_learn_physical_activity_facts.txt
+- id: dga_make_plan_get_students_moving
+  title: Make A Plan To Get Students Moving - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/toolkit-schools/make-plan-get-students-moving
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - students
+  raw: knowledge/raw/2026-11/dga_make_plan_get_students_moving.html
+  extracted: knowledge/extracted/2026-11/dga_make_plan_get_students_moving.txt
+- id: dga_materials_adults
+  title: Materials For Adults - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/campaign-materials/materials-adults
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  raw: knowledge/raw/2026-11/dga_materials_adults.html
+  extracted: knowledge/extracted/2026-11/dga_materials_adults.txt
+- id: dga_materials_kids_and_teens
+  title: Materials For Kids And Teens - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/campaign-materials/materials-kids-and-teens
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - adolescent-health
+  raw: knowledge/raw/2026-11/dga_materials_kids_and_teens.html
+  extracted: knowledge/extracted/2026-11/dga_materials_kids_and_teens.txt
+- id: dga_national_youth_sports_strategy
+  title: National Youth Sports Strategy - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/national-youth-sports-strategy
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - students
+  raw: knowledge/raw/2026-11/dga_national_youth_sports_strategy.html
+  extracted: knowledge/extracted/2026-11/dga_national_youth_sports_strategy.txt
+- id: dga_pdf_daily_servings
+  title: Daily Servings Guide (PDF)
+  url: https://cdn.realfood.gov/Daily%20Serving%20Sizes.pdf
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  - portion
+  raw: knowledge/raw/2026-11/dga_pdf_daily_servings.pdf
+  extracted: knowledge/extracted/2026-11/dga_pdf_daily_servings.txt
+- id: dga_pdf_dga2025
+  title: Dietary Guidelines for Americans 2025-2030 (PDF)
+  url: https://cdn.realfood.gov/DGA.pdf
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  - sugar
+  - sodium
+  - alcohol
+  - fat
+  raw: knowledge/raw/2026-11/dga_pdf_dga2025.pdf
+  extracted: knowledge/extracted/2026-11/dga_pdf_dga2025.txt
+- id: dga_physical_activity_guidelines
+  title: Physical Activity Guidelines For Americans - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_physical_activity_guidelines.html
+  extracted: knowledge/extracted/2026-11/dga_physical_activity_guidelines.txt
+- id: dga_previous_editions
+  title: Previous Editions - Dietary Guidelines
+  url: https://www.dietaryguidelines.gov/about-dietary-guidelines/previous-editions
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  status: failed
+  http_status: 200
+  status_note: 抓取状态 failed:extraction_empty
+- id: dga_questions_answers
+  title: Questions & Answers - health.gov
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/about-physical-activity-guidelines/questions-answers
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/dga_questions_answers.html
+  extracted: knowledge/extracted/2026-11/dga_questions_answers.txt

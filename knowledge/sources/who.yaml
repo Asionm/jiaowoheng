@@ -1,0 +1,651 @@
+schema: jwh-knowledge-sources/1
+publisher: World Health Organization
+publisher_slug: who
+license: '© World Health Organization. Terms of use: content may be reused for non-commercial purposes with acknowledgement;
+  WHO does not endorse any use that misrepresents the content.'
+license_class: reference-only
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: who_fs_adolescent_mental_health
+  title: Adolescent Mental Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - students
+  raw: knowledge/raw/2026-11/who_fs_adolescent_mental_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_adolescent_mental_health.txt
+- id: who_fs_adolescent_pregnancy
+  title: Adolescent Pregnancy - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/adolescent-pregnancy
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  raw: knowledge/raw/2026-11/who_fs_adolescent_pregnancy.html
+  extracted: knowledge/extracted/2026-11/who_fs_adolescent_pregnancy.txt
+- id: who_fs_adolescents_health_risks_and_solutions
+  title: Adolescents Health Risks And Solutions - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/adolescents-health-risks-and-solutions
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - adolescent-health
+  - students
+  raw: knowledge/raw/2026-11/who_fs_adolescents_health_risks_and_solutions.html
+  extracted: knowledge/extracted/2026-11/who_fs_adolescents_health_risks_and_solutions.txt
+- id: who_fs_ageing_and_health
+  title: Ageing And Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/ageing-and-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - lifecycle
+  raw: knowledge/raw/2026-11/who_fs_ageing_and_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_ageing_and_health.txt
+- id: who_fs_alcohol
+  title: Alcohol - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/alcohol
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - substance-use
+  - alcohol
+  raw: knowledge/raw/2026-11/who_fs_alcohol.html
+  extracted: knowledge/extracted/2026-11/who_fs_alcohol.txt
+- id: who_fs_ambient_outdoor_air_quality_and_health
+  title: Ambient (Outdoor) Air Quality And Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - environment
+  - air-pollution
+  raw: knowledge/raw/2026-11/who_fs_ambient_outdoor_air_quality_and_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_ambient_outdoor_air_quality_and_health.txt
+- id: who_fs_anaemia
+  title: Anaemia - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - nutrition
+  - iron
+  raw: knowledge/raw/2026-11/who_fs_anaemia.html
+  extracted: knowledge/extracted/2026-11/who_fs_anaemia.txt
+- id: who_fs_anxiety_disorders
+  title: Anxiety Disorders - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - anxiety
+  raw: knowledge/raw/2026-11/who_fs_anxiety_disorders.html
+  extracted: knowledge/extracted/2026-11/who_fs_anxiety_disorders.txt
+- id: who_fs_cardiovascular_diseases_cvds
+  title: Cardiovascular Diseases (Cvds) - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - cardiometabolic
+  raw: knowledge/raw/2026-11/who_fs_cardiovascular_diseases_cvds.html
+  extracted: knowledge/extracted/2026-11/who_fs_cardiovascular_diseases_cvds.txt
+- id: who_fs_cervical_cancer
+  title: Cervical Cancer - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/cervical-cancer
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - hpv-vaccine
+  raw: knowledge/raw/2026-11/who_fs_cervical_cancer.html
+  extracted: knowledge/extracted/2026-11/who_fs_cervical_cancer.txt
+- id: who_fs_climate_change_heat_and_health
+  title: Climate Change Heat And Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - environment
+  - heat
+  raw: knowledge/raw/2026-11/who_fs_climate_change_heat_and_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_climate_change_heat_and_health.txt
+- id: who_fs_condoms
+  title: Condoms - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/condoms
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - sti-prevention
+  raw: knowledge/raw/2026-11/who_fs_condoms.html
+  extracted: knowledge/extracted/2026-11/who_fs_condoms.txt
+- id: who_fs_depression
+  title: Depression - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/depression
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - depression
+  raw: knowledge/raw/2026-11/who_fs_depression.html
+  extracted: knowledge/extracted/2026-11/who_fs_depression.txt
+- id: who_fs_diabetes
+  title: Diabetes - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - glucose
+  raw: knowledge/raw/2026-11/who_fs_diabetes.html
+  extracted: knowledge/extracted/2026-11/who_fs_diabetes.txt
+- id: who_fs_drowning
+  title: Drowning - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/drowning
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - injury
+  - safety
+  raw: knowledge/raw/2026-11/who_fs_drowning.html
+  extracted: knowledge/extracted/2026-11/who_fs_drowning.txt
+- id: who_fs_dyslipidaemia
+  title: Dyslipidaemia - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/dyslipidaemia
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - blood-lipids
+  raw: knowledge/raw/2026-11/who_fs_dyslipidaemia.html
+  extracted: knowledge/extracted/2026-11/who_fs_dyslipidaemia.txt
+- id: who_fs_emergency_contraception
+  title: Emergency Contraception - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/emergency-contraception
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - contraception
+  raw: knowledge/raw/2026-11/who_fs_emergency_contraception.html
+  extracted: knowledge/extracted/2026-11/who_fs_emergency_contraception.txt
+- id: who_fs_family_planning_contraception
+  title: Family Planning Contraception - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - contraception
+  raw: knowledge/raw/2026-11/who_fs_family_planning_contraception.html
+  extracted: knowledge/extracted/2026-11/who_fs_family_planning_contraception.txt
+- id: who_fs_food_additives
+  title: Food Additives - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/food-additives
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - food-safety
+  - diet
+  raw: knowledge/raw/2026-11/who_fs_food_additives.html
+  extracted: knowledge/extracted/2026-11/who_fs_food_additives.txt
+- id: who_fs_food_safety
+  title: Food Safety - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/food-safety
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - food-safety
+  raw: knowledge/raw/2026-11/who_fs_food_safety.html
+  extracted: knowledge/extracted/2026-11/who_fs_food_safety.txt
+- id: who_fs_healthy_diet
+  title: Healthy Diet - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  raw: knowledge/raw/2026-11/who_fs_healthy_diet.html
+  extracted: knowledge/extracted/2026-11/who_fs_healthy_diet.txt
+- id: who_fs_heart_attack
+  title: Heart Attack - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/heart-attack
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - cardiometabolic
+  raw: knowledge/raw/2026-11/who_fs_heart_attack.html
+  extracted: knowledge/extracted/2026-11/who_fs_heart_attack.txt
+- id: who_fs_hiv_aids
+  title: Hiv Aids - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - infection
+  raw: knowledge/raw/2026-11/who_fs_hiv_aids.html
+  extracted: knowledge/extracted/2026-11/who_fs_hiv_aids.txt
+- id: who_fs_household_air_pollution_and_health
+  title: Household Air Pollution And Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - environment
+  - air-pollution
+  raw: knowledge/raw/2026-11/who_fs_household_air_pollution_and_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_household_air_pollution_and_health.txt
+- id: who_fs_human_papilloma_virus_and_cancer
+  title: Human Papilloma Virus And Cancer - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - hpv-vaccine
+  raw: knowledge/raw/2026-11/who_fs_human_papilloma_virus_and_cancer.html
+  extracted: knowledge/extracted/2026-11/who_fs_human_papilloma_virus_and_cancer.txt
+- id: who_fs_hypertension
+  title: Hypertension - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - blood-pressure
+  raw: knowledge/raw/2026-11/who_fs_hypertension.html
+  extracted: knowledge/extracted/2026-11/who_fs_hypertension.txt
+- id: who_fs_injuries_and_violence
+  title: Injuries And Violence - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/injuries-and-violence
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - injury
+  - safety
+  raw: knowledge/raw/2026-11/who_fs_injuries_and_violence.html
+  extracted: knowledge/extracted/2026-11/who_fs_injuries_and_violence.txt
+- id: who_fs_malnutrition
+  title: Malnutrition - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/malnutrition
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - nutrition
+  raw: knowledge/raw/2026-11/who_fs_malnutrition.html
+  extracted: knowledge/extracted/2026-11/who_fs_malnutrition.txt
+- id: who_fs_menstrual_health
+  title: Menstrual Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/menstrual-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - menstruation
+  raw: knowledge/raw/2026-11/who_fs_menstrual_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_menstrual_health.txt
+- id: who_fs_mental_disorders
+  title: Mental Disorders - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/mental-disorders
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/who_fs_mental_disorders.html
+  extracted: knowledge/extracted/2026-11/who_fs_mental_disorders.txt
+- id: who_fs_mental_health_at_work
+  title: Mental Health At Work - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - stress
+  - burnout
+  raw: knowledge/raw/2026-11/who_fs_mental_health_at_work.html
+  extracted: knowledge/extracted/2026-11/who_fs_mental_health_at_work.txt
+- id: who_fs_mental_health_in_emergencies
+  title: Mental Health In Emergencies - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/who_fs_mental_health_in_emergencies.html
+  extracted: knowledge/extracted/2026-11/who_fs_mental_health_in_emergencies.txt
+- id: who_fs_mental_health_strengthening_our_response
+  title: Mental Health Strengthening Our Response - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - help-seeking
+  raw: knowledge/raw/2026-11/who_fs_mental_health_strengthening_our_response.html
+  extracted: knowledge/extracted/2026-11/who_fs_mental_health_strengthening_our_response.txt
+- id: who_fs_natural_toxins_in_food
+  title: Natural Toxins In Food - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - food-safety
+  raw: knowledge/raw/2026-11/who_fs_natural_toxins_in_food.html
+  extracted: knowledge/extracted/2026-11/who_fs_natural_toxins_in_food.txt
+- id: who_fs_obesity_and_overweight
+  title: Obesity And Overweight - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - energy-balance
+  - bmi
+  raw: knowledge/raw/2026-11/who_fs_obesity_and_overweight.html
+  extracted: knowledge/extracted/2026-11/who_fs_obesity_and_overweight.txt
+- id: who_fs_oral_contraceptives
+  title: Oral Contraceptives - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/oral-contraceptives
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - contraception
+  raw: knowledge/raw/2026-11/who_fs_oral_contraceptives.html
+  extracted: knowledge/extracted/2026-11/who_fs_oral_contraceptives.txt
+- id: who_fs_oral_health
+  title: Oral Health - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/oral-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - dental
+  - sugar
+  raw: knowledge/raw/2026-11/who_fs_oral_health.html
+  extracted: knowledge/extracted/2026-11/who_fs_oral_health.txt
+- id: who_fs_pesticide_residues_in_food
+  title: Pesticide Residues In Food - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/pesticide-residues-in-food
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - food-safety
+  raw: knowledge/raw/2026-11/who_fs_pesticide_residues_in_food.html
+  extracted: knowledge/extracted/2026-11/who_fs_pesticide_residues_in_food.txt
+- id: who_fs_physical_activity
+  title: Physical Activity - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/who_fs_physical_activity.html
+  extracted: knowledge/extracted/2026-11/who_fs_physical_activity.txt
+- id: who_fs_post_traumatic_stress_disorder
+  title: Post Traumatic Stress Disorder - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/post-traumatic-stress-disorder
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - stress
+  raw: knowledge/raw/2026-11/who_fs_post_traumatic_stress_disorder.html
+  extracted: knowledge/extracted/2026-11/who_fs_post_traumatic_stress_disorder.txt
+- id: who_fs_road_traffic_injuries
+  title: Road Traffic Injuries - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - injury
+  - safety
+  raw: knowledge/raw/2026-11/who_fs_road_traffic_injuries.html
+  extracted: knowledge/extracted/2026-11/who_fs_road_traffic_injuries.txt
+- id: who_fs_sexually_transmitted_infections_stis
+  title: Sexually Transmitted Infections (Stis) - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - sexual-reproductive
+  - sti-prevention
+  raw: knowledge/raw/2026-11/who_fs_sexually_transmitted_infections_stis.html
+  extracted: knowledge/extracted/2026-11/who_fs_sexually_transmitted_infections_stis.txt
+- id: who_fs_sodium_reduction
+  title: Sodium Reduction - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/sodium-reduction
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - sodium
+  raw: knowledge/raw/2026-11/who_fs_sodium_reduction.html
+  extracted: knowledge/extracted/2026-11/who_fs_sodium_reduction.txt
+- id: who_fs_stroke
+  title: Stroke - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/stroke
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - cardiometabolic
+  raw: knowledge/raw/2026-11/who_fs_stroke.html
+  extracted: knowledge/extracted/2026-11/who_fs_stroke.txt
+- id: who_fs_sugars_and_dental_caries
+  title: Sugars And Dental Caries - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - sugar
+  raw: knowledge/raw/2026-11/who_fs_sugars_and_dental_caries.html
+  extracted: knowledge/extracted/2026-11/who_fs_sugars_and_dental_caries.txt
+- id: who_fs_suicide
+  title: Suicide - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/suicide
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  - crisis
+  raw: knowledge/raw/2026-11/who_fs_suicide.html
+  extracted: knowledge/extracted/2026-11/who_fs_suicide.txt
+- id: who_fs_tobacco
+  title: Tobacco - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/tobacco
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - substance-use
+  - tobacco
+  raw: knowledge/raw/2026-11/who_fs_tobacco.html
+  extracted: knowledge/extracted/2026-11/who_fs_tobacco.txt
+- id: who_fs_trans_fat
+  title: Trans Fat - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/trans-fat
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - fat
+  raw: knowledge/raw/2026-11/who_fs_trans_fat.html
+  extracted: knowledge/extracted/2026-11/who_fs_trans_fat.txt
+- id: who_fs_ultraviolet_radiation
+  title: Ultraviolet Radiation - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - environment
+  - sunlight
+  - vitamin-d
+  raw: knowledge/raw/2026-11/who_fs_ultraviolet_radiation.html
+  extracted: knowledge/extracted/2026-11/who_fs_ultraviolet_radiation.txt
+- id: who_fs_vaccines_and_immunization
+  title: Vaccines And Immunization - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/immunization-vaccines
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - prevention
+  - vaccine
+  status: failed
+  http_status: 404
+  status_note: 抓取状态 failed:http_404
+- id: who_fs_violence_against_women
+  title: Violence Against Women - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/violence-against-women
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - safety
+  - gender
+  raw: knowledge/raw/2026-11/who_fs_violence_against_women.html
+  extracted: knowledge/extracted/2026-11/who_fs_violence_against_women.txt
+- id: who_fs_water_sanitation_and_hygiene
+  title: Water Sanitation And Hygiene - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/drinking-water
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - environment
+  - water
+  raw: knowledge/raw/2026-11/who_fs_water_sanitation_and_hygiene.html
+  extracted: knowledge/extracted/2026-11/who_fs_water_sanitation_and_hygiene.txt
+- id: who_fs_youth_violence
+  title: Youth Violence - WHO Fact sheet
+  url: https://www.who.int/news-room/fact-sheets/detail/youth-violence
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - injury
+  - mental-health
+  raw: knowledge/raw/2026-11/who_fs_youth_violence.html
+  extracted: knowledge/extracted/2026-11/who_fs_youth_violence.txt
+- id: who_pub_pa_sedentary_2019
+  title: WHO Guidelines on Physical Activity and Sedentary Behaviour
+  url: https://www.who.int/publications/i/item/9789241515913
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  - sedentary
+  status: failed
+  http_status: 404
+  status_note: 抓取状态 failed:http_404
+- id: whoht_adolescent_health
+  title: Adolescent Health - WHO health topic
+  url: https://www.who.int/health-topics/adolescent-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - adolescent-health
+  - students
+  raw: knowledge/raw/2026-11/whoht_adolescent_health.html
+  extracted: knowledge/extracted/2026-11/whoht_adolescent_health.txt
+- id: whoht_air_pollution
+  title: Air Pollution - WHO health topic
+  url: https://www.who.int/health-topics/air-pollution
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - environment
+  - air-pollution
+  raw: knowledge/raw/2026-11/whoht_air_pollution.html
+  extracted: knowledge/extracted/2026-11/whoht_air_pollution.txt
+- id: whoht_alcohol
+  title: Alcohol - WHO health topic
+  url: https://www.who.int/health-topics/alcohol
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - substance-use
+  - alcohol
+  raw: knowledge/raw/2026-11/whoht_alcohol.html
+  extracted: knowledge/extracted/2026-11/whoht_alcohol.txt
+- id: whoht_diabetes
+  title: Diabetes - WHO health topic
+  url: https://www.who.int/health-topics/diabetes
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - glucose
+  raw: knowledge/raw/2026-11/whoht_diabetes.html
+  extracted: knowledge/extracted/2026-11/whoht_diabetes.txt
+- id: whoht_food_safety
+  title: Food Safety - WHO health topic
+  url: https://www.who.int/health-topics/food-safety
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - food-safety
+  raw: knowledge/raw/2026-11/whoht_food_safety.html
+  extracted: knowledge/extracted/2026-11/whoht_food_safety.txt
+- id: whoht_healthy_diet
+  title: Healthy Diet - WHO health topic
+  url: https://www.who.int/health-topics/healthy-diet
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - diet
+  - guidelines
+  raw: knowledge/raw/2026-11/whoht_healthy_diet.html
+  extracted: knowledge/extracted/2026-11/whoht_healthy_diet.txt
+- id: whoht_hypertension
+  title: Hypertension - WHO health topic
+  url: https://www.who.int/health-topics/hypertension
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - reference-values
+  - blood-pressure
+  raw: knowledge/raw/2026-11/whoht_hypertension.html
+  extracted: knowledge/extracted/2026-11/whoht_hypertension.txt
+- id: whoht_mental_health
+  title: Mental Health - WHO health topic
+  url: https://www.who.int/health-topics/mental-health
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/whoht_mental_health.html
+  extracted: knowledge/extracted/2026-11/whoht_mental_health.txt
+- id: whoht_obesity
+  title: Obesity - WHO health topic
+  url: https://www.who.int/health-topics/obesity
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - energy-balance
+  - weight
+  raw: knowledge/raw/2026-11/whoht_obesity.html
+  extracted: knowledge/extracted/2026-11/whoht_obesity.txt
+- id: whoht_physical_activity
+  title: Physical Activity - WHO health topic
+  url: https://www.who.int/health-topics/physical-activity
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/whoht_physical_activity.html
+  extracted: knowledge/extracted/2026-11/whoht_physical_activity.txt
+- id: whoht_tobacco
+  title: Tobacco - WHO health topic
+  url: https://www.who.int/health-topics/tobacco
+  evidence_class: guideline
+  credibility_tier: 1
+  topics:
+  - substance-use
+  - tobacco
+  raw: knowledge/raw/2026-11/whoht_tobacco.html
+  extracted: knowledge/extracted/2026-11/whoht_tobacco.txt

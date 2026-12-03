@@ -1,0 +1,902 @@
+schema: jwh-knowledge-sources/1
+publisher: MedlinePlus / U.S. National Library of Medicine
+publisher_slug: medlineplus
+license: Work of the U.S. federal government (HHS/NIH/NLM); not subject to copyright protection.
+license_class: public-domain
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: medlineplus_a1c
+  title: A1C - MedlinePlus topic page
+  url: https://medlineplus.gov/a1c.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - hba1c
+  raw: knowledge/raw/2026-11/medlineplus_a1c.html
+  extracted: knowledge/extracted/2026-11/medlineplus_a1c.txt
+- id: medlineplus_airpollution
+  title: Air Pollution - MedlinePlus topic page
+  url: https://medlineplus.gov/airpollution.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  - air-pollution
+  raw: knowledge/raw/2026-11/medlineplus_airpollution.html
+  extracted: knowledge/extracted/2026-11/medlineplus_airpollution.txt
+- id: medlineplus_alcohol
+  title: Alcohol - MedlinePlus topic page
+  url: https://medlineplus.gov/alcohol.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - alcohol
+  raw: knowledge/raw/2026-11/medlineplus_alcohol.html
+  extracted: knowledge/extracted/2026-11/medlineplus_alcohol.txt
+- id: medlineplus_alcoholusedisorderaud
+  title: Alcohol Use Disorder (Aud) - MedlinePlus topic page
+  url: https://medlineplus.gov/alcoholusedisorderaud.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - alcohol
+  raw: knowledge/raw/2026-11/medlineplus_alcoholusedisorderaud.html
+  extracted: knowledge/extracted/2026-11/medlineplus_alcoholusedisorderaud.txt
+- id: medlineplus_anemia
+  title: Anemia - MedlinePlus topic page
+  url: https://medlineplus.gov/anemia.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - iron
+  raw: knowledge/raw/2026-11/medlineplus_anemia.html
+  extracted: knowledge/extracted/2026-11/medlineplus_anemia.txt
+- id: medlineplus_anxiety
+  title: Anxiety - MedlinePlus topic page
+  url: https://medlineplus.gov/anxiety.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - anxiety
+  raw: knowledge/raw/2026-11/medlineplus_anxiety.html
+  extracted: knowledge/extracted/2026-11/medlineplus_anxiety.txt
+- id: medlineplus_birthcontrol
+  title: Birth Control - MedlinePlus topic page
+  url: https://medlineplus.gov/birthcontrol.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sexual-reproductive
+  - contraception
+  raw: knowledge/raw/2026-11/medlineplus_birthcontrol.html
+  extracted: knowledge/extracted/2026-11/medlineplus_birthcontrol.txt
+- id: medlineplus_bloodpressuremedicines
+  title: Blood Pressure Medicines - MedlinePlus topic page
+  url: https://medlineplus.gov/bloodpressuremedicines.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - blood-pressure
+  raw: knowledge/raw/2026-11/medlineplus_bloodpressuremedicines.html
+  extracted: knowledge/extracted/2026-11/medlineplus_bloodpressuremedicines.txt
+- id: medlineplus_bonedensity
+  title: Bone Density - MedlinePlus topic page
+  url: https://medlineplus.gov/bonedensity.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - nutrition
+  raw: knowledge/raw/2026-11/medlineplus_bonedensity.html
+  extracted: knowledge/extracted/2026-11/medlineplus_bonedensity.txt
+- id: medlineplus_breathingproblems
+  title: Breathing Problems - MedlinePlus topic page
+  url: https://medlineplus.gov/breathingproblems.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  - air-pollution
+  raw: knowledge/raw/2026-11/medlineplus_breathingproblems.html
+  extracted: knowledge/extracted/2026-11/medlineplus_breathingproblems.txt
+- id: medlineplus_caffeine
+  title: Caffeine - MedlinePlus topic page
+  url: https://medlineplus.gov/caffeine.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - caffeine
+  - sleep
+  raw: knowledge/raw/2026-11/medlineplus_caffeine.html
+  extracted: knowledge/extracted/2026-11/medlineplus_caffeine.txt
+- id: medlineplus_calcium
+  title: Calcium - MedlinePlus topic page
+  url: https://medlineplus.gov/calcium.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_calcium.html
+  extracted: knowledge/extracted/2026-11/medlineplus_calcium.txt
+- id: medlineplus_cannabis
+  title: Cannabis - MedlinePlus topic page
+  url: https://medlineplus.gov/cannabis.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - cannabis
+  raw: knowledge/raw/2026-11/medlineplus_cannabis.html
+  extracted: knowledge/extracted/2026-11/medlineplus_cannabis.txt
+- id: medlineplus_carbohydrates
+  title: Carbohydrates - MedlinePlus topic page
+  url: https://medlineplus.gov/carbohydrates.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - carbohydrate
+  raw: knowledge/raw/2026-11/medlineplus_carbohydrates.html
+  extracted: knowledge/extracted/2026-11/medlineplus_carbohydrates.txt
+- id: medlineplus_cholesterol
+  title: Cholesterol - MedlinePlus topic page
+  url: https://medlineplus.gov/cholesterol.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - blood-lipids
+  raw: knowledge/raw/2026-11/medlineplus_cholesterol.html
+  extracted: knowledge/extracted/2026-11/medlineplus_cholesterol.txt
+- id: medlineplus_cholesterollevelswhatyouneedtoknow
+  title: 'Cholesterol Levels: What You Need To Know - MedlinePlus topic page'
+  url: https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - blood-lipids
+  raw: knowledge/raw/2026-11/medlineplus_cholesterollevelswhatyouneedtoknow.html
+  extracted: knowledge/extracted/2026-11/medlineplus_cholesterollevelswhatyouneedtoknow.txt
+- id: medlineplus_collegehealth
+  title: College Health - MedlinePlus topic page
+  url: https://medlineplus.gov/collegehealth.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - students
+  - mental-health
+  raw: knowledge/raw/2026-11/medlineplus_collegehealth.html
+  extracted: knowledge/extracted/2026-11/medlineplus_collegehealth.txt
+- id: medlineplus_depression
+  title: Depression - MedlinePlus topic page
+  url: https://medlineplus.gov/depression.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - depression
+  raw: knowledge/raw/2026-11/medlineplus_depression.html
+  extracted: knowledge/extracted/2026-11/medlineplus_depression.txt
+- id: medlineplus_diabetes
+  title: Diabetes - MedlinePlus topic page
+  url: https://medlineplus.gov/diabetes.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - glucose
+  raw: knowledge/raw/2026-11/medlineplus_diabetes.html
+  extracted: knowledge/extracted/2026-11/medlineplus_diabetes.txt
+- id: medlineplus_diabetestype2
+  title: Diabetes Type 2 - MedlinePlus topic page
+  url: https://medlineplus.gov/diabetestype2.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - glucose
+  raw: knowledge/raw/2026-11/medlineplus_diabetestype2.html
+  extracted: knowledge/extracted/2026-11/medlineplus_diabetestype2.txt
+- id: medlineplus_dietaryfats
+  title: Dietary Fats - MedlinePlus topic page
+  url: https://medlineplus.gov/dietaryfats.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - fat
+  raw: knowledge/raw/2026-11/medlineplus_dietaryfats.html
+  extracted: knowledge/extracted/2026-11/medlineplus_dietaryfats.txt
+- id: medlineplus_dietaryfiber
+  title: Dietary Fiber - MedlinePlus topic page
+  url: https://medlineplus.gov/dietaryfiber.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - fiber
+  raw: knowledge/raw/2026-11/medlineplus_dietaryfiber.html
+  extracted: knowledge/extracted/2026-11/medlineplus_dietaryfiber.txt
+- id: medlineplus_dietaryproteins
+  title: Dietary Proteins - MedlinePlus topic page
+  url: https://medlineplus.gov/dietaryproteins.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - protein
+  raw: knowledge/raw/2026-11/medlineplus_dietaryproteins.html
+  extracted: knowledge/extracted/2026-11/medlineplus_dietaryproteins.txt
+- id: medlineplus_dietarysupplements
+  title: Dietary Supplements - MedlinePlus topic page
+  url: https://medlineplus.gov/dietarysupplements.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - supplements
+  raw: knowledge/raw/2026-11/medlineplus_dietarysupplements.html
+  extracted: knowledge/extracted/2026-11/medlineplus_dietarysupplements.txt
+- id: medlineplus_diets
+  title: Diets - MedlinePlus topic page
+  url: https://medlineplus.gov/diets.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - weight
+  raw: knowledge/raw/2026-11/medlineplus_diets.html
+  extracted: knowledge/extracted/2026-11/medlineplus_diets.txt
+- id: medlineplus_drinkingwater
+  title: Drinking Water - MedlinePlus topic page
+  url: https://medlineplus.gov/drinkingwater.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - hydration
+  raw: knowledge/raw/2026-11/medlineplus_drinkingwater.html
+  extracted: knowledge/extracted/2026-11/medlineplus_drinkingwater.txt
+- id: medlineplus_drugsafety
+  title: Drug Safety - MedlinePlus topic page
+  url: https://medlineplus.gov/drugsafety.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - medication
+  raw: knowledge/raw/2026-11/medlineplus_drugsafety.html
+  extracted: knowledge/extracted/2026-11/medlineplus_drugsafety.txt
+- id: medlineplus_drugsandyoungpeople
+  title: Drugs And Young People - MedlinePlus topic page
+  url: https://medlineplus.gov/drugsandyoungpeople.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - students
+  raw: knowledge/raw/2026-11/medlineplus_drugsandyoungpeople.html
+  extracted: knowledge/extracted/2026-11/medlineplus_drugsandyoungpeople.txt
+- id: medlineplus_druguseandaddiction
+  title: Drug Use And Addiction - MedlinePlus topic page
+  url: https://medlineplus.gov/druguseandaddiction.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  raw: knowledge/raw/2026-11/medlineplus_druguseandaddiction.html
+  extracted: knowledge/extracted/2026-11/medlineplus_druguseandaddiction.txt
+- id: medlineplus_eatingdisorders
+  title: Eating Disorders - MedlinePlus topic page
+  url: https://medlineplus.gov/eatingdisorders.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - eating-disorder
+  - diet
+  raw: knowledge/raw/2026-11/medlineplus_eatingdisorders.html
+  extracted: knowledge/extracted/2026-11/medlineplus_eatingdisorders.txt
+- id: medlineplus_ecigarettes
+  title: E-Cigarettes - MedlinePlus topic page
+  url: https://medlineplus.gov/ecigarettes.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - vaping
+  - students
+  raw: knowledge/raw/2026-11/medlineplus_ecigarettes.html
+  extracted: knowledge/extracted/2026-11/medlineplus_ecigarettes.txt
+- id: medlineplus_exerciseandphysicalfitness
+  title: Exercise And Physical Fitness - MedlinePlus topic page
+  url: https://medlineplus.gov/exerciseandphysicalfitness.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/medlineplus_exerciseandphysicalfitness.html
+  extracted: knowledge/extracted/2026-11/medlineplus_exerciseandphysicalfitness.txt
+- id: medlineplus_eyecare
+  title: Eye Care - MedlinePlus topic page
+  url: https://medlineplus.gov/eyecare.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  - eye
+  raw: knowledge/raw/2026-11/medlineplus_eyecare.html
+  extracted: knowledge/extracted/2026-11/medlineplus_eyecare.txt
+- id: medlineplus_eyediseases
+  title: Eye Diseases - MedlinePlus topic page
+  url: https://medlineplus.gov/eyediseases.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  - screen
+  - eye
+  raw: knowledge/raw/2026-11/medlineplus_eyediseases.html
+  extracted: knowledge/extracted/2026-11/medlineplus_eyediseases.txt
+- id: medlineplus_fatigue
+  title: Fatigue - MedlinePlus topic page
+  url: https://medlineplus.gov/fatigue.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - energy
+  raw: knowledge/raw/2026-11/medlineplus_fatigue.html
+  extracted: knowledge/extracted/2026-11/medlineplus_fatigue.txt
+- id: medlineplus_foodallergy
+  title: Food Allergy - MedlinePlus topic page
+  url: https://medlineplus.gov/foodallergy.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - food-safety
+  - diet
+  raw: knowledge/raw/2026-11/medlineplus_foodallergy.html
+  extracted: knowledge/extracted/2026-11/medlineplus_foodallergy.txt
+- id: medlineplus_foodborneillness
+  title: Foodborne Illness - MedlinePlus topic page
+  url: https://medlineplus.gov/foodborneillness.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - food-safety
+  raw: knowledge/raw/2026-11/medlineplus_foodborneillness.html
+  extracted: knowledge/extracted/2026-11/medlineplus_foodborneillness.txt
+- id: medlineplus_foodlabeling
+  title: Food Labeling - MedlinePlus topic page
+  url: https://medlineplus.gov/foodlabeling.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - food-safety
+  - diet
+  raw: knowledge/raw/2026-11/medlineplus_foodlabeling.html
+  extracted: knowledge/extracted/2026-11/medlineplus_foodlabeling.txt
+- id: medlineplus_foodsafety
+  title: Food Safety - MedlinePlus topic page
+  url: https://medlineplus.gov/foodsafety.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - food-safety
+  raw: knowledge/raw/2026-11/medlineplus_foodsafety.html
+  extracted: knowledge/extracted/2026-11/medlineplus_foodsafety.txt
+- id: medlineplus_heatillness
+  title: Heat Illness - MedlinePlus topic page
+  url: https://medlineplus.gov/heatillness.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  - physical-activity
+  raw: knowledge/raw/2026-11/medlineplus_heatillness.html
+  extracted: knowledge/extracted/2026-11/medlineplus_heatillness.txt
+- id: medlineplus_herbalmedicine
+  title: Herbal Medicine - MedlinePlus topic page
+  url: https://medlineplus.gov/herbalmedicine.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - supplements
+  raw: knowledge/raw/2026-11/medlineplus_herbalmedicine.html
+  extracted: knowledge/extracted/2026-11/medlineplus_herbalmedicine.txt
+- id: medlineplus_howmuchexercisedoineed
+  title: How Much Exercise Do I Need? - MedlinePlus topic page
+  url: https://medlineplus.gov/howmuchexercisedoineed.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - guidelines
+  raw: knowledge/raw/2026-11/medlineplus_howmuchexercisedoineed.html
+  extracted: knowledge/extracted/2026-11/medlineplus_howmuchexercisedoineed.txt
+- id: medlineplus_howtopreventhighbloodpressure
+  title: How To Prevent High Blood Pressure - MedlinePlus topic page
+  url: https://medlineplus.gov/howtopreventhighbloodpressure.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - blood-pressure
+  - diet
+  raw: knowledge/raw/2026-11/medlineplus_howtopreventhighbloodpressure.html
+  extracted: knowledge/extracted/2026-11/medlineplus_howtopreventhighbloodpressure.txt
+- id: medlineplus_hpv
+  title: Hpv - MedlinePlus topic page
+  url: https://medlineplus.gov/hpv.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sexual-reproductive
+  - vaccine
+  - hpv
+  raw: knowledge/raw/2026-11/medlineplus_hpv.html
+  extracted: knowledge/extracted/2026-11/medlineplus_hpv.txt
+- id: medlineplus_hypothermia
+  title: Hypothermia - MedlinePlus topic page
+  url: https://medlineplus.gov/hypothermia.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  raw: knowledge/raw/2026-11/medlineplus_hypothermia.html
+  extracted: knowledge/extracted/2026-11/medlineplus_hypothermia.txt
+- id: medlineplus_insomnia
+  title: Insomnia - MedlinePlus topic page
+  url: https://medlineplus.gov/insomnia.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sleep
+  - insomnia
+  raw: knowledge/raw/2026-11/medlineplus_insomnia.html
+  extracted: knowledge/extracted/2026-11/medlineplus_insomnia.txt
+- id: medlineplus_iron
+  title: Iron - MedlinePlus topic page
+  url: https://medlineplus.gov/iron.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - iron
+  raw: knowledge/raw/2026-11/medlineplus_iron.html
+  extracted: knowledge/extracted/2026-11/medlineplus_iron.txt
+- id: medlineplus_leadpoisoning
+  title: Lead Poisoning - MedlinePlus topic page
+  url: https://medlineplus.gov/leadpoisoning.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  raw: knowledge/raw/2026-11/medlineplus_leadpoisoning.html
+  extracted: knowledge/extracted/2026-11/medlineplus_leadpoisoning.txt
+- id: medlineplus_menstruation
+  title: Menstruation - MedlinePlus topic page
+  url: https://medlineplus.gov/menstruation.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sexual-reproductive
+  - menstrual
+  raw: knowledge/raw/2026-11/medlineplus_menstruation.html
+  extracted: knowledge/extracted/2026-11/medlineplus_menstruation.txt
+- id: medlineplus_mentaldisorders
+  title: Mental Disorders - MedlinePlus topic page
+  url: https://medlineplus.gov/mentaldisorders.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/medlineplus_mentaldisorders.html
+  extracted: knowledge/extracted/2026-11/medlineplus_mentaldisorders.txt
+- id: medlineplus_mentalhealth
+  title: Mental Health - MedlinePlus topic page
+  url: https://medlineplus.gov/mentalhealth.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  raw: knowledge/raw/2026-11/medlineplus_mentalhealth.html
+  extracted: knowledge/extracted/2026-11/medlineplus_mentalhealth.txt
+- id: medlineplus_metabolicsyndrome
+  title: Metabolic Syndrome - MedlinePlus topic page
+  url: https://medlineplus.gov/metabolicsyndrome.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - energy-balance
+  - metabolic
+  raw: knowledge/raw/2026-11/medlineplus_metabolicsyndrome.html
+  extracted: knowledge/extracted/2026-11/medlineplus_metabolicsyndrome.txt
+- id: medlineplus_minerals
+  title: Minerals - MedlinePlus topic page
+  url: https://medlineplus.gov/minerals.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_minerals.html
+  extracted: knowledge/extracted/2026-11/medlineplus_minerals.txt
+- id: medlineplus_musclecramps
+  title: Muscle Cramps - MedlinePlus topic page
+  url: https://medlineplus.gov/musclecramps.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - injury
+  raw: knowledge/raw/2026-11/medlineplus_musclecramps.html
+  extracted: knowledge/extracted/2026-11/medlineplus_musclecramps.txt
+- id: medlineplus_nutrition
+  title: Nutrition - MedlinePlus topic page
+  url: https://medlineplus.gov/nutrition.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - guidelines
+  raw: knowledge/raw/2026-11/medlineplus_nutrition.html
+  extracted: knowledge/extracted/2026-11/medlineplus_nutrition.txt
+- id: medlineplus_nutritionalsupport
+  title: Nutritional Support - MedlinePlus topic page
+  url: https://medlineplus.gov/nutritionalsupport.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  raw: knowledge/raw/2026-11/medlineplus_nutritionalsupport.html
+  extracted: knowledge/extracted/2026-11/medlineplus_nutritionalsupport.txt
+- id: medlineplus_obesity
+  title: Obesity - MedlinePlus topic page
+  url: https://medlineplus.gov/obesity.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - energy-balance
+  - weight
+  raw: knowledge/raw/2026-11/medlineplus_obesity.html
+  extracted: knowledge/extracted/2026-11/medlineplus_obesity.txt
+- id: medlineplus_potassium
+  title: Potassium - MedlinePlus topic page
+  url: https://medlineplus.gov/potassium.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_potassium.html
+  extracted: knowledge/extracted/2026-11/medlineplus_potassium.txt
+- id: medlineplus_pregnancy
+  title: Pregnancy - MedlinePlus topic page
+  url: https://medlineplus.gov/pregnancy.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sexual-reproductive
+  raw: knowledge/raw/2026-11/medlineplus_pregnancy.html
+  extracted: knowledge/extracted/2026-11/medlineplus_pregnancy.txt
+- id: medlineplus_puberty
+  title: Puberty - MedlinePlus topic page
+  url: https://medlineplus.gov/puberty.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - adolescent-health
+  - sexual-reproductive
+  raw: knowledge/raw/2026-11/medlineplus_puberty.html
+  extracted: knowledge/extracted/2026-11/medlineplus_puberty.txt
+- id: medlineplus_restlesslegs
+  title: Restless Legs - MedlinePlus topic page
+  url: https://medlineplus.gov/restlesslegs.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sleep
+  raw: knowledge/raw/2026-11/medlineplus_restlesslegs.html
+  extracted: knowledge/extracted/2026-11/medlineplus_restlesslegs.txt
+- id: medlineplus_secondhandsmoke
+  title: Secondhand Smoke - MedlinePlus topic page
+  url: https://medlineplus.gov/secondhandsmoke.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - environment
+  raw: knowledge/raw/2026-11/medlineplus_secondhandsmoke.html
+  extracted: knowledge/extracted/2026-11/medlineplus_secondhandsmoke.txt
+- id: medlineplus_selfharm
+  title: Self-Harm - MedlinePlus topic page
+  url: https://medlineplus.gov/selfharm.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - self-harm
+  raw: knowledge/raw/2026-11/medlineplus_selfharm.html
+  extracted: knowledge/extracted/2026-11/medlineplus_selfharm.txt
+- id: medlineplus_sexuallytransmittedinfections
+  title: Sexually Transmitted Infections - MedlinePlus topic page
+  url: https://medlineplus.gov/sexuallytransmittedinfections.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sexual-reproductive
+  - sti
+  raw: knowledge/raw/2026-11/medlineplus_sexuallytransmittedinfections.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sexuallytransmittedinfections.txt
+- id: medlineplus_sleepapnea
+  title: Sleep Apnea - MedlinePlus topic page
+  url: https://medlineplus.gov/sleepapnea.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sleep
+  raw: knowledge/raw/2026-11/medlineplus_sleepapnea.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sleepapnea.txt
+- id: medlineplus_sleepdisorders
+  title: Sleep Disorders - MedlinePlus topic page
+  url: https://medlineplus.gov/sleepdisorders.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sleep
+  - guidelines
+  raw: knowledge/raw/2026-11/medlineplus_sleepdisorders.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sleepdisorders.txt
+- id: medlineplus_smoking
+  title: Smoking - MedlinePlus topic page
+  url: https://medlineplus.gov/smoking.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - tobacco
+  raw: knowledge/raw/2026-11/medlineplus_smoking.html
+  extracted: knowledge/extracted/2026-11/medlineplus_smoking.txt
+- id: medlineplus_smokingandyouth
+  title: Smoking And Youth - MedlinePlus topic page
+  url: https://medlineplus.gov/smokingandyouth.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - tobacco
+  - students
+  raw: knowledge/raw/2026-11/medlineplus_smokingandyouth.html
+  extracted: knowledge/extracted/2026-11/medlineplus_smokingandyouth.txt
+- id: medlineplus_snoring
+  title: Snoring - MedlinePlus topic page
+  url: https://medlineplus.gov/snoring.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sleep
+  raw: knowledge/raw/2026-11/medlineplus_snoring.html
+  extracted: knowledge/extracted/2026-11/medlineplus_snoring.txt
+- id: medlineplus_sodium
+  title: Sodium - MedlinePlus topic page
+  url: https://medlineplus.gov/sodium.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - diet
+  - sodium
+  raw: knowledge/raw/2026-11/medlineplus_sodium.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sodium.txt
+- id: medlineplus_sportsfitness
+  title: Sports Fitness - MedlinePlus topic page
+  url: https://medlineplus.gov/sportsfitness.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - exercise
+  raw: knowledge/raw/2026-11/medlineplus_sportsfitness.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sportsfitness.txt
+- id: medlineplus_sportsinjuries
+  title: Sports Injuries - MedlinePlus topic page
+  url: https://medlineplus.gov/sportsinjuries.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - injury
+  - physical-activity
+  raw: knowledge/raw/2026-11/medlineplus_sportsinjuries.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sportsinjuries.txt
+- id: medlineplus_sportssafety
+  title: Sports Safety - MedlinePlus topic page
+  url: https://medlineplus.gov/sportssafety.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - injury
+  raw: knowledge/raw/2026-11/medlineplus_sportssafety.html
+  extracted: knowledge/extracted/2026-11/medlineplus_sportssafety.txt
+- id: medlineplus_stress
+  title: Stress - MedlinePlus topic page
+  url: https://medlineplus.gov/stress.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - stress
+  raw: knowledge/raw/2026-11/medlineplus_stress.html
+  extracted: knowledge/extracted/2026-11/medlineplus_stress.txt
+- id: medlineplus_suicide
+  title: Suicide - MedlinePlus topic page
+  url: https://medlineplus.gov/suicide.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - crisis
+  raw: knowledge/raw/2026-11/medlineplus_suicide.html
+  extracted: knowledge/extracted/2026-11/medlineplus_suicide.txt
+- id: medlineplus_teendepression
+  title: Teen Depression - MedlinePlus topic page
+  url: https://medlineplus.gov/teendepression.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - depression
+  - students
+  raw: knowledge/raw/2026-11/medlineplus_teendepression.html
+  extracted: knowledge/extracted/2026-11/medlineplus_teendepression.txt
+- id: medlineplus_teendevelopment
+  title: Teen Development - MedlinePlus topic page
+  url: https://medlineplus.gov/teendevelopment.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - adolescent-health
+  raw: knowledge/raw/2026-11/medlineplus_teendevelopment.html
+  extracted: knowledge/extracted/2026-11/medlineplus_teendevelopment.txt
+- id: medlineplus_teenhealth
+  title: Teen Health - MedlinePlus topic page
+  url: https://medlineplus.gov/teenhealth.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - students
+  - adolescent-health
+  raw: knowledge/raw/2026-11/medlineplus_teenhealth.html
+  extracted: knowledge/extracted/2026-11/medlineplus_teenhealth.txt
+- id: medlineplus_teenmentalhealth
+  title: Teen Mental Health - MedlinePlus topic page
+  url: https://medlineplus.gov/teenmentalhealth.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - students
+  raw: knowledge/raw/2026-11/medlineplus_teenmentalhealth.html
+  extracted: knowledge/extracted/2026-11/medlineplus_teenmentalhealth.txt
+- id: medlineplus_teensexualhealth
+  title: Teen Sexual Health - MedlinePlus topic page
+  url: https://medlineplus.gov/teensexualhealth.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - sexual-reproductive
+  - students
+  raw: knowledge/raw/2026-11/medlineplus_teensexualhealth.html
+  extracted: knowledge/extracted/2026-11/medlineplus_teensexualhealth.txt
+- id: medlineplus_triglycerides
+  title: Triglycerides - MedlinePlus topic page
+  url: https://medlineplus.gov/triglycerides.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - reference-values
+  - blood-lipids
+  raw: knowledge/raw/2026-11/medlineplus_triglycerides.html
+  extracted: knowledge/extracted/2026-11/medlineplus_triglycerides.txt
+- id: medlineplus_vitamina
+  title: Vitamin A - MedlinePlus topic page
+  url: https://medlineplus.gov/vitamina.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-minoid
+  raw: knowledge/raw/2026-11/medlineplus_vitamina.html
+  extracted: knowledge/extracted/2026-11/medlineplus_vitamina.txt
+- id: medlineplus_vitaminc
+  title: Vitamin C - MedlinePlus topic page
+  url: https://medlineplus.gov/vitaminc.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_vitaminc.html
+  extracted: knowledge/extracted/2026-11/medlineplus_vitaminc.txt
+- id: medlineplus_vitamind
+  title: Vitamin D - MedlinePlus topic page
+  url: https://medlineplus.gov/vitamind.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-d
+  raw: knowledge/raw/2026-11/medlineplus_vitamind.html
+  extracted: knowledge/extracted/2026-11/medlineplus_vitamind.txt
+- id: medlineplus_vitamine
+  title: Vitamin E - MedlinePlus topic page
+  url: https://medlineplus.gov/vitamine.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_vitamine.html
+  extracted: knowledge/extracted/2026-11/medlineplus_vitamine.txt
+- id: medlineplus_vitamink
+  title: Vitamin K - MedlinePlus topic page
+  url: https://medlineplus.gov/vitamink.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_vitamink.html
+  extracted: knowledge/extracted/2026-11/medlineplus_vitamink.txt
+- id: medlineplus_vitamins
+  title: Vitamins - MedlinePlus topic page
+  url: https://medlineplus.gov/vitamins.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - nutrition
+  - vitamin-mineral
+  raw: knowledge/raw/2026-11/medlineplus_vitamins.html
+  extracted: knowledge/extracted/2026-11/medlineplus_vitamins.txt
+- id: medlineplus_walkingproblems
+  title: Walking Problems - MedlinePlus topic page
+  url: https://medlineplus.gov/walkingproblems.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  raw: knowledge/raw/2026-11/medlineplus_walkingproblems.html
+  extracted: knowledge/extracted/2026-11/medlineplus_walkingproblems.txt
+- id: medlineplus_waterpollution
+  title: Water Pollution - MedlinePlus topic page
+  url: https://medlineplus.gov/waterpollution.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - environment
+  - water
+  raw: knowledge/raw/2026-11/medlineplus_waterpollution.html
+  extracted: knowledge/extracted/2026-11/medlineplus_waterpollution.txt
+- id: medlineplus_weightcontrol
+  title: Weight Control - MedlinePlus topic page
+  url: https://medlineplus.gov/weightcontrol.html
+  evidence_class: reference-database
+  credibility_tier: 2
+  topics:
+  - energy-balance
+  - weight
+  raw: knowledge/raw/2026-11/medlineplus_weightcontrol.html
+  extracted: knowledge/extracted/2026-11/medlineplus_weightcontrol.txt

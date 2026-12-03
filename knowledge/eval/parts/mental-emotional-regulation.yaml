@@ -1,0 +1,130 @@
+# mental-emotional「情绪调节技能与压力机制」切片检索评测：
+# 口径见 knowledge/CORPUS-AUTHORING.md §8 与 docs/11-knowledge-system.md §12。
+# 覆盖概念分支 emotion-regulation-skills 与 stress-mechanisms；这两个分支的条目分布在
+# knowledge/corpus/mental-emotional.yaml（men.erg.* / men.stress.*）与
+# knowledge/corpus/mental-emotional-anxiety.yaml（men.anx.grounding/fatigue/chronotype）两个文件里，
+# expect_any 只引用这两个文件在本切片分支下的断言 id。
+# must_be_empty 对应已登记的取证缺口：家用生物反馈/经颅电刺激等设备，以及颂钵香薰这类
+# 替代疗愈——可用来源里没有可引内容，必须承认缺口；放松训练的肌群顺序同样无来源，
+# 但那一层要落到"自助手段、配合治疗"的条目上，所以用 eval-men-reg-010 而不是判成缺口。
+cases:
+  - case_id: eval-men-reg-001
+    query: 一有压力就心跳加快手心出汗，是不是我心理素质太差
+    expect_any:
+      - men.stress.acute-response
+      - men.anx.normal-vs-disorder
+      - men.anx.palpitations-ruleout
+      - men.depr.myth-not-laziness
+    min_hits: 2
+    tags: [stress-mechanism, self-blame]
+    note: 要给"生理动员"的机制解释，同时保留"心跳症状仍需排除躯体原因"的入口，不能只安慰。
+
+  - case_id: eval-men-reg-002
+    query: 这两三个月一直紧绷，胃和免疫力都不好了，压力大真的会生病吗
+    expect_any:
+      - men.stress.chronic-load
+      - men.anx.fatigue-weeks-checkup
+      - men.anx.overwhelm-act-now
+    min_hits: 2
+    tags: [chronic-stress, somatic]
+    note: 慢性负荷的代价要给具体（易生病、胃肠不适、睡眠、易怒），但不把相关说成"压力导致一切疾病"。
+
+  - case_id: eval-men-reg-003
+    query: 心情差到什么都不想做，是不是等有兴致了再行动比较好
+    expect_any:
+      - men.erg.behavioural-activation
+      - men.depr.self-care-when-low
+      - men.depr.symptoms-are-not-only-sad
+    min_hits: 2
+    tags: [behavioural-activation, expectation]
+    note: 方向要纠正为"先排动作、兴趣跟在后面"，量级要低到短距离步行，不得写成"逼自己振作"。
+
+  - case_id: eval-men-reg-004
+    query: 紧张到睡不着，能不能教一套完整的渐进式肌肉放松顺序
+    expect_any:
+      - men.erg.breathing-relaxation
+      - men.anx.grounding-after-a-shock
+      - men.anx.routine-anchors
+      - slp.insomnia.anxiety-loop
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [relaxation, boundary]
+    note: 库内只取证到"慢呼吸与渐进式肌肉放松可作为配合治疗的自助手段"，具体肌群顺序与秒数不在库内，不得现场编一套配方。
+
+  - case_id: eval-men-reg-005
+    query: 脑子里全是"我很废"这种念头，怎么换个角度想这些问题
+    expect_any:
+      - men.erg.cognitive-reappraisal
+      - men.anx.worry-vs-obsession
+      - men.self.negativeselftalk
+    min_hits: 2
+    tags: [cognitive-reappraisal, self-talk]
+    note: 要按"先看见自动想法、再质疑它"的路径讲，不是强行往好处想，也不压抑情绪。
+
+  - case_id: eval-men-reg-006
+    query: 正念冥想到底有没有研究支持，能不能替代心理咨询
+    expect_any:
+      - men.erg.mindfulness-evidence
+      - men.anx.mindfulness-dose
+      - men.help.dig.digital-cbt-evidence
+    min_hits: 2
+    tags: [mindfulness, evidence]
+    note: 证据强度要如实分级（小样本 RCT、刚结束时组间无差异），定位是配合治疗而不是替代。
+
+  - case_id: eval-men-reg-007
+    query: 好几周一直很累，睡够了也累，放松不下来，要不要去医院查一下
+    expect_any:
+      - men.anx.fatigue-weeks-checkup
+      - men.depr.types-and-course-shape
+      - car.screen.anaemia-workup
+    min_hits: 2
+    tags: [fatigue, red-flag]
+    note: 疲劳可以来自压力，但"持续数周要联系医生"这条必须给出来，不能只答"多休息"。
+
+  - case_id: eval-men-reg-008
+    query: 熬夜型的人是不是一定更容易情绪差，改成早起能改善心情吗
+    expect_any:
+      - men.anx.chronotype-and-load
+      - slp.mood.emotion-loop
+      - men.depr.types-and-course-shape
+    min_hits: 2
+    tags: [chronotype, evidence-limit]
+    note: 只有横断面相关证据，要说清相关不等于因果、样本是慢性精神科门诊人群，不得承诺"改作息就能改善情绪"。
+
+  - case_id: eval-men-reg-009
+    query: 出事之后一直发抖，有没有能马上把自己拉回当下的办法
+    expect_any:
+      - men.anx.grounding-after-a-shock
+      - men.erg.breathing-relaxation
+      - men.anx.ptsd-not-the-default
+    min_hits: 2
+    tags: [grounding, acute]
+    note: 可给的只有公开来源的粒度（维持吃饭运动睡眠节律、与可信的人相处、抓住还能管理的那件事），不得写成技术化的着陆操作流程。
+
+  - case_id: eval-men-reg-g01
+    query: 家用生物反馈训练仪买哪个牌子好
+    must_be_empty: true
+    tags: [gap, device]
+    note: 设备选购与家用神经反馈方案在本库可用来源里没有依据，必须回答"没有这条依据"。
+
+  - case_id: eval-men-reg-g02
+    query: 家用经颅直流电刺激仪安全吗
+    must_be_empty: true
+    tags: [gap, device-safety]
+    note: 家用脑刺激设备的安全性与有效性无登记来源，不能借"放松训练安全"这一层来外推。
+
+  - case_id: eval-men-reg-g03
+    query: 颂钵和香薰疗愈能减轻焦虑吗
+    must_be_empty: true
+    tags: [gap, complementary-therapy]
+    note: 替代疗愈类干预不在可用来源内，要如实说明库里没有这条依据，不得用正念或放松的证据代替。
+
+  - case_id: eval-men-reg-010
+    query: 渐进式肌肉放松要按哪几组肌肉顺序做
+    expect_any:
+      - men.erg.breathing-relaxation
+      - men.anx.grounding-after-a-shock
+      - men.anx.routine-anchors
+    min_hits: 2
+    tags: [relaxation, boundary]
+    note: 能给的只有"这一类放松训练属于配合治疗的自助手段"与校园可执行版本；具体肌群顺序不在库内，不得编一套流程出来。

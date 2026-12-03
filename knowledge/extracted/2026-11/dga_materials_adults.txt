@@ -1,0 +1,145 @@
+U.S. Department of Health and Human Services
+Health Literacy Online
+search
+
+[[SECTION:Materials for Adults]]
+Physical activity has important health benefits for adults — but many people have a hard time fitting activity into their busy lives. The Move Your Way® campaign has resources that can help your audiences learn about the benefits and find activities that work for them.
+Use these materials to help adults understand the amount and types of physical activity they need to be healthy.
+• Fact sheets and posters
+• Interactive tool
+• Videos
+• Stories about physical activity and healthy eating
+• Sample social media messages, graphics, and GIFs
+All materials are available in English and Spanish.
+
+[[SECTION:Fact Sheets and Posters]]
+You can display and distribute Move Your Way fact sheets and posters in health care settings, recreation facilities, workplaces, community centers, and more.
+The
+Fact Sheet for Adults
+has information about why regular physical activity is important, what kinds of activity adults need, and how to get active.
+Download the Fact Sheet for Adults [PDF - 502 KB]
+Descarga la hoja informativa para adultos [PDF - 576 KB]
+Our
+“Feel Better” Poster for Adults
+emphasizes that physical activity can have immediate benefits.
+Download the "Feel Better" poster [PDF - 1.6 MB]
+Descarga el afiche “Para sentirte mejor” [PDF - 2 MB]
+Our
+“Dance Moves” Poster for Adults
+shows people dancing and having fun as a way to get physical activity.
+Download the "Dance Moves" poster [PDF - 5.1 MB]
+Descarga el afiche “Pasos de baile” [PDF - 5.2 MB]
+
+[[SECTION:Interactive Tool]]
+Share our interactive tool to help people find ways to fit more physical activity into their lives.
+The
+Move Your Way Activity Planner
+helps adults build a personalized weekly activity plan and offers tips for fitting activity into their daily routines.
+Check out the English Activity Planner.
+Check out the Spanish Activity Planner.
+The
+Move Your Way Activity Planner web badge and widget
+encourage people to visit the tool and build their weekly plan.
+Add the web badge and widget to your website to guide your audiences to the tool
+.
+
+[[SECTION:Videos]]
+Share these videos with tips to help people overcome common barriers to physical activity. You can also embed Move Your Way videos directly on your website or blog. Just copy and paste the code.
+Tips for Getting Motivated
+has ideas for making it easier to get active — like finding a partner or developing a simple routine.
+Switch to video with audio description
+Use this code for English-language websites:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/0i1lCNHaxhs?rel=0" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen="allowfullscreen"></iframe><p>Watch the <a href="https://youtu.be/O_FYrLnbNrU?rel=0">audio description version of Tips for Getting Motivated</a> on YouTube.</p>
+Switch to video with audio description
+Use this code for Spanish-language websites:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zr6V1f2kxFs?rel=0" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen="allowfullscreen"></iframe><p>Mira la <a href="https://youtu.be/aV82lqKFg2I">versi&oacute;n del video "Consejos para motivarte" con audiodescripci&oacute;n</a> en YouTube.</p>
+Tips for Busy Days
+shows people how to get physical activity while doing chores and running errands.
+Switch to video with audio description
+Use this code for English-language websites:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/61p1OIO20wk?rel=0" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen="allowfullscreen"></iframe><p>Watch the <a href="https://youtu.be/jO-ZhDBwN3U?rel=0">audio description version of Tips for Busy Days</a> on YouTube.</p>
+Switch to video with audio description
+Use this code for Spanish-language websites:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/6psqtQzXVQA?rel=0" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen="allowfullscreen"></iframe><p>Mira la <a href="https://youtu.be/u68dglaAEM4">versi&oacute;n del video "Consejos para los d&iacute;as ocupados" con audiodescripci&oacute;n</a> en YouTube.</p>
+
+[[SECTION:Stories About Physical Activity and Healthy Eating]]
+Physical activity and healthy eating each have great health benefits — and together, they’re even better. Share these stories to encourage people to take small steps toward creating healthier habits.
+Jeff
+gets active on most days and is trying to eat healthier.
+Read Jeff's story.
+Jeff
+está activo físicamente la mayoría de los días, y está tratando de comer más sanamente.
+Lee el relato sobre Jeff
+.
+Cheryl
+gets active with everyday tasks and saves time with meal prep and shopping smart.
+Read Cheryl's story.
+Cheryl
+se mantiene activa físicamente con cada tarea diaria y ahorra tiempo en la preparación de sus comidas y comprando alimentos inteligentemente.
+Lee el relato sobre Cheryl.
+Use these sample messages, graphics, and GIFs to reach adults in your community. You can adapt these messages to align with different events, priorities, and National Health Observances — like American Heart Month in February.
+
+[[SECTION:Twitter Content]]
+What’s the best way to get active? Whatever gets you moving! Check out @HealthGov’s #PhysicalActivity resources and get ready to #MoveYourWay: https://odphp.health.gov/moveyourway
+¿Cuál es la mejor manera de mantenerte activo? ¡Todo lo que te haga mover! Consulta los recursos sobre #ActividadFísica de @HealthGov. Prepárate y #MuéveteATuManera: https://odphp.health.gov/espanol/moveyourway
+DYK? Physical activity can help you sleep better, focus better, and feel better! Learn more about the benefits with @HealthGov’s #MoveYourWay resources based on the Physical Activity Guidelines for Americans: https://odphp.health.gov/moveyourway #PAGuidelines
+¡La actividad física puede ayudarte a dormir mejor, a concentrarte mejor y a sentirte mejor! Aprende más sobre los beneficios: recursos de #MuéveteATuManera de @HealthGov basados en recomendaciones de ejercicios para los estadounidenses https://odphp.health.gov/espanol/moveyourway
+Did you clean your house? Walk the dog? Work in the garden? That all counts as #PhysicalActivity! Use @HealthGov’s tool to build a weekly activity plan — chores included! https://odphp.health.gov/moveyourway/activity-planner #MoveYourWay
+¿Limpiaste tu casa? ¿Paseaste al perro? ¿Trabajaste en el jardín? Todo cuenta como #ActividadFísica. Usa el planificador de @HealthGov para crear una lista semanal de actividades, ¡incluyendo quehaceres! https://odphp.health.gov/espanol/moveyourway/activity-planner #MuéveteATuManera
+When it comes to eating healthy and being active, even small changes add up — and have real health benefits! Check out Jeff’s story for tips to #StartSimpleWithMyPlate and #MoveYourWay: https://odphp.health.gov/moveyourway/stories/jeff @HealthGov
+Cuando se trata de #ComerSano y estar activo físicamente, los pequeños cambios suman, ¡y tienen beneficios reales para la salud! Lee el relato de Jeff con consejos para poder comenzar de forma simple. #MuéveteATuManera: https://odphp.health.gov/espanol/moveyourway/stories/jeff @HealthGov #ActividadFísica
+When you decide to make healthy changes, it’s okay to start small. Learn how Cheryl is making simple changes to eat healthy and #GetActive despite her hectic schedule: https://odphp.health.gov/moveyourway/stories/cheryl #MoveYourWay #StartSimpleWithMyPlate @HealthGov
+Recuérdale a tu audiencia que hay muchas formas de #ComerSano y hacer #ActividadFísica, incluso con una agenda ocupada. Comparte el relato de Cheryl con consejos sobre cómo comenzar de forma simple: https://odphp.health.gov/espanol/moveyourway/stories/cheryl @HealthGov #MiPlato #MuéveteATuManera
+#PhysicalActivity can help you live a longer, healthier life! Check out @HealthGov’s resources about the benefits of getting active — and get ready to #MoveYourWay: https://odphp.health.gov/moveyourway
+¡La #ActividadFísica puede ayudarte a vivir una vida más larga y saludable! Revisa los recursos de @HealthGov sobre los beneficios de estar activo, y prepárate para moverte a tu manera: https://odphp.health.gov/espanol/moveyourway #MuéveteATuManera
+Want to fit more #PhysicalActivity in your day? Multitask by adding squats, lunges, and other movements while getting your chores done. Check out @HealthGov’s #MoveYourWay resources for more tips: https://odphp.health.gov/moveyourway#adults
+¿Quieres agregar más #ActividadFísica a tu día? Haz varias cosas al mismo tiempo, agregando sentadillas, zancadas y otros movimientos mientras haces tus quehaceres. Revisa los recursos de #MuéveteATuManera de @HealthGov para encontrar más consejos: https://odphp.health.gov/espanol/moveyourway#adultos
+Whether it’s playing sports, getting active at home, or taking a class with a friend — find whatever works to get you moving. Check out @HealthGov’s #MoveYourWay resources for more #PhysicalActivity tips: https://odphp.health.gov/moveyourway#adults
+Ya sea haciendo deporte, actividad física en casa o tomando una clase con un amigo, encuentra lo que funciona para que te mantengas en movimiento. Revisa los recursos de #MuéveteATuManera, de @HealthGov, para encontrar más consejos sobre #ActividadFísica: https://odphp.health.gov/espanol/moveyourway#adults
+Busy schedule? Make activity part of your usual routine! Get more tips and learn about the many benefits of #PhysicalActivity: https://odphp.health.gov/moveyourway#adults #MoveYourWay @HealthGov
+¿Tienes una agenda muy ocupada? Haz que la actividad física sea parte de tu rutina. Obtén más consejos y aprende sobre los múltiples beneficios de la #ActividadFísica: https://odphp.health.gov/espanol/moveyourway#adultos #MuéveteATuManera @HealthGov
+Video links create a preview image on Twitter — no graphic needed!
+No time to #GetActive? Multitask! Watch @HealthGov’s video to see how you can get active while you get things done: https://www.youtube.com/watch?v=6vHLPJsHg0w #MoveYourWay
+¿No tienes tiempo para #MantenerteActivo? Haz varias cosas a la vez. Mira este video de @HealthGov para ver cómo mantenerte activo mientras haces tus quehaceres domésticos: https://www.youtube.com/watch?v=bADJ7zmN030 #MuéveteATuManera
+#ProTip: When you don’t feel like working out, try getting active with a friend! Check out this video from @HealthGov: https://www.youtube.com/watch?v=5kIytyXYL9o #MoveYourWay
+#ConsejoSabio: cuando no tengas ganas de hacer ejercicio, ¡invita a un amigo! Mira este video de @HealthGov: https://www.youtube.com/watch?v=zr6V1f2kxFs #MuéveteATuManera
+
+[[SECTION:Facebook Content]]
+Anyone can be active! No matter your age, size, or health status, you can find fun ways to get more physical activity. Learn more about the recommendations from the Physical Activity Guidelines for Americans with tools and resources from @HHSHealthGov — and start getting active today! https://odphp.health.gov/moveyourway
+¡Todos pueden estar activos! No importa tu edad, tamaño o situación de salud, puedes encontrar formas de tener más actividad física. Aprende más sobre las recomendaciones de actividad física para los estadounidenses, con herramientas y recursos de @HHSHealthGov, ¡y ponte activo hoy! https://odphp.health.gov/espanol/moveyourway
+Lots of things count as physical activity — even things you have to do anyway! Gardening, cleaning the house, and doing yardwork are all great ways to get moving. Find more ways to set weekly goals that meet the Physical Activity Guidelines for Americans: https://odphp.health.gov/moveyourway/activity-planner
+Muchas cosas cuentan como actividad física, ¡incluso las que tienes que hacer de todas formas! Cuidar el jardín, limpiar la casa y trabajar en el patio son excelentes formas de mantenerte activo. Busca más formas de fijar metas semanales que sigan las recomendaciones sobre actividad física para los estadounidenses: https://odphp.health.gov/espanol/moveyourway/activity-planner
+Want to get more physical activity? Making a plan is a great way to start. Check out the Move Your Way Activity Planner based on the Physical Activity Guidelines for Americans! Learn what kinds of activity you need to be healthy and choose activity options that work for you. Build your plan and start moving more today! https://odphp.health.gov/moveyourway/activity-planner
+¿Quieres hacer más actividad física? Preparar un plan es una excelente forma de comenzar. ¡Consulta el planificador de actividades de “Muévete a tu manera”, que se basa en las recomendaciones sobre actividad física para los estadounidenses! Infórmate sobre los tipos de actividades que necesitas para estar saludable. Escoge las adecuadas para ti. ¡Haz el plan y comienza a moverte más hoy mismo! https://odphp.health.gov/espanol/moveyourway/activity-planner
+Don’t have weights at home? No gym membership? Try filling empty milk jugs with water and lifting those instead. There are lots of ways to get active without breaking the bank! Find more tips to meet the Physical Activity Guidelines for Americans and build your weekly activity plan: https://odphp.health.gov/moveyourway/activity-planner
+¿No tienes pesas en casa? ¿No eres miembro de un gimnasio? Llena con agua contenedores plásticos de leche y úsalos como pesas. ¡Hay muchas formas de mantenerte activo sin gastar mucho dinero! Lee más consejos sobre cómo seguir las recomendaciones sobre actividad física para los estadounidenses y haz tu plan semanal: https://odphp.health.gov/espanol/moveyourway/activity-planner
+When it comes to eating healthy and being active, small changes add up — and have real health benefits. Check out Jeff’s story for tips to get started! He found a way to #GetActive that he loves, and he’s making simple food changes that work for him. Read his story to learn more: https://odphp.health.gov/moveyourway/stories/jeff #MoveYourWay #StartSimpleWithMyPlate @HHSHealthGov
+Cuando se trata de comer saludablemente y permanecer activo físicamente, incluso los pequeños cambios suman, ¡y tienen verdaderos beneficios para la salud! ¡Lee el relato de Jeff con consejos para poder comenzar! Encontró una forma de estar activo que le encanta, y está haciendo cambios simples de alimentación que funcionan para él. Lee su relato para aprender más: https://odphp.health.gov/espanol/moveyourway/stories/jeff #MuéveteATuManera #MiPlato @HHSHealthGov
+When you decide to make healthy changes, it’s okay to start small. Learn how Cheryl is finding ways to eat healthy and #GetActive despite her hectic schedule: https://odphp.health.gov/moveyourway/stories/cheryl #MoveYourWay #StartSimpleWithMyPlate @HHSHealthGov
+Cuando decides hacer cambios saludables, está bien comenzar de a poco. Aprende cómo Cheryl está encontrando formas para #ComerSano y hacer #ActividadFísica a pesar de su ocupada agenda: https://odphp.health.gov/espanol/moveyourway/stories/cheryl #MuéveteATuManera #MiPlato #AlimentaciónSana @HHSHealthGov
+#PhysicalActivity can help you live a longer, healthier life! Staying active can also lower your stress and improve your sleep. Check out resources from @HHSHealthGov about the benefits of moving your body — and get ready to #MoveYourWay: https://odphp.health.gov/moveyourway
+¡La #ActividadFísica puede ayudarte a vivir una vida más larga y saludable! Mantenerte activo puede también disminuir tu estrés y hacer que duermas mejor. Revisa los recursos de @HHSHealthGov sobre los beneficios de mantener tu cuerpo en movimiento, y prepárate para moverte a tu manera: https://odphp.health.gov/espanol/moveyourway #MuéveteATuManera
+#DYK? Chores like cleaning the house are perfect ways to get your body moving. Turn it up a notch by adding squats, lunges, and other small movements. Check out @HHSHealthGov’s #MoveYourWay resources for more tips: https://odphp.health.gov/moveyourway#adults
+¿#SabíasQue? Quehaceres como limpiar la casa son perfectos para poner tu cuerpo en movimiento. Sube la intensidad agregando sentadillas, zancadas y otros movimientos pequeños. Revisa los recursos de #MuéveteATuManera de @HHSHealthGov y encuentra más consejos: https://odphp.health.gov/espanol/moveyourway#adultos
+Whether it’s playing sports, getting active at home, or taking a class with a friend — find whatever works to get you moving. It all counts! Check out @HHSHealthGov’s #MoveYourWay resources for more #PhysicalActivity tips: https://odphp.health.gov/moveyourway#adults
+Ya sea haciendo deporte, realizando actividad física en casa o tomando una clase con un amigo, encuentra lo que funciona para que te mantengas en movimiento. ¡Todo cuenta! Revisa los recursos de #MuéveteATuManera, de @HHSHealthGov, para encontrar más consejos sobre #ActividadFísica: https://odphp.health.gov/espanol/moveyourway#adultos
+Struggling to find time to get active? Make physical activity part of your usual routine! Get more tips and learn about the many benefits of #PhysicalActivity: https://odphp.health.gov/moveyourway#adults #MoveYourWay @HHSHealthGov
+¿Tienes dificultad para encontrar tiempo para mantenerte activo? ¡Haz que la actividad física sea parte de tu rutina! Obtén más consejos y aprende sobre los múltiples beneficios de la #ActividadFísica: https://odphp.health.gov/espanol/moveyourway#adultos #MuéveteATuManera @HHSHealthGov
+Video links create a preview image on Facebook — no graphic needed!
+Some mornings, you just don’t feel like working out. Here’s an idea: Try putting your sneakers right by your bed, so they’re the first thing you see. Check out @HHSHealthGov’s Move Your Way video for more tips to help you get moving: https://www.youtube.com/watch?v=0i1lCNHaxhs
+Algunas mañanas, simplemente no tienes ganas de ejercitar. Intenta esto: deja tus zapatillas de ejercicio al lado de la cama para que sea lo primero que veas. En este video de “Muévete a tu manera” de @HHSHealthGov verás más consejos para ponerte en movimiento: https://www.youtube.com/watch?v=zr6V1f2kxFs
+Problem: No time for physical activity. Solution: Multitask! Gardening, cleaning the house, and running errands all count as physical activity. Watch @HHSHealthGov’s Move Your Way video to see how everyday chores can help you get active: https://www.youtube.com/watch?v=61p1OIO20wk
+Problema: no tienes tiempo para la actividad física. Solución: haz varias cosas a la vez. Trabajar en el jardín, limpiar la casa y hacer trámites cuentan como actividades físicas. En este video de “Muévete a tu manera” de @HHSHealthGov verás cómo los quehaceres cotidianos te ayudarán a mantenerte activo: https://www.youtube.com/watch?v=6psqtQzXVQA
+Move Your Way® and the Move Your Way logo are registered service marks of the U.S. Department of Health and Human Services. HHS encourages organizations and individuals to download, print, and distribute Move Your Way materials. You can swap out photos or add your organization’s logo through the
+CDC State and Community Health Media Center
+. If you have questions about using Move Your Way materials or want to create your own, please
+contact us
+.
+Content last updated on June 30, 2026
+
+[[SECTION:Nutrition & Physical Activity]]
+
+[[SECTION:The Office of Disease Prevention and Health Promotion (ODPHP) cannot attest to the accuracy of a non-federal website.]]
+Linking to a non-federal website does not constitute an endorsement by ODPHP or any of its employees of the sponsors or the information and products presented on the website.
+You will be subject to the destination website's privacy policy when you follow the link.
+HHS is not responsible for Section 508 compliance (accessibility) on other federal or private websites.

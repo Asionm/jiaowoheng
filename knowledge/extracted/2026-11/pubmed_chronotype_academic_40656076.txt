@@ -1,0 +1,56 @@
+[[TOP]]
+1. Neurosci Appl. 2024 Jan 11;3:103940. doi: 10.1016/j.nsa.2024.103940.
+eCollection  2024.
+
+Significant contribution of chronotype to emotional well-being in chronic 
+psychiatric outpatients in Greece.
+
+Tsapakis EM(1), Fountoulakis KN(1), Kanioura S(1), Einat H(1)(2).
+
+Author information:
+(1)Faculty of Medicine, Aristoteles University, Thessaloniki, Greece.
+(2)School of Behavioral Sciences, The Academic College of Tel-Aviv-Yaffo, 
+Tel-Aviv, Israel.
+
+Circadian rhythms are pivotal for human functioning, and their disruption holds 
+significant implications for well-being. One common source for circadian 
+disruptions is circadian misalignment that can be related to chronotypes. 
+Chronotypes refer to an individual's preferred timing for sleep and wakefulness. 
+Individuals with late chronotypes are at a disadvantage in the morning-oriented 
+modern world and are demonstrated to have negative consequences in many aspects 
+of life. In the context of psychiatric disorders, chronotypes are related to 
+prevalence of disorders and to treatment effects but less attention is given to 
+the relationship between chronotype and well-being in chronic psychiatric 
+patients. The current study aims to elucidate the extent to which individual 
+chronotypes contribute to emotional well-being within a cohort of individuals 
+with chronic psychiatric disorder in outpatient clinic. Participants (n = 100) 
+were recruited from the outpatient clinic of the 3rd Department of Psychiatry, 
+AHEPA University Hospital, Thessaloniki, Greece, and the AX Mental Health 
+Outpatient Clinic in Heraklion, Crete, Greece. Most participants were diagnosed 
+within the F2 cluster, Psychotic disorders (n = 38), or F3 cluster, Mood 
+(affective) disorders (n = 48). The Morningness-Eveningness Questionnaire (MEQ) 
+was employed to assess chronotype. The STAI-Y1, CES-D, QoL Uniscale and RASS 
+Questionnaires were used to assess aspects of emotional well-being. A single 
+measure of emotional well-being was generated using Z-score transformation. 
+Student's t-test, ANOVAs and Pearson's correlations were used to identify 
+parameters contributing to emotional well-being, followed by a comprehensive 
+regression model. Results show a significant contribution to emotional 
+well-being by "psychiatric diagnosis" with schizophrenia/schizoaffective 
+patients showing better emotional well-being compared with the "other" group, 
+"receiving treatment" with patients receiving treatment showing higher score 
+than ones who do not receive treatment, and "morningness/eveningness preference" 
+where morningness was associated with higher score of emotional well-being. No 
+other demographic or health-related parameters were significantly associated 
+with emotional well-being score. These findings clearly indicate the critical 
+importance of chronotypes to the emotional well-being of chronic psychiatric 
+patients. Additional thought and research should explore possible chronotherapy 
+interventions that will address this issue in patients.
+
+© 2024 The Authors.
+
+DOI: 10.1016/j.nsa.2024.103940
+PMCID: PMC12244115
+PMID: 40656076
+
+Conflict of interest statement: The authors have no relevant financial or 
+non-financial interests to disclose.

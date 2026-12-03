@@ -1,0 +1,60 @@
+[[TOP]]
+1. J Affect Disord. 2022 Jun 1;306:138-147. doi: 10.1016/j.jad.2022.03.038. Epub 
+2022 Mar 18.
+
+Trends in college student mental health and help-seeking by race/ethnicity: 
+Findings from the national healthy minds study, 2013-2021.
+
+Lipson SK(1), Zhou S(2), Abelson S(3), Heinze J(4), Jirsa M(5), Morigney J(6), 
+Patterson A(4), Singh M(4), Eisenberg D(7).
+
+Author information:
+(1)Boston University School of Public Health, Department of Health Law Policy 
+and Management, 715 Albany Street, Room 264W, Boston, MA 02118, USA. Electronic 
+address: sklipson@bu.edu.
+(2)Wayne State University, College of Liberal Arts and Sciences, Department of 
+Public Health, 2155 Old Main 4841 Cass Avenue, Detroit, MI 48201, USA.
+(3)Hope Center for College, Community, and Justice, Lewis Katz School of 
+Medicine, Temple University, 3500 N. Broad St., Philadelphia, PA 19140, USA.
+(4)University of Michigan School of Public Health, Department of Health Behavior 
+and Health Education, 1415 Washington Heights, Ann Arbor, MI 48109, USA.
+(5)University of Michigan School of Public Health, Department of Health 
+Management and Policy, 1415 Washington Heights, Ann Arbor, MI 48109, USA.
+(6)Eastern Michigan University Psychology Department, 341 Science Complex, 
+Ypsilanti, MI 48197, USA.
+(7)University of California Los Angeles Fielding School of Public Health, 
+Department of Health Policy of Management, 650 Charles E. Young Dr. South, 
+16-035, Center for Health Sciences Los Angeles, CA, USA.
+
+BACKGROUND: A considerable gap in knowledge exists around mental health trends 
+in diverse racial and ethnic adolescent and young adult populations. The purpose 
+of this study is to examine annual trends for mental health and help-seeking by 
+race/ethnicity in a national sample of college students.
+METHODS: Survey data come from >350,000 students at 373 campuses that 
+participated in the Healthy Minds Study between 2013 and 2021. Analyses are 
+descriptive in nature focusing on year-by-year prevalence and help-seeking rates 
+for each racial/ethnic group.
+RESULTS: In 2020-2021, >60% of students met criteria for one or more mental 
+health problems, a nearly 50% increase from 2013. Mental health worsened among 
+all groups over the study period. American Indian/Alaskan Native students 
+experienced the largest increases in depression, anxiety, suicidal ideation, and 
+meeting criteria for one or more mental health problem. Students of color had 
+the lowest rates of mental health service utilization. The highest annual rate 
+of past-year treatment for Asian, Black, and Latinx students was at or below the 
+lowest rate for White students. Although Arab American students experienced a 
+22% increase in prevalence, there was an 18% decrease in treatment.
+LIMITATIONS: Response rates raise the potential of nonresponse bias. Sample 
+weights adjust along known characteristics, but there may be differences on 
+unobserved characteristics.
+CONCLUSIONS: Findings have important implications for campus mental health 
+programming and underscore the urgency of reducing mental health inequalities in 
+college student populations through the identification and implementation of 
+best practices both in clinical settings and through system-level change.
+
+Copyright © 2022 Elsevier B.V. All rights reserved.
+
+DOI: 10.1016/j.jad.2022.03.038
+PMCID: PMC8995361
+PMID: 35307411 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declarations of interest: none

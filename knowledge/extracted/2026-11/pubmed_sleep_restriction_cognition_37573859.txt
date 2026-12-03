@@ -1,0 +1,79 @@
+[[TOP]]
+1. Lancet. 2023 Sep 16;402(10406):975-987. doi: 10.1016/S0140-6736(23)00683-9.
+Epub  2023 Aug 10.
+
+Clinical and cost-effectiveness of nurse-delivered sleep restriction therapy for 
+insomnia in primary care (HABIT): a pragmatic, superiority, open-label, 
+randomised controlled trial.
+
+Kyle SD(1), Siriwardena AN(2), Espie CA(3), Yang Y(4), Petrou S(4), Ogburn E(4), 
+Begum N(4), Maurer LF(5), Robinson B(4), Gardner C(6), Lee V(6), Armstrong S(2), 
+Pattinson J(2), Mort S(4), Temple E(4), Harris V(4), Yu LM(4), Bower P(6), 
+Aveyard P(4).
+
+Author information:
+(1)Sir Jules Thorn Sleep and Circadian Neuroscience Institute, Nuffield 
+Department of Clinical Neurosciences, University of Oxford, Oxford, UK. 
+Electronic address: simon.kyle@ndcn.ox.ac.uk.
+(2)School of Health and Social Care, University of Lincoln, Lincoln, UK.
+(3)Sir Jules Thorn Sleep and Circadian Neuroscience Institute, Nuffield 
+Department of Clinical Neurosciences, University of Oxford, Oxford, UK.
+(4)Nuffield Department of Primary Care Health Sciences, University of Oxford, 
+Oxford, UK.
+(5)Mementor, Leipzig, Germany.
+(6)NIHR School for Primary Care Research, Centre for Primary Care and Health 
+Services Research, Manchester Academic Health Science Centre, University of 
+Manchester, Manchester, UK.
+
+Comment in
+    Lancet. 2023 Sep 16;402(10406):940-941. doi: 10.1016/S0140-6736(23)01040-1.
+
+BACKGROUND: Insomnia is prevalent and distressing but access to the first-line 
+treatment, cognitive behavioural therapy (CBT), is extremely limited. We aimed 
+to assess the clinical and cost-effectiveness of sleep restriction therapy, a 
+key component of CBT, which has the potential to be widely implemented.
+METHODS: We did a pragmatic, superiority, open-label, randomised controlled 
+trial of sleep restriction therapy versus sleep hygiene. Adults with insomnia 
+disorder were recruited from 35 general practices across England and randomly 
+assigned (1:1) using a web-based randomisation programme to either four sessions 
+of nurse-delivered sleep restriction therapy plus a sleep hygiene booklet or a 
+sleep hygiene booklet only. There was no restriction on usual care for either 
+group. Outcomes were assessed at 3 months, 6 months, and 12 months. The primary 
+endpoint was self-reported insomnia severity at 6 months measured with the 
+insomnia severity index (ISI). The primary analysis included participants 
+according to their allocated group and who contributed at least one outcome 
+measurement. Cost-effectiveness was evaluated from the UK National Health 
+Service and personal social services perspective and expressed in terms of 
+incremental cost per quality-adjusted life year (QALY) gained. The trial was 
+prospectively registered (ISRCTN42499563).
+FINDINGS: Between Aug 29, 2018, and March 23, 2020 we randomly assigned 642 
+participants to sleep restriction therapy (n=321) or sleep hygiene (n=321). Mean 
+age was 55·4 years (range 19-88), with 489 (76·2%) participants being female and 
+153 (23·8%) being male. 580 (90·3%) participants provided data for at least one 
+outcome measurement. At 6 months, mean ISI score was 10·9 (SD 5·5) for sleep 
+restriction therapy and 13·9 (5·2) for sleep hygiene (adjusted mean difference 
+-3·05, 95% CI -3·83 to -2·28; p<0·0001; Cohen's d -0·74), indicating that 
+participants in the sleep restriction therapy group reported lower insomnia 
+severity than the sleep hygiene group. The incremental cost per QALY gained was 
+£2076, giving a 95·3% probability that treatment was cost-effective at a 
+cost-effectiveness threshold of £20 000. Eight participants in each group had 
+serious adverse events, none of which were judged to be related to intervention.
+INTERPRETATION: Brief nurse-delivered sleep restriction therapy in primary care 
+reduces insomnia symptoms, is likely to be cost-effective, and has the potential 
+to be widely implemented as a first-line treatment for insomnia disorder.
+FUNDING: The National Institute for Health and Care Research Health Technology 
+Assessment Programme.
+
+Copyright © 2023 The Author(s). Published by Elsevier Ltd. This is an Open 
+Access article under the CC BY 4.0 license. Published by Elsevier Ltd.. All 
+rights reserved.
+
+DOI: 10.1016/S0140-6736(23)00683-9
+PMID: 37573859 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of interests CAE declares being 
+cofounder of and shareholder in Big Health, outside the submitted work. LFM 
+declares consultancy fees from Mementor DE, outside the submitted work. SDK 
+declares non-financial support from Big Health in the form of no cost access to 
+the digital sleep improvement programme, Sleepio, for use in clinical research, 
+outside the submitted work. All other authors declare no competing interests.

@@ -1,0 +1,63 @@
+[[TOP]]
+1. Int J Environ Res Public Health. 2021 Sep 28;18(19):10212. doi: 
+10.3390/ijerph181910212.
+
+Effects of a Short Daytime Nap on the Cognitive Performance: A Systematic Review 
+and Meta-Analysis.
+
+Dutheil F(1), Danini B(2), Bagheri R(3), Fantini ML(4), Pereira B(5), Moustafa 
+F(6), Trousselard M(7), Navel V(8).
+
+Author information:
+(1)CNRS, LaPSCo, Physiological and Psychosocial Stress, University Hospital of 
+Clermont-Ferrand, CHU Clermont-Ferrand, Occupational and Environmental Medicine, 
+WittyFit, F-63000 Clermont-Ferrand, France.
+(2)Preventive and Occupational Medicine, University Hospital of 
+Clermont-Ferrand, F-63000 Clermont-Ferrand, France.
+(3)Department of Exercise Physiology, University of Isfahan, Isfahan 8174673441, 
+Iran.
+(4)NPsy-Sydo, Sleep Disorders, University Hospital of Clermont-Ferrand, CHU 
+Clermont-Ferrand, F-63000 Clermont-Ferrand, France.
+(5)Clinical Research and Innovation Direction, CHU Clermont-Ferrand, F-63000 
+Clermont-Ferrand, France.
+(6)Emergency Department, CHU Clermont-Ferrand, F-63000 Clermont-Ferrand, France.
+(7)Neurophysiology of Stress, Armies' Biomedical Research Institute, Armies' 
+Health Service, F-91220 Brétigny sur Orge, France.
+(8)CNRS, INSERM, GReD, University Hospital of Clermont-Ferrand, Ophthalmology, 
+CHU Clermont-Ferrand, Université Clermont Auvergne, F-63000 Clermont-Ferrand, 
+France.
+
+BACKGROUND: Napping in the workplace is under debate, with interesting results 
+on work efficiency and well-being of workers. In this systematic review and 
+meta-analysis, we aimed to assess the benefits of a short daytime nap on 
+cognitive performance.
+METHODS: PubMed, Cochrane Library, ScienceDirect and PsycInfo databases were 
+searched until 19 August 2021. Cognitive performance in working-aged adults, 
+both before and following a daytime nap or under control conditions (no nap), 
+was analysed by time and by type of cognitive function (alertness, executive 
+function and memory).
+RESULTS: We included 11 studies (all in laboratory conditions including one with 
+a subgroup in working conditions) for a total of 381 participants. Mean duration 
+of nap was 55.4 ± 29.4 min. Overall cognitive performance did not differ at 
+baseline (t0) between groups (effect size -0.03, 95% CI -0.14 to 0.07), and 
+improved in the nap group following the nap (t1) (0.18, 0.09 to 0.27), 
+especially for alertness (0.29, 0.10 to 0.48). Sensitivity analyses gave similar 
+results comparing only randomized controlled trials, and after exclusion of 
+outliers. Whatever the model used, performance mainly improved until 120 min 
+after nap, with conflicting results during the sleep inertia period. Early naps 
+in the afternoon (before 1.00 p.m.) gave better cognitive performance (0.24, 
+-0.07 to 0.34). The benefits of napping were independent of sex and age. 
+Duration of nap and time between nap and t1 did not influence cognitive 
+performance.
+CONCLUSIONS: Despite the fact that our meta-analyses included almost exclusively 
+laboratory studies, daytime napping in the afternoon improved cognitive 
+performance with beneficial effects of early nap. More studies in real work 
+condition are warranted before implementing daytime napping at work as a 
+preventive measure to improve work efficiency.
+
+DOI: 10.3390/ijerph181910212
+PMCID: PMC8507757
+PMID: 34639511 [Indexed for MEDLINE]
+
+Conflict of interest statement: No conflicting relationship exists for any 
+author.

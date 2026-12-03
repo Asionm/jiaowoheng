@@ -1,0 +1,57 @@
+[[TOP]]
+1. BMJ Open. 2024 Jan 23;14(2):e072951. doi: 10.1136/bmjopen-2023-072951.
+
+Energy drink consumption and sleep parameters in college and university 
+students: a national cross-sectional study.
+
+Kaldenbach S(1)(2), Hysing M(3), Strand TA(4)(5), Sivertsen B(6)(7).
+
+Author information:
+(1)Department of Paediatric and Adolescent Medicine, Innlandet Hospital Trust, 
+Lillehammer, Norway siri.kaldenbach@sykehuset-innlandet.no.
+(2)Department of Clinical Medicine, Faculty of Medicine, University of Oslo, 
+Oslo, Norway.
+(3)Department of Psychosocial Science, Faculty of Psychology, University of 
+Bergen, Bergen, Norway.
+(4)Department of Research, Innlandet Hospital Trust, Lillehammer, Norway.
+(5)Department of Global Public Health and Primary Care, Centre for International 
+Health, University of Bergen, Bergen, Norway.
+(6)Department of Health Promotion, Norwegian Institute of Public Health, Bergen, 
+Norway.
+(7)Department of Research and Innovation, Fonna Health Trust, Haugesund, Norway.
+
+OBJECTIVES: To investigate the frequency of energy drink (ED) consumption, and 
+the association between ED consumption and selected sleep characteristics and 
+parameters in Norwegian college and university students. We also explored 
+whether these associations varied based on sex.
+DESIGN: Cross-sectional.
+SETTING: Data were gathered from the SHOT2022 study (Students' Health and 
+Well-being Study), a national survey.
+PARTICIPANTS: 53 266 students, aged 18-35 years, enrolled in higher education in 
+Norway (2022).
+MAIN OUTCOME MEASURES: Estimated marginal means were computed from general 
+linear models investigating the association between ED consumption and 
+continuous sleep outcomes, while log-link binomial regression analysis was used 
+for dichotomous sleep outcomes of sleep measures. All models were adjusted for 
+age.
+RESULTS: Among the participants, 4.7% of men and 3.3% of women reported 
+consuming ED daily. The frequency of ED consumption was inversely associated 
+with sleep duration and sleep efficiency, while a direct association was 
+observed with the frequency of ED consumption and sleep patterns such as sleep 
+onset latency and wake after sleep onset across sexes. The strongest association 
+was found between daily ED consumption and short sleep duration where men had a 
+risk ratio (RR) of 2.07; 95% CI 1.77 to 2.42, and women had a RR of 1.87; 95% CI 
+1.64 to 2.14.
+CONCLUSION: ED consumption was a strong determinant for negative sleep outcomes. 
+Even small amounts of ED were associated with poorer sleep outcomes, which 
+warrant more attention towards the consequences of consuming ED among college 
+and university students.
+
+© Author(s) (or their employer(s)) 2024. Re-use permitted under CC BY-NC. No 
+commercial re-use. See rights and permissions. Published by BMJ.
+
+DOI: 10.1136/bmjopen-2023-072951
+PMCID: PMC10806792
+PMID: 38262632 [Indexed for MEDLINE]
+
+Conflict of interest statement: Competing interests: None declared.

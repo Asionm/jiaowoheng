@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>先做眼前这一件 · 交我衡 60 秒分镜</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f5ee;
+        color: #203f34;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        line-height: 1.7;
+      }
+      header,
+      main,
+      footer {
+        width: min(1400px, calc(100% - 64px));
+        margin: auto;
+      }
+      header {
+        padding: 60px 0 36px;
+        border-bottom: 1px solid #d7ded2;
+      }
+      header small {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: #6a7e70;
+      }
+      h1 {
+        font:
+          500 clamp(32px, 5vw, 62px) Georgia,
+          SimSun,
+          serif;
+        line-height: 1.3;
+        margin: 18px 0;
+      }
+      header p {
+        max-width: 700px;
+        color: #637366;
+      }
+      nav {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+      }
+      a {
+        color: inherit;
+      }
+      nav a {
+        padding: 9px 16px;
+        border: 1px solid #c5d2c0;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      main {
+        padding: 36px 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+      article {
+        border: 1px solid #d7ded2;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fffefa;
+      }
+      .shot-image {
+        position: relative;
+        background: #e8eee2;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+      }
+      .shot-image > a,
+      .shot-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .shot-image > a > img {
+        object-fit: cover;
+      }
+      .shot-body {
+        padding: 24px;
+      }
+      .meta {
+        font-size: 11px;
+        color: #748a75;
+      }
+      h2 {
+        font:
+          500 26px Georgia,
+          SimSun,
+          serif;
+        line-height: 1.4;
+        margin: 10px 0 16px;
+      }
+      .voice {
+        background: #edf1e5;
+        padding: 14px 18px;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+      .shot-body > p:not(.voice) {
+        font-size: 13px;
+        color: #677d6c;
+      }
+      details {
+        font-size: 12px;
+        border-top: 1px solid #e3e7dd;
+        padding: 12px 0 0;
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      pre {
+        font: 12px/1.8 inherit;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .refs a {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      .end-brand {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        pointer-events: none;
+      }
+      .end-brand img {
+        width: 45px;
+        height: 45px;
+      }
+      .end-brand b {
+        font-size: 24px;
+        margin: 6px 0 10px;
+      }
+      .end-brand strong {
+        font:
+          500 23px Georgia,
+          SimSun,
+          serif;
+      }
+      .end-brand small {
+        font-size: 9px;
+        margin-top: 34px;
+        color: #6f7e6d;
+      }
+      footer {
+        padding: 10px 0 45px;
+        font-size: 12px;
+        color: #71816d;
+      }
+      @media (max-width: 800px) {
+        header,
+        main,
+        footer {
+          width: calc(100% - 32px);
+        }
+        main {
+          grid-template-columns: 1fr;
+        }
+        header {
+          padding-top: 32px;
+        }
+      }
+      @media print {
+        main {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        article {
+          break-inside: avoid;
+        }
+        details,
+        nav {
+          display: none;
+        }
+        header {
+          padding: 10px 0;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        .shot-body {
+          padding: 15px;
+        }
+        .voice {
+          font-size: 13px;
+        }
+        .shot-body p {
+          margin: 8px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <small>交我衡 / 比赛展示 / 60 秒 / 16:9 / 12 镜头</small>
+      <h1>先做眼前这一件。</h1>
+      <p>
+        从今晚的两小时，到手机和电脑之间的一项任务，再到老师准备的下一堂课。让具体的事接得上，人就能把注意力留给眼前。
+      </p>
+      <nav>
+        <a href="SCRIPT.md">完整分镜台词</a><a href="voiceover.txt">配音稿</a
+        ><a href="subtitles.srt">字幕</a><a href="shot-list.csv">剪辑时间表</a
+        ><a href="shots.json">Image2 提示词与素材</a>
+      </nav>
+    </header>
+    <main>
+      <article id="shot-01">
+        <div class="shot-image">
+          <a href="frames/01.png"
+            ><img src="frames/01.png" alt="镜头 01：今晚只有两小时"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">01 / 00:00–00:05 / 5 秒 / 小许 · 本科生</div>
+          <h2>今晚只有两小时</h2>
+          <p class="voice">“明天交报告，周五考试。我今晚，只有两小时。”</p>
+          <p>
+            图书馆，中近景。同一位深绿连帽衫、米色发圈的女大学生，摊开线代习题和报告笔记，停笔想了一下。不开着电脑，没有发光的悬浮界面。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 01｜今晚只有两小时｜5 秒｜16:9
+
+以 01.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：相机从桌上的习题缓慢移到她停住的笔和侧脸；她轻轻呼气，拿起手机。只完成拿起这个动作，不翻页、不变出新物体。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：明天交报告，周五考试。我今晚，只有两小时。
+后期字幕/标注（不要烘焙进生成视频）：小许 / 本科生
+今晚，只有两小时
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-undergraduate.png"
+                >campus-undergraduate.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-02">
+        <div class="shot-image">
+          <a href="frames/02.png"
+            ><img src="frames/02.png" alt="镜头 02：把空档和任务一起说清楚"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">02 / 00:05–00:10 / 5 秒 / 小许 · 本科生</div>
+          <h2>把空档和任务一起说清楚</h2>
+          <p class="voice">“我把时间和要做的事，一起告诉交我衡。”</p>
+          <p>
+            同一张图书馆书桌，越肩手部特写。手机显示实际的两小时安排对话和报告保存候选，桌上的习题延续上镜。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 02｜把空档和任务一起说清楚｜5 秒｜16:9
+
+以 02.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：缓慢推近手机约 5%；右手食指轻点一次候选卡的“添加待办”位置，随后停住。画面在点击处切走，屏幕不自动变成另一页。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：我把时间和要做的事，一起告诉交我衡。
+后期字幕/标注（不要烘焙进生成视频）：先说清楚，再确认保存
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-undergraduate.png"
+                >campus-undergraduate.png</a
+              >
+              <a href="../landing-scroll/assets/undergraduate-agent-plan.png"
+                >undergraduate-agent-plan.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-03">
+        <div class="shot-image">
+          <a href="frames/03.png"
+            ><img src="frames/03.png" alt="镜头 03：做完一件，看清剩下什么"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">03 / 00:10–00:15 / 5 秒 / 小许 · 本科生</div>
+          <h2>做完一件，看清剩下什么</h2>
+          <p class="voice">“先补报告，再做题。出门前，看一眼还剩什么。”</p>
+          <p>
+            图书馆门口，手表戴在小许左手腕上。屏幕只剩线代习题和小组展示，右手拿着合上的笔记本。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 03｜做完一件，看清剩下什么｜5 秒｜16:9
+
+以 03.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：她站定后抬左腕看一眼，右手的笔记本保持不变；相机轻微跟随抬腕。不要在走路时低头操作，也不要让手表离开手腕。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：先补报告，再做题。出门前，看一眼还剩什么。
+后期字幕/标注（不要烘焙进生成视频）：报告已完成
+剩下的，接着做
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-undergraduate.png"
+                >campus-undergraduate.png</a
+              >
+              <a href="../landing-scroll/assets/undergraduate-watch-course.png"
+                >undergraduate-watch-course.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-04">
+        <div class="shot-image">
+          <a href="frames/04.png"
+            ><img src="frames/04.png" alt="镜头 04：校园路上先接住想法"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">04 / 00:15–00:20 / 5 秒 / 小林 · 研究生</div>
+          <h2>校园路上先接住想法</h2>
+          <p class="voice">“组会刚结束，我想起项目说明还没补。”</p>
+          <p>
+            校园林荫路，小林停在路边，正常握持手机。“整理项目说明文档”的待办详情可见，不出现办公室或电脑。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 04｜校园路上先接住想法｜5 秒｜16:9
+
+以 04.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：从后侧轻轻推进，小林在路边停稳后看手机，拇指移到桌面执行入口附近。屏幕保持同一项任务，不做手机到电脑变形转场。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：组会刚结束，我想起项目说明还没补。
+后期字幕/标注（不要烘焙进生成视频）：小林 / 研究生
+先把要求留在任务里
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-research-walking-v2.png"
+                >campus-research-walking-v2.png</a
+              >
+              <a href="../landing-scroll/assets/research-task-brief.png"
+                >research-task-brief.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-05">
+        <div class="shot-image">
+          <a href="frames/05.png"
+            ><img src="frames/05.png" alt="镜头 05：回到本机，核对后继续"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">05 / 00:20–00:26 / 6 秒 / 小林 · 研究生</div>
+          <h2>回到本机，核对后继续</h2>
+          <p class="voice">“路上先记下来。回到电脑，确认后再开始。”</p>
+          <p>
+            实验室的普通办公桌，越肩看单台显示器。信风显示同一个文档任务和
+            experiment-notes 目录，小林的手在鼠标上。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 05｜回到本机，核对后继续｜6 秒｜16:9
+
+以 05.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：固定越肩机位，仅轻微推近显示器；鼠标朝“任务”导航移动一次，屏幕保持待确认状态。批准操作放在剪辑说明中，不凭空生成不存在的批准按钮。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：路上先记下来。回到电脑，确认后再开始。
+后期字幕/标注（不要烘焙进生成视频）：同一项任务 / 本机确认后执行
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-research-walking-v2.png"
+                >campus-research-walking-v2.png</a
+              >
+              <a href="../landing-scroll/assets/research-desktop-approval.png"
+                >research-desktop-approval.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-06">
+        <div class="shot-image">
+          <a href="frames/06.png"
+            ><img src="frames/06.png" alt="镜头 06：出门后，抬腕核对待办"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">06 / 00:26–00:30 / 4 秒 / 小林 · 研究生</div>
+          <h2>出门后，抬腕核对待办</h2>
+          <p class="voice">“出去取材料，抬腕还能看到这件事。”</p>
+          <p>
+            回到校园室外，小林站定抬左腕。表上仍然只有同一项说明文档待办，不能显示未实现的进度或报告。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 06｜出门后，抬腕核对待办｜4 秒｜16:9
+
+以 06.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：只做轻微抬腕和自然呼吸，镜头横移不超过 3%。表盘内容完全锁定，不弹窗、不滚动、不变成任务完成。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：出去取材料，抬腕还能看到这件事。
+后期字幕/标注（不要烘焙进生成视频）：手机收起，也能看一眼待办
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-research-walking-v2.png"
+                >campus-research-walking-v2.png</a
+              >
+              <a href="../landing-scroll/assets/research-watch-document.png"
+                >research-watch-document.png</a
+              >
+              <a
+                href="../landing-scroll/assets/campus-research-watch-document.png"
+                >campus-research-watch-document.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-07">
+        <div class="shot-image">
+          <a href="frames/07.png"
+            ><img src="frames/07.png" alt="镜头 07：看过具体改动，再完成"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">07 / 00:30–00:36 / 6 秒 / 小林 · 研究生</div>
+          <h2>看过具体改动，再完成</h2>
+          <p class="voice">“报告和改动都在原任务里。看过了，我再划掉。”</p>
+          <p>
+            回到室内，手机交付物页展开 README 改动；Python
+            环境、启动命令和三个目录说明可见。不是空白报告。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 07｜看过具体改动，再完成｜6 秒｜16:9
+
+以 07.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：极慢推近手机 4%；拇指停在边缘，屏幕保持可读。不要让视频模型续写文字。前 3 秒展示改动，后 3 秒在后期可用原始报告截图切入。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：报告和改动都在原任务里。看过了，我再划掉。
+后期字幕/标注（不要烘焙进生成视频）：安装步骤 / 启动命令 / 目录说明
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-research-walking-v2.png"
+                >campus-research-walking-v2.png</a
+              >
+              <a href="../landing-scroll/assets/research-readme-changes.png"
+                >research-readme-changes.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-08">
+        <div class="shot-image">
+          <a href="frames/08.png"
+            ><img src="frames/08.png" alt="镜头 08：备课时，还有临时的事"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">08 / 00:36–00:40 / 4 秒 / 陈老师 · 教职工</div>
+          <h2>备课时，还有临时的事</h2>
+          <p class="voice">“课还没备完，临时的事又来了。”</p>
+          <p>
+            陈老师侧面阅读纸质讲义，在纸本上记下一项临时事务。保留书本、杯子、窗边书桌，不放电脑屏幕。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 08｜备课时，还有临时的事｜4 秒｜16:9
+
+以 08.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：同一侧面机位，翻过一张纸，在笔记本上记一笔；她继续看回讲义。不要对镜头说话或突然出现电脑。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：课还没备完，临时的事又来了。
+后期字幕/标注（不要烘焙进生成视频）：陈老师 / 教职工
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-faculty-lesson.png"
+                >campus-faculty-lesson.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-09">
+        <div class="shot-image">
+          <a href="frames/09.png"
+            ><img src="frames/09.png" alt="镜头 09：把备课与事务分开记"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">09 / 00:40–00:45 / 5 秒 / 陈老师 · 教职工</div>
+          <h2>把备课与事务分开记</h2>
+          <p class="voice">“先分别记好，眼前专心把课备好。”</p>
+          <p>
+            同一间办公室，桌面电脑 Web
+            日历清单特写。四项具体待办可辨：讲义、资料目录、教研讨论、周五材料。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 09｜把备课与事务分开记｜5 秒｜16:9
+
+以 09.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：侧后方缓慢推近显示器，陈老师用鼠标核对一项清单，屏幕不生成新任务。不做密集提示或连续弹窗。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：先分别记好，眼前专心把课备好。
+后期字幕/标注（不要烘焙进生成视频）：讲义 / 教研讨论 / 周五材料
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-faculty-lesson.png"
+                >campus-faculty-lesson.png</a
+              >
+              <a href="../landing-scroll/assets/faculty-web-calendar.png"
+                >faculty-web-calendar.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-10">
+        <div class="shot-image">
+          <a href="frames/10.png"
+            ><img src="frames/10.png" alt="镜头 10：交回来的，是具体文件目录"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">10 / 00:45–00:50 / 5 秒 / 陈老师 · 教职工</div>
+          <h2>交回来的，是具体文件目录</h2>
+          <p class="voice">“讲义、例题和作业，电脑帮我列出目录。”</p>
+          <p>
+            手机文件页特写，课程资料索引展开，真实列出透视基础、两点透视和空间构成。旁边是对应纸质材料。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 10｜交回来的，是具体文件目录｜5 秒｜16:9
+
+以 10.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：镜头静稳，只有一次很小的视差移动；手指停在边框，不滚屏。文件文字保持逐字一致，不自动生成新文件。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：讲义、例题和作业，电脑帮我列出目录。
+后期字幕/标注（不要烘焙进生成视频）：课程资料索引.md
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-faculty-lesson.png"
+                >campus-faculty-lesson.png</a
+              >
+              <a href="../landing-scroll/assets/faculty-materials-index.png"
+                >faculty-materials-index.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-11">
+        <div class="shot-image">
+          <a href="frames/11.png"
+            ><img src="frames/11.png" alt="镜头 11：把注意力留给眼前这堂课"
+          /></a>
+        </div>
+        <div class="shot-body">
+          <div class="meta">11 / 00:50–00:55 / 5 秒 / 陈老师 · 教职工</div>
+          <h2>把注意力留给眼前这堂课</h2>
+          <p class="voice">“讲义核对完了，周五的材料还在清单里。”</p>
+          <p>
+            陈老师合上备课本，拿起讲义离开书桌，准备去上课。画面没有设备界面。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 11｜把注意力留给眼前这堂课｜5 秒｜16:9
+
+以 11.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：固定侧面中景，她收起笔、合上本子并拿起讲义，动作放松，不匆忙。最后半秒停留在被阳光照亮的书桌。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：讲义核对完了，周五的材料还在清单里。
+后期字幕/标注（不要烘焙进生成视频）：把力气，留给真正在意的事
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">
+              <a href="../landing-scroll/assets/campus-faculty-lesson.png"
+                >campus-faculty-lesson.png</a
+              >
+            </p>
+          </details>
+        </div>
+      </article>
+      <article id="shot-12">
+        <div class="shot-image">
+          <a href="frames/12.png"
+            ><img src="frames/12.png" alt="镜头 12：交我衡"
+          /></a>
+          <div class="end-brand">
+            <img src="../landing-scroll/assets/brand.svg" /><b>交我衡</b
+            ><strong>比你多想一步，却不打扰你。</strong
+            ><small>由 openJiuwen 强力驱动</small>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="meta">12 / 00:55–01:00 / 5 秒 / 片尾旁白</div>
+          <h2>交我衡</h2>
+          <p class="voice">“交我衡。比你多想一步，却不打扰你。”</p>
+          <p>
+            安静的校园窗边与木桌，画面中央留白。后期叠加正式品牌图形和主标语，底部窄行
+            openJiuwen 与比赛致谢。
+          </p>
+          <details>
+            <summary>交给视频模型的动作提示</summary>
+            <pre>
+镜头 12｜交我衡｜5 秒｜16:9
+
+以 12.png 为首帧，保持人物、服装、场景、设备与屏幕的一致性。写实校园生活短片，24fps，自然光，轻微真实摄影质感。
+
+动作与摄影：仅极轻缓的日光变化和窗外树叶，镜头不变焦。正式 Logo、标语与致谢在后期叠加，整个片尾保持 5 秒。
+
+不要换脸、换衣服、加设备、改变软件界面布局；不要让手表离开手腕；不要悬浮 UI、霓虹粒子、科幻连线；不要生成字幕或旁白口型；不要改写屏幕文字或让字漂移；手机保持正常尺寸，手指不增生、不穿屏。
+
+声音：无人物口型对白；环境声以本镜头生活场景为主，旁白后期配音。
+后期旁白（不要生成人物口型）：交我衡。比你多想一步，却不打扰你。
+后期字幕/标注（不要烘焙进生成视频）：交我衡
+比你多想一步，却不打扰你。
+由 openJiuwen 强力驱动
+</pre>
+          </details>
+          <details>
+            <summary>实际软件参考</summary>
+            <p class="refs">无屏幕参考，背景镜头</p>
+          </details>
+        </div>
+      </article>
+    </main>
+    <footer>
+      关键帧为情景创作，软件屏幕参考实际客户端与虚拟案例数据。字幕与品牌文字后期叠加；逐镜头生成视频，再按时间表剪辑。
+    </footer>
+  </body>
+</html>

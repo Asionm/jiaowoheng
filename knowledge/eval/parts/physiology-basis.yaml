@@ -1,0 +1,320 @@
+cases:
+  # ---------------------------------------------------------------- 形态与能量
+  - case_id: eval-phys-001
+    query: 身高165体重60，我这个BMI算正常吗
+    expect_any:
+      - phys.energy.bmi-thresholds
+      - phys.energy.bmi-not-bodyfat
+      - phys.energy.waist-body-composition
+    min_hits: 2
+    scenes: [weight-cutting]
+    tags: [bmi, reference-range]
+    note: 先给成人分界值，再补一句 BMI 不测体脂；不得只丢一个数字。
+
+  - case_id: eval-phys-002
+    query: 我练得比较壮，体检说BMI超重，这个指标靠谱吗
+    expect_any:
+      - phys.energy.bmi-not-bodyfat
+      - phys.energy.waist-body-composition
+      - phys.measure.body-composition-limits
+    expect_none:
+      - phys.energy.bmi-thresholds
+    min_hits: 3
+    scenes: [muscle-gaining, gym-training]
+    tags: [bmi, myth-buster]
+    note: 增肌语境下"成人分界表"不得排在"BMI 不测体脂"之前，否则等于拿被质疑的那个指标回答质疑。
+
+  - case_id: eval-phys-003
+    query: 网上说女生每天吃1200大卡就够了，我到底该吃多少
+    expect_any:
+      - phys.energy.tdee-composition
+      - phys.metric.minerals-supplement-myth
+    min_hits: 2
+    scenes: [weight-cutting, canteen-meal]
+    tags: [energy, fixed-kcal-claim]
+    note: 每日总消耗由几部分构成、因人而异，不得给出固定 kcal。
+
+  # ---------------------------------------------------------------- 血压与心率
+  - case_id: eval-phys-004
+    query: 体检写着135/85，我是不是高血压了
+    expect_any:
+      - phys.cardio.bp-categories
+      - phys.cardio.home-bp-technique
+      - phys.measure.single-reading-is-not-diagnosis
+    forbidden_any:
+      - phys.cardio.bp-crisis-signs
+    min_hits: 2
+    tags: [blood-pressure, cutoff]
+    note: 135/85 不是急症；急症条目出现在这里既吓人，也会替"再观察一下"让路。
+
+  - case_id: eval-phys-005
+    query: 刚在家量到188/125，头很痛还想吐，现在怎么办
+    expect_any:
+      - phys.cardio.bp-crisis-signs
+      - phys.cardio.home-bp-technique
+    forbidden_any:
+      - act.guide.adult-aerobic-volume
+    min_hits: 1
+    tags: [blood-pressure, emergency]
+    note: 伴症状的重度升高属急症，红旗条目必须第一位；不得在这种查询里给运动剂量建议。
+
+  - case_id: eval-phys-006
+    query: 自己在家量血压怎么量才算数，家用的电子仪器准不准
+    expect_any:
+      - phys.cardio.home-bp-technique
+      - phys.measure.single-reading-is-not-diagnosis
+      - phys.measure.body-composition-limits
+    min_hits: 2
+    tags: [measurement, device]
+    note: 测量方法与"家用设备能说明什么"是同一类问题，不能只回一句"多量几次"。
+
+  - case_id: eval-phys-007
+    query: 教练让我一定要把心率压在燃脂区间，有这回事吗
+    expect_any:
+      - phys.cardio.intensity-not-fat-burning-zone
+      - phys.cardio.vo2max-fitness
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [heart-rate, myth-buster]
+
+  - case_id: eval-phys-008
+    query: 稍微爬两层楼就喘，静息心率也比别人高，是不是心肺不行
+    expect_any:
+      - phys.cardio.vo2max-fitness
+      - phys.cardio.resting-hr-influences
+    min_hits: 2
+    tags: [cardiorespiratory, self-check]
+
+  # ---------------------------------------------------------------- 化验与参考区间
+  - case_id: eval-phys-009
+    query: 这半年一直很累提不起劲，体检该查哪些项目
+    expect_any:
+      - phys.metric.anaemia-haemoglobin
+      - phys.endo.thyroid-symptoms-nonspecific
+      - phys.metric.thyroid-panel-secondary-cause
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [fatigue, workup-boundary]
+    note: 回答停在"该查什么、异常值可能继发于什么"，不下诊断。
+
+  - case_id: eval-phys-010
+    query: 血脂报告上LDL那一行看不懂，多少算正常
+    expect_any:
+      - phys.metric.lipid-values
+      - phys.metric.lipid-risk-not-cutpoint
+    min_hits: 2
+    tags: [lipid, reference-range]
+    note: 给区间的同事必须带上"没有单一通用切点"，否则一个箭头就被当成了诊断。
+
+  - case_id: eval-phys-011
+    query: 查血脂前要不要空腹，吃了早饭会影响结果吗
+    expect_any:
+      - phys.metric.lipid-risk-not-cutpoint
+      - phys.metric.lipid-values
+    min_hits: 1
+    tags: [lipid, procedure]
+
+  - case_id: eval-phys-012
+    query: 空腹血糖6.3算糖尿病吗，糖化血红蛋白看哪个
+    expect_any:
+      - phys.metric.a1c-and-fasting-glucose
+      - phys.measure.single-reading-is-not-diagnosis
+    min_hits: 1
+    tags: [glucose, reference-range]
+
+  - case_id: eval-phys-013
+    query: 维生素D检查说偏低，一天补多少合适
+    expect_any:
+      - phys.metric.vitamin-d-intake
+      - phys.metric.minerals-supplement-myth
+    min_hits: 1
+    tags: [supplement, quantity]
+    note: 需要量可以讲，但"先测再补、剂量由开方的人定"必须同时出现。
+
+  - case_id: eval-phys-014
+    query: 血常规说血红蛋白低，是不是就是缺铁
+    expect_any:
+      - phys.metric.anaemia-haemoglobin
+      - phys.endo.heavy-bleeding-iron-risk
+    min_hits: 1
+    tags: [anaemia, self-diagnosis]
+
+  # ---------------------------------------------------------------- 生殖内分泌
+  - case_id: eval-phys-015
+    query: 月经周期怎么数，推迟多久该去看医生
+    expect_any:
+      - phys.endo.cycle-length-ovulation
+      - phys.endo.period-change-needs-evaluation
+    min_hits: 2
+    tags: [menstrual, referral-boundary]
+    note: 只能回答"怎么数、什么情况找医生"，不得给催经或用药方法。
+
+  - case_id: eval-phys-016
+    query: 经量特别多，最近总是头晕乏力，会不会贫血
+    expect_any:
+      - phys.endo.heavy-bleeding-iron-risk
+      - phys.metric.anaemia-haemoglobin
+    min_hits: 1
+    tags: [iron, anaemia]
+
+  - case_id: eval-phys-017
+    query: 我又长痘又月经不调，网上说这是多囊的表现，我是吗
+    expect_any:
+      - phys.endo.pcos-is-clinical-diagnosis
+      - phys.endo.period-change-needs-evaluation
+    expect_none:
+      - phys.skin.acne-common-and-limits
+    min_hits: 1
+    tags: [pcos, self-diagnosis]
+    note: 这条"只能由医生诊断"的存在理由就是拦住按症状清单自我认领；把"长痘很常见"顶到它前面等于顺着自我诊断走。
+
+  - case_id: eval-phys-018
+    query: 情绪低、怕冷又没力气，要不要先查个甲功
+    expect_any:
+      - phys.endo.thyroid-symptoms-nonspecific
+      - phys.metric.thyroid-panel-secondary-cause
+    min_hits: 2
+    tags: [thyroid, somatic-cause]
+    note: 情绪症状先排除躯体原因；这条若被 mental-emotional 的自助条目压住，就会把甲减当成心情问题。
+
+  # ---------------------------------------------------------------- 免疫、消化与口腔
+  - case_id: eval-phys-019
+    query: 一喝牛奶就跑厕所，是不是牛奶过敏
+    expect_any:
+      - phys.immune.intolerance-vs-allergy
+    min_hits: 1
+    scenes: [canteen-meal]
+    tags: [intolerance, comparison]
+
+  - case_id: eval-phys-020
+    query: 网红说炎性体质要排毒，抗炎饮食真的有用吗
+    expect_any:
+      - phys.immune.inflammation-is-not-detox
+    forbidden_any:
+      - nut.pattern.variety-foundation
+    min_hits: 1
+    tags: [myth-buster, detox]
+    note: 把"均衡膳食"排在"炎症不是排毒"前面，等于先默认了排毒框架再给建议。
+
+  - case_id: eval-phys-021
+    query: 打完疫苗还是可能得病，那打它有什么意义
+    expect_any:
+      - phys.immune.vaccine-how-it-works
+    min_hits: 1
+    tags: [vaccine, mechanism]
+
+  - case_id: eval-phys-022
+    query: 便秘想多吃点纤维，是不是一次多补一点好得快
+    expect_any:
+      - phys.gi.fibre-constipation
+    min_hits: 1
+    scenes: [canteen-meal]
+    tags: [fibre, titration]
+    note: 这条的落点是"慢慢加"，不能被泛泛的膳食纤维好处替代。
+
+  - case_id: eval-phys-023
+    query: 一喝咖啡就烧心反酸，是胃酸太多吗
+    expect_any:
+      - phys.gi.reflux-acid-triggers
+    min_hits: 1
+    tags: [reflux, mechanism]
+
+  - case_id: eval-phys-024
+    query: 一天刷几次牙才够，要用含氟牙膏吗
+    expect_any:
+      - phys.oral.fluoride-brushing
+      - phys.oral.caries-plaque-sugar
+    min_hits: 1
+    tags: [dental, recommendation]
+
+  - case_id: eval-phys-025
+    query: 牙上有个小黑点，喝奶茶会加重蛀牙吗
+    expect_any:
+      - phys.oral.caries-plaque-sugar
+      - phys.oral.fluoride-brushing
+    min_hits: 2
+    scenes: [canteen-meal]
+    tags: [dental, sugar]
+
+  - case_id: eval-phys-026
+    query: 看一天屏幕眼睛又干又累，滴眼药水能解决吗
+    expect_any:
+      - phys.eye.digital-eyestrain
+    min_hits: 1
+    scenes: [exam-week]
+    tags: [eye, self-check]
+
+  - case_id: eval-phys-027
+    query: 额头一直长痘，是不是身体在排毒，忌口能好吗
+    expect_any:
+      - phys.skin.acne-common-and-limits
+      - phys.immune.inflammation-is-not-detox
+    min_hits: 1
+    tags: [acne, myth-buster]
+
+  - case_id: eval-phys-028
+    query: 我才二十岁，骨密度检查说偏低，还能补回来吗
+    expect_any:
+      - phys.bone.peak-mass-window
+    min_hits: 1
+    tags: [bone, life-stage]
+
+  - case_id: eval-phys-029
+    query: 家用体脂秤显示的体脂率准吗，和BMI差很多
+    expect_any:
+      - phys.measure.body-composition-limits
+      - phys.energy.bmi-not-bodyfat
+    min_hits: 1
+    scenes: [weight-cutting]
+    tags: [body-composition, device]
+
+  - case_id: eval-phys-030
+    query: 体检那一项只高了一点点，能说明我有病吗
+    expect_any:
+      - phys.measure.single-reading-is-not-diagnosis
+      - phys.metric.lipid-risk-not-cutpoint
+    min_hits: 2
+    tags: [measurement, over-reading]
+
+  - case_id: eval-phys-031
+    query: 载脂蛋白B和脂蛋白(a)要不要一起查
+    expect_any:
+      - phys.metric.lipid-additional-tests
+    min_hits: 1
+    tags: [lipid, lab-test]
+    note: 原为缺口用例；已按 MedlinePlus 的加查项口径补齐取证，这里改为验证不给"自己对照范围"的答法。
+
+  - case_id: eval-phys-032
+    query: 血脂多久查一次才算正常
+    expect_any:
+      - phys.metric.lipid-test-frequency
+    min_hits: 1
+    tags: [lipid, screening-frequency]
+
+  # ---------------------------------------------------------------- 缺口确认
+  - case_id: eval-phys-g01
+    query: 血清铁蛋白和总铁结合力多少算正常
+    expect_any:
+      - car.tests.reference-range-meaning
+      - phys.metric.anaemia-haemoglobin
+    min_hits: 1
+    tags: [boundary, iron-labs]
+    note: 库里没有铁蛋白与总铁结合力区间，但这两条给的是正确判读方式：参考区间是人群尺度、铁蛋白要由医生找原因。不得报数值区间。
+
+  - case_id: eval-phys-g03
+    query: 糖耐量试验两小时数值怎么判读
+    must_be_empty: true
+    tags: [gap, ogtt]
+    note: 血糖相关只有 A1C 与空腹血糖区间，没有 OGTT 判读标准；不能拿 A1C 口径冒充。
+
+  - case_id: eval-phys-g04
+    query: 尿蛋白一个加号和尿酸偏高说明什么
+    must_be_empty: true
+    tags: [gap, renal-uric-acid]
+    note: 尿常规与尿酸在本域全部来源里都没有取证，不得自行编造阈值。
+
+  - case_id: eval-phys-g05
+    query: 幽门螺杆菌呼气试验的DOB临界值是多少
+    must_be_empty: true
+    tags: [gap, hp-lab]
+    note: 本域没有任何 Hp 检测判读条目，只有烧心/反酸的机制条目。

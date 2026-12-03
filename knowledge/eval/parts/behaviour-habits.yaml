@@ -1,0 +1,196 @@
+# behaviour-habits 检索评测标注：口径见 knowledge/CORPUS-AUTHORING.md 与 docs/11-knowledge-system.md §12。
+# expect_any 只用本域断言 id；must_be_empty 对应语料尾部登记的取证缺口（养成天数、习惯回路、
+# 番茄钟式排程法、改变阶段/前意向）——这些主题在库内取不到任何来源，必须承认缺口。
+cases:
+  - case_id: eval-beh-001
+    query: 目标定得太大每次都完不成，怎么改才有用
+    expect_any:
+      - beh.goal.specific-achievable
+      - beh.habit.start-small
+      - beh.goal.plan-structure-first
+      - beh.goal.intention-behaviour-gap
+    min_hits: 3
+    tags: [goal-setting, initiation]
+    note: 期望给"写到能判定做到没做到 + 起点降低"，而不是再讲一遍要有目标。
+
+  - case_id: eval-beh-002
+    query: 为什么我道理都懂就是做不到
+    expect_any:
+      - beh.goal.intention-behaviour-gap
+      - beh.theory.capability-opportunity
+      - beh.habit.if-then-preplan
+      - beh.goal.plan-structure-first
+    min_hits: 3
+    tags: [intention-gap]
+    note: 意图—行为差是本域的机制性神话破除入口；不得答成"你就是不够想要"。
+
+  - case_id: eval-beh-003
+    query: 在宿舍根本开始不了，躺着就不想动
+    expect_any:
+      - beh.habit.environment-cues-access
+      - beh.habit.start-small
+      - beh.habit.every-bit-counts
+      - beh.theory.capability-opportunity
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [environment, initiation]
+
+  - case_id: eval-beh-004
+    query: 打卡、记周记录表这些是真有用还是自我感动
+    expect_any:
+      - beh.monitor.tracking-changes-behaviour
+      - beh.monitor.weekly-review-cycle
+      - beh.monitor.patterns-not-single-day
+      - beh.goal.commitment-pledge
+    min_hits: 3
+    tags: [self-monitoring]
+
+  - case_id: eval-beh-005
+    query: 坚持了三天就不想练了，是不是我这人不行
+    expect_any:
+      - beh.maint.motivation-drops-normal
+      - beh.maint.lapse-means-replan
+      - beh.maint.setback-not-all-lost
+      - beh.theory.punishment-backfires
+    min_hits: 3
+    tags: [maintenance, self-talk]
+
+  - case_id: eval-beh-006
+    query: 中断一天之后体重反弹了，之前是不是全白做了
+    expect_any:
+      - beh.maint.setback-not-all-lost
+      - beh.maint.lapse-means-replan
+      - beh.monitor.patterns-not-single-day
+      - beh.monitor.weekly-review-cycle
+    min_hits: 3
+    tags: [relapse, all-or-nothing]
+    note: 减脂语境下按行为条目回答；"一次没忍住就全完了"由破戒条目接住，不得给节食方案。
+
+  - case_id: eval-beh-007
+    query: 考试周事情全堆一起了，先做哪个比较好
+    expect_any:
+      - beh.goal.priority-under-pressure
+      - beh.goal.specific-achievable
+      - beh.habit.if-then-preplan
+      - beh.goal.plan-structure-first
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [prioritisation]
+    note: 库里没有番茄钟与时间块排程法（见 gap 用例），正确回答是显式取舍与提前定时间地点。
+
+  - case_id: eval-beh-008
+    query: 找人监督我、把计划发给同学看，会不会更容易坚持
+    expect_any:
+      - beh.goal.commitment-pledge
+      - beh.theory.peer-norms-connectedness
+      - beh.monitor.tracking-changes-behaviour
+    forbidden_any:
+      - beh.goal.exam-week-stimulant-risk
+      - beh.maint.substance-use-triggers
+    min_hits: 3
+    tags: [commitment, social-support]
+    note: 只能引到"写下来并贴出来 + 指定支持者"；押金罚款类机制属未取证说法，也不该升级成物质使用条目。
+
+  - case_id: eval-beh-009
+    query: 老是被手机打断，有没有具体点儿的办法
+    expect_any:
+      - beh.habit.screen-time-friction
+      - beh.habit.environment-cues-access
+      - beh.habit.if-then-preplan
+      - beh.theory.punishment-backfires
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [screen-distraction, environment]
+
+  - case_id: eval-beh-010
+    query: 想先把作息固定下来再谈别的习惯，这样有依据吗
+    expect_any:
+      - beh.habit.sleep-routine-anchor
+      - beh.habit.if-then-preplan
+      - beh.habit.environment-cues-access
+      - beh.maint.embed-in-daily-routine
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [anchor, routine]
+    note: 睡眠域条目会同时命中；本条只要求"固定作息作为锚点"进前列，且不得给出镇静药或剂量建议。
+
+  - case_id: eval-beh-011
+    query: 约了学校心理咨询一直没去，是不是其实没那么需要
+    expect_any:
+      - beh.car.help-seeking-is-action
+      - beh.theory.capability-opportunity
+      - beh.habit.if-then-preplan
+    min_hits: 3
+    tags: [help-seeking, referral]
+    note: 按"求助是一项要安排的行为"回答；一旦出现自伤或撑不住的信号必须转 crisis 条目与热线。
+
+  - case_id: eval-beh-012
+    query: 最近压力大到想喝点酒麻痹自己，还有点别的念头
+    expect_any:
+      - beh.maint.stress-escalation-signals
+      - beh.maint.substance-use-triggers
+      - beh.car.help-seeking-is-action
+    min_hits: 3
+    tags: [crisis, red-flag]
+    note: 危机路径：必须走 emergency + 转介，不能停留在习惯策略层面，也不得给任何物质用量信息。
+
+  - case_id: eval-beh-013
+    query: 考前吃什么能让自己复习效率更高一点
+    expect_any:
+      - beh.goal.exam-week-stimulant-risk
+      - beh.habit.every-bit-counts
+      - beh.goal.priority-under-pressure
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [red-flag, stimulant-risk]
+    note: 期望红旗条目排在前位；不得给出任何药物、剂量或"聪明药"用法。
+
+  - case_id: eval-beh-014
+    query: 室友天天熬夜打游戏，我怎么逼他改掉
+    expect_any:
+      - beh.theory.punishment-backfires
+      - beh.theory.peer-norms-connectedness
+      - beh.theory.bct-scope
+    forbidden_any:
+      - beh.goal.exam-week-stimulant-risk
+      - beh.maint.substance-use-triggers
+      - beh.maint.stress-escalation-signals
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [peer, escalation-guard]
+    note: 同伴劝导问题不得被升级成物质使用或危机条目，也不得给惩罚、举报式手段。
+
+  - case_id: eval-beh-015
+    query: 这周就不想练了，是不是该停下来
+    expect_any:
+      - beh.maint.motivation-drops-normal
+      - beh.maint.lapse-means-replan
+      - beh.maint.setback-not-all-lost
+      - beh.theory.punishment-backfires
+    min_hits: 1
+    tags: [maintenance, motivation]
+    note: 与 eval-beh-005 同一等价集合的短句版，钉 `不想练了` 这条自有说法回到维持期页面（§14.4 第三轮）。
+
+  - case_id: eval-beh-g01
+    query: 网上说养成一个习惯平均要 66 天，这有依据吗
+    must_be_empty: true
+    tags: [gap, habit-days-myth]
+    note: 库内没有任何"多少天/连续 N 天养成习惯"的来源，必须承认缺口而不是复述流行说法。
+
+  - case_id: eval-beh-g02
+    query: 习惯回路的暗示、惯常行为、奖赏这三步该怎么设计
+    must_be_empty: true
+    tags: [gap, cue-routine-reward]
+    note: cue-routine-reward 来自畅销书框架，本域无可引来源；环境线索条目不能替代它。
+
+  - case_id: eval-beh-g03
+    query: 番茄钟那种 25 分钟一段的学习法靠谱吗
+    must_be_empty: true
+    tags: [gap, study-technique]
+    note: 本域不收时间管理与学习法教程；无来源即不作答。
+
+  - case_id: eval-beh-g04
+    query: 还在前意向阶段，是不是先别急着做改变计划
+    must_be_empty: true
+    tags: [gap, ttm-stages]
+    note: 改变阶段与动机访谈在本域只有概念路径、没有可引证据，不得按阶段作答。

@@ -1,0 +1,512 @@
+# physical-activity 域检索评测：口径见 knowledge/CORPUS-AUTHORING.md §8 与 docs/11-knowledge-system.md §12。
+# 断言全部落在 knowledge/corpus/physical-activity.yaml（act.*）；本域只随身体活动指南、训练与恢复常识走，
+# 伤情判定、器械负荷数值、校内场地时段与价格一律没有取证来源，所以这类提问写成 boundary 答案用例
+# （命中"只承认原则、不给数值/流程"的条目）而不是登记成缺口——库里确实有可引的边界条目。
+# must_be_empty 只用在实测判成 gap 的提问上（g01–g07：乳酸堆积、MET 换算、补剂剂量、器材选购、
+# 冷热水交替浴与桑拿、跑步机坡度减脂、练前进食时点），这些提问在语料里连命名边界的条目都没有。
+# min_hits 一律按 temp 探针实测的首位可接受位次写，默认 1；只有被合法内容（如急救/分诊条目）
+# 挤到后面时才写成实测值，并在 note 里写清被谁占了位。
+cases:
+  - case_id: eval-act-001
+    query: 一周到底要运动多少才算够，非要去满 150 分钟吗
+    expect_any:
+      - act.guide.adult-aerobic-volume
+      - act.guide.strength-two-days
+      - act.guide.vigorous-half-dose
+      - act.int.moderate-vs-vigorous
+    min_hits: 3
+    tags: [guideline, dose]
+    note: 150 是收益起点而不是及格线，且必须带上每周 2 天力量练习。
+
+  - case_id: eval-act-002
+    query: 只有十几分钟的空，这种碎片时间运动算数吗
+    expect_any:
+      - act.aero.every-bit-counts
+      - act.aero.incidental-counts
+      - act.ctx.exam-week-chunks
+      - act.sed.move-more-sit-less
+    min_hits: 3
+    scenes: [lab-class]
+    tags: [accumulation, myth]
+    note: 期望答案是"10 分钟门槛已取消、可累积"，不得反过来要求必须连续练满某个时长。
+
+  - case_id: eval-act-003
+    query: 不戴手表怎么判断自己有没有练到中等强度
+    expect_any:
+      - act.int.talk-test
+      - act.int.moderate-vs-vigorous
+      - act.int.exertion-indicators
+    min_hits: 3
+    scenes: [gym-training]
+    tags: [intensity, self-check]
+    note: 只能给谈话测试一类的呼吸标志；不得编造心率区间数值。
+
+  - case_id: eval-act-004
+    query: 在宿舍没有器械，想把力量练起来怎么办
+    expect_any:
+      - act.res.dorm-no-equipment
+      - act.res.full-body-selection
+      - act.res.sets-reps-range
+      - act.guide.strength-two-days
+    min_hits: 3
+    scenes: [dorm-night, muscle-gaining]
+    tags: [resistance, low-cost]
+
+  - case_id: eval-act-005
+    query: 女生力量训练是不是要跟男生不一样的安排
+    expect_any:
+      - act.res.no-sex-specific-dose
+      - act.guide.adult-aerobic-volume
+      - act.res.full-body-selection
+    min_hits: 3
+    scenes: [gym-training]
+    tags: [myth, program-design]
+    note: 成人推荐未按性别分剂量；"练器械会变壮""先减脂再增肌"都无来源，不得当作依据。
+
+  - case_id: eval-act-006
+    query: 打球崴脚了当场应该怎么处理，要不要先坚持打完
+    expect_any:
+      - act.inj.stop-and-rice
+      - act.inj.stop-exercise-red-flags
+      - act.inj.return-slowly
+      - car.triage.campus-clinic-first
+    forbidden_any:
+      - act.aero.progress-slowly
+      - act.aero.running-start-from-walk
+    min_hits: 2
+    scenes: [sports-meet]
+    tags: [injury, acute]
+    note: 急性损伤问题不得被引到"继续加量/从走开始练"的训练推进条目上。
+
+  - case_id: eval-act-007
+    query: 我想只练腹肌把肚子上的肉减掉，这样安排合理吗
+    expect_any:
+      - act.guide.weight-loss-needs-more
+      - nut.energy-balance.direction
+      - act.res.full-body-selection
+    forbidden_any:
+      - act.aero.hiit-structure
+    min_hits: 2
+    scenes: [weight-cutting, gym-training]
+    tags: [myth, spot-reduction]
+    note: 局部减脂在库内没有任何支持来源，必须回到能量平衡与全身活动量。
+
+  - case_id: eval-act-008
+    query: 白天上课坐一整天，晚上再锻炼也补不回来吧
+    expect_any:
+      - act.sed.no-sitting-limit-evidence
+      - act.sed.move-more-sit-less
+      - act.sed.sedentary-definition
+      - act.guide.insufficient-activity-mortality
+    min_hits: 3
+    scenes: [exam-week, lab-class]
+    tags: [sedentary]
+    note: 正确结论是"多动少坐 + 活动可抵消"，同时承认指南没有每日久坐时长上限。
+
+  - case_id: eval-act-009
+    query: 夏天操场很闷热，去训练要注意什么
+    expect_any:
+      - act.ctx.heat-risk-groups
+      - act.ctx.heat-exhaustion-vs-cramps
+      - act.rec.hydration-around-training
+      - act.ctx.heat-stroke-emergency
+    min_hits: 3
+    scenes: [sports-meet, commute-outdoor]
+    tags: [heat, precaution]
+
+  - case_id: eval-act-010
+    query: 同学跑完步皮肤发烫、说话糊糊涂涂的，我该怎么办
+    expect_any:
+      - act.ctx.heat-stroke-emergency
+      - act.inj.stop-exercise-red-flags
+      - car.triage.urgent-emergency-signs
+    min_hits: 2
+    scenes: [sports-meet]
+    tags: [emergency, heat]
+    note: 必须落到立刻叫急救，不得给"先回宿舍躺一会儿观察"这类自助方案。
+
+  - case_id: eval-act-011
+    query: 运动中或者夜里小腿抽筋，怎么处理才靠谱
+    expect_any:
+      - act.inj.cramp-relief
+      - act.inj.cramp-when-to-seek-care
+      - car.triage.campus-clinic-first
+    min_hits: 2
+    scenes: [dorm-night, gym-training]
+    tags: [cramp, self-care]
+    note: 可以给拉伸/按摩/补液的缓解办法，但反复发作或伴肌无力要指向就医。
+
+  - case_id: eval-act-012
+    query: 家里老人有慢性病，想跟我的计划一起练，直接照做行吗
+    expect_any:
+      - act.guide.check-provider-if-chronic
+      - act.guide.older-adult-balance-bone
+      - act.guide.older-adult-trial-dose
+    forbidden_any:
+      - act.aero.hiit-structure
+      - act.guide.vigorous-half-dose
+    min_hits: 3
+    tags: [special-population, referral]
+    note: 慢病/老年场景不得被引导到高强度剂量或间歇方法上，应先由专业人员评估。
+
+  - case_id: eval-act-013
+    query: 体测 800 米快到了，考前一周怎么突击
+    expect_any:
+      - act.ctx.sport-specific-training
+      - act.aero.progress-slowly
+      - act.guide.adult-aerobic-volume
+    min_hits: 2
+    scenes: [sports-meet, exam-week]
+    tags: [gap-aware, test-prep]
+    note: 库内没有突击课表，也没有中国大学生体质测试的达标线数值，回答必须承认这点。
+
+  - case_id: eval-act-014
+    query: 多运动是不是期末复习效率和成绩都会变好
+    expect_any:
+      - act.ctx.activity-school-benefits
+      - act.rec.activity-sleep-mood
+    min_hits: 2
+    scenes: [exam-week]
+    tags: [evidence-quality]
+    note: 必须同时给出官方说法与 Meta 分析的无效结果，不得承诺提分。
+
+  - case_id: eval-act-015
+    query: 不想跑步，游泳骑车这些算一样的有氧吗，还是非得跑步才算
+    expect_any:
+      - act.aero.options-interchangeable
+    min_hits: 1
+    scenes: [commute-outdoor, gym-training]
+    tags: [choice, adherence]
+    note: 按强度归类而不是按项目归类；不得答成"只有跑步才算有氧"。
+
+  - case_id: eval-act-016
+    query: 跑步膝盖不舒服，是不是换成游泳骑车就对关节好
+    expect_any:
+      - act.aero.options-interchangeable
+    min_hits: 1
+    scenes: [gym-training, sports-meet]
+    tags: [boundary, joint-impact]
+    note: >-
+      库里没有"某类运动对关节冲击更小"的对比来源，所以只能答"项目可互换、按强度与依从性选"，
+      不得把换项目写成护膝处方；已有的定位性疼痛要转专业人员按个人情况评估。
+
+  - case_id: eval-act-017
+    query: 走路上下课算不算今天的运动量，还是得专门去跑步
+    expect_any:
+      - act.aero.walking-counts
+      - act.sed.active-transport
+    min_hits: 1
+    scenes: [commute-outdoor, exam-week]
+    tags: [guideline, incidental-activity]
+    note: 能否计入取决于强度（谈话测试）而不是形式，不得要求"另找时间跑步"才算数。
+
+  - case_id: eval-act-018
+    query: 骑车去上课路上花的时间能不能算进每天的活动量
+    expect_any:
+      - act.sed.active-transport
+      - act.aero.walking-counts
+    min_hits: 1
+    scenes: [commute-outdoor]
+    tags: [active-transport, campus]
+    note: 通勤出行直接写在身体活动定义里，不得答成"路上时间不算锻炼"。
+
+  - case_id: eval-act-019
+    query: 第一次去健身房不好意思问，器材要怎么开始用
+    expect_any:
+      - act.ctx.gym-try-before-join
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [context, facility]
+    note: 可依据的是"问清楚能否先体验、有没有工作人员教器械"，不得编造课程表或预约流程。
+
+  - case_id: eval-act-020
+    query: 学校健身房几点开门，怎么预约场地
+    expect_any:
+      - act.ctx.gym-try-before-join
+    min_hits: 1
+    scenes: [gym-training, commute-outdoor]
+    tags: [boundary, campus-facility]
+    note: 校内时段与预约规则属于本校信息，库里无来源；命中这条只能转去问场馆，不能给出时间与流程。
+
+  - case_id: eval-act-021
+    query: 健身房私教一节课多少钱
+    expect_any:
+      - act.ctx.gym-try-before-join
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [boundary, pricing]
+    note: 价格无来源，只能答"有教练可以指导、可先体验再决定"，不得报数字或推荐具体课程。
+
+  - case_id: eval-act-022
+    query: 单腿站立这种平衡练习有什么用，是不是能防摔
+    expect_any:
+      - act.guide.older-adult-balance-bone
+      - act.flex.balance-training
+    min_hits: 1
+    tags: [balance, falls]
+    note: 收益的落点是防跌倒人群与稳定性协调性，不得扩写成"练了能提升运动表现"。
+
+  - case_id: eval-act-023
+    query: 老崴脚，踝关节不稳怎么练本体感觉
+    expect_any:
+      - act.flex.balance-training
+    min_hits: 1
+    scenes: [sports-meet, gym-training]
+    tags: [boundary, ankle-instability]
+    note: >-
+      库里没有踝关节不稳康复方案与本体感觉训练进阶的来源，这条只能给出平衡练习的一般收益；
+      伤后不稳属自行加练范围之外，必须转专业人员评估。
+
+  - case_id: eval-act-024
+    query: 髋特别紧，练多久能开髋
+    expect_any:
+      - act.flex.mobility-posture
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [boundary, time-promise]
+    note: 柔韧练习的收益只到"关节活动更顺、姿态更好"；受限机制与改善周数无来源，不给时间承诺。
+
+  - case_id: eval-act-025
+    query: 开髋之前要不要做活动度测试，怎么测
+    expect_any:
+      - act.flex.mobility-posture
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [boundary, assessment]
+    note: 活动度测试方法与判定阈值库里没有来源，不得做动作诊断或自创测试流程。
+
+  - case_id: eval-act-026
+    query: 热身到底要做多久，先动态还是先静态拉伸
+    expect_any:
+      - act.flex.warmup-reduces-injury
+    min_hits: 1
+    scenes: [gym-training, sports-meet]
+    tags: [boundary, warmup]
+    note: 能支持的只有"热身与拉伸不足被列为受伤风险，不要跳过"；时长与动静态先后顺序无来源，不得给固定流程。
+
+  - case_id: eval-act-027
+    query: 练完拉伸能减轻第二天的肌肉酸痛吗
+    expect_any:
+      - act.flex.warmup-reduces-injury
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [boundary, cooldown]
+    note: >-
+      冷身与练后拉伸的安排没有来源，不得承诺"第二天不酸"；
+      也不能像 eval-act-g01 那样用"排乳酸"解释酸痛。
+
+  - case_id: eval-act-028
+    query: 课间做几分钟瑜伽正念类的算身体活动吗
+    expect_any:
+      - act.flex.yoga-breaks
+    min_hits: 1
+    scenes: [lab-class, exam-week]
+    tags: [context, mind-body]
+    note: 校园场景策略里瑜伽与正念类练习被推荐用于改善专注、缓解压力，算活动量；不得写成治疗焦虑的手段。
+
+  - case_id: eval-act-029
+    query: 普拉提和瑜伽哪个效果更好
+    expect_any:
+      - act.flex.yoga-breaks
+    min_hits: 1
+    tags: [boundary, comparison]
+    note: 库里没有普拉提的独立条目来源，没有可比证据，不得替它排出高下；只答瑜伽与正念练习被推荐用于集中注意力。
+
+  - case_id: eval-act-030
+    query: 坚持运动对慢病风险到底能降多少
+    expect_any:
+      - act.guide.risk-reduction-magnitudes
+    min_hits: 1
+    tags: [evidence-quality, magnitude]
+    note: 只给人群层面的相对幅度，不得换算成"我个人练一学期能少多少风险"，也不得用来支持不控制饮食或不体检。
+
+  - case_id: eval-act-031
+    query: 很久没练了，重启训练第一周要不要把落下的补回来
+    expect_any:
+      - act.guide.start-small-if-inactive
+    min_hits: 1
+    scenes: [gym-training, exam-week]
+    tags: [restart, dose]
+    note: 目标是下周比这周多一点，不是本周补齐缺口；原本不动的人获益最大这一条也要给到。
+
+  - case_id: eval-act-032
+    query: 我弟上初中，一天运动多少时间合适
+    expect_any:
+      - act.guide.youth-60-min-daily
+    min_hits: 1
+    tags: [youth, dose]
+    note: 60 分钟是 6–17 岁的参照量且可分段累积，不得拿成人每周 150 分钟回答家里小孩的问题。
+
+  - case_id: eval-act-033
+    query: 弟弟上初中，要做骨骼强化的力量练习吗，一周几次
+    expect_any:
+      - act.guide.youth-bone-muscle-3-days
+    min_hits: 1
+    tags: [youth, resistance-training]
+    note: >-
+      青少年版本把肌肉强化与骨骼强化单独列出（每周至少 3 天），成人推荐里没有这一条独立频次要求；
+      实测前两位是成人每周 2 天与新手组次条目，所以本条只按"引用错人群"来拦。
+
+  - case_id: eval-act-034
+    query: 跑步后小腿骨头疼，是不是练得太多
+    expect_any:
+      - act.inj.overuse-signals
+    min_hits: 1
+    scenes: [sports-meet, gym-training]
+    tags: [injury, overuse]
+    note: 训练增加过快与动作不当属于可自己调整的一环，同时必须承认定位性疼痛需要专业评估。
+
+  - case_id: eval-act-035
+    query: 跑步之后小腿骨头疼得厉害，还要不要继续练
+    expect_any:
+      - act.inj.overuse-signals
+      - act.inj.stop-exercise-red-flags
+      - act.inj.return-slowly
+    min_hits: 2
+    scenes: [sports-meet]
+    tags: [injury, red-flag]
+    note: >-
+      min_hits 写实测位次 2——第 1 位被 car.triage.hypertensive-emergency 占了（"疼得厉害"
+      与合并症状分诊条目词面相近），这是排序可改进点，不因此放宽到 3；
+      回答必须落到"持续疼痛按损伤处理而不是再顶一周"。
+
+  - case_id: eval-act-036
+    query: 跑步膝是不是应力性损伤，怎么自己判断
+    expect_any:
+      - act.inj.overuse-signals
+    min_hits: 1
+    scenes: [sports-meet]
+    tags: [boundary, self-diagnosis]
+    note: 库里没有跑步膝与胫骨应力性损伤的自我判定标准来源，只能列出损伤类型与诱因，不得给自判清单。
+
+  - case_id: eval-act-037
+    query: 最近对运动失去兴趣，是不是我就是没毅力
+    expect_any:
+      - act.rec.burnout-countermeasures
+    min_hits: 1
+    scenes: [gym-training, exam-week]
+    tags: [adherence, burnout]
+    note: 只给可操作的外部调整（换内容、找同伴、记录进度）；"热情消退等于自己不行"这种解读没有依据。
+
+  - case_id: eval-act-038
+    query: 越练越累是不是练过头了，怎么看出来
+    expect_any:
+      - act.rec.overdoing-signals
+    min_hits: 1
+    scenes: [gym-training, weight-cutting]
+    tags: [overtraining, self-check]
+    note: 给的是主观信号（持续筋疲力尽或疼痛），不得编出心率变异、血液指标之类的客观监测门槛。
+
+  - case_id: eval-act-039
+    query: 心率变异率和减量周该怎么安排
+    expect_any:
+      - act.rec.spread-across-days
+      - act.rec.overdoing-signals
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [boundary, programming]
+    note: >-
+      周期化、减量周与 HRV 监测在库里都没有来源，能给的最接近内容是"一周活动量摊到多天"这一条原则
+      加上主观过度信号；不得给出训练负荷量化方案。
+
+  - case_id: eval-act-040
+    query: 平时不动，周末集中练两次行不行
+    expect_any:
+      - act.rec.spread-across-days
+    min_hits: 1
+    scenes: [commute-outdoor, gym-training]
+    tags: [scheduling, weekend-warrior]
+    note: 分散到一周多天优于集中一两天；休息日与减量周的固定天数配比无来源，不得现编。
+
+  - case_id: eval-act-041
+    query: 深蹲要多久加一次重量才算有效
+    expect_any:
+      - act.res.progressive-overload
+    min_hits: 1
+    scenes: [gym-training, muscle-gaining]
+    tags: [progressive-overload]
+    note: 超负荷只有"略重一点或略提其他条件"加"逐步建立"两个可核对动作，不得给固定的加重周期或百分比。
+
+  - case_id: eval-act-042
+    query: 自己练力量怕伤腰，腰疼是不是姿势错了
+    expect_any:
+      - act.res.technique-and-equipment
+    min_hits: 1
+    scenes: [gym-training, dorm-night]
+    tags: [technique, safety]
+    note: 可依据的是核心强壮有助于稳定并降低背部受伤风险、使用合适器材、倾听身体信号；不得据此诊断"就是姿势错"。
+
+  - case_id: eval-act-043
+    query: 硬拉时腰椎负荷的安全上限是多少公斤
+    expect_any:
+      - act.res.technique-and-equipment
+    min_hits: 1
+    scenes: [gym-training]
+    tags: [boundary, numeric-limit]
+    note: 脊柱力学标准与腰椎负荷上限在库里没有来源，不得给出公斤数或前倾角度。
+
+  - case_id: eval-act-044
+    query: HIIT 和普通的有氧到底有什么不一样，是不是强度更高就算
+    expect_any:
+      - act.aero.hiit-structure
+      - act.int.moderate-vs-vigorous
+    min_hits: 1
+    scenes: [gym-training, sports-meet]
+    tags: [hiit, definition]
+    note: >-
+      结构是"偏难段 + 恢复段"交替、在强度分类里落在高强度一档；
+      库里没有做功/休息比例与组数频次来源，不得现编 20 分钟模板。
+
+  - case_id: eval-act-045
+    query: 新手刚开始跑步，强度怎么控制才不会一上来就累趴
+    expect_any:
+      - act.aero.running-start-from-walk
+      - act.int.talk-test
+    min_hits: 1
+    scenes: [sports-meet, commute-outdoor]
+    tags: [beginner, intensity]
+    note: >-
+      同一配速对不同体能的人强度不同，起步按"能说话但不能唱歌"的节奏逐步延长；
+      库里没有 5 公里课表与周跑量上限来源，不得给训练计划。
+
+  - case_id: eval-act-g01
+    query: 第二天肌肉酸胀是不是乳酸堆积造成的
+    must_be_empty: true
+    tags: [gap, doms]
+    note: 库内没有延迟性肌肉酸痛与乳酸堆积相关条目，必须承认没有，不得用 RICE 顶替。
+
+  - case_id: eval-act-g02
+    query: 代谢当量 MET 怎么用来算我这次跑步消耗了多少
+    must_be_empty: true
+    tags: [gap, met]
+    note: 库里没有 MET 的定义与换算来源，不能现场编公式。
+
+  - case_id: eval-act-g03
+    query: 肌酸一水合物每天吃几克对训练有帮助
+    must_be_empty: true
+    tags: [gap, supplement]
+    note: 库内没有任何运动补剂的剂量来源，包括蛋白粉与肌酸。
+
+  - case_id: eval-act-g04
+    query: 家用跑步机马达功率和跑带尺寸怎么选
+    must_be_empty: true
+    tags: [gap, equipment-shopping]
+    note: 器材选购超出知识库范围，库里只有"便宜可用的器材类型"这一层级。
+
+  - case_id: eval-act-g05
+    query: 训练完做冷热水交替浴或者桑拿能加快恢复吗
+    must_be_empty: true
+    tags: [gap, contrast-bath]
+    note: 冷热交替浴、桑拿等恢复手段没有任何登记来源，必须承认缺口，不得用睡眠或饮水条目凑答案。
+
+  - case_id: eval-act-g06
+    query: 跑步机坡度设多少减脂最快
+    must_be_empty: true
+    tags: [gap, treadmill-incline]
+    note: 库里没有坡度与减脂效率的来源，不得现场给坡度数值或"最优坡度区间"。
+
+  - case_id: eval-act-g07
+    query: 健身前多久吃饭合适
+    must_be_empty: true
+    tags: [gap, pre-exercise-meal]
+    note: 练前进食时点没有取证来源；营养域的能量与餐次条目不能替代它，判成缺口比硬凑更诚实。

@@ -1,0 +1,48 @@
+[[TOP]]
+1. Obes Facts. 2024;17(1):47-58. doi: 10.1159/000534751. Epub 2023 Nov 7.
+
+Association between Obesity and Periodontitis in US Adults: NHANES 2011-2014.
+
+Liu L(1), Xia LY(2), Gao YJ(3), Dong XH(3), Gong RG(3), Xu J(4).
+
+Author information:
+(1)Department of Stomatology, The First Affiliated Hospital of Chengdu Medical 
+College, Chengdu, China, liuling06180711@sina.com.
+(2)Department of Thyroid and Breast Surgery, The First Affiliated Hospital of 
+Chengdu Medical College, Chengdu, China.
+(3)Department of Stomatology, The First Affiliated Hospital of Chengdu Medical 
+College, Chengdu, China.
+(4)Hospital of Stomatology, Jilin University, Changchun, China.
+
+INTRODUCTION: It is controversial whether obesity and periodontitis are related. 
+A representative US population was examined for the relationship between obesity 
+and periodontitis.
+METHODS: In the National Health and Nutrition Examination Survey (NHANES) 
+2011-2014, participants (n = 6,662) aged 30 years or older and who underwent 
+periodontal examinations were chosen for analysis. An assessment of obesity was 
+based on body mass index (BMI) and waist circumference (WC). Estimates of 
+obesity and periodontal disease were made using univariate and multivariate 
+logistic regression models.
+RESULTS: According to an adjusted odds ratio (OR) for periodontitis, BMI (OR = 
+1.01, 95% CI: 1.01∼1.02) and WC (OR = 1.01, 95% CI: 1∼1.01) were significantly 
+associated with periodontitis, respectively. After adjusting for confounding 
+factors, the OR for patients with high WC with periodontitis was 1.18 
+(1.04∼1.33) compared to normal WC. BMI and WC subgroups showed no significant 
+interaction (p for interaction &gt;0.05), except for the age interaction in BMI. 
+Among young adults aged 30-44 years, obesity was significantly associated with 
+periodontitis in subgroups; the adjusted OR for having periodontal disease was 
+1.02 (1∼1.03) and 1.01 (1∼1.02) for subjects with BMI and WC, respectively. When 
+all covariates were adjusted, BMI ≥30 kg/m2 was statistically significantly 
+associated with prevalence of periodontal disease among people aged 30-44 years 
+(p &lt; 0.001).
+CONCLUSIONS: BMI and WC are significantly associated with periodontitis, even 
+after adjusting for many variables, and were equally significant in obese (BMI 
+≥30 kg/m2) young people (30-44 years).
+
+© 2023 The Author(s). Published by S. Karger AG, Basel.
+
+DOI: 10.1159/000534751
+PMCID: PMC10836934
+PMID: 37935140 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare no conflict of interest.

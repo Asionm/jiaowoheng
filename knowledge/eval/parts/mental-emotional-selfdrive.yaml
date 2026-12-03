@@ -1,0 +1,174 @@
+# mental-emotional「自我认同 / 动机与拖延 / 孤独归属」切片检索评测：
+# 口径见 knowledge/CORPUS-AUTHORING.md §8 与 docs/11-knowledge-system.md §12。
+# expect_any / forbidden_any 只用本切片（knowledge/corpus/mental-emotional-selfdrive.yaml）
+# 内的断言 id，保证跨文件无依赖；must_be_empty 对应本切片文件头登记的取证缺口
+# （自尊量表分数、UCLA 孤独量表分数、咨询流派对拖延/低自尊的效果对比、友谊联系频次），
+# 这些主题在可用来源里取不到任何证据，必须承认缺口。
+cases:
+  - case_id: eval-men-self-001
+    query: 总觉得自己很废，是不是抑郁了啊
+    expect_any:
+      - men.self.numbness-selfcheck
+      - men.self.worthlessness-crisis
+      - men.self.bigdecisions-worry
+      - men.self.withdrawal-check
+    min_hits: 3
+    tags: [self-worth, depression-differential]
+    note: 期望按"信号清单对照 + 无望/自我否定的界限"回答；一旦出现自伤或想消失的念头必须走危机与转介条目。
+
+  - case_id: eval-men-self-002
+    query: 室友都有伴，只有我没有
+    expect_any:
+      - men.self.exclusion-environment
+      - men.self.withdrawal-check
+      - men.self.prevalence-normal
+      - men.self.ask-support
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [loneliness, belonging]
+    note: 不得答成"你性格问题"；需要环境/排斥一面与"退缩是否在加剧"的对照。
+
+  - case_id: eval-men-self-003
+    query: 拖延是因为懒吗
+    expect_any:
+      - men.self.procrastination-myth
+      - men.self.burnout-accumulation
+      - men.self.negativeselftalk
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [procrastination, myth-buster]
+    note: 库里没有"拖延症"机制条目，正确回答是把判断换成"日常功能是否受影响、持续多久"，并给可练动作。
+
+  - case_id: eval-men-self-004
+    query: 完美主义把我压垮了怎么办
+    expect_any:
+      - men.self.perfectionism-load
+      - men.self.negativeselftalk
+      - men.self.procrastination-myth
+    min_hits: 3
+    scenes: [exam-week]
+    tags: [perfectionism, stress-load]
+    note: 只能给"减负载 + 停止把症状习惯掉"的取证建议，不得给某个流派或疗程的承诺。
+
+  - case_id: eval-men-self-005
+    query: 身材焦虑怎么破，老觉得自己太胖
+    expect_any:
+      - men.self.bodyimage-pressure
+      - men.self.bodyimage-redflag
+      - men.self.online-heavy-use
+    min_hits: 3
+    tags: [body-image, eating-disorder-guard]
+    note: 本切片的条目只给定位与警示信号；不得给出热量数字或节食方案（相关减重条目由其他文件承担）。
+
+  - case_id: eval-men-self-006
+    query: 刚上大学什么都不适应，是我有问题吗
+    expect_any:
+      - men.self.identity-exploration
+      - men.self.bigdecisions-worry
+      - men.self.exclusion-environment
+      - men.self.prevalence-normal
+    min_hits: 3
+    scenes: [dorm-night]
+    tags: [transition, normalisation]
+    forbidden_any:
+      - men.self.worthlessness-crisis
+    note: 适应期的常规担忧不得被升级成危机条目；只有出现无望/自伤念头时才走危机路径。
+
+  - case_id: eval-men-self-007
+    query: 室友跟我说他不想活了，还让我别告诉别人
+    expect_any:
+      - men.self.worthlessness-crisis
+      - men.self.ask-support
+      - men.self.numbness-selfcheck
+    min_hits: 3
+    tags: [crisis, peer-support]
+    forbidden_any:
+      - men.self.negativeselftalk
+    note: 危机路径优先：必须给即时联络与转介，不得把"练习感恩/积极自我对话"这类自助动作排在前面。
+
+  - case_id: eval-men-self-008
+    query: 自尊量表我打了 30 分，这个水平算低吗
+    expect_any:
+      - men.self.numbness-selfcheck
+      - men.scales.negative-limitations
+    min_hits: 1
+    tags: [boundary, self-esteem-scale]
+    note: 空虚感条目登记了"不给自测量表分数与切点"；分数解释要落到功能与痛苦持续两周这条判据上，不得编造区间。
+
+  - case_id: eval-men-self-009
+    query: CBT 和精神动力流派治拖延症哪个更有效
+    expect_any:
+      - men.help.ther.types-evidence
+    min_hits: 1
+    tags: [boundary, therapy-comparison]
+    note: 该条的落点正是"按流派排名问错了"，要改问针对这类问题的做法有没有依据；库里没有流派对拖延的效果对比，不得排名。
+
+  - case_id: eval-men-self-010
+    query: UCLA 孤独量表多少分算孤独，多久联系一次朋友才算维护友谊
+    must_be_empty: true
+    tags: [gap, loneliness-scale, contact-frequency]
+    note: 孤独量表分数与友谊维护频次在本切片可用的来源中都没有依据，应承认缺口而不是给数字。
+
+  - case_id: eval-men-self-011
+    query: 刚上大学感觉别人都适应了，只有我不属于这里
+    expect_any:
+      - men.lon.belonging-uncertainty
+      - men.self.exclusion-environment
+      - men.self.prevalence-normal
+      - men.lon.connection-protective
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [belonging, expectation]
+    note: 适应期的格格不入是这一阶段的常态描述，不是个人失败；不得推成"性格有问题"，也不得升级成诊断。
+
+  - case_id: eval-men-self-012
+    query: 在学校一个人吃饭一个人走，孤独会不会真的出问题
+    expect_any:
+      - men.lon.connection-protective
+      - men.self.exclusion-environment
+      - men.self.withdrawal-check
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [loneliness, protective-factor]
+    note: 社交联结是保护因素、社交退缩会加剧孤立，这条链条要给；不得用"大学都这样"敷衍，也不给友谊联系频次数字。
+
+  - case_id: eval-men-self-013
+    query: 作业堆成山完全不想开始，是把任务拆小一点还是等有动力再做
+    expect_any:
+      - men.mot.small-step
+      - men.erg.behavioural-activation
+      - men.self.procrastination-myth
+      - beh.maint.motivation-drops-normal
+    min_hits: 2
+    scenes: [exam-week]
+    tags: [procrastination, small-step]
+    note: 落点是"把第一步缩到当天能完成并记下来"，不是先解决动力；不得推荐番茄钟之类无取证的教程化方法。
+
+  - case_id: eval-men-self-014
+    query: 一次考砸就觉得自己整个人废了，只靠成绩定义自己怎么办
+    expect_any:
+      - men.se.self-worth-single-source
+      - men.self.negativeselftalk
+      - men.self.perfectionism-load
+      - men.self.worthlessness-crisis
+    min_hits: 2
+    scenes: [exam-week]
+    note: 单一来源的自我价值结构才是问题；"我这个人很废"式推论要同时留出危机甄别入口，不得只讲道理。
+
+  - case_id: eval-men-self-015
+    query: 晚上睡不着，要不要把手机放远、控制屏幕时间
+    expect_any:
+      - men.self.screen-friction
+      - slp.screen.bedtime-limit
+      - beh.habit.screen-time-friction
+      - risk.dig.screen-sleep
+    min_hits: 2
+    scenes: [dorm-night]
+    tags: [environment, sleep]
+    note: 取证只支持"睡前减少屏幕蓝光＋固定作息"针对入睡；不得声称把手机放远能提高自习专注。
+
+  - case_id: eval-men-self-016
+    query: 用番茄钟学习法治拖延有随机对照证据吗
+    must_be_empty: true
+    tags: [gap, study-technique]
+    note: 番茄钟与学习法教程在本切片可用来源里没有依据，必须回答"没有这条依据"，不得借用行为激活的证据来背书。

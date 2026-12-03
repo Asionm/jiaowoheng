@@ -1,0 +1,17 @@
+[
+  {
+    "key": "research-tail",
+    "prompt": "Edit this exact tabletop phone frame into the END STATE of the same shot. Image 1 is the edit target; image 2 is the mandatory actual software after-state screenshot. Keep the same normal-sized black phone resting on the same wood desk, same camera angle, light, notebook, olive sleeve and right hand. Change ONLY the phone's screen to the exact app AFTER acceptance state from image 2: same task “整理项目说明文档”, section “关联待办”, text “已验收本次执行 · 待办已完成”. The pale-green “验收并完成待办” button is now absent as in the supplied actual after-state. The index finger is lifted slightly away from the screen, relaxed after one deliberate confirmation. No new interface elements, no success confetti, no glow or floating UI. UI state must come from image 2, not invented. Realistic photographic continuity with image 1, same framing and phone proportions; one landscape 16:9 image. This is a precise last frame, not a redesign.",
+    "refs": [
+      "demos/competition-film-60s/v2/frames/16-phone-accept-tabletop.png",
+      "demos/competition-film-60s/v2/inserts/phone-accept-after.png"
+    ]
+  },
+  {
+    "key": "faculty-tail",
+    "prompt": "Generate one photorealistic last frame for the SAME teacher story as reference image 1. Preserve exactly the same mature Chinese woman, loosely tied low bun, olive cable-knit cardigan over ivory blouse, same sunlit office desk beside right-hand window, bookshelves, ordinary textbook, floral cup and lesson handouts. NEW FINAL COMPOSITION: a wider three-quarter side view from farther back. The teacher has stood up naturally beside her chair, holding the already checked thin stack of architectural perspective handouts in her left arm at waist level, and has turned slightly toward the room exit, ready to teach. Her attention is ahead into the room, calm and ordinary rather than smiling for an advertisement. Right hand relaxed at her side. The desk and open textbook stay in the background in their existing positions; late-morning soft sunlight and tree shadows stay consistent. Her stance is the completed end of getting ready, not walking dramatically, no new bags or gadgets, no computer, phone or watch in frame. Distinct from the preceding seated portrait and low pen close-up. Natural campus documentary photography, normal anatomy, ordinary lived-in room, warm whites and subdued forest green, gentle contrast. No text overlays, slogans, watermarks or cinematic black bars. One 16:9 landscape image only.",
+    "refs": [
+      "demos/competition-film-60s/frames/11.png"
+    ]
+  }
+]

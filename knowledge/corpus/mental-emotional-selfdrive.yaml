@@ -1,0 +1,744 @@
+schema: jwh-knowledge-corpus/1
+domain: mental-emotional
+
+# 契约：body 是我们自己的转述，quote 必须逐字来自 knowledge/extracted/2026-11/ 的正文。
+# 本文件只覆盖 mental-emotional 的一个切片：自我认同 / 动机与拖延 / 孤独与归属。
+# 可用来源限定为：NIMH 四页（tier1，public-domain）、MedlinePlus 四个主题页
+# （tier2，public-domain；实际登记 id 为 medlineplus_teenmentalhealth）、WHO 三页
+# （tier1，reference-only，引文 ≤ 400 字符）、三篇学生样本 PubMed 摘要（tier2，
+# reference-only，引文 ≤ 400 字符，只给 moderate/low）。
+# 取证不到、因此整条不写（留给评测用例验证"库里没有"）的主题：
+# 冒名顶替感（imposter phenomenon）的量表与流行率、自尊量表分数与区间、UCLA 孤独量表分数解释、
+# 具体咨询流派对拖延/低自尊的效果对比、完美主义作为人格特质的干预证据、
+# 拖延的情绪调节机制模型（如"时间不一致性""自我损耗"）、奖赏捆绑与诱惑捆绑、
+# 自我决定理论（自主/胜任/关联）三need 的实验证据、番茄钟与学习法教程、
+# "每天联系几次朋友才能维持友谊"这类频次数字、中国校园的孤独流行率。
+
+assertions:
+  - id: men.self.bodyimage-pressure
+    concept: mental-emotional/self-esteem-identity/body-image-acceptance
+    title: 外貌与身材压力是这个阶段的常规内容，不是你矫情
+    predicate: expectation
+    body: >-
+      公开科普在描述大学阶段时，把"关于食物、饮品、外貌、药物与性的压力"直接列为这一时期本身要面对的东西；
+      世卫组织的青少年心理健康资料则指出，媒体影响与性别规范会放大"已经过的现实"与"对自己的想象或对未来期望"
+      之间的落差。两条合起来给出的定位是：对自己长相、体重、体型的强烈不满，常见于压力源与比较环境，
+      而不是关于一个人价值的结论。本文件没有"身材焦虑"的流行率数字，也没有可引用的满意度量表分数，
+      因此不给"多少人这样"与"几分算正常"。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    related_concepts:
+      - mental-emotional/self-esteem-identity/perfectionism-management
+      - mental-emotional/loneliness-belonging/social-comparison-online
+      - nutrition-diet/disordered-eating/body-image-dissatisfaction
+    citations:
+      - source: medlineplus_collegehealth
+        quote: >-
+          You have to deal with pressures related to food, drink, appearance, drugs, and sexual activity.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Media influence and gender norms can exacerbate the disparity between an adolescent’s lived
+          reality and their perceptions or aspirations for the future.
+    aliases:
+      - 身材焦虑怎么破
+      - 嫌自己胖
+      - 对外貌不自信
+      - 对自己的身材不满意
+      - 白幼瘦压力
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.bodyimage-redflag
+    concept: mental-emotional/self-esteem-identity/body-image-acceptance
+    title: 怕增重到节食、疯狂运动：这是警示信号，不该被夸成自律
+    predicate: red_flag
+    body: >-
+      儿童青少年心理卫生资料把"过度节食或过度运动、害怕增加体重"直接列入需要与专业人员讨论的表现；
+      青少年心理健康页面的信号清单里写着"强迫性地运动、节食或暴食"。世卫组织进一步说明，进食障碍以异常的进食
+      行为与对食物的过度专注为核心，多数情况下伴随对体重与体型的担忧，常在青春期与青年期起病。因此当"想变瘦
+      变好看"变成规则化的限制、补偿行为或对增重的恐惧时，问题已经不是审美而是需要评估的健康风险。
+      本条不给任何热量数字、饮食限制方案、运动补偿量或"清一清"的做法。
+    safety_class: clinical
+    applicability: professional
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/when-to-seek-care/red-flag-symptom-checklists
+      - care-navigation/visit-preparation/mental-health-first-visit
+      - nutrition-diet/disordered-eating/restrictive-eating-warning-signs
+    related_concepts:
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+    contraindications:
+      - 不提供热量目标、进食限制或补偿性运动方案
+      - 不以"意志力/自律"框架解释疑似进食障碍表现
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    citations:
+      - source: nimh_child_and_adolescent_mental_health
+        quote: Diet or exercise excessively, or fear gaining weight
+      - source: medlineplus_teenmentalhealth
+        quote: Exercise, diet and/or binge-eat obsessively
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Eating disorders involve abnormal eating behaviour and preoccupation with food, accompanied in
+          most instances by concerns about body weight and shape.
+    aliases:
+      - 怕胖到不敢吃
+      - 吃完想补偿
+      - 运动抵消吃的
+      - 节食停不下来
+      - 体重恐惧
+    scenes:
+      - weight-cutting
+      - gym-training
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.identity-exploration
+    concept: mental-emotional/self-esteem-identity/academic-identity
+    title: 不喜欢现在的专业、方向反复：属于身份探索期的常规压力
+    predicate: expectation
+    body: >-
+      世卫组织把"同伴从众压力与身份探索"连同逆境暴露一起，列为青少年期压力的贡献因素，并把青春期描述为一个
+      独特而具塑造性的阶段；同一系列资料还明确说，没有单一因素能可靠预测心理健康结局。落到校园语境里的意思是：
+      转专业纠结、觉得选错方向、怀疑"学这个有什么意义"，本身是这个阶段的常规内容，不能由它推出"我这个人不适合
+      读书"这种整体结论。本条不给"该不该转专业"的判断标准——库内没有关于专业选择决策结果的取证条目。
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: not-a-recommendation
+    related_concepts:
+      - mental-emotional/self-esteem-identity/future-career-anxiety
+      - mental-emotional/self-esteem-identity/meaning-emptiness-coping
+      - mental-emotional/loneliness-belonging/belonging-uncertainty
+    citations:
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Factors that can contribute to stress during adolescence include exposure to adversity, pressure
+          to conform with peers and exploration of identity.
+      - source: who_fs_adolescent_mental_health
+        quote: Adolescence is a unique and formative time.
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: No single factor can reliably predict mental health outcomes.
+    aliases:
+      - 不喜欢自己的专业
+      - 转专业纠结
+      - 选错专业了吗
+      - 学这个有意义吗
+      - 保研还是转专业
+      - 刚上大学很迷茫
+      - 不知道自己想要什么
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.bigdecisions-worry
+    concept: mental-emotional/self-esteem-identity/future-career-anxiety
+    title: 为大决定担心是正常，但“很悲伤、无望、觉得自己没价值”不是
+    predicate: myth_buster
+    body: >-
+      青少年心理健康资料把"要受欢迎、要学业好、要和家人相处好、要做出重大决定"列为大家基本躲不掉的压力，
+      并明确写"为它们担心是正常的"；同一段紧接着划出界限：非常悲伤、无望或觉得自己没有价值，可能是心理健康
+      问题的警示信号。所以"保研/考研/就业选不出来"和"我这个人没价值"要分开对待，前者是阶段性压力，后者需要
+      被认真对待。同一批资料也说明心理健康会随时间变化，处境改变或接受治疗都可能让它变好，因此"以后一直就这样"
+      不是有依据的预测。
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: not-a-recommendation
+    related_concepts:
+      - mental-emotional/self-esteem-identity/academic-identity
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/therapy-counselling-basics/when-to-start-counselling
+    citations:
+      - source: medlineplus_teenmentalhealth
+        quote: >-
+          You can't avoid most of these pressures, and worrying about them is normal. But feeling very sad,
+          hopeless or worthless could be warning signs of a mental health problem.
+      - source: medlineplus_mentalhealth
+        quote: Over time, your mental health can change.
+    aliases:
+      - 保研焦虑
+      - 考研还是工作
+      - 毕业就失业怎么办
+      - 看不到前途
+      - 做不了决定很慌
+      - 觉得自己没有价值
+      - 以后怎么办
+    scenes:
+      - exam-week
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.numbness-selfcheck
+    concept: mental-emotional/self-esteem-identity/meaning-emptiness-coping
+    title: 空虚、觉得什么都没意思：按信号清单对照，而不是给自己贴标签
+    predicate: self_check
+    body: >-
+      关于情绪"什么算正常什么不算"，公开资料自己就承认很难自判，因此给的是可对照的信号清单，而不是诊断标签：
+      清单里有"变得麻木或觉得什么都不重要""从你喜欢的人和活动中退缩""感到无助或无望"；男性页面另外描述
+      "情感变平、难以感到积极情绪"这类表现。也就是说，"摆烂又心慌""什么都不在乎"值得对照清单看是否有多项
+      并存与持续。寻求专业帮助的时间界限写的是"严重或令人痛苦的症状持续两周或以上"，本条不给自测量表分数
+      与切点（库内没有自尊或空虚感的量表取证条目）。
+    safety_class: caution
+    applicability: background
+    quantity:
+      value: 14
+      unit: 天
+      basis: 寻求专业帮助的病程界限：严重或令人痛苦的症状持续 2 周或以上（NIMH 自我照顾页）
+      comparison: 至少
+    related_concepts:
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+      - mental-emotional/emotion-regulation-skills/emotion-awareness-labeling
+    citations:
+      - source: medlineplus_mentalhealth
+        quote: >-
+          When it comes to your emotions, it can be hard to know what is normal and what is not.
+      - source: medlineplus_mentalhealth
+        quote: Feeling numb or like nothing matters
+      - source: medlineplus_mentalhealth
+        quote: Feeling helpless or hopeless
+      - source: nimh_men_and_mental_health
+        quote: Feeling flat or having trouble feeling positive emotions
+    aliases:
+      - 空虚
+      - 觉得什么都没意思
+      - 摆烂又心慌
+      - 情绪麻木
+      - 找不到意义感
+      - 什么都不在乎了
+      - 心里发空
+      - 自尊量表
+      - 量表分数
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.worthlessness-crisis
+    concept: mental-emotional/self-esteem-identity/meaning-emptiness-coping
+    title: 当“我很废”变成“想消失/伤害自己”：按危机处理，马上找人，不要一个人扛
+    predicate: red_flag
+    body: >-
+      心理健康信号清单里包含"想到伤害自己或他人"；压力管理资料专门写着"当压力导致某些情况时要立刻求助"，
+      并把"出现自杀念头"列为其中一种。青少年资料也说明，非常悲伤、无望或觉得自己没有价值可能是心理健康问题
+      的警示信号，而心理健康问题是可以治疗、可以好转的。儿童青少年资料强调，能为自己或为朋友即时取得帮助
+      这件事本身就有差别。世卫组织指出自杀在 15–29 岁人群中是第三位死因，所以这类信号不能等"想开点"。
+      本条不提供任何方法、剂量或工具细节；在校园里的路径是先联系校内紧急联系人（辅导员、值班、心理中心）
+      与全国心理援助热线，情况紧急时 120 或精神科急诊，陪伴的同学不要独自承担，也要同时为自己求助。
+    safety_class: crisis
+    applicability: emergency
+    requires_referral: true
+    referral_concepts:
+      - care-navigation/emergency-crisis-lines/campus-crisis-contacts
+      - care-navigation/emergency-crisis-lines/national-mental-health-hotline
+      - care-navigation/emergency-crisis-lines/emergency-number-120
+      - care-navigation/emergency-crisis-lines/supporting-peer-in-crisis
+    related_concepts:
+      - mental-emotional/low-mood-depression/suicidal-thoughts-immediate-steps
+      - mental-emotional/psychological-distress-signs/crisis-contact-immediate-steps
+      - mental-emotional/low-mood-depression/self-harm-warning-signs
+    contraindications:
+      - 不提供任何自伤或自杀的方法、工具或剂量细节
+      - 不建议独自等待观察或用自我照顾清单替代紧急求助
+    evidence:
+      quality: high
+      direction: consistent
+      strength: strong
+    citations:
+      - source: medlineplus_mentalhealth
+        quote: Thinking of harming yourself or others
+      - source: medlineplus_stress
+        quote: Always get help right away if stress is causing you
+      - source: medlineplus_stress
+        quote: Have thoughts of suicide
+      - source: medlineplus_teenmentalhealth
+        quote: >-
+          But feeling very sad, hopeless or worthless could be warning signs of a mental health problem.
+      - source: nimh_child_and_adolescent_mental_health
+        quote: >-
+          The ability to get immediate help for themselves or for a friend can make a difference.
+      - source: who_fs_adolescent_mental_health
+        quote: Suicide is the third leading cause of death among those aged 15–29 years old
+    aliases:
+      - 不想活了
+      - 想消失
+      - 活着没意思
+      - 有伤害自己的念头
+      - 同学说他想死
+      - 总觉得自己很废
+      - 让我别告诉别人
+      - 朋友说想死我该找谁
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.perfectionism-load
+    concept: mental-emotional/self-esteem-identity/perfectionism-management
+    title: 压垮人的不是标准高，而是压力长期不停 + 把自己的状态习惯掉
+    predicate: myth_buster
+    body: >-
+      本库没有把"完美主义"作为人格特质来检验的来源，也没有"全或无思维"的干预效果证据，所以这里不下关于
+      完美主义本身的结论。能逐字引到的是相邻事实：压力持续很长时间会损害健康；长期压力的常见来源正是
+      "工作、学业、家庭需要、经济问题等不会停止的日常要求"；而且人有可能已经习惯了压力的症状、甚至没意识到
+      有问题。可操作的建议里有一条很具体：当你开始觉得自己接了太多时，学会对新任务说不，并在一天结束时
+      肯定自己已经完成的部分。换句话说，先减负载与纠正常觉，再谈标准高低。
+    safety_class: self-care
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: consistent
+      strength: conditional
+    related_concepts:
+      - mental-emotional/motivation-procrastination/grade-pressure-self-talk
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+      - mental-emotional/interpersonal-family/boundary-assertion-skills
+    citations:
+      - source: medlineplus_stress
+        quote: But stress that lasts a long time can harm your health.
+      - source: medlineplus_stress
+        quote: >-
+          It’s possible to get used to the symptoms of stress and not even realize there’s a problem.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Learn to say “no” to new tasks if you start to feel like you’re taking on too much. Try to
+          appreciate what you have accomplished at the end of the day.
+    aliases:
+      - 完美主义把我压垮了
+      - 必须做到最好
+      - 不能出错
+      - 全或无
+      - 高标准喘不过气
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.procrastination-myth
+    concept: mental-emotional/motivation-procrastination/procrastination-mechanism
+    title: 拖着不做不等于懒：库内能取证的是“日常功能受影响多久”
+    predicate: myth_buster
+    body: >-
+      关于"拖延症"的机制（情绪调节失败、时间不一致性、自我损耗之类），本文件可用的来源里都没有可逐字引用的
+      说法，因此不能把"拖延"解释成任何一种性格或机制结论。能取证的是相邻的两组事实：短期压力有时是有帮助的，
+      例如作业或工作截止日期的压力可能推动你按时完成，而做完之后那种压力就消失了；另一方面，"无法完成平常的
+      任务与活动"被明确写进需要寻求专业帮助的表现清单，时间界限是严重或令人痛苦的症状持续两周或以上。
+      所以更可用的判断不是"我是不是懒"，而是"影响到日常功能没有、持续多久"。
+    safety_class: informational
+    applicability: background
+    quantity:
+      value: 14
+      unit: 天
+      basis: 寻求专业帮助的病程界限：严重或令人痛苦的症状持续 2 周或以上（NIMH 自我照顾页）
+      comparison: 至少
+    related_concepts:
+      - mental-emotional/motivation-procrastination/task-initiation-strategies
+      - mental-emotional/psychological-distress-signs/functional-impairment-threshold
+      - mental-emotional/stress-mechanisms/stress-bounds
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          A little short-term stress can sometimes be helpful. For example, the stress of having a deadline
+          for school or your job may push you to get your work done on time. Once you finish it, that stress
+          goes away.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Seek professional help if you are experiencing severe or distressing symptoms that have lasted 2
+          weeks or more, such as:
+      - source: medlineplus_stress
+        quote: Not being able to do your usual daily activities
+    aliases:
+      - 拖延是因为懒吗
+      - 拖延症是不是病
+      - 明知该做却不做
+      - 一直推到最后一刻
+      - 起不来不去上课
+      - 拖着不敢开始
+      - 完美主义拖着不动
+    scenes:
+      - exam-week
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.burnout-accumulation
+    concept: mental-emotional/motivation-procrastination/academic-burnout-stages
+    title: 学不动了：先认账“日常压力不停 + 你已经习惯症状”这两件事
+    predicate: risk_factor
+    body: >-
+      长期压力的成因里明确写着来自工作、学校、家庭需要、经济问题等日常要求的常规性压力，而且不会停止；
+      同一资料还提醒，人可能已经习惯了自己的压力症状，甚至没意识到有问题——这正是"厌学、效率归零、麻木"
+      容易被拖到很晚才处理的原因。一篇针对高校学生的系统综述把"高等教育学生常因压力出现生理与心理层面的健康
+      问题，并可能影响学业表现"作为研究出发点。需要诚实的是：同一篇的汇合分析没有得到显著关联、结果异质性
+      很大，因此不能说"运动就能把绩点拉回来"；能站住的是"持续压力与学业功能受损相关，要主动处理"。
+    safety_class: informational
+    applicability: background
+    evidence:
+      quality: moderate
+      direction: mixed
+      strength: not-a-recommendation
+    uncertainty:
+      disagreement: >-
+        该系统综述纳入四项原始研究、偏倚风险中等到高；其汇合分析未发现体力活动、压力与学业表现之间的显著关联，
+        且异质性很大，作者自己指出这是一处研究空白。因此本条只支持"压力与学业功能相关"，不支持运动提升成绩。
+    related_concepts:
+      - mental-emotional/stress-mechanisms/chronic-stress-load
+      - mental-emotional/motivation-procrastination/procrastination-mechanism
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+    citations:
+      - source: medlineplus_stress
+        quote: >-
+          Routine stress from the demands of work, school, family needs, money problems, and other daily
+          pressures that don’t stop.
+      - source: medlineplus_stress
+        quote: >-
+          It’s possible to get used to the symptoms of stress and not even realize there’s a problem.
+      - source: pubmed_physical_activity_academic_33467118
+        quote: >-
+          Higher education students often suffer from physiological and psychological health problems caused
+          by stress, which may negatively impact their academic performance (AP).
+    aliases:
+      - 学不动了
+      - 学业倦怠
+      - 厌学
+      - 效率归零
+      - 压力大到不想上学
+      - 越拖越学不进去
+      - 拖延到看不进书
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.negativeselftalk
+    concept: mental-emotional/motivation-procrastination/grade-pressure-self-talk
+    title: 自我对话有可练的动作：识别并挑战消极且没用的想法
+    predicate: recommend
+    body: >-
+      NIMH 的自我照顾清单把两件很具体的动作写成建议：练习感恩，每天提醒自己感激的事，要具体，可以写下来
+      或在心里回放；把注意力放在积极面上，识别并挑战那些消极且没有帮助的想法。压力管理页给出的对应写法是：
+      决定哪些必须现在做、哪些可以等，并把每天的注意力放在完成了什么，而不是没做完什么。这两条都属于"自己能
+      做的日常做法"，不是治疗方法；本库没有关于某类自我对话练习或某个咨询流派改善成绩压力的效果对比证据，
+      所以不写"几周见效"这类时间承诺。
+    safety_class: self-care
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    related_concepts:
+      - mental-emotional/emotion-regulation-skills/cognitive-reappraisal
+      - mental-emotional/self-esteem-identity/perfectionism-management
+      - mental-emotional/digital-mental-health/mood-tracking-effect
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Practice gratitude. Remind yourself daily of things you are grateful for. Be specific. Write them
+          down or replay them in your mind. Focus on positivity . Identify and challenge your negative and
+          unhelpful thoughts.
+      - source: medlineplus_stress
+        quote: >-
+          Decide what you need to do now and what can wait. And focus on what you got done each day, not on
+          what you weren’t able to do.
+    aliases:
+      - 自我批评太重
+      - 考砸了就骂自己
+      - negative 自我对话
+      - 成绩代表我
+      - 怎么调整考前心态
+    scenes:
+      - exam-week
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.screen-friction
+    concept: mental-emotional/motivation-procrastination/environmental-friction-design
+    title: 环境层面能取证的调整：睡前减少手机与电脑的蓝光暴露
+    predicate: recommend
+    body: >-
+      NIMH 自我照顾建议里属于"改环境与接触"的一条很明确：设备与屏幕的蓝光会让人更难入睡，因此在睡前减少
+      来自手机或电脑的蓝光暴露，同时把作息固定下来、保证睡眠。要写清边界：这条建议针对的是入睡，
+      原文没有说减少屏幕接触能提高学习专注或减少拖延，本库也没有把"手机放远"与自习效率挂钩的证据，
+      所以不要把它当成专注力方案。同一页还提醒自我照顾因人而异，可能要试错才找到适合自己的做法。
+    safety_class: self-care
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    uncertainty:
+      disagreement: >-
+        库内只有针对睡眠起病的屏幕蓝光建议，没有关于摩擦设计影响学习或任务启动行为的取证条目。
+    related_concepts:
+      - sleep-circadian/circadian-rhythm-light/screen-light-before-bed
+      - mental-emotional/motivation-procrastination/task-initiation-strategies
+      - mental-emotional/loneliness-belonging/social-comparison-online
+    citations:
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Blue light from devices and screens can make it harder to fall asleep, so reduce blue light
+          exposure from your phone or computer before bedtime.
+    aliases:
+      - 把手机放远有用吗
+      - 睡前刷手机上瘾
+      - 环境安排减少分心
+      - 控制手机使用
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.withdrawal-check
+    concept: mental-emotional/loneliness-belonging/loneliness-normalisation
+    title: “一个人待着”和“越来越躲开人”不是一回事
+    predicate: myth_buster
+    body: >-
+      被写进警示信号的是一个变化过程，而不是"今晚没和别人一起"这件事：儿童青少年资料的说法是"越来越多地独处，
+      并回避与朋友或家人的社交活动"，成人向清单里的说法是"从你喜欢的人和活动中退缩"。世卫组织的青少年资料
+      另外给出回路方向：焦虑与抑郁类问题会明显影响出勤与课业，社交退缩会加剧孤立与孤独。所以"孤独"本身
+      不构成问题标签，要看的是退缩是否在加剧、是否伴随兴趣与功能下降，并留意"严重或痛苦症状持续两周以上"
+      这一求助界限。
+    safety_class: informational
+    applicability: background
+    quantity:
+      value: 14
+      unit: 天
+      basis: 寻求专业帮助的病程界限：严重或令人痛苦的症状持续 2 周或以上（NIMH 自我照顾页）
+      comparison: 至少
+    related_concepts:
+      - mental-emotional/loneliness-belonging/friendship-maintenance-effort
+      - mental-emotional/anxiety-worry/social-anxiety-campus
+      - mental-emotional/low-mood-depression/depression-symptoms-signs
+    citations:
+      - source: nimh_child_and_adolescent_mental_health
+        quote: Spend more and more time alone, and avoid social activities with friends or family
+      - source: medlineplus_mentalhealth
+        quote: Withdrawing from the people and activities you enjoy
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Anxiety and depressive disorders can profoundly affect school attendance and schoolwork. Social
+          withdrawal can exacerbate isolation and loneliness.
+    aliases:
+      - 总是一个人
+      - 不想见同学
+      - 越来越不想出门
+      - 宿舍里被孤立
+      - 一个人待着是不是有问题
+      - 不想跟室友来往
+      - 谁都不想理
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.ask-support
+    concept: mental-emotional/loneliness-belonging/friendship-maintenance-effort
+    title: 主动找人是有依据的动作：先开口，说清要的是哪种支持
+    predicate: recommend
+    body: >-
+      长期压力管理的建议里就有一条"向家人或朋友寻求支持"；自助层面还强调自我照顾对每个人不一样，重要的是
+      找到自己需要且真正喜欢的做法，可能需要试错。合起来在校园里的可执行版本是：向一个具体的人开口，
+      并且把需要的东西说清楚——是要人听你说，还是要人陪你做某件具体的事（这对应原文里"情绪支持与具体帮助"
+      的区分）。本库没有关于联系频率、维系友谊需要几次互动之类的数字，因此不给"每周几次"的建议。
+    safety_class: self-care
+    applicability: actionable
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: conditional
+    related_concepts:
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+      - mental-emotional/interpersonal-family/disclosure-support-choosing
+      - mental-emotional/digital-mental-health/community-peer-support
+    citations:
+      - source: medlineplus_stress
+        quote: Ask your family or friends for support.
+      - source: nimh_caring_for_your_mental_health
+        quote: >-
+          Self-care looks different for everyone, and it is important to find what you need and enjoy. It
+          may take trial and error to discover what works best for you.
+    aliases:
+      - 不知道怎么交朋友
+      - 主动联系别人
+      - 朋友越来越少
+      - 想找人说话不知道怎么开口
+      - 没人可以找
+      - 没人可以说
+      - 别人都有我没有
+    scenes:
+      - dorm-night
+      - holiday-break
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.prevalence-normal
+    concept: mental-emotional/loneliness-belonging/belonging-uncertainty
+    title: “只有我有问题”多半不成立：筛查口径的比例很高
+    predicate: reference_range
+    body: >-
+      一项校际学生调查（Healthy Minds Study，2013 至 2021 年，覆盖数百个校区的大样本）报告：2020 至 2021 学年
+      超过六成的学生达到一种或以上心理健康问题的筛查标准，较 2013 年增长近一半。世卫组织对 10 至 19 岁人群的
+      全球估计是七分之一（14.3%）存在心理健康问题；面向成人的科普也说明精神障碍很常见，许多美国人一生中某
+      个时点会被诊断。这些数字支持的是"你不是少数派、值得去查"，不是自我诊断依据：两个口径分别是筛查标准
+      符合率与全球估计患病率，样本都以美国与全球估计为主，不能直接套到具体某所学校。
+    safety_class: informational
+    applicability: background
+    quantity:
+      value: 60
+      unit: 比例（%）
+      basis: Healthy Minds Study 2020–2021 学年校际抽样结果（美国 373 个校区、逾 35 万名学生的调查数据）；是筛查标准符合率，非临床诊断率
+      comparison: 超过
+    evidence:
+      quality: moderate
+      direction: limited
+      strength: not-a-recommendation
+    uncertainty:
+      basis: >-
+        横断面自报调查、应答率带来无应答偏倚可能；人群为美国高校学生，中国校园的比例不可直接外推。
+    related_concepts:
+      - mental-emotional/low-mood-depression/help-seeking-depression
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+      - mental-emotional/therapy-counselling-basics/campus-counselling-centre-process
+    citations:
+      - source: pubmed_suicide_helpseeking_college_35307411
+        quote: >-
+          In 2020-2021, >60% of students met criteria for one or more mental health problems, a nearly 50%
+          increase from 2013.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Globally, it is estimated that one in seven (14.3%) of 10–19-year-olds experience mental health
+          conditions
+      - source: medlineplus_mentalhealth
+        quote: >-
+          Mental disorders are common; many Americans will be diagnosed with one at some time in their life.
+    aliases:
+      - 是不是只有我有心理问题
+      - 大家都没问题只有我有
+      - 大学生抑郁比例
+      - 心理困扰普遍吗
+      - 是不是只有我不适应
+      - 别人看着都挺好
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.online-heavy-use
+    concept: mental-emotional/loneliness-belonging/social-comparison-online
+    title: 刷手机与情绪问题只有“共存”证据，不能说因此更焦虑
+    predicate: risk_factor
+    body: >-
+      一项针对 761 名医学生的横断面调查里，每天使用手机超过 4 小时与"手机成瘾"独立关联最强（比值比 2.39），
+      同一分析还显示其与睡眠质量差、压力、焦虑、抑郁水平升高并存；作者明确写下机制与因果方向仍需后续研究。
+      因此"刷朋友圈越刷越焦虑""别人都过得很好只有我这样"目前能给的是共现证据，不能说少刷就一定改善情绪或
+      归属感。世卫组织从环境层面指出，改善社区与线上环境属于促进心理健康的有效做法之一，这也是唯一可以
+      当作方向的部分。
+    safety_class: informational
+    applicability: background
+    quantity:
+      value: 4
+      unit: 小时/天
+      basis: 该横断面研究中界定过度使用并与手机成瘾独立关联的每日屏幕时间界值（OR=2.39，样本为 761 名医学生）
+      comparison: 超过
+    evidence:
+      quality: low
+      direction: limited
+      strength: not-a-recommendation
+    uncertainty:
+      disagreement: >-
+        单次横断面设计无法判定方向（情绪差也可能导致更多使用），且样本局限于两所高校的医学生；
+        作者自己指出需要进一步研究机制与因果关系。
+    related_concepts:
+      - mental-emotional/digital-mental-health/notification-attention-hygiene
+      - mental-emotional/loneliness-belonging/belonging-uncertainty
+      - mental-emotional/motivation-procrastination/environmental-friction-design
+    citations:
+      - source: pubmed_college_student_sleep_mental_37744504
+        quote: >-
+          significant associations between smartphone addiction and spending over 4 h daily on smartphones
+      - source: who_fs_mental_health_strengthening_our_response
+        quote: >-
+          Promoting child and adolescent mental health is another priority. Effective approaches include
+          policies and laws that protect mental health, support for caregivers, school-based programmes and
+          improvements to community and online environments.
+    aliases:
+      - 刷朋友圈更焦虑
+      - 别人都过得很好
+      - 手机上瘾
+      - 点赞焦虑
+      - 每天刷手机多久算多
+    scenes:
+      - dorm-night
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"
+
+  - id: men.self.exclusion-environment
+    concept: mental-emotional/loneliness-belonging/belonging-uncertainty
+    title: 融不进去：既有技能一面，也有排斥与环境一面
+    predicate: protective_factor
+    body: >-
+      世卫组织把"因生活条件、污名、歧视或排斥，或缺乏可及的高质量支持与服务"列为部分青少年风险更高的处境，
+      并指出已有心理健康问题的青少年尤其容易遭遇社会排斥、歧视与污名，而污名会影响求助意愿。WHO 另一份
+      资料说明心理健康问题会在家庭、朋友与社区关系等各个方面造成困难，这些问题既可能是原因也可能是结果，
+      还会表现为学校与工作中的问题。校园含义：宿舍氛围、社团与班级这些环境因素本身就是可改变的对象，
+      "没人带我玩"不必只被解释成个人缺陷；同时反过来说，主动利用校内可获得的支持渠道也属于这一层。
+    applicability: background
+    evidence:
+      quality: high
+      direction: consistent
+      strength: conditional
+    related_concepts:
+      - mental-emotional/loneliness-belonging/loneliness-normalisation
+      - mental-emotional/therapy-counselling-basics/stigma-help-seeking-barriers
+      - care-navigation/insurance-access/campus-health-resources-map
+    citations:
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Some adolescents are at greater risk of mental health conditions due to their living conditions,
+          stigma, discrimination or exclusion, or lack of access to quality support and services.
+      - source: who_fs_adolescent_mental_health
+        quote: >-
+          Adolescents with mental health conditions are particularly vulnerable to social exclusion,
+          discrimination, stigma (affecting readiness to seek help), educational difficulties, risk-taking
+          behaviours, physical ill-health and human rights violations.
+      - source: whoht_mental_health
+        quote: >-
+          Mental health conditions can cause difficulties in all aspects of life, including relationships
+          with family, friends and community. They can result from or lead to problems at school and at
+          work.
+    aliases:
+      - 融不进宿舍
+      - 室友都有伴只有我没有
+      - 被排挤
+      - 班级氛围差
+      - 没人带我玩
+      - 刚上大学不适应
+      - 一个人吃饭没人理
+    scenes:
+      - dorm-night
+      - lab-class
+    status: published
+    reviewed_by: kb-autoreview
+    reviewed_at: "2026-11-18"

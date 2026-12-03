@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 正式包只允许生产入口走明文，其他主机仍要求 HTTPS；与 client.dart 的 cleartextApiOrigins 保持一致。
+     系统层面按主机匹配，端口白名单仍由客户端校验。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

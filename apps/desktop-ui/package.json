@@ -1,0 +1,19 @@
+{
+  "name": "jiawoheng-desktop-ui",
+  "version": "0.1.5",
+  "private": true,
+  "description": "交我衡桌面连通器的本机界面：状态、任务、配置、日志四页，业务判定全在 Go 连通器里",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "start": "electron .",
+    "engine": "cd ../desktop-bridge && go build -o bin/bridge.exe ./cmd/bridge",
+    "dist": "electron-builder --config electron-builder.cjs --win nsis --x64 --publish never"
+  },
+  "author": "jiawoheng",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^45.3.4",
+    "electron-builder": "26.18.0"
+  }
+}

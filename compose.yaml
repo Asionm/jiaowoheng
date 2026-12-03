@@ -1,0 +1,129 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-m.daocloud.io/docker.io/library/postgres:16-alpine}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jiawoheng}
+      POSTGRES_USER: ${POSTGRES_USER:-jiawoheng}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+    ports:
+      - "${DB_BIND_HOST:-127.0.0.1}:${DB_PORT:-55432}:5432"
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: &api-build
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-m.daocloud.io/docker.io/library/python:3.13-slim}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    environment: &api-env
+      DATABASE_URL: postgresql://${POSTGRES_USER:-jiawoheng}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-jiawoheng}
+      APP_ENV: ${APP_ENV:-development}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MEDIA_DIR: /srv/media
+      ALLOWED_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:5174},http://localhost:${API_PORT:-8000},http://127.0.0.1:${API_PORT:-8000},http://localhost:${MOBILE_WEB_PORT:-5174},http://127.0.0.1:${MOBILE_WEB_PORT:-5174},${MOBILE_ALLOWED_ORIGINS:-http://localhost:5174,http://127.0.0.1:5174}
+      BOOTSTRAP_LOCAL_ACCOUNT: ${BOOTSTRAP_LOCAL_ACCOUNT:-false}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-OpenAI}
+      LLM_MAX_ITERATIONS: ${LLM_MAX_ITERATIONS:-3}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-25}
+      ASR_BASE_URL: ${ASR_BASE_URL:-}
+      ASR_API_KEY: ${ASR_API_KEY:-}
+      ASR_MODEL: ${ASR_MODEL:-}
+      # 分层模型：强模型 / 一般模型 / 多模态模型；未配置的项回退到上面的通用 LLM_*。
+      LLM_STRONG_PROVIDER: ${LLM_STRONG_PROVIDER:-}
+      LLM_STRONG_API_KEY: ${LLM_STRONG_API_KEY:-}
+      LLM_STRONG_BASE_URL: ${LLM_STRONG_BASE_URL:-}
+      LLM_STRONG_MODEL: ${LLM_STRONG_MODEL:-}
+      LLM_STANDARD_PROVIDER: ${LLM_STANDARD_PROVIDER:-}
+      LLM_STANDARD_API_KEY: ${LLM_STANDARD_API_KEY:-}
+      LLM_STANDARD_BASE_URL: ${LLM_STANDARD_BASE_URL:-}
+      LLM_STANDARD_MODEL: ${LLM_STANDARD_MODEL:-}
+      LLM_MULTIMODAL_PROVIDER: ${LLM_MULTIMODAL_PROVIDER:-}
+      LLM_MULTIMODAL_API_KEY: ${LLM_MULTIMODAL_API_KEY:-}
+      LLM_MULTIMODAL_BASE_URL: ${LLM_MULTIMODAL_BASE_URL:-}
+      LLM_MULTIMODAL_MODEL: ${LLM_MULTIMODAL_MODEL:-}
+      # 「关于」页发布清单的外部路径：downloads 目录里有就优先用，覆盖文件即热更新，无需重建镜像。
+      ABOUT_RELEASE_PATH: ${ABOUT_RELEASE_PATH:-/srv/downloads/app_release.json}
+    command: ["sh", "-c", "python -m app.migrate up && python -m app.bootstrap"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  api:
+    build: *api-build
+    environment: *api-env
+    ports:
+      - "${API_BIND_HOST:-127.0.0.1}:${API_PORT:-8000}:8000"
+    restart: unless-stopped
+    volumes:
+      - media:/srv/media
+      # 「关于」页发布清单与 APK 同在 downloads 目录，只读挂载进来支持内容热更新。
+      - ./downloads:/srv/downloads:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  worker:
+    build: *api-build
+    environment: *api-env
+    command: ["python", "-m", "app.worker"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib,tempfile,time; p=pathlib.Path(tempfile.gettempdir())/'jwh-worker-heartbeat'; assert p.exists() and time.time()-p.stat().st_mtime<300"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  mobile-web:
+    image: ${NGINX_IMAGE:-m.daocloud.io/docker.io/library/nginx:alpine}
+    ports:
+      - "${WEB_BIND_HOST:-0.0.0.0}:${MOBILE_WEB_PORT:-5174}:80"
+    volumes:
+      # start.sh 默认构建；--prebuilt 使用已上传的 Web 产物。
+      - ./apps/client/build/web:/usr/share/nginx/html:ro
+      - ./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./downloads:/usr/share/nginx/html/downloads:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      api:
+        condition: service_healthy
+  # start.sh 默认构建 Web，依赖使用国内镜像；不下载 Android SDK、不构建 APK。
+  web-builder:
+    profiles: ["web-build"]
+    image: jiawoheng-web-builder:local
+    build:
+      context: .
+      dockerfile: infra/docker/flutter-web.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-m.daocloud.io/docker.io/library/python:3.13-slim}
+        DEBIAN_MIRROR: ${DEBIAN_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn}
+        FLUTTER_GIT_REPO: ${FLUTTER_GIT_REPO:-https://gitee.com/mirrors/flutter}
+        PUB_HOSTED_URL: ${PUB_HOSTED_URL:-https://pub.flutter-io.cn}
+        FLUTTER_STORAGE_BASE_URL: ${FLUTTER_STORAGE_BASE_URL:-https://storage.flutter-io.cn}
+    volumes:
+      - ./apps/client/build/web:/out
+    command: ["sh", "-c", "rm -rf /out/* && cp -a /bundle/web/. /out/ && mkdir -p /out/downloads"]
+volumes:
+  pgdata:
+  media:

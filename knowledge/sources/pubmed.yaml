@@ -1,0 +1,232 @@
+schema: jwh-knowledge-sources/1
+publisher: PubMed via NCBI E-utilities
+publisher_slug: pubmed
+license: PubMed record retrieved through NCBI E-utilities; abstract text remains the property of its publishing
+  journal/authors. Use as reference with citation, not for republication.
+license_class: reference-only
+language: en
+accessed_at: '2026-11-17'
+documents:
+- id: pubmed_alcohol_student_intervention_34537793
+  title: Electronic Alcohol Screening and Brief Intervention and Referral to Treatment for College Students With
+    Increased Alcohol Use Risk.
+  url: https://pubmed.ncbi.nlm.nih.gov/34537793
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - alcohol
+  - students
+  raw: knowledge/raw/2026-11/pubmed_alcohol_student_intervention_34537793.txt
+  extracted: knowledge/extracted/2026-11/pubmed_alcohol_student_intervention_34537793.txt
+- id: pubmed_bmi_body_composition_healthy_37935140
+  title: 'Association between Obesity and Periodontitis in US Adults: NHANES 2011-2014.'
+  url: https://pubmed.ncbi.nlm.nih.gov/37935140
+  evidence_class: cohort-study
+  credibility_tier: 2
+  topics:
+  - energy-balance
+  - bmi
+  raw: knowledge/raw/2026-11/pubmed_bmi_body_composition_healthy_37935140.txt
+  extracted: knowledge/extracted/2026-11/pubmed_bmi_body_composition_healthy_37935140.txt
+- id: pubmed_caffeine_sleep_students_34366419
+  title: Caffeine Consumption Habits, Sleep Quality, Sleep Quantity, and Perceived Stress of Undergraduate Nursing
+    Students.
+  url: https://pubmed.ncbi.nlm.nih.gov/34366419
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - caffeine
+  - sleep
+  raw: knowledge/raw/2026-11/pubmed_caffeine_sleep_students_34366419.txt
+  extracted: knowledge/extracted/2026-11/pubmed_caffeine_sleep_students_34366419.txt
+- id: pubmed_cbt_i_insomnia_students_39836656
+  title: 'Effectiveness of app-based cognitive behavioral therapy for insomnia on preventing major depressive disorder
+    in youth with insomnia and subclinical depression: A randomized clinical trial.'
+  url: https://pubmed.ncbi.nlm.nih.gov/39836656
+  evidence_class: rct
+  credibility_tier: 2
+  topics:
+  - sleep
+  - insomnia
+  - cbt
+  raw: knowledge/raw/2026-11/pubmed_cbt_i_insomnia_students_39836656.txt
+  extracted: knowledge/extracted/2026-11/pubmed_cbt_i_insomnia_students_39836656.txt
+- id: pubmed_chronotype_academic_40656076
+  title: Significant contribution of chronotype to emotional well-being in chronic psychiatric outpatients in Greece.
+  url: https://pubmed.ncbi.nlm.nih.gov/40656076
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - sleep
+  - chronotype
+  - students
+  raw: knowledge/raw/2026-11/pubmed_chronotype_academic_40656076.txt
+  extracted: knowledge/extracted/2026-11/pubmed_chronotype_academic_40656076.txt
+- id: pubmed_college_student_sleep_mental_37744504
+  title: Smartphone addiction, sleep quality, depression, anxiety, and stress among medical students.
+  url: https://pubmed.ncbi.nlm.nih.gov/37744504
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - sleep
+  - mental-health
+  - students
+  raw: knowledge/raw/2026-11/pubmed_college_student_sleep_mental_37744504.txt
+  extracted: knowledge/extracted/2026-11/pubmed_college_student_sleep_mental_37744504.txt
+- id: pubmed_diet_quality_mental_30606703
+  title: 'Effects of screentime on the health and well-being of children and adolescents: a systematic review of
+    reviews.'
+  url: https://pubmed.ncbi.nlm.nih.gov/30606703
+  evidence_class: systematic-review
+  credibility_tier: 2
+  topics:
+  - diet
+  - mental-health
+  raw: knowledge/raw/2026-11/pubmed_diet_quality_mental_30606703.txt
+  extracted: knowledge/extracted/2026-11/pubmed_diet_quality_mental_30606703.txt
+- id: pubmed_ecigarette_college_33883308
+  title: 'E-cigarettes and Vaping: A Global Risk for Adolescents.'
+  url: https://pubmed.ncbi.nlm.nih.gov/33883308
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - vaping
+  - students
+  raw: knowledge/raw/2026-11/pubmed_ecigarette_college_33883308.txt
+  extracted: knowledge/extracted/2026-11/pubmed_ecigarette_college_33883308.txt
+- id: pubmed_energy_drink_college_38262632
+  title: 'Energy drink consumption and sleep parameters in college and university students: a national cross-sectional
+    study.'
+  url: https://pubmed.ncbi.nlm.nih.gov/38262632
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - substance-use
+  - diet
+  - students
+  raw: knowledge/raw/2026-11/pubmed_energy_drink_college_38262632.txt
+  extracted: knowledge/extracted/2026-11/pubmed_energy_drink_college_38262632.txt
+- id: pubmed_exercise_depression_rct_38658827
+  title: 'Effects of dual-task resistance exercise on cognition, mood, depression, functional fitness, and activities
+    of daily living in older adults with cognitive impairment: a single-blinded, randomized controlled trial.'
+  url: https://pubmed.ncbi.nlm.nih.gov/38658827
+  evidence_class: rct
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - physical-activity
+  - depression
+  raw: knowledge/raw/2026-11/pubmed_exercise_depression_rct_38658827.txt
+  extracted: knowledge/extracted/2026-11/pubmed_exercise_depression_rct_38658827.txt
+- id: pubmed_highintensity_training_vo2max_37804419
+  title: A Perspective on High-Intensity Interval Training for Performance and Health.
+  url: https://pubmed.ncbi.nlm.nih.gov/37804419
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - fitness
+  raw: knowledge/raw/2026-11/pubmed_highintensity_training_vo2max_37804419.txt
+  extracted: knowledge/extracted/2026-11/pubmed_highintensity_training_vo2max_37804419.txt
+- id: pubmed_mindfulness_students_anxiety_37906599
+  title: The effectiveness of mindfulness training in improving medical students' stress, depression, and anxiety.
+  url: https://pubmed.ncbi.nlm.nih.gov/37906599
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - mindfulness
+  - students
+  raw: knowledge/raw/2026-11/pubmed_mindfulness_students_anxiety_37906599.txt
+  extracted: knowledge/extracted/2026-11/pubmed_mindfulness_students_anxiety_37906599.txt
+- id: pubmed_napping_cognition_34639511
+  title: 'Effects of a Short Daytime Nap on the Cognitive Performance: A Systematic Review and Meta-Analysis.'
+  url: https://pubmed.ncbi.nlm.nih.gov/34639511
+  evidence_class: systematic-review
+  credibility_tier: 2
+  topics:
+  - sleep
+  - napping
+  - cognition
+  raw: knowledge/raw/2026-11/pubmed_napping_cognition_34639511.txt
+  extracted: knowledge/extracted/2026-11/pubmed_napping_cognition_34639511.txt
+- id: pubmed_physical_activity_academic_33467118
+  title: 'The Tridirectional Relationship among Physical Activity, Stress, and Academic Performance in University
+    Students: A Systematic Review and Meta-Analysis.'
+  url: https://pubmed.ncbi.nlm.nih.gov/33467118
+  evidence_class: systematic-review
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - students
+  raw: knowledge/raw/2026-11/pubmed_physical_activity_academic_33467118.txt
+  extracted: knowledge/extracted/2026-11/pubmed_physical_activity_academic_33467118.txt
+- id: pubmed_pm25_exercise_resp_22977922
+  title: Respiratory issues.
+  url: https://pubmed.ncbi.nlm.nih.gov/22977922
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - environment
+  - air-pollution
+  - physical-activity
+  raw: knowledge/raw/2026-11/pubmed_pm25_exercise_resp_22977922.txt
+  extracted: knowledge/extracted/2026-11/pubmed_pm25_exercise_resp_22977922.txt
+- id: pubmed_protein_intake_bodycomp_28642676
+  title: 'International Society of Sports Nutrition Position Stand: protein and exercise.'
+  url: https://pubmed.ncbi.nlm.nih.gov/28642676
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - diet
+  - protein
+  - physical-activity
+  raw: knowledge/raw/2026-11/pubmed_protein_intake_bodycomp_28642676.txt
+  extracted: knowledge/extracted/2026-11/pubmed_protein_intake_bodycomp_28642676.txt
+- id: pubmed_screen_time_sleep_25193149
+  title: 'Screen time and sleep among school-aged children and adolescents: a systematic literature review.'
+  url: https://pubmed.ncbi.nlm.nih.gov/25193149
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - sleep
+  - environment
+  - students
+  raw: knowledge/raw/2026-11/pubmed_screen_time_sleep_25193149.txt
+  extracted: knowledge/extracted/2026-11/pubmed_screen_time_sleep_25193149.txt
+- id: pubmed_sedentary_behaviour_health_37858149
+  title: Sedentary behaviour and disease risk.
+  url: https://pubmed.ncbi.nlm.nih.gov/37858149
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - physical-activity
+  - sedentary
+  raw: knowledge/raw/2026-11/pubmed_sedentary_behaviour_health_37858149.txt
+  extracted: knowledge/extracted/2026-11/pubmed_sedentary_behaviour_health_37858149.txt
+- id: pubmed_sleep_restriction_cognition_37573859
+  title: 'Clinical and cost-effectiveness of nurse-delivered sleep restriction therapy for insomnia in primary care
+    (HABIT): a pragmatic, superiority, open-label, randomised controlled trial.'
+  url: https://pubmed.ncbi.nlm.nih.gov/37573859
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - sleep
+  - cognition
+  raw: knowledge/raw/2026-11/pubmed_sleep_restriction_cognition_37573859.txt
+  extracted: knowledge/extracted/2026-11/pubmed_sleep_restriction_cognition_37573859.txt
+- id: pubmed_suicide_helpseeking_college_35307411
+  title: 'Trends in college student mental health and help-seeking by race/ethnicity: Findings from the national
+    healthy minds study, 2013-2021.'
+  url: https://pubmed.ncbi.nlm.nih.gov/35307411
+  evidence_class: single-study
+  credibility_tier: 2
+  topics:
+  - mental-health
+  - crisis
+  - students
+  raw: knowledge/raw/2026-11/pubmed_suicide_helpseeking_college_35307411.txt
+  extracted: knowledge/extracted/2026-11/pubmed_suicide_helpseeking_college_35307411.txt
